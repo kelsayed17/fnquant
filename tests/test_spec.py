@@ -57,6 +57,8 @@ def test_reads_examples() -> None:
     assert reads["ma"]["candles"] == []
     assert reads["cdldoji"] == {"unstable": [], "candles": ["body_doji"]}
     assert reads["sin"] == {"unstable": [], "candles": []}
+    # CRSI reads RSI only once an RSI leg's lookback dominates (ta-lib 0.8.3 crsi.rs:101-103).
+    assert reads["crsi"]["unstable"] == ["RSI"]
     for f in SPEC["functions"]:
         for kind in ("unstable", "candles"):
             assert f["reads"][kind] == sorted(set(f["reads"][kind])), f["name"]

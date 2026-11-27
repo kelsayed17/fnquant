@@ -5043,7 +5043,9 @@
       "py": "crsi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "RSI"
+        ]
       }
     },
     {

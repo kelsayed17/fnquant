@@ -369,35 +369,54 @@ impl Variants {
     }
 }
 
+/// Integer parameters are also probed at this value (or their max, if lower), one at a time: a setting can matter only
+/// once a parameter is large, as RSI's warm-up in CRSI only once an RSI leg's lookback passes the rank period's.
+const LARGE: i32 = 200;
+
 /// The settings `f` reads: those whose change moves any output on any dataset, in any pass. The passes are one at
-/// all defaults, then each value of each list parameter (the `matype`s) with the others at their defaults.
+/// all defaults, then each value of each list parameter (the `matype`s) with the others at their defaults, then, on
+/// the longest dataset only, each integer range parameter at [`LARGE`] with the others at their defaults.
 pub fn reads(
     f: &FuncInfo,
     data: &[Bars],
     v: &Variants,
 ) -> (BTreeSet<&'static str>, BTreeSet<&'static str>) {
-    let mut passes = vec![vec![]];
+    let all: Vec<&Bars> = data.iter().collect();
+    let long = vec![data.iter().max_by_key(|b| b.len()).expect("a dataset")];
+    let mut passes = vec![(vec![], &all, false)];
     for (idx, p) in f.opt_inputs.iter().enumerate() {
-        if let OptInputType::IntegerList { values, .. } = p.kind {
-            passes.extend(
-                values.iter().map(|&(value, _)| {
-                    vec![(idx, i32::try_from(value).expect("an i32 list value"))]
-                }),
-            );
+        match p.kind {
+            OptInputType::IntegerList { values, .. } => {
+                passes.extend(values.iter().map(|&(value, _)| {
+                    (
+                        vec![(idx, i32::try_from(value).expect("an i32 list value"))],
+                        &all,
+                        false,
+                    )
+                }));
+            }
+            OptInputType::IntegerRange { max, default, .. } if max.min(LARGE) != default => {
+                passes.push((vec![(idx, max.min(LARGE))], &long, true));
+            }
+            _ => {}
         }
     }
     let core = Core::new();
     let mut unstable = BTreeSet::new();
     let mut candles = BTreeSet::new();
-    for opts in &passes {
-        for b in data {
-            let base = run(f, &core, b, opts, 0);
-            if let Err(e) = base {
-                panic!("{}: options {opts:?} fail at defaults: {e}", f.name);
+    for (opts, bars, large) in passes {
+        for b in bars {
+            let base = run(f, &core, b, &opts, 0);
+            match base {
+                // A large value the crate rejects against another parameter's default (MAVP's minperiod above its
+                // maxperiod) is no setting the caller can pass, so there is nothing to probe.
+                Err(RetCode::BadParam) if large => continue,
+                Err(e) => panic!("{}: options {opts:?} fail: {e}", f.name),
+                Ok(_) => {}
             }
             for (found, variants) in [(&mut unstable, &v.unstable), (&mut candles, &v.candles)] {
                 for (name, c) in variants {
-                    if !found.contains(name) && run(f, c, b, opts, 0) != base {
+                    if !found.contains(name) && run(f, c, b, &opts, 0) != base {
                         found.insert(*name);
                     }
                 }

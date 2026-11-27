@@ -4,7 +4,7 @@ mod names;
 mod probe;
 mod source_check;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde_json::{Value, json};
 use ta_lib::abstract_api::{FUNCS, FuncInfo, InputType, OptInputInfo, OptInputType, OutputType};
@@ -143,6 +143,12 @@ fn param(p: &OptInputInfo) -> Value {
 }
 
 fn function(f: &FuncInfo, reads: &(BTreeSet<&str>, BTreeSet<&str>), index: &[bool]) -> Value {
+    assert_eq!(
+        f.outputs.len(),
+        index.len(),
+        "{}: one index flag per output",
+        f.name
+    );
     let outputs: Vec<Value> = f
         .outputs
         .iter()
@@ -274,15 +280,50 @@ fn main() {
     let variants = probe::Variants::new(&UNSTABLE, &CANDLES);
     let dir = source_check::ta_func_dir();
     let candle_names = CANDLES.map(|(n, c, _)| (n, c));
+    let files: BTreeMap<String, String> = funcs
+        .iter()
+        .map(|f| {
+            let file = dir.join(format!("{}.rs", f.name.to_lowercase()));
+            let text = std::fs::read_to_string(&file)
+                .unwrap_or_else(|e| panic!("reading {}: {e}", file.display()));
+            (f.name.to_lowercase(), text)
+        })
+        .collect();
+    let reach = source_check::unstable_closure(&files);
+    let mut unreachable_used = BTreeSet::new();
     let mut disagree = Vec::new();
     let mut entries = Vec::new();
     for f in funcs {
         let reads = probe::reads(f, &data, &variants);
         let index = probe::index_outputs(f, &data);
-        let file = dir.join(format!("{}.rs", f.name.to_lowercase()));
-        let text = std::fs::read_to_string(&file)
-            .unwrap_or_else(|e| panic!("reading {}: {e}", file.display()));
-        let src = source_check::parse(&text, &candle_names);
+        let lower = f.name.to_lowercase();
+        let src = source_check::parse(&files[&lower], &candle_names);
+        let reachable = &reach[&lower];
+        for id in &reads.0 {
+            if !reachable.contains(*id) {
+                disagree.push(format!(
+                    "{}: unstable {id} probed but not in the source",
+                    f.name
+                ));
+            }
+        }
+        for id in reachable {
+            if reads.0.contains(id.as_str()) {
+                continue;
+            }
+            match source_check::UNREACHABLE
+                .iter()
+                .find(|(n, i, _)| *n == f.name && i == id)
+            {
+                Some(entry) => {
+                    unreachable_used.insert(*entry);
+                }
+                None => disagree.push(format!(
+                    "{}: unstable {id} in the source but never probed",
+                    f.name
+                )),
+            }
+        }
         let probed: BTreeSet<String> = reads.1.iter().map(|s| (*s).to_string()).collect();
         if probed != src.candles {
             disagree.push(format!(
@@ -299,6 +340,11 @@ fn main() {
             }
         }
         entries.push(function(f, &reads, &index));
+    }
+    for entry in source_check::UNREACHABLE {
+        if !unreachable_used.contains(&entry) {
+            disagree.push(format!("stale unreachable entry {entry:?}"));
+        }
     }
     assert!(
         disagree.is_empty(),
