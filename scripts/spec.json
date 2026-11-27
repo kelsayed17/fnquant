@@ -385,7 +385,9 @@
       "py": "adosc",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -481,7 +483,9 @@
       "py": "adx",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ADX"
+        ]
       }
     },
     {
@@ -529,7 +533,9 @@
       "py": "adxr",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ADX"
+        ]
       }
     },
     {
@@ -787,7 +793,14 @@
       "py": "apo",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -1056,7 +1069,9 @@
       "py": "atr",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ATR"
+        ]
       }
     },
     {
@@ -1300,7 +1315,14 @@
       "py": "bbands",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -1443,7 +1465,14 @@
       "py": "bbw",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -1617,7 +1646,9 @@
       "params": [],
       "py": "cdl2crows",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -1658,7 +1689,9 @@
       "params": [],
       "py": "cdl3blackcrows",
       "reads": {
-        "candles": [],
+        "candles": [
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -1700,7 +1733,10 @@
       "params": [],
       "py": "cdl3inside",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -1742,7 +1778,9 @@
       "params": [],
       "py": "cdl3linestrike",
       "reads": {
-        "candles": [],
+        "candles": [
+          "near"
+        ],
         "unstable": []
       }
     },
@@ -1825,7 +1863,12 @@
       "params": [],
       "py": "cdl3starsinsouth",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short",
+          "shadow_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -1866,7 +1909,12 @@
       "params": [],
       "py": "cdl3whitesoldiers",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "far",
+          "near",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -1920,7 +1968,11 @@
       ],
       "py": "cdlabandonedbaby",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -1961,7 +2013,13 @@
       "params": [],
       "py": "cdladvanceblock",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "far",
+          "near",
+          "shadow_long",
+          "shadow_short"
+        ],
         "unstable": []
       }
     },
@@ -2003,7 +2061,10 @@
       "params": [],
       "py": "cdlbelthold",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2045,7 +2106,9 @@
       "params": [],
       "py": "cdlbreakaway",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -2087,7 +2150,10 @@
       "params": [],
       "py": "cdlclosingmarubozu",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2128,7 +2194,9 @@
       "params": [],
       "py": "cdlconcealbabyswall",
       "reads": {
-        "candles": [],
+        "candles": [
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2170,7 +2238,10 @@
       "params": [],
       "py": "cdlcounterattack",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -2223,7 +2294,9 @@
       ],
       "py": "cdldarkcloudcover",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -2264,7 +2337,9 @@
       "params": [],
       "py": "cdldoji",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji"
+        ],
         "unstable": []
       }
     },
@@ -2306,7 +2381,10 @@
       "params": [],
       "py": "cdldojistar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -2347,7 +2425,10 @@
       "params": [],
       "py": "cdldragonflydoji",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2443,7 +2524,11 @@
       ],
       "py": "cdleveningdojistar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -2496,7 +2581,10 @@
       ],
       "py": "cdleveningstar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -2538,7 +2626,10 @@
       "params": [],
       "py": "cdlgapsidesidewhite",
       "reads": {
-        "candles": [],
+        "candles": [
+          "equal",
+          "near"
+        ],
         "unstable": []
       }
     },
@@ -2579,7 +2670,10 @@
       "params": [],
       "py": "cdlgravestonedoji",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2620,7 +2714,12 @@
       "params": [],
       "py": "cdlhammer",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "near",
+          "shadow_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2661,7 +2760,12 @@
       "params": [],
       "py": "cdlhangingman",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "near",
+          "shadow_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2704,7 +2808,10 @@
       "params": [],
       "py": "cdlharami",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -2747,7 +2854,10 @@
       "params": [],
       "py": "cdlharamicross",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -2788,7 +2898,10 @@
       "params": [],
       "py": "cdlhighwave",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "shadow_very_long"
+        ],
         "unstable": []
       }
     },
@@ -2874,7 +2987,9 @@
       "params": [],
       "py": "cdlhikkakemod",
       "reads": {
-        "candles": [],
+        "candles": [
+          "near"
+        ],
         "unstable": []
       }
     },
@@ -2915,7 +3030,10 @@
       "params": [],
       "py": "cdlhomingpigeon",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -2956,7 +3074,10 @@
       "params": [],
       "py": "cdlidentical3crows",
       "reads": {
-        "candles": [],
+        "candles": [
+          "equal",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -2997,7 +3118,10 @@
       "params": [],
       "py": "cdlinneck",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -3038,7 +3162,11 @@
       "params": [],
       "py": "cdlinvertedhammer",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "shadow_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3080,7 +3208,10 @@
       "params": [],
       "py": "cdlkicking",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3122,7 +3253,10 @@
       "params": [],
       "py": "cdlkickingbylength",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3163,7 +3297,9 @@
       "params": [],
       "py": "cdlladderbottom",
       "reads": {
-        "candles": [],
+        "candles": [
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3204,7 +3340,10 @@
       "params": [],
       "py": "cdllongleggeddoji",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "shadow_long"
+        ],
         "unstable": []
       }
     },
@@ -3246,7 +3385,10 @@
       "params": [],
       "py": "cdllongline",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_short"
+        ],
         "unstable": []
       }
     },
@@ -3288,7 +3430,10 @@
       "params": [],
       "py": "cdlmarubozu",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3329,7 +3474,9 @@
       "params": [],
       "py": "cdlmatchinglow",
       "reads": {
-        "candles": [],
+        "candles": [
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -3382,7 +3529,10 @@
       ],
       "py": "cdlmathold",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -3435,7 +3585,11 @@
       ],
       "py": "cdlmorningdojistar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -3488,7 +3642,10 @@
       ],
       "py": "cdlmorningstar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -3529,7 +3686,10 @@
       "params": [],
       "py": "cdlonneck",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -3570,7 +3730,9 @@
       "params": [],
       "py": "cdlpiercing",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long"
+        ],
         "unstable": []
       }
     },
@@ -3611,7 +3773,11 @@
       "params": [],
       "py": "cdlrickshawman",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "near",
+          "shadow_long"
+        ],
         "unstable": []
       }
     },
@@ -3653,7 +3819,10 @@
       "params": [],
       "py": "cdlrisefall3methods",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -3695,7 +3864,11 @@
       "params": [],
       "py": "cdlseparatinglines",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "equal",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3736,7 +3909,11 @@
       "params": [],
       "py": "cdlshootingstar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "shadow_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3777,7 +3954,10 @@
       "params": [],
       "py": "cdlshortline",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short",
+          "shadow_short"
+        ],
         "unstable": []
       }
     },
@@ -3818,7 +3998,9 @@
       "params": [],
       "py": "cdlspinningtop",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -3859,7 +4041,12 @@
       "params": [],
       "py": "cdlstalledpattern",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short",
+          "near",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3900,7 +4087,9 @@
       "params": [],
       "py": "cdlsticksandwich",
       "reads": {
-        "candles": [],
+        "candles": [
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -3941,7 +4130,11 @@
       "params": [],
       "py": "cdltakuri",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji",
+          "shadow_very_long",
+          "shadow_very_short"
+        ],
         "unstable": []
       }
     },
@@ -3983,7 +4176,9 @@
       "params": [],
       "py": "cdltasukigap",
       "reads": {
-        "candles": [],
+        "candles": [
+          "near"
+        ],
         "unstable": []
       }
     },
@@ -4024,7 +4219,10 @@
       "params": [],
       "py": "cdlthrusting",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "equal"
+        ],
         "unstable": []
       }
     },
@@ -4066,7 +4264,9 @@
       "params": [],
       "py": "cdltristar",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_doji"
+        ],
         "unstable": []
       }
     },
@@ -4107,7 +4307,10 @@
       "params": [],
       "py": "cdlunique3river",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -4148,7 +4351,10 @@
       "params": [],
       "py": "cdlupsidegap2crows",
       "reads": {
-        "candles": [],
+        "candles": [
+          "body_long",
+          "body_short"
+        ],
         "unstable": []
       }
     },
@@ -4446,7 +4652,9 @@
       "py": "cksp",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ATR"
+        ]
       }
     },
     {
@@ -4540,7 +4748,9 @@
       "py": "cmo",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "CMO"
+        ]
       }
     },
     {
@@ -4968,7 +5178,9 @@
       "py": "cvi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -5014,7 +5226,9 @@
       "py": "dema",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -5195,7 +5409,10 @@
       "py": "dosc",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "RSI"
+        ]
       }
     },
     {
@@ -5290,7 +5507,9 @@
       "py": "dx",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "DX"
+        ]
       }
     },
     {
@@ -5337,7 +5556,9 @@
       "py": "efi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -5384,7 +5605,9 @@
       "py": "ema",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -5544,7 +5767,9 @@
       "py": "eri",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -5636,7 +5861,9 @@
       "py": "fisher",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "FISHER"
+        ]
       }
     },
     {
@@ -5839,7 +6066,9 @@
       "py": "frama",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "FRAMA"
+        ]
       }
     },
     {
@@ -5907,7 +6136,9 @@
       "py": "ha",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HA"
+        ]
       }
     },
     {
@@ -5987,7 +6218,9 @@
       "py": "ht_dcperiod",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_DCPERIOD"
+        ]
       }
     },
     {
@@ -6021,7 +6254,9 @@
       "py": "ht_dcphase",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_DCPHASE"
+        ]
       }
     },
     {
@@ -6064,7 +6299,9 @@
       "py": "ht_phasor",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_PHASOR"
+        ]
       }
     },
     {
@@ -6107,7 +6344,9 @@
       "py": "ht_sine",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_SINE"
+        ]
       }
     },
     {
@@ -6142,7 +6381,9 @@
       "py": "ht_trendline",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_TRENDLINE"
+        ]
       }
     },
     {
@@ -6176,7 +6417,9 @@
       "py": "ht_trendmode",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "HT_TRENDMODE"
+        ]
       }
     },
     {
@@ -6406,7 +6649,9 @@
       "py": "kama",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "KAMA"
+        ]
       }
     },
     {
@@ -6495,7 +6740,10 @@
       "py": "kc",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ATR",
+          "EMA"
+        ]
       }
     },
     {
@@ -6735,7 +6983,14 @@
       "py": "kdj",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -7171,7 +7426,14 @@
       "py": "kstext",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -7296,7 +7558,9 @@
       "py": "kvo",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -7667,7 +7931,14 @@
       "py": "ma",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -7751,7 +8022,9 @@
       "py": "macd",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -8063,7 +8336,14 @@
       "py": "macdext",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -8125,7 +8405,9 @@
       "py": "macdfix",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -8192,7 +8474,9 @@
       "py": "mama",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "MAMA"
+        ]
       }
     },
     {
@@ -8286,7 +8570,9 @@
       "py": "massi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -8423,7 +8709,14 @@
       "py": "mavp",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -8491,7 +8784,7 @@
           "flags": [
             "line"
           ],
-          "index": false,
+          "index": true,
           "kind": "integer",
           "name": "integer"
         }
@@ -8559,7 +8852,9 @@
       "py": "mcgd",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "MCGD"
+        ]
       }
     },
     {
@@ -8850,7 +9145,7 @@
           "flags": [
             "line"
           ],
-          "index": false,
+          "index": true,
           "kind": "integer",
           "name": "integer"
         }
@@ -8948,7 +9243,7 @@
           "flags": [
             "line"
           ],
-          "index": false,
+          "index": true,
           "kind": "integer",
           "name": "minidx"
         },
@@ -8957,7 +9252,7 @@
           "flags": [
             "line"
           ],
-          "index": false,
+          "index": true,
           "kind": "integer",
           "name": "maxidx"
         }
@@ -9027,7 +9322,9 @@
       "py": "minus_di",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "MINUS_DI"
+        ]
       }
     },
     {
@@ -9075,7 +9372,9 @@
       "py": "minus_dm",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "MINUS_DM"
+        ]
       }
     },
     {
@@ -9206,7 +9505,9 @@
       "py": "natr",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "NATR"
+        ]
       }
     },
     {
@@ -9425,7 +9726,14 @@
       "py": "percentb",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -9574,7 +9882,9 @@
       "py": "plus_di",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "PLUS_DI"
+        ]
       }
     },
     {
@@ -9622,7 +9932,9 @@
       "py": "plus_dm",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "PLUS_DM"
+        ]
       }
     },
     {
@@ -9754,7 +10066,14 @@
       "py": "ppo",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -9814,7 +10133,9 @@
       "py": "pso",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -9984,7 +10305,14 @@
       "py": "pvo",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -10115,7 +10443,9 @@
       "py": "rma",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "RMA"
+        ]
       }
     },
     {
@@ -10402,7 +10732,9 @@
       "py": "rsi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "RSI"
+        ]
       }
     },
     {
@@ -10458,7 +10790,9 @@
       "py": "rvi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "RVI"
+        ]
       }
     },
     {
@@ -10516,7 +10850,9 @@
       "py": "rvir",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "RVI"
+        ]
       }
     },
     {
@@ -11001,7 +11337,9 @@
       "py": "smi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -11214,7 +11552,10 @@
       "py": "stc",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "STC"
+        ]
       }
     },
     {
@@ -11500,7 +11841,14 @@
       "py": "stoch",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -11644,7 +11992,14 @@
       "py": "stochf",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -11795,7 +12150,15 @@
       "py": "stochrsi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA",
+          "KAMA",
+          "MAMA",
+          "RMA",
+          "RSI",
+          "T3",
+          "VIDYA"
+        ]
       }
     },
     {
@@ -11946,7 +12309,9 @@
       "py": "supertrend",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "ATR"
+        ]
       }
     },
     {
@@ -11992,7 +12357,9 @@
       "py": "swak_2php",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "SWAK_2PHP"
+        ]
       }
     },
     {
@@ -12049,7 +12416,9 @@
       "py": "swak_bp",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "SWAK_BP"
+        ]
       }
     },
     {
@@ -12096,7 +12465,9 @@
       "py": "swak_butter",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "SWAK_BUTTER"
+        ]
       }
     },
     {
@@ -12143,7 +12514,9 @@
       "py": "swak_gauss",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "SWAK_GAUSS"
+        ]
       }
     },
     {
@@ -12189,7 +12562,9 @@
       "py": "swak_hp",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "SWAK_HP"
+        ]
       }
     },
     {
@@ -12247,7 +12622,9 @@
       "py": "t3",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "T3"
+        ]
       }
     },
     {
@@ -12359,7 +12736,9 @@
       "py": "tema",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -12486,7 +12865,9 @@
       "py": "trix",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -12586,7 +12967,9 @@
       "py": "tsi",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -12850,7 +13233,9 @@
       "py": "vidya",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "VIDYA"
+        ]
       }
     },
     {
@@ -13116,7 +13501,9 @@
       "py": "wavetrend",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     },
     {
@@ -13294,7 +13681,7 @@
           "flags": [
             "line"
           ],
-          "index": false,
+          "index": true,
           "kind": "integer",
           "name": "pivotidx"
         }
@@ -13372,7 +13759,9 @@
       "py": "zlema",
       "reads": {
         "candles": [],
-        "unstable": []
+        "unstable": [
+          "EMA"
+        ]
       }
     }
   ],

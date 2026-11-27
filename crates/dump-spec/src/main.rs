@@ -1,6 +1,10 @@
 //! Writes `scripts/spec.json`: the ta-lib crate's own metadata, from which every per-function binding is generated.
 
 mod names;
+mod probe;
+mod source_check;
+
+use std::collections::BTreeSet;
 
 use serde_json::{Value, json};
 use ta_lib::abstract_api::{FUNCS, FuncInfo, InputType, OptInputInfo, OptInputType, OutputType};
@@ -138,17 +142,18 @@ fn param(p: &OptInputInfo) -> Value {
     })
 }
 
-fn function(f: &FuncInfo) -> Value {
+fn function(f: &FuncInfo, reads: &(BTreeSet<&str>, BTreeSet<&str>), index: &[bool]) -> Value {
     let outputs: Vec<Value> = f
         .outputs
         .iter()
-        .map(|o| {
+        .zip(index)
+        .map(|(o, index)| {
             let kind = match o.kind {
                 OutputType::Real => "real",
                 OutputType::Integer => "integer",
             };
             json!({ "name": names::output_name(o.param_name), "crate_name": o.param_name, "kind": kind,
-                    "flags": output_flags(o.flags), "index": false })
+                    "flags": output_flags(o.flags), "index": index })
         })
         .collect();
     json!({
@@ -157,15 +162,15 @@ fn function(f: &FuncInfo) -> Value {
         "inputs": f.inputs.iter().map(input).collect::<Vec<_>>(),
         "params": f.opt_inputs.iter().map(param).collect::<Vec<_>>(),
         "outputs": outputs,
-        "reads": { "unstable": [], "candles": [] },
+        "reads": { "unstable": reads.0, "candles": reads.1 },
     })
 }
 
 /// The 33 live unstable-period ids. `FuncUnstId` is non-exhaustive and not iterable, so they are listed by hand;
 /// `UNUSED_*` and `ALL` are left out.
-fn unstable_ids() -> Vec<Value> {
+const UNSTABLE: [(&str, FuncUnstId); 33] = {
     use FuncUnstId as U;
-    let ids = [
+    [
         ("ADX", U::ADX),
         ("ATR", U::ATR),
         ("CMO", U::CMO),
@@ -199,17 +204,20 @@ fn unstable_ids() -> Vec<Value> {
         ("SWAK_2PHP", U::SWAK_2PHP),
         ("SWAK_BP", U::SWAK_BP),
         ("FISHER", U::FISHER),
-    ];
-    assert_eq!(ids.len(), 33);
-    ids.iter()
+    ]
+};
+
+fn unstable_ids() -> Vec<Value> {
+    UNSTABLE
+        .iter()
         .map(|(n, id)| json!({ "name": n, "id": *id as u32 }))
         .collect()
 }
 
-fn candle_settings() -> Vec<Value> {
+/// The 11 candle settings in crate order: fnquant's name, the crate's, and its `CandleSettingType`.
+const CANDLES: [(&str, &str, CandleSettingType); 11] = {
     use CandleSettingType as C;
-    let core = Core::new();
-    let all = [
+    [
         ("body_long", "BodyLong", C::BodyLong),
         ("body_very_long", "BodyVeryLong", C::BodyVeryLong),
         ("body_short", "BodyShort", C::BodyShort),
@@ -221,8 +229,13 @@ fn candle_settings() -> Vec<Value> {
         ("near", "Near", C::Near),
         ("far", "Far", C::Far),
         ("equal", "Equal", C::Equal),
-    ];
-    all.iter()
+    ]
+};
+
+fn candle_settings() -> Vec<Value> {
+    let core = Core::new();
+    CANDLES
+        .iter()
         .map(|(name, crate_name, t)| {
             let s = core.get_candle_setting(*t).expect("a single candle setting");
             let range = match s.range_type {
@@ -257,9 +270,44 @@ fn main() {
         .expect("usage: dump-spec <spec.json>");
     let mut funcs: Vec<&FuncInfo> = FUNCS.iter().collect();
     funcs.sort_by_key(|f| f.name);
+    let data = probe::datasets();
+    let variants = probe::Variants::new(&UNSTABLE, &CANDLES);
+    let dir = source_check::ta_func_dir();
+    let candle_names = CANDLES.map(|(n, c, _)| (n, c));
+    let mut disagree = Vec::new();
+    let mut entries = Vec::new();
+    for f in funcs {
+        let reads = probe::reads(f, &data, &variants);
+        let index = probe::index_outputs(f, &data);
+        let file = dir.join(format!("{}.rs", f.name.to_lowercase()));
+        let text = std::fs::read_to_string(&file)
+            .unwrap_or_else(|e| panic!("reading {}: {e}", file.display()));
+        let src = source_check::parse(&text, &candle_names);
+        let probed: BTreeSet<String> = reads.1.iter().map(|s| (*s).to_string()).collect();
+        if probed != src.candles {
+            disagree.push(format!(
+                "{}: candles probed {probed:?}, source {:?}",
+                f.name, src.candles
+            ));
+        }
+        for (o, &i) in f.outputs.iter().zip(&index) {
+            if i != src.index.contains(o.param_name) {
+                disagree.push(format!(
+                    "{} {}: index probed {i}, source {}",
+                    f.name, o.param_name, !i
+                ));
+            }
+        }
+        entries.push(function(f, &reads, &index));
+    }
+    assert!(
+        disagree.is_empty(),
+        "the probe and the crate's source disagree:\n{}",
+        disagree.join("\n")
+    );
     let spec = json!({
         "ta_lib": "0.8.3",
-        "functions": funcs.into_iter().map(function).collect::<Vec<_>>(),
+        "functions": entries,
         "unstable_ids": unstable_ids(),
         "candle_settings": candle_settings(),
         "ma_types": ma_types(),

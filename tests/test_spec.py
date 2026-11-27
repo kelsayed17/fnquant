@@ -46,3 +46,28 @@ def test_no_python_keyword_or_dupe_params() -> None:
         names = [i["name"] for i in f["inputs"]] + [p["name"] for p in f["params"]]
         assert not [n for n in names if keyword.iskeyword(n)], f["name"]
         assert len(names) == len(set(names)), f["name"]
+
+
+def test_reads_examples() -> None:
+    reads = {name: f["reads"] for name, f in FUNCS.items()}
+    assert reads["sma"] == {"unstable": [], "candles": []}
+    assert reads["ema"] == {"unstable": ["EMA"], "candles": []}
+    assert reads["macd"] == {"unstable": ["EMA"], "candles": []}
+    assert {"EMA", "KAMA", "MAMA", "T3", "VIDYA"} <= set(reads["ma"]["unstable"])
+    assert reads["ma"]["candles"] == []
+    assert reads["cdldoji"] == {"unstable": [], "candles": ["body_doji"]}
+    assert reads["sin"] == {"unstable": [], "candles": []}
+    for f in SPEC["functions"]:
+        for kind in ("unstable", "candles"):
+            assert f["reads"][kind] == sorted(set(f["reads"][kind])), f["name"]
+
+
+def test_index_outputs() -> None:
+    index = {(f["name"], o["name"]) for f in SPEC["functions"] for o in f["outputs"] if o["index"]}
+    assert index == {
+        ("MAXINDEX", "integer"),
+        ("MININDEX", "integer"),
+        ("MINMAXINDEX", "minidx"),
+        ("MINMAXINDEX", "maxidx"),
+        ("ZIGZAG", "pivotidx"),
+    }
