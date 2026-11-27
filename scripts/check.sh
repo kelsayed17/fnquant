@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Every gate CI runs, in order. PYTHONS lists the interpreters to test under (default: both CI runs); each gets its
+# own environment, built from this checkout, and the lint gates run in the first.
+set -euo pipefail
+cargo fmt --check
+cargo clippy --workspace --all-targets --locked --release -- -D warnings
+first=1
+for py in ${PYTHONS:-3.14 3.14t}; do
+    export UV_PROJECT_ENVIRONMENT=".venv-$py"
+    uv sync --python "$py" --reinstall-package fnquant
+    if [ "$first" = 1 ]; then
+        uv run --no-sync ruff check .
+        uv run --no-sync ruff format --check .
+        uv run --no-sync ty check
+        first=0
+    fi
+    uv run --no-sync pytest -q
+done

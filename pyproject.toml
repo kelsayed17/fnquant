@@ -1,0 +1,79 @@
+[project]
+name = "fnquant"
+dynamic = ["version"]
+description = "TA-Lib's official Rust crate for Python: plain functions, streams and an fnloom graph."
+readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["numpy>=2.0"]
+keywords = ["ta-lib", "technical-analysis", "numpy", "rust", "pyo3"]
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+graph = ["fnloom>=0.6"]
+
+[project.urls]
+Repository = "https://github.com/kelsayed17/fnquant"
+
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+python-source = "python"
+manifest-path = "crates/native/Cargo.toml"
+module-name = "fnquant._native"
+include = ["NOTICE"]
+strip = true
+# Tests run against what ships: the release build (the wheels' profile), not a debug build.
+profile = "release"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-timeout>=2.3",
+    "hypothesis>=6.140",
+    "ruff>=0.16.7",
+    "ty>=0.0.86",
+    "fnloom>=0.6",
+    "pandas>=2.3",
+    "maturin>=1.9,<2",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 120
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+extend-exclude = ["target"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", "ISC001", "D203", "D213", "D401", "PLR0913", "PLR0917", "CPY001", "S101", "TRY003",
+    "RUF001", "RUF002", "RUF003", "N818",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/**" = ["T201", "INP001", "PLR2004", "PT017"]
+"tests/**" = ["D100", "D101", "D102", "D103", "D104", "INP001", "PLR2004", "SLF001", "S311"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+all = "error"
+
+[tool.uv]
+exclude-newer = "3 days"
+
+[tool.uv.sources]
+# shortcut: fnloom 0.6.0 is not on PyPI yet; delete this line once it is published
+fnloom = { git = "https://github.com/kelsayed17/fnloom", tag = "v0.6.0" }
