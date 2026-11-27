@@ -35,6 +35,7 @@ def settings_py(spec: Spec) -> str:
 """Settings types: moving-average types, unstable-period ids and candlestick settings."""
 
 import math
+import operator
 from dataclasses import dataclass, fields
 from enum import IntEnum
 from typing import NamedTuple
@@ -83,6 +84,12 @@ class CandleSettings:
         """Reject what the crate rejects: `avg_period` outside 0..=INDEX_MAX, `factor` negative or not finite."""
         for field in fields(self):
             setting = getattr(self, field.name)
+            try:
+                RangeType(operator.index(setting.range_type))
+                operator.index(setting.avg_period)
+            except (TypeError, ValueError):
+                msg = f"{{field.name}} needs a RangeType and an integer avg_period, got {{setting!r}}"
+                raise ValueError(msg) from None
             if not 0 <= setting.avg_period <= INDEX_MAX:
                 msg = f"{{field.name}}.avg_period must be in 0..={{INDEX_MAX}}, got {{setting.avg_period}}"
                 raise ValueError(msg)

@@ -84,6 +84,18 @@ fn run(
     Ok((range.beg_idx, outs))
 }
 
+/// `x` as an `i32`, or a `ValueError` when it is not finite, fractional or out of range.
+fn whole(x: f64, what: &str) -> PyResult<i32> {
+    if x.is_finite() && x.fract() == 0.0 && (f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&x)
+    {
+        Ok(x as i32)
+    } else {
+        Err(value_error(format!(
+            "candle {what} must be a whole number in the i32 range, got {x}"
+        )))
+    }
+}
+
 fn value_error(message: String) -> PyErr {
     PyValueError::new_err(message)
 }
@@ -117,10 +129,11 @@ fn call_hook<'py>(
                 )));
             }
             for (kind, triple) in CANDLE_TYPES.iter().zip(numbers.chunks(3)) {
-                let range_type = RangeType::try_from(triple[0] as i32).map_err(fail)?;
+                let range_type =
+                    RangeType::try_from(whole(triple[0], "range type")?).map_err(fail)?;
                 let setting = CandleSetting {
                     range_type,
-                    avg_period: triple[1] as i32,
+                    avg_period: whole(triple[1], "average period")?,
                     factor: triple[2],
                 };
                 builder = builder.candle_setting(*kind, setting);

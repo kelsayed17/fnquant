@@ -3,7 +3,7 @@ import math
 import fnquant as fq
 import numpy as np
 import pytest
-from fnquant._inputs import unstable_pairs
+from fnquant._inputs import candle_tuple, unstable_pairs
 from support import expected
 
 
@@ -67,3 +67,22 @@ def test_expected_places_leading_nan() -> None:
     (out,) = expected("SMA", [np.array([math.nan, 1.0, 2.0, 3.0, 4.0])], [3])
     assert out.tolist()[3:] == [2.0, 3.0]
     assert all(math.isnan(v) for v in out[:3])
+
+
+def test_candle_rejects_non_integer_and_bad_range_type() -> None:
+    rb = fq.RangeType.REAL_BODY
+    with pytest.raises(ValueError, match="body_long"):
+        fq.CandleSettings(body_long=fq.CandleSetting(rb, 2.5, 1.0))  # ty: ignore[invalid-argument-type]
+    with pytest.raises(ValueError, match="body_long"):
+        fq.CandleSettings(body_long=fq.CandleSetting(7, 2, 1.0))  # ty: ignore[invalid-argument-type]
+    with pytest.raises(ValueError, match="body_long"):
+        fq.CandleSettings(body_long=fq.CandleSetting(1.0, 2, 1.0))  # ty: ignore[invalid-argument-type]
+    # a plain int that is a RangeType value, and a numpy integer, are accepted
+    fq.CandleSettings(body_long=fq.CandleSetting(1, np.int64(2), 1.0))  # ty: ignore[invalid-argument-type]
+
+
+@pytest.mark.parametrize(("range_type", "avg_period"), [(0, math.nan), (0, 2.5), (1.5, 2), (math.nan, 2), (0, 3e9)])
+def test_testkit_rejects_inexact_candle_numbers(range_type: float, avg_period: float) -> None:
+    numbers = (range_type, avg_period, 1.0, *(candle_tuple(fq.CandleSettings()) or ())[3:])
+    with pytest.raises(ValueError, match="whole number"):
+        fq._native._testkit.call("CDLDOJI", [np.ones(20)] * 4, [], [], numbers)
