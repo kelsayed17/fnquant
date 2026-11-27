@@ -89,19 +89,28 @@ jobs:
           manylinux: ${{ matrix.platform.manylinux || 'off' }}
           args: --release --locked --features testkit --out dist-test --interpreter ${{ steps.interpreter.outputs.interpreter }}
       # The runner is glibc, so a musllinux wheel is tested in Alpine.
+      # fnloom builds from source here; the GitHub-hosted runners ship git and a Rust toolchain.
+      # shortcut: fnloom 0.6.0 is not on PyPI yet; install fnloom>=0.6 from PyPI once it is published
       - name: Run the fidelity suite against the test wheel
         if: ${{ !startsWith(matrix.platform.name, 'musllinux') }}
         run: >
           uv run --no-project --isolated --managed-python --python "$PYTHON" --with dist-test/*.whl
           --with pytest --with pytest-timeout --with hypothesis --with pandas
+          --with "fnloom @ git+https://github.com/kelsayed17/fnloom@v0.6.0"
           pytest -q -p no:cacheprovider
+      # The Alpine image has no git or Rust, which building fnloom from source needs.
+      # shortcut: fnloom 0.6.0 is not on PyPI yet; install fnloom>=0.6 from PyPI once it is published
       - name: Run the fidelity suite in Alpine
         if: ${{ startsWith(matrix.platform.name, 'musllinux') }}
         run: >
           docker run --rm -v "$PWD:/src:ro" -w /src -e PYTHON
           astral/uv:0.13.6-alpine@sha256:95f501aef734a5aaf167ff0640e02f215dcc7043ff48685de70328e5c55a57b0
-          sh -c 'uv run --no-project --isolated --managed-python --python "$PYTHON" --with dist-test/*.whl
+          sh -c 'apk add --no-cache git build-base rustup &&
+          rustup-init -y --profile minimal --default-toolchain stable &&
+          . "$HOME/.cargo/env" &&
+          uv run --no-project --isolated --managed-python --python "$PYTHON" --with dist-test/*.whl
           --with pytest --with pytest-timeout --with hypothesis --with pandas
+          --with "fnloom @ git+https://github.com/kelsayed17/fnloom@v0.6.0"
           pytest -q -p no:cacheprovider'
       # The wheel that ships: no testkit.
       - name: Build the release wheel
