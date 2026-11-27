@@ -12,6 +12,10 @@ if TYPE_CHECKING:
 
     from numpy.typing import NDArray
 
+if not hasattr(fq._native, "_testkit"):
+    msg = "fnquant._native._testkit missing: build with --features testkit"
+    raise ImportError(msg)
+
 SPEC = json.loads((Path(__file__).parent.parent / "scripts" / "spec.json").read_text())
 FUNCS = {f["name"]: f for f in SPEC["functions"]}
 

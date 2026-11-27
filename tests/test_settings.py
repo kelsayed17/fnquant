@@ -43,18 +43,16 @@ def test_unstable_pairs() -> None:
         unstable_pairs("EMA", frozenset({"EMA"}), {"NOPE": 1})
 
 
-# absent from release wheels
-needs_testkit = pytest.mark.skipif(not hasattr(fq._native, "_testkit"), reason="built without the testkit feature")
+def test_testkit_present() -> None:
+    assert hasattr(fq._native, "_testkit"), "fnquant._native._testkit missing: build with --features testkit"
 
 
-@needs_testkit
 def test_testkit_oracle_sma() -> None:
     beg, outs = fq._native._testkit.call("SMA", [np.arange(1.0, 6.0)], [3], [], None)
     assert beg == 2
     assert [o.tolist() for o in outs] == [[2.0, 3.0, 4.0]]
 
 
-@needs_testkit
 def test_testkit_errors() -> None:
     with pytest.raises(fq.TALibError) as caught:
         fq._native._testkit.call("SMA", [np.arange(1.0, 6.0)], [0], [], None)
@@ -65,7 +63,6 @@ def test_testkit_errors() -> None:
         fq._native._testkit.call("SMA", [np.arange(1.0, 6.0)], [3], [(99, 1)], None)
 
 
-@needs_testkit
 def test_expected_places_leading_nan() -> None:
     (out,) = expected("SMA", [np.array([math.nan, 1.0, 2.0, 3.0, 4.0])], [3])
     assert out.tolist()[3:] == [2.0, 3.0]
