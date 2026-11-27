@@ -10,6 +10,7 @@ repository = "https://github.com/kelsayed17/fnquant"
 publish = false
 
 [workspace.dependencies]
+numpy = "0.30.0"
 pyo3 = { version = "0.30.1", features = ["extension-module"] }
 ta-lib = "=0.8.3"
 

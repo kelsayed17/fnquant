@@ -3,12 +3,15 @@
 # own environment, built from this checkout, and the lint gates run in the first.
 set -euo pipefail
 cargo fmt --check
-cargo clippy --workspace --all-targets --locked --release -- -D warnings
+cargo clippy --workspace --all-targets --locked --release --features fnquant-native/testkit -- -D warnings
+# The dev environments build the extension with the test oracle; release wheels do not.
+export MATURIN_PEP517_ARGS="--features testkit"
 first=1
 for py in ${PYTHONS:-3.14 3.14t}; do
     export UV_PROJECT_ENVIRONMENT=".venv-$py"
     uv sync --python "$py" --reinstall-package fnquant
     if [ "$first" = 1 ]; then
+        uv run --no-sync python scripts/gen.py --check
         uv run --no-sync ruff check .
         uv run --no-sync ruff format --check .
         uv run --no-sync ty check
