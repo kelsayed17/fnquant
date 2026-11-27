@@ -19,33 +19,34 @@ fn guarded<T>(body: impl FnOnce() -> PyResult<T>) -> PyResult<T> {
             .map(|text| (*text).to_owned())
             .or_else(|| payload.downcast_ref::<String>().cloned())
             .unwrap_or_else(|| "the native module panicked".to_owned());
-        Err(python_exception("KernelPanic", &[message]))
+        Err(Python::attach(|py| {
+            python_exception(py, "KernelPanic", &[message])
+        }))
     })
 }
 
 /// A new `fnquant._errors.<name>` built from string `args`, as an exception ready to raise. The module is imported
 /// once; if it cannot be, that `ImportError` is what the caller sees.
-fn python_exception(name: &str, args: &[String]) -> PyErr {
+fn python_exception(py: Python<'_>, name: &str, args: &[String]) -> PyErr {
     static MODULE: PyOnceLock<Py<PyModule>> = PyOnceLock::new();
-    Python::attach(|py| {
-        let built = MODULE
-            .get_or_try_init(py, || py.import("fnquant._errors").map(Bound::unbind))
-            .and_then(|module| {
-                module
-                    .bind(py)
-                    .getattr(name)?
-                    .call1(PyTuple::new(py, args)?)
-            });
-        match built {
-            Ok(exception) => PyErr::from_value(exception),
-            Err(err) => err,
-        }
-    })
+    let built = MODULE
+        .get_or_try_init(py, || py.import("fnquant._errors").map(Bound::unbind))
+        .and_then(|module| {
+            module
+                .bind(py)
+                .getattr(name)?
+                .call1(PyTuple::new(py, args)?)
+        });
+    match built {
+        Ok(exception) => PyErr::from_value(exception),
+        Err(err) => err,
+    }
 }
 
 /// `fnquant.TALibError` for a call TA-Lib refused: `function`, the name of `code`, and `message`.
-fn talib_error(function: &str, code: RetCode, message: String) -> PyErr {
+fn talib_error(py: Python<'_>, function: &str, code: RetCode, message: String) -> PyErr {
     python_exception(
+        py,
         "TALibError",
         &[message, function.to_owned(), format!("{code:?}")],
     )
@@ -61,9 +62,10 @@ fn panic_hook() -> PyResult<()> {
 /// Test hook: the error a rejected TA-Lib call raises.
 #[pyfunction]
 #[pyo3(name = "_bad_param")]
-fn bad_param_hook() -> PyResult<()> {
+fn bad_param_hook(py: Python<'_>) -> PyResult<()> {
     guarded(|| {
         Err(talib_error(
+            py,
             "TEST",
             RetCode::BadParam,
             "bad parameter".to_owned(),

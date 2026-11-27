@@ -35,4 +35,6 @@ lto = "fat"
 codegen-units = 1
 # A panic must unwind so `guarded` can turn it into KernelPanic; abort would kill the interpreter.
 panic = "unwind"
+# An overflow must panic, so `guarded` raises KernelPanic, rather than wrap silently.
+overflow-checks = true
 strip = "symbols"
