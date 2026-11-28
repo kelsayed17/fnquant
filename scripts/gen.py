@@ -365,6 +365,83 @@ __all__ = [
 """
 
 
+def node_py(fn: Spec) -> str:
+    """One graph node: the plain function under the graph's names, its settings as inputs, its outputs re-keyed."""
+    py, reads = fn["py"], fn["reads"]
+    args = [f"{s}: NDArray[np.float64]" for s in series(fn)]
+    args += [f"{py}_{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
+    args += [f"ta_unstable_{u.lower()}: int = 0" for u in reads["unstable"]]
+    values = [*series(fn), *(f"{py}_{p['name']}" for p in fn["params"])]
+    if reads["unstable"]:
+        values.append(f"unstable={{{', '.join(f'"{u}": ta_unstable_{u.lower()}' for u in reads['unstable'])}}}")
+    if reads["candles"]:
+        args.append("ta_candle_settings: fq.CandleSettings = fq.CandleSettings()")
+        values.append("candles=ta_candle_settings")
+    call = f"fq.{py}({', '.join(values)})"
+    doc = f'"""{fn["hint"].rstrip(".")}: `fnquant.{py}` as a node."""'
+    if len(fn["outputs"]) == 1:
+        return f"""
+
+def {py}({", ".join(args)}) -> {array_type(fn["outputs"][0])}:
+    {doc}
+    return {call}
+"""
+    fields = "\n".join(f"    {py}_{o['name']}: {array_type(o)}" for o in fn["outputs"])
+    keys = ", ".join(f'{py}_{o["name"]}=out["{o["name"]}"]' for o in fn["outputs"])
+    return f'''
+
+class {fn["name"]}Fields(TypedDict):
+    """`{py}`'s outputs, keyed as the graph's field nodes."""
+
+{fields}
+
+
+@fnloom.extract_fields()
+def {py}({", ".join(args)}) -> {fn["name"]}Fields:
+    {doc}
+    out = {call}
+    return {fn["name"]}Fields({keys})
+'''
+
+
+def ta_py(spec: Spec) -> str:
+    """python/fnquant/ta.py: the graph module, one node per plain function.
+
+    Nodes named `max`, `min` and `sum` shadow the built-ins in that module: code generated there that needs one
+    must write `builtins.max` and so on. Nodes call `fq.<name>`, so none does yet.
+    """
+    fns = sliced(spec)
+    typing = "from typing import TypedDict\n\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
+    exports = "\n".join(f'    "{fn["py"]}",' for fn in sorted(fns, key=lambda f: f["py"]))
+    return f"""# {HEADER}
+# Annotations are imported at runtime, since fnloom reads them at build; `open` is the price column's name.
+# A `CandleSettings()` default is safe: the dataclass is frozen.
+# ruff: noqa: A002, B008, TC002
+\"\"\"The graph module: every plain function as an fnloom node, wired by name.
+
+A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
+`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candle_settings`). Several outputs
+make one field node each, `<function>_<output>`.
+\"\"\"
+
+{typing}import numpy as np
+from numpy.typing import NDArray
+
+import fnquant as fq
+
+try:
+    import fnloom
+except ImportError as error:
+    msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
+    raise ImportError(msg) from error
+
+# Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
+__all__ = [
+{exports}
+]
+{"".join(node_py(fn) for fn in fns)}"""
+
+
 def native_pyi(spec: Spec) -> str:
     """python/fnquant/_native.pyi: the native module's stubs."""
     stubs = "\n".join(
@@ -431,6 +508,7 @@ FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
     ("python/fnquant/_functions.py", functions_py, ruff_format),
     ("python/fnquant/__init__.py", init_py, ruff_format),
     ("python/fnquant/_native.pyi", native_pyi, ruff_format),
+    ("python/fnquant/ta.py", ta_py, ruff_format),
 ]
 
 
