@@ -16,7 +16,8 @@ pip install fnquant              # plain functions
 pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 ```
 
-Python 3.14, including the free-threaded 3.14t build. Calls release the GIL and run in parallel.
+Python 3.14, including the free-threaded 3.14t build. Plain functions and graph nodes release the GIL while the crate
+computes, so threads run them in parallel on long series; on the GIL build, threads slow short series down.
 
 ## Plain functions
 

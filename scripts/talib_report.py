@@ -1,6 +1,7 @@
 """Compare fnquant with Python ta-lib on the test datasets at defaults, and write a Markdown report.
 
-A report, not a gate: it always exits 0. Run it where `ta-lib` is installed (it is not a dev dependency):
+A report, not a gate: it always exits 0. Run it in a dev environment, since the datasets need the testkit build, with
+`ta-lib` installed (it is not a dev dependency):
 
     uv pip install ta-lib==0.8.3.post1 && python scripts/talib_report.py [report.md]
 """

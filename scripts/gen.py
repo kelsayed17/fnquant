@@ -480,18 +480,19 @@ def docstring_py(fn: Spec, returns: str) -> str:
         lines += [f"Beyond each range: {RULES[fn['name']]}.", ""]
     lines.append("Args:")
     lines += [f"    {s}: input series." for s in series(fn)]
+    # The settings types are named `fnquant.X`: the stream module, which lacks them, has these docstrings too.
     for p in fn["params"]:
         if p["values"] is None:
             lines.append(f"    {p['name']}: {p['display']}, {p['min']}..={p['max']}, default {p['default']!r}.")
         else:  # every list parameter is a `matype`
             low, high = (int(b) for b in bounds(p))
             default = next(v["name"] for v in p["values"] if v["value"] == p["default"])
-            lines.append(f"    {p['name']}: {p['display']}, an MAType {low}..={high}, default {default}.")
+            lines.append(f"    {p['name']}: {p['display']}, an fnquant.MAType {low}..={high}, default {default}.")
     if fn["reads"]["unstable"]:
         reads = ", ".join(fn["reads"]["unstable"])
-        lines.append(f"    unstable: unstable periods, keyed by UnstableId or its name; reads {reads}.")
+        lines.append(f"    unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads {reads}.")
         lines.append(
-            "        A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation)."
+            "        A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation)."
         )
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
