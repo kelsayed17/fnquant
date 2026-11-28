@@ -82,7 +82,9 @@ class CandleSettings:
 {fields}
 
     def __post_init__(self) -> None:
-        """Check each setting, a plain 3-tuple taken as a `CandleSetting`.
+        """Check each setting, and store it as a `CandleSetting` of a `RangeType`, an int and a float.
+
+        A plain 3-tuple is taken as a `CandleSetting`, at run time only: type checkers want the `CandleSetting`.
 
         As for the parameters, a wrong type is a `TypeError`: a range type or `avg_period` that is not an integer
         (bool is one), a `factor` that is not a real number. A value the crate refuses is a `ValueError`: a range
@@ -98,16 +100,20 @@ class CandleSettings:
             except TypeError:
                 msg = f"{{field.name}} needs an integer range type and avg_period and a real factor, got {{given!r}}"
                 raise TypeError(msg) from None
-            object.__setattr__(self, field.name, setting)
+            try:
+                factor = float(setting.factor)
+            except OverflowError:  # an integer too big for a float: refused below, as not finite
+                factor = math.inf
             if range_type not in RangeType:
                 msg = f"{{field.name}}.range_type must be a RangeType value, got {{range_type}}"
                 raise ValueError(msg)
             if not 0 <= avg_period <= INDEX_MAX:
                 msg = f"{{field.name}}.avg_period must be in 0..={{INDEX_MAX}}, got {{avg_period}}"
                 raise ValueError(msg)
-            if not math.isfinite(setting.factor) or setting.factor < 0:
-                msg = f"{{field.name}}.factor must be finite and not negative, got {{setting.factor}}"
+            if not math.isfinite(factor) or factor < 0:
+                msg = f"{{field.name}}.factor must be finite and not negative, got {{factor}}"
                 raise ValueError(msg)
+            object.__setattr__(self, field.name, CandleSetting(RangeType(range_type), avg_period, factor))
 '''
 
 
@@ -360,6 +366,7 @@ def native_rs(spec: Spec) -> str:
     """crates/native/src/generated.rs: the settings lookups, one binding per function, and their registration."""
     unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
     candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
+    rules = "\n".join(f'        "{name}" => "{rule}",' for name, rule in RULES.items())
     bindings = "".join(binding_rs(fn) for fn in spec["functions"])
     bindings += "".join(stream_rs(fn) for fn in sliced(spec))
     adds = "\n".join(f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;" for fn in spec["functions"])
@@ -403,6 +410,15 @@ pub const STREAM_MODULE: &str = "{STREAM_MODULE}";
 pub const CANDLE_TYPES: [CandleSettingType; {len(spec["candle_settings"])}] = [
 {candles}
 ];
+
+/// What a function's parameters must keep together, beyond each one's range: the crate refuses the rest as
+/// `BadParam` with no parameter out of range.
+pub fn rule(function: &str) -> Option<&'static str> {{
+    Some(match function {{
+{rules}
+        _ => return None,
+    }})
+}}
 {bindings}
 /// Registers every binding and stream on the native module.
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {{
@@ -440,9 +456,21 @@ class {fn["name"]}(NamedTuple):
 '''
 
 
+# The crate refuses these combinations of in-range parameters, which no range can show: its source marks each check
+# ("a call that cannot run"), and a crate upgrade must re-check the list (README, "Upgrading TA-Lib").
+RULES = {
+    "FRAMA": "timeperiod must be even",
+    "MAVP": "minperiod must not exceed maxperiod",
+    "SQZMOM": "factorwide >= factornormal >= factornarrow",
+}
+
+
 def docstring_py(fn: Spec, returns: str) -> str:
-    """Hint, group, each argument's display name, range and default, and what it returns."""
-    lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", "", "Args:"]
+    """Hint, group, any rule the parameters keep together, each argument's range and default, and what it returns."""
+    lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", ""]
+    if fn["name"] in RULES:
+        lines += [f"Beyond each range: {RULES[fn['name']]}.", ""]
+    lines.append("Args:")
     lines += [f"    {s}: input series." for s in series(fn)]
     for p in fn["params"]:
         if p["values"] is None:
@@ -459,6 +487,10 @@ def docstring_py(fn: Spec, returns: str) -> str:
     return "\n    ".join(lines)
 
 
+# `Mapping` is invariant in its key, so one `Mapping[str | UnstableId, int]` would refuse a `dict[str, int]`.
+UNSTABLE_TYPE = "Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int]"
+
+
 def args_py(fn: Spec) -> list[str]:
     """A plain function's or stream constructor's arguments: series, parameters with defaults, settings it reads."""
     reads = fn["reads"]
@@ -466,7 +498,7 @@ def args_py(fn: Spec) -> list[str]:
     args += [f"{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
     keywords = []
     if reads["unstable"]:
-        keywords.append("unstable: Mapping[str | UnstableId, int] | None = None")
+        keywords.append(f"unstable: {UNSTABLE_TYPE} | None = None")
     if reads["candles"]:
         keywords.append("candles: CandleSettings | None = None")
     if keywords:
@@ -477,7 +509,8 @@ def args_py(fn: Spec) -> list[str]:
 def values_py(fn: Spec) -> str:
     """The native binding's arguments: series as float64 arrays, the parameters, the settings in the crate's form."""
     reads = fn["reads"]
-    values: list[str] = [f'doubles({s}, "{s}")' for s in series(fn)] + [p["name"] for p in fn["params"]]
+    values: list[str] = [f'doubles({s}, "{fn["name"]}", "{s}")' for s in series(fn)]
+    values += [p["name"] for p in fn["params"]]
     ids = ", ".join(f'"{u}"' for u in reads["unstable"])
     values.append(f'unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)' if reads["unstable"] else "[]")
     values.append("candle_tuple(candles)" if reads["candles"] else "None")
@@ -608,30 +641,44 @@ def export_key(name: str) -> tuple[bool, bool, str]:
     return (not name.isupper(), not name[:1].isupper(), name)
 
 
+# The crate's names that are Python builtins: public, but kept out of a `__all__` that a star-import would take.
+BUILTIN_NAMES = {"max", "min", "sum"}
+
+
 def init_py(spec: Spec) -> str:
     """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
     functions = sorted(fn["py"] for fn in spec["functions"])
     dicts = [fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1]
     names = [*functions, *dicts, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
-    exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key))
+    exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key) if name not in BUILTIN_NAMES)
+    imports = ", ".join(n for n in sorted([*functions, *dicts], key=export_key) if n not in BUILTIN_NAMES)
+    builtin_imports = "".join(f"from fnquant._functions import {n} as {n}\n" for n in sorted(BUILTIN_NAMES))
     return f"""# {HEADER}
-# `max`, `min` and `sum` are the crate's names.
+# `max`, `min` and `sum` are the crate's names: imported as themselves, so type checkers see them as public, and left
+# out of `__all__`, so `from fnquant import *` leaves the builtins alone.
 # ruff: noqa: A004
 \"\"\"fnquant: TA-Lib's official Rust crate for Python.\"\"\"
 
-from importlib.metadata import version
+from importlib.metadata import version as _version
 
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant._errors import KernelPanic, TALibError
-from fnquant._functions import {", ".join(sorted([*functions, *dicts], key=export_key))}
-from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
+from fnquant._functions import {imports}
+{builtin_imports}from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
 
-__version__ = version("fnquant")
+__version__ = _version("fnquant")
 TA_LIB_VERSION = "{spec["ta_lib"]}"
 
 __all__ = [
 {exports}
 ]
+
+# Each public function and class names this module as its own, so pickles, tracebacks and `help` show `fnquant.MACD`
+# and `fnquant.TALibError`, never the private module that defines it.
+for _public in [*map(globals().get, __all__), max, min, sum]:
+    if callable(_public):
+        _public.__module__ = __name__
+del _public
 """
 
 
@@ -707,6 +754,7 @@ except ImportError as error:
     raise ImportError(msg) from error
 
 # Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
+# `max`, `min` and `sum` are listed too, since fnloom builds only a module's listed functions.
 __all__ = [
 {exports}
 ]

@@ -118,7 +118,9 @@ class CandleSettings:
     equal: CandleSetting = _EQUAL
 
     def __post_init__(self) -> None:
-        """Check each setting, a plain 3-tuple taken as a `CandleSetting`.
+        """Check each setting, and store it as a `CandleSetting` of a `RangeType`, an int and a float.
+
+        A plain 3-tuple is taken as a `CandleSetting`, at run time only: type checkers want the `CandleSetting`.
 
         As for the parameters, a wrong type is a `TypeError`: a range type or `avg_period` that is not an integer
         (bool is one), a `factor` that is not a real number. A value the crate refuses is a `ValueError`: a range
@@ -134,13 +136,17 @@ class CandleSettings:
             except TypeError:
                 msg = f"{field.name} needs an integer range type and avg_period and a real factor, got {given!r}"
                 raise TypeError(msg) from None
-            object.__setattr__(self, field.name, setting)
+            try:
+                factor = float(setting.factor)
+            except OverflowError:  # an integer too big for a float: refused below, as not finite
+                factor = math.inf
             if range_type not in RangeType:
                 msg = f"{field.name}.range_type must be a RangeType value, got {range_type}"
                 raise ValueError(msg)
             if not 0 <= avg_period <= INDEX_MAX:
                 msg = f"{field.name}.avg_period must be in 0..={INDEX_MAX}, got {avg_period}"
                 raise ValueError(msg)
-            if not math.isfinite(setting.factor) or setting.factor < 0:
-                msg = f"{field.name}.factor must be finite and not negative, got {setting.factor}"
+            if not math.isfinite(factor) or factor < 0:
+                msg = f"{field.name}.factor must be finite and not negative, got {factor}"
                 raise ValueError(msg)
+            object.__setattr__(self, field.name, CandleSetting(RangeType(range_type), avg_period, factor))

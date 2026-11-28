@@ -52,16 +52,21 @@ def cdldoji(
 
     """
     return _native.cdldoji_stream(
-        doubles(open, "open"),
-        doubles(high, "high"),
-        doubles(low, "low"),
-        doubles(close, "close"),
+        doubles(open, "CDLDOJI", "open"),
+        doubles(high, "CDLDOJI", "high"),
+        doubles(low, "CDLDOJI", "low"),
+        doubles(close, "CDLDOJI", "close"),
         [],
         candle_tuple(candles),
     )
 
 
-def ema(real: ArrayLike, timeperiod: int = 30, *, unstable: Mapping[str | UnstableId, int] | None = None) -> EmaStream:
+def ema(
+    real: ArrayLike,
+    timeperiod: int = 30,
+    *,
+    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+) -> EmaStream:
     """Exponential Moving Average.
 
     Group: Overlap Studies.
@@ -76,7 +81,7 @@ def ema(real: ArrayLike, timeperiod: int = 30, *, unstable: Mapping[str | Unstab
 
     """
     return _native.ema_stream(
-        doubles(real, "real"), timeperiod, unstable_pairs("EMA", frozenset({"EMA"}), unstable), None
+        doubles(real, "EMA", "real"), timeperiod, unstable_pairs("EMA", frozenset({"EMA"}), unstable), None
     )
 
 
@@ -86,7 +91,7 @@ def macd(
     slowperiod: int = 26,
     signalperiod: int = 9,
     *,
-    unstable: Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
 ) -> MacdStream:
     """Moving Average Convergence/Divergence.
 
@@ -104,7 +109,7 @@ def macd(
 
     """
     return _native.macd_stream(
-        doubles(real, "real"),
+        doubles(real, "MACD", "real"),
         fastperiod,
         slowperiod,
         signalperiod,
@@ -126,7 +131,7 @@ def maxindex(real: ArrayLike, timeperiod: int = 30) -> MaxindexStream:
         a stream of integer (`MaxindexStream`), opened on the history (leading NaN skipped).
 
     """
-    return _native.maxindex_stream(doubles(real, "real"), timeperiod, [], None)
+    return _native.maxindex_stream(doubles(real, "MAXINDEX", "real"), timeperiod, [], None)
 
 
 def sin(real: ArrayLike) -> SinStream:
@@ -141,4 +146,4 @@ def sin(real: ArrayLike) -> SinStream:
         a stream of real (`SinStream`), opened on the history (leading NaN skipped).
 
     """
-    return _native.sin_stream(doubles(real, "real"), [], None)
+    return _native.sin_stream(doubles(real, "SIN", "real"), [], None)

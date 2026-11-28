@@ -63,7 +63,8 @@ fq.ema(close, 30, unstable={fq.UnstableId.EMA: fq.AUTO_PREC_4})
 ```
 
 **Candle settings.** `candles=` takes a whole `CandleSettings`, a frozen dataclass of eleven `CandleSetting(range_type,
-avg_period, factor)` with the crate's defaults; a plain 3-tuple is taken as a `CandleSetting`. A wrong type (an
+avg_period, factor)` with the crate's defaults; a plain 3-tuple is taken as a `CandleSetting` at run time (type
+checkers want the `CandleSetting`), and either is stored with a `RangeType`, an int and a float. A wrong type (an
 `avg_period` that is not an integer, a `factor` that is not a number) raises `TypeError`, a value the crate refuses
 `ValueError`.
 
@@ -76,8 +77,13 @@ assert len(dojis) == len(close)
 ## The graph
 
 `fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring. Series are `open`, `high`, `low`,
-`close`, `volume`, or the generic `real`; parameters are `<function>_<parameter>`; a multi-output function has one node
-per output (`macd_macdhist`); settings are inputs (`ta_unstable_<id>`, `ta_candle_settings`).
+`close`, `volume`, the generic `real`, `real0` and `real1` (the functions of two series) and `periods` (`mavp`);
+parameters are `<function>_<parameter>`; a multi-output function has one node per output (`macd_macdhist`); settings
+are inputs (`ta_unstable_<id>`, `ta_candle_settings`).
+
+fnloom checks every input against its node's annotation, so the graph takes less than the plain functions do: series
+are numpy arrays (not lists or pandas Series), real parameters floats (`2.0`, not `2`), integer parameters Python ints
+(not numpy integers), and `ta_candle_settings` a `CandleSettings`.
 
 ```python
 import fnloom
@@ -146,16 +152,20 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    licence; `scripts/check.sh` fails while it is stale).
 2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
    against `FuncUnstId` in the new version.
-3. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
-4. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
+3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
+   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
+   against the new version.
+4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
+5. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
 
 ## Stability
 
 The names come from TA-Lib and stay: the functions, their parameters and defaults, and their outputs. Until 1.0, a
 minor release (0.x) may change anything else. A test pins every public name (`tests/test_public_api.py`), so no change
-to them is an accident.
+to them is an accident. `max`, `min` and `sum` are public but not in `__all__`, so `from fnquant import *` leaves the
+builtins alone.
 
 ## Licence
 
 Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (rust-numpy, BSD-2-Clause; PyO3
-and others, MIT) are linked into every wheel; their notices are in [`NOTICE`](NOTICE).
+and others, MIT) are linked into every wheel; their notices are in [`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE).

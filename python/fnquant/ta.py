@@ -24,6 +24,7 @@ except ImportError as error:
     raise ImportError(msg) from error
 
 # Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
+# `max`, `min` and `sum` are listed too, since fnloom builds only a module's listed functions.
 __all__ = [
     "ac",
     "accbands",

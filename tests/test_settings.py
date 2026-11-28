@@ -164,3 +164,33 @@ def test_unstable_period_integer_types(stream: ModuleType, form: str) -> None:
 def test_unstable_id_given_twice(stream: ModuleType, form: str) -> None:
     with pytest.raises(ValueError, match="EMA is given twice"):
         unstable_forms(stream)[form]({"EMA": 10, fq.UnstableId.EMA: 20})
+
+
+@pytest.mark.parametrize("unstable", [[("EMA", 5)], "EMA", 0, [], ""], ids=repr)
+def test_unstable_must_be_a_mapping(unstable: object) -> None:
+    """Anything but a mapping or `None` is a `TypeError`, a falsy one included: it is not taken as no settings."""
+    with pytest.raises(TypeError, match="EMA: unstable must map unstable ids or their names to periods, got"):
+        fq.ema(WALK, 30, unstable=unstable)  # ty: ignore[invalid-argument-type]
+
+
+@pytest.mark.parametrize("candles", [{}, fq.CandleSetting(fq.RangeType(0), 10, 0.1), (0, 10, 0.1)], ids=repr)
+def test_candles_must_be_candle_settings(candles: object) -> None:
+    with pytest.raises(TypeError, match="candles must be a CandleSettings, got"):
+        fq.cdldoji(WALK, WALK, WALK, WALK, candles=candles)  # ty: ignore[invalid-argument-type]
+
+
+def test_candle_settings_store_what_they_checked() -> None:
+    """A tuple of an int, a numpy int and a numpy float is stored as a `RangeType`, an int and a float."""
+    settings = fq.CandleSettings(body_doji=(1, np.int64(10), np.float32(0.25)))  # ty: ignore[invalid-argument-type]
+    setting = settings.body_doji
+    assert type(setting) is fq.CandleSetting
+    assert setting.range_type is fq.RangeType(1)
+    assert setting.range_type.name == fq.RangeType(1).name
+    assert (type(setting.avg_period), type(setting.factor)) == (int, float)
+    assert setting == (fq.RangeType(1), 10, 0.25)
+
+
+def test_candle_factor_too_big_for_a_float() -> None:
+    """An integer too big for a float is refused as not finite, a `ValueError`, not an `OverflowError`."""
+    with pytest.raises(ValueError, match=r"body_doji\.factor must be finite and not negative, got inf"):
+        fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType(1), 10, 10**400))

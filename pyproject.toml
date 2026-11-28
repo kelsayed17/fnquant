@@ -1,7 +1,7 @@
 [project]
 name = "fnquant"
 dynamic = ["version"]
-description = "TA-Lib's official Rust crate for Python: plain functions, streams and an fnloom graph."
+description = "TA-Lib's official Rust crate for Python: plain functions and an fnloom graph."
 readme = "README.md"
 requires-python = ">=3.14"
 license = "Apache-2.0"
@@ -9,8 +9,18 @@ license-files = ["LICENSE", "NOTICE"]
 dependencies = ["numpy>=2.0"]
 keywords = ["ta-lib", "technical-analysis", "numpy", "rust", "pyo3"]
 classifiers = [
-    "Programming Language :: Rust",
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Free Threading :: 3 - Stable",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Office/Business :: Financial :: Investment",
     "Typing :: Typed",
 ]
 
@@ -19,6 +29,7 @@ graph = ["fnloom>=0.6"]
 
 [project.urls]
 Repository = "https://github.com/kelsayed17/fnquant"
+Issues = "https://github.com/kelsayed17/fnquant/issues"
 
 [build-system]
 requires = ["maturin>=1.9,<2"]
@@ -28,7 +39,9 @@ build-backend = "maturin"
 python-source = "python"
 manifest-path = "crates/native/Cargo.toml"
 module-name = "fnquant._native"
-include = ["NOTICE"]
+# The sdist needs NOTICE beside the sources; a wheel carries it in its dist-info (`license-files`), and nothing at the
+# top of site-packages.
+include = [{ path = "NOTICE", format = "sdist" }]
 strip = true
 # Tests run against what ships: the release build (the wheels' profile), not a debug build.
 profile = "release"

@@ -345,3 +345,46 @@ def test_index_points_into_input() -> None:
 def test_macd_unstable_moves() -> None:
     got = fq.macd(WALK, unstable={"EMA": 20})
     assert not np.array_equal(got.macd, fq.macd(WALK).macd, equal_nan=True)
+
+
+@pytest.mark.parametrize(
+    ("x", "error", "says"),
+    [
+        (None, TypeError, "SMA: real must be a 1-D array of numbers, got None"),
+        (5.0, ValueError, "SMA: real must be 1-D, got 0-D"),
+        (np.ones((2, 3)), ValueError, "SMA: real must be 1-D, got 2-D"),
+        ("abc", ValueError, "SMA: real must be a 1-D array of numbers: could not convert string to float"),
+        ({"a": 1}, TypeError, "SMA: real must be a 1-D array of numbers: "),
+    ],
+    ids=["None", "scalar", "2-D", "str", "dict"],
+)
+def test_series_errors_name_the_function(x: object, error: type[Exception], says: str) -> None:
+    with pytest.raises(error) as caught:
+        fq.sma(x)  # ty: ignore[invalid-argument-type]
+    assert str(caught.value).startswith(says), str(caught.value)
+
+
+@pytest.mark.parametrize(
+    ("name", "params"),
+    [("FRAMA", {"timeperiod": 17}), ("MAVP", {"minperiod": 30, "maxperiod": 2}), ("SQZMOM", {"factorwide": 1.0})],
+)
+def test_in_range_parameters_refused_together_say_the_rule(name: str, params: dict[str, object]) -> None:
+    """The crate refuses these in-range combinations; the message and the docstring both state the rule."""
+    fn = FUNCS[name]
+    rule = {
+        "FRAMA": "timeperiod must be even",
+        "MAVP": "minperiod must not exceed maxperiod",
+        "SQZMOM": "factorwide >= factornormal >= factornarrow",
+    }[name]
+    with pytest.raises(fq.TALibError) as caught:
+        getattr(fq, fn["py"])(*inputs_for(fn, WALK), **params)
+    assert caught.value.code == "BadParam"
+    assert str(caught.value) == f"{name}: bad parameter; {rule}"
+    assert f"Beyond each range: {rule}." in (getattr(fq, fn["py"]).__doc__ or "")
+
+
+def test_default_sentinel_is_never_named_as_out_of_range() -> None:
+    """The crate takes `-4e37` as "use the default", so a refusal of another parameter does not list it."""
+    with pytest.raises(fq.TALibError) as caught:
+        fq.bbands(WALK, 0, nbdevup=-4e37)
+    assert str(caught.value) == "BBANDS: bad parameter; timeperiod=0 (allowed 2..=100000)"

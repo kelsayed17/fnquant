@@ -77,6 +77,17 @@ pub const CANDLE_TYPES: [CandleSettingType; 11] = [
     CandleSettingType::Equal,
 ];
 
+/// What a function's parameters must keep together, beyond each one's range: the crate refuses the rest as
+/// `BadParam` with no parameter out of range.
+pub fn rule(function: &str) -> Option<&'static str> {
+    Some(match function {
+        "FRAMA" => "timeperiod must be even",
+        "MAVP" => "minperiod must not exceed maxperiod",
+        "SQZMOM" => "factorwide >= factornormal >= factornarrow",
+        _ => return None,
+    })
+}
+
 /// `AC`: Accelerator/Decelerator Oscillator.
 #[pyfunction]
 fn ac(

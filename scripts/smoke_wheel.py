@@ -12,8 +12,12 @@ assert np.isnan(out[:29]).all(), "sma(30) must have 29 leading NaN"
 assert not np.isnan(out[29:]).any()
 assert out[29] == 14.5, out[29]
 
-notices = [f for f in distribution("fnquant").files or [] if f.name == "NOTICE" and "dist-info" in str(f)]
+files = distribution("fnquant").files or []
+notices = [f for f in files if f.name == "NOTICE" and "dist-info" in str(f)]
 assert notices, "NOTICE is not in the wheel's dist-info"
+# Everything installs under the package or its dist-info: nothing at the top of site-packages.
+stray = sorted({str(f) for f in files if f.parts[0] != "fnquant" and not f.parts[0].endswith(".dist-info")})
+assert not stray, f"the wheel installs files outside fnquant/: {stray}"
 
 # The test build adds _testkit; a release wheel must not.
 assert not hasattr(_native, "_testkit"), "the wheel was built with the testkit feature"
