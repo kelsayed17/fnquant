@@ -20,9 +20,11 @@ Python 3.14, including the free-threaded 3.14t build. Calls release the GIL and 
 
 ## Plain functions
 
-Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are numpy arrays
-of the input's length: NaN (integer outputs: 0) before the first value, and computation starts at the first bar where no
-input is NaN. A function with several outputs returns a dict.
+Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
+arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
+input's. Outputs are NaN (integer outputs: 0) before the first value, and computation starts at the first bar where no
+input is NaN. A function with several outputs returns a NamedTuple named for it, in the crate's order, so `macd,
+macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np
@@ -33,9 +35,9 @@ close = 100 + np.cumsum(rng.standard_normal(300))
 open_, high, low = close * 0.999, close * 1.004, close * 0.996
 
 sma = fq.sma(close, timeperiod=20)  # NDArray[float64]
-macd = fq.macd(close)  # fq.MACD, a TypedDict: macd, macdsignal, macdhist
+macd = fq.macd(close)  # fq.MACD, a NamedTuple: macd, macdsignal, macdhist
 top = fq.maxindex(close, 30)  # NDArray[int32], indices into `close`
-assert len(sma) == len(close) and set(macd) == {"macd", "macdsignal", "macdhist"}
+assert len(sma) == len(close) and macd._fields == ("macd", "macdsignal", "macdhist")
 assert close[top[-1]] == close[-30:].max()
 ```
 
@@ -114,9 +116,9 @@ def sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
     return fq.sma(close, timeperiod)
 
 
-@extract_fields()  # nodes macd, macdsignal, macdhist: fnloom names them by key,
-def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another name than `macd`
-    return fq.macd(close)
+@extract_fields("macd", "macdsignal", "macdhist")  # nodes named by key, so the producer
+def macd_lines(close: np.ndarray) -> dict[str, np.ndarray]:  # needs another name than `macd`
+    return fq.macd(close)._asdict()
 ```
 
 ## Correctness
@@ -146,6 +148,12 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    against `FuncUnstId` in the new version.
 3. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
 4. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
+
+## Stability
+
+The names come from TA-Lib and stay: the functions, their parameters and defaults, and their outputs. Until 1.0, a
+minor release (0.x) may change anything else. A test pins every public name (`tests/test_public_api.py`), so no change
+to them is an accident.
 
 ## Licence
 

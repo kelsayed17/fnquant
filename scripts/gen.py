@@ -418,7 +418,7 @@ def array_type(output: Spec) -> str:
 
 
 def returns_py(fn: Spec) -> str:
-    """The plain function's return annotation: the array, or the TypedDict named for the function."""
+    """The plain function's return annotation: the array, or the NamedTuple named for the function."""
     return array_type(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
 
 
@@ -428,13 +428,13 @@ def native_returns_py(fn: Spec) -> str:
     return types[0] if len(types) == 1 else f"tuple[{', '.join(types)}]"
 
 
-def typeddict_py(fn: Spec) -> str:
-    """The TypedDict of a function with several outputs."""
+def namedtuple_py(fn: Spec) -> str:
+    """The NamedTuple of a function with several outputs: it unpacks in crate order, and reads by name."""
     fields = "\n".join(f"    {o['name']}: {array_type(o)}" for o in fn["outputs"])
     return f'''
 
-class {fn["name"]}(TypedDict):
-    """`{fn["py"]}`'s outputs, by name."""
+class {fn["name"]}(NamedTuple):
+    """`{fn["py"]}`'s outputs, in crate order."""
 
 {fields}
 '''
@@ -489,11 +489,7 @@ def function_py(fn: Spec) -> str:
     args = args_py(fn)
     doc = docstring_py(fn, f"{', '.join(o['name'] for o in fn['outputs'])}, at the input's length.")
     call = f"_native.{fn['py']}({values_py(fn)})"
-    if len(fn["outputs"]) == 1:
-        result = f"return {call}"
-    else:
-        keys = ", ".join(f"{o['name']}=out[{k}]" for k, o in enumerate(fn["outputs"]))
-        result = f"out = {call}\n    return {fn['name']}({keys})"
+    result = f"return {call}" if len(fn["outputs"]) == 1 else f"return {fn['name']}(*{call})"
     return f"""
 
 def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
@@ -522,12 +518,12 @@ def functions_py(spec: Spec) -> str:
     """python/fnquant/_functions.py: the plain functions."""
     fns = spec["functions"]
     mapping, helpers, settings_import = settings_imports_py(fns)
-    typing = "from typing import TypedDict\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
-    body = "".join(typeddict_py(fn) for fn in fns if len(fn["outputs"]) > 1)
+    typing = "from typing import NamedTuple\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
+    body = "".join(namedtuple_py(fn) for fn in fns if len(fn["outputs"]) > 1)
     body += "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them; `open` is the
-# crate's input name and the argument's; `max`, `min` and `sum` are the crate's names; TypedDicts keep the crate's
+# crate's input name and the argument's; `max`, `min` and `sum` are the crate's names; NamedTuples keep the crate's
 # upper-case names (`HT_SINE`).
 # ruff: noqa: A001, A002, N801, TC001, TC002, TC003
 \"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
@@ -661,7 +657,7 @@ def {py}({", ".join(args)}) -> {array_type(fn["outputs"][0])}:
     return {call}
 """
     fields = "\n".join(f"    {py}_{o['name']}: {array_type(o)}" for o in fn["outputs"])
-    keys = ", ".join(f'{py}_{o["name"]}=out["{o["name"]}"]' for o in fn["outputs"])
+    keys = ", ".join(f"{py}_{o['name']}=out.{o['name']}" for o in fn["outputs"])
     return f'''
 
 class {fn["name"]}Fields(TypedDict):

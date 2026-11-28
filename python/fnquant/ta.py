@@ -291,7 +291,7 @@ def accbands(
     """Acceleration Bands: `fnquant.accbands` as a node."""
     out = fq.accbands(high, low, close, timeperiod=accbands_timeperiod)
     return ACCBANDSFields(
-        accbands_upperband=out["upperband"], accbands_middleband=out["middleband"], accbands_lowerband=out["lowerband"]
+        accbands_upperband=out.upperband, accbands_middleband=out.middleband, accbands_lowerband=out.lowerband
     )
 
 
@@ -414,7 +414,7 @@ class AROONFields(TypedDict):
 def aroon(high: NDArray[np.float64], low: NDArray[np.float64], aroon_timeperiod: int = 14) -> AROONFields:
     """Aroon: `fnquant.aroon` as a node."""
     out = fq.aroon(high, low, timeperiod=aroon_timeperiod)
-    return AROONFields(aroon_aroondown=out["aroondown"], aroon_aroonup=out["aroonup"])
+    return AROONFields(aroon_aroondown=out.aroondown, aroon_aroonup=out.aroonup)
 
 
 def aroonosc(high: NDArray[np.float64], low: NDArray[np.float64], aroonosc_timeperiod: int = 14) -> NDArray[np.float64]:
@@ -505,7 +505,7 @@ def bbands(
         },
     )
     return BBANDSFields(
-        bbands_upperband=out["upperband"], bbands_middleband=out["middleband"], bbands_lowerband=out["lowerband"]
+        bbands_upperband=out.upperband, bbands_middleband=out.middleband, bbands_lowerband=out.lowerband
     )
 
 
@@ -1280,7 +1280,7 @@ def cksp(
         stopperiod=cksp_stopperiod,
         unstable={"ATR": ta_unstable_atr},
     )
-    return CKSPFields(cksp_highstop=out["highstop"], cksp_lowstop=out["lowstop"])
+    return CKSPFields(cksp_highstop=out.highstop, cksp_lowstop=out.lowstop)
 
 
 def cmf(
@@ -1387,7 +1387,7 @@ def donchian(high: NDArray[np.float64], low: NDArray[np.float64], donchian_timep
     """Donchian Channels: `fnquant.donchian` as a node."""
     out = fq.donchian(high, low, timeperiod=donchian_timeperiod)
     return DONCHIANFields(
-        donchian_upperband=out["upperband"], donchian_middleband=out["middleband"], donchian_lowerband=out["lowerband"]
+        donchian_upperband=out.upperband, donchian_middleband=out.middleband, donchian_lowerband=out.lowerband
     )
 
 
@@ -1472,7 +1472,7 @@ def eri(
 ) -> ERIFields:
     """Elder Ray Index (Bull Power / Bear Power): `fnquant.eri` as a node."""
     out = fq.eri(high, low, close, timeperiod=eri_timeperiod, unstable={"EMA": ta_unstable_ema})
-    return ERIFields(eri_bullpower=out["bullpower"], eri_bearpower=out["bearpower"])
+    return ERIFields(eri_bullpower=out.bullpower, eri_bearpower=out.bearpower)
 
 
 def exp(real: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -1493,7 +1493,7 @@ def fisher(
 ) -> FISHERFields:
     """Fisher Transform: `fnquant.fisher` as a node."""
     out = fq.fisher(high, low, timeperiod=fisher_timeperiod, unstable={"FISHER": ta_unstable_fisher})
-    return FISHERFields(fisher_fisher=out["fisher"], fisher_trigger=out["trigger"])
+    return FISHERFields(fisher_fisher=out.fisher, fisher_trigger=out.trigger)
 
 
 def floor(real: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -1519,7 +1519,7 @@ def fractal(
 ) -> FRACTALFields:
     """Williams Fractal: `fnquant.fractal` as a node."""
     out = fq.fractal(high, low, leftbars=fractal_leftbars, rightbars=fractal_rightbars)
-    return FRACTALFields(fractal_swinghigh=out["swinghigh"], fractal_swinglow=out["swinglow"])
+    return FRACTALFields(fractal_swinghigh=out.swinghigh, fractal_swinglow=out.swinglow)
 
 
 def frama(
@@ -1548,7 +1548,7 @@ def ha(
 ) -> HAFields:
     """Heikin-Ashi Candles: `fnquant.ha` as a node."""
     out = fq.ha(open, high, low, close, unstable={"HA": ta_unstable_ha})
-    return HAFields(ha_haopen=out["haopen"], ha_hahigh=out["hahigh"], ha_halow=out["halow"], ha_haclose=out["haclose"])
+    return HAFields(ha_haopen=out.haopen, ha_hahigh=out.hahigh, ha_halow=out.halow, ha_haclose=out.haclose)
 
 
 def hma(real: NDArray[np.float64], hma_timeperiod: int = 20) -> NDArray[np.float64]:
@@ -1577,7 +1577,7 @@ class HT_PHASORFields(TypedDict):
 def ht_phasor(real: NDArray[np.float64], ta_unstable_ht_phasor: int = 0) -> HT_PHASORFields:
     """Hilbert Transform - Phasor Components: `fnquant.ht_phasor` as a node."""
     out = fq.ht_phasor(real, unstable={"HT_PHASOR": ta_unstable_ht_phasor})
-    return HT_PHASORFields(ht_phasor_inphase=out["inphase"], ht_phasor_quadrature=out["quadrature"])
+    return HT_PHASORFields(ht_phasor_inphase=out.inphase, ht_phasor_quadrature=out.quadrature)
 
 
 class HT_SINEFields(TypedDict):
@@ -1591,7 +1591,7 @@ class HT_SINEFields(TypedDict):
 def ht_sine(real: NDArray[np.float64], ta_unstable_ht_sine: int = 0) -> HT_SINEFields:
     """Hilbert Transform - SineWave: `fnquant.ht_sine` as a node."""
     out = fq.ht_sine(real, unstable={"HT_SINE": ta_unstable_ht_sine})
-    return HT_SINEFields(ht_sine_sine=out["sine"], ht_sine_leadsine=out["leadsine"])
+    return HT_SINEFields(ht_sine_sine=out.sine, ht_sine_leadsine=out.leadsine)
 
 
 def ht_trendline(real: NDArray[np.float64], ta_unstable_ht_trendline: int = 0) -> NDArray[np.float64]:
@@ -1635,10 +1635,10 @@ def ichimoku(
         senkoubperiod=ichimoku_senkoubperiod,
     )
     return ICHIMOKUFields(
-        ichimoku_tenkansen=out["tenkansen"],
-        ichimoku_kijunsen=out["kijunsen"],
-        ichimoku_senkouspana=out["senkouspana"],
-        ichimoku_senkouspanb=out["senkouspanb"],
+        ichimoku_tenkansen=out.tenkansen,
+        ichimoku_kijunsen=out.kijunsen,
+        ichimoku_senkouspana=out.senkouspana,
+        ichimoku_senkouspanb=out.senkouspanb,
     )
 
 
@@ -1681,7 +1681,7 @@ def kc(
         nbdev=kc_nbdev,
         unstable={"ATR": ta_unstable_atr, "EMA": ta_unstable_ema},
     )
-    return KCFields(kc_upperband=out["upperband"], kc_middleband=out["middleband"], kc_lowerband=out["lowerband"])
+    return KCFields(kc_upperband=out.upperband, kc_middleband=out.middleband, kc_lowerband=out.lowerband)
 
 
 class KDJFields(TypedDict):
@@ -1728,7 +1728,7 @@ def kdj(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return KDJFields(kdj_k=out["k"], kdj_d=out["d"], kdj_j=out["j"])
+    return KDJFields(kdj_k=out.k, kdj_d=out.d, kdj_j=out.j)
 
 
 class KSTFields(TypedDict):
@@ -1764,7 +1764,7 @@ def kst(
         sma4period=kst_sma4period,
         signalperiod=kst_signalperiod,
     )
-    return KSTFields(kst_kst=out["kst"], kst_kstsignal=out["kstsignal"])
+    return KSTFields(kst_kst=out.kst, kst_kstsignal=out.kstsignal)
 
 
 class KSTEXTFields(TypedDict):
@@ -1818,7 +1818,7 @@ def kstext(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return KSTEXTFields(kstext_kst=out["kst"], kstext_kstsignal=out["kstsignal"])
+    return KSTEXTFields(kstext_kst=out.kst, kstext_kstsignal=out.kstsignal)
 
 
 def kurtosis(real: NDArray[np.float64], kurtosis_timeperiod: int = 30) -> NDArray[np.float64]:
@@ -1855,7 +1855,7 @@ def kvo(
         signalperiod=kvo_signalperiod,
         unstable={"EMA": ta_unstable_ema},
     )
-    return KVOFields(kvo_kvo=out["kvo"], kvo_kvosignal=out["kvosignal"])
+    return KVOFields(kvo_kvo=out.kvo, kvo_kvosignal=out.kvosignal)
 
 
 def linearreg(real: NDArray[np.float64], linearreg_timeperiod: int = 14) -> NDArray[np.float64]:
@@ -1939,7 +1939,7 @@ def macd(
         signalperiod=macd_signalperiod,
         unstable={"EMA": ta_unstable_ema},
     )
-    return MACDFields(macd_macd=out["macd"], macd_macdsignal=out["macdsignal"], macd_macdhist=out["macdhist"])
+    return MACDFields(macd_macd=out.macd, macd_macdsignal=out.macdsignal, macd_macdhist=out.macdhist)
 
 
 class MACDEXTFields(TypedDict):
@@ -1984,9 +1984,7 @@ def macdext(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return MACDEXTFields(
-        macdext_macd=out["macd"], macdext_macdsignal=out["macdsignal"], macdext_macdhist=out["macdhist"]
-    )
+    return MACDEXTFields(macdext_macd=out.macd, macdext_macdsignal=out.macdsignal, macdext_macdhist=out.macdhist)
 
 
 class MACDFIXFields(TypedDict):
@@ -2001,9 +1999,7 @@ class MACDFIXFields(TypedDict):
 def macdfix(real: NDArray[np.float64], macdfix_signalperiod: int = 9, ta_unstable_ema: int = 0) -> MACDFIXFields:
     """Moving Average Convergence/Divergence Fix 12/26: `fnquant.macdfix` as a node."""
     out = fq.macdfix(real, signalperiod=macdfix_signalperiod, unstable={"EMA": ta_unstable_ema})
-    return MACDFIXFields(
-        macdfix_macd=out["macd"], macdfix_macdsignal=out["macdsignal"], macdfix_macdhist=out["macdhist"]
-    )
+    return MACDFIXFields(macdfix_macd=out.macd, macdfix_macdsignal=out.macdsignal, macdfix_macdhist=out.macdhist)
 
 
 class MAMAFields(TypedDict):
@@ -2019,7 +2015,7 @@ def mama(
 ) -> MAMAFields:
     """MESA Adaptive Moving Average: `fnquant.mama` as a node."""
     out = fq.mama(real, fastlimit=mama_fastlimit, slowlimit=mama_slowlimit, unstable={"MAMA": ta_unstable_mama})
-    return MAMAFields(mama_mama=out["mama"], mama_fama=out["fama"])
+    return MAMAFields(mama_mama=out.mama, mama_fama=out.fama)
 
 
 def marketfi(high: NDArray[np.float64], low: NDArray[np.float64], volume: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -2138,7 +2134,7 @@ class MINMAXFields(TypedDict):
 def minmax(real: NDArray[np.float64], minmax_timeperiod: int = 30) -> MINMAXFields:
     """Lowest and highest values over a specified period: `fnquant.minmax` as a node."""
     out = fq.minmax(real, timeperiod=minmax_timeperiod)
-    return MINMAXFields(minmax_min=out["min"], minmax_max=out["max"])
+    return MINMAXFields(minmax_min=out.min, minmax_max=out.max)
 
 
 class MINMAXINDEXFields(TypedDict):
@@ -2152,7 +2148,7 @@ class MINMAXINDEXFields(TypedDict):
 def minmaxindex(real: NDArray[np.float64], minmaxindex_timeperiod: int = 30) -> MINMAXINDEXFields:
     """Indexes of lowest and highest values over a specified period: `fnquant.minmaxindex` as a node."""
     out = fq.minmaxindex(real, timeperiod=minmaxindex_timeperiod)
-    return MINMAXINDEXFields(minmaxindex_minidx=out["minidx"], minmaxindex_maxidx=out["maxidx"])
+    return MINMAXINDEXFields(minmaxindex_minidx=out.minidx, minmaxindex_maxidx=out.maxidx)
 
 
 def minus_di(
@@ -2510,7 +2506,7 @@ def smi(
         signalperiod=smi_signalperiod,
         unstable={"EMA": ta_unstable_ema},
     )
-    return SMIFields(smi_smi=out["smi"], smi_smisignal=out["smisignal"])
+    return SMIFields(smi_smi=out.smi, smi_smisignal=out.smisignal)
 
 
 def sqrt(real: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -2549,7 +2545,7 @@ def sqzmom(
         factornormal=sqzmom_factornormal,
         factornarrow=sqzmom_factornarrow,
     )
-    return SQZMOMFields(sqzmom_momentum=out["momentum"], sqzmom_squeeze=out["squeeze"])
+    return SQZMOMFields(sqzmom_momentum=out.momentum, sqzmom_squeeze=out.squeeze)
 
 
 def stc(
@@ -2618,7 +2614,7 @@ def stoch(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return STOCHFields(stoch_slowk=out["slowk"], stoch_slowd=out["slowd"])
+    return STOCHFields(stoch_slowk=out.slowk, stoch_slowd=out.slowd)
 
 
 class STOCHFFields(TypedDict):
@@ -2660,7 +2656,7 @@ def stochf(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return STOCHFFields(stochf_fastk=out["fastk"], stochf_fastd=out["fastd"])
+    return STOCHFFields(stochf_fastk=out.fastk, stochf_fastd=out.fastd)
 
 
 class STOCHRSIFields(TypedDict):
@@ -2702,7 +2698,7 @@ def stochrsi(
             "VIDYA": ta_unstable_vidya,
         },
     )
-    return STOCHRSIFields(stochrsi_fastk=out["fastk"], stochrsi_fastd=out["fastd"])
+    return STOCHRSIFields(stochrsi_fastk=out.fastk, stochrsi_fastd=out.fastd)
 
 
 def sub(real0: NDArray[np.float64], real1: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -2740,7 +2736,7 @@ def supertrend(
         multiplier=supertrend_multiplier,
         unstable={"ATR": ta_unstable_atr},
     )
-    return SUPERTRENDFields(supertrend_supertrend=out["supertrend"], supertrend_trend=out["trend"])
+    return SUPERTRENDFields(supertrend_supertrend=out.supertrend, supertrend_trend=out.trend)
 
 
 def swak_2php(
@@ -2878,7 +2874,7 @@ def vortex(
 ) -> VORTEXFields:
     """Vortex Indicator: `fnquant.vortex` as a node."""
     out = fq.vortex(high, low, close, timeperiod=vortex_timeperiod)
-    return VORTEXFields(vortex_plusvi=out["plusvi"], vortex_minusvi=out["minusvi"])
+    return VORTEXFields(vortex_plusvi=out.plusvi, vortex_minusvi=out.minusvi)
 
 
 def vwap(
@@ -2925,7 +2921,7 @@ def wavetrend(
         signalperiod=wavetrend_signalperiod,
         unstable={"EMA": ta_unstable_ema},
     )
-    return WAVETRENDFields(wavetrend_wt1=out["wt1"], wavetrend_wt2=out["wt2"])
+    return WAVETRENDFields(wavetrend_wt1=out.wt1, wavetrend_wt2=out.wt2)
 
 
 def wclprice(high: NDArray[np.float64], low: NDArray[np.float64], close: NDArray[np.float64]) -> NDArray[np.float64]:
@@ -2959,7 +2955,7 @@ def zigzag(
 ) -> ZIGZAGFields:
     """Zig Zag: `fnquant.zigzag` as a node."""
     out = fq.zigzag(high, low, sensitivity=zigzag_sensitivity, mintrendlength=zigzag_mintrendlength)
-    return ZIGZAGFields(zigzag_zigzag=out["zigzag"], zigzag_trend=out["trend"], zigzag_pivotidx=out["pivotidx"])
+    return ZIGZAGFields(zigzag_zigzag=out.zigzag, zigzag_trend=out.trend, zigzag_pivotidx=out.pivotidx)
 
 
 def zlema(real: NDArray[np.float64], zlema_timeperiod: int = 30, ta_unstable_ema: int = 0) -> NDArray[np.float64]:
