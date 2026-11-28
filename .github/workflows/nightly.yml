@@ -41,7 +41,10 @@ jobs:
       - name: Report against Python ta-lib
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/talib_report.py talib-report.md
+        # The run's summary page shows the report, so the differences are read, not only stored.
+        run: |
+          uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/talib_report.py talib-report.md
+          cat talib-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

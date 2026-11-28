@@ -7,7 +7,8 @@ three forms:
 - **An [fnloom](https://github.com/kelsayed17/fnloom) graph:** `fnquant.ta`, a module where every function is a node.
 - **Streams:** `fnquant.stream`, one bar at a time.
 
-The crate is the reference: fnquant passes its numbers through unchanged.
+The crate is the reference: fnquant passes its values through unchanged (index outputs count from the start of your
+array).
 
 ## Install
 
@@ -16,23 +17,25 @@ pip install fnquant              # plain functions
 pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 ```
 
-Python 3.14, including the free-threaded 3.14t build. Plain functions, graph nodes and opening a stream release the GIL
-while the crate computes, so threads run them in parallel on long series; on the GIL build, threads slow short series
-down. A stream's `update`, `peek` and `value` keep the GIL, so on the GIL build streams in threads take turns.
+Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
+on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
+
+Plain functions, graph nodes and opening a stream release the GIL while the crate computes, so threads run them in
+parallel on long series; on the GIL build, threads slow short series down. A stream's `update`, `peek` and `value`
+keep the GIL, so on the GIL build streams in threads take turns.
 
 ## Plain functions
 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
-input's. Outputs are NaN (integer outputs: 0) before the first value, and computation starts at the first bar where no
-input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes to the crate as it is, and what
-follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0 from there on, which hides the gap.
-Fill or drop gaps first. A function with several outputs returns a NamedTuple named for it, in the crate's order, so
-`macd, macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
+input's. Outputs are NaN (integer outputs: 0) before the first value, over the function's lookback, and computation
+starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes
+to the crate as it is, and what follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0
+from there on, which hides the gap. Fill or drop gaps first. A function with several outputs returns a NamedTuple
+named for it, in the crate's order, so `macd, macdsignal, macdhist = fq.macd(close)` unpacks it and
+`fq.macd(close).macdhist` reads one.
 
 ```python
-import copy
-
 import numpy as np
 import fnquant as fq
 
@@ -86,6 +89,8 @@ assert len(dojis) == len(close)
 types. A stream opens on a history and then takes one bar at a time.
 
 ```python
+import copy
+
 s = fq.stream.sma(close[:-1], timeperiod=20)  # opens on the history; leading NaN skipped
 assert s.value == fq.sma(close[:-1], 20)[-1]  # the latest output: float, int, or a NamedTuple
 forming = s.peek(close[-1])  # what this bar would give; the stream is unchanged
@@ -148,7 +153,7 @@ Rules for more instances:
 Your own module, with your own edge names:
 
 ```python
-from fnloom import extract_fields, parameterize
+from fnloom import extract_fields, parameterize, value
 
 
 @parameterize(sma_20={"timeperiod": value(20)}, sma_50={"timeperiod": value(50)})
@@ -166,30 +171,17 @@ def macd_lines(close: np.ndarray) -> dict[str, np.ndarray]:  # needs another nam
 
 Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
-Hypothesis run. The crate is the reference, so Python `ta-lib` is only compared against, not held to: a nightly job
-publishes the differences on every platform. Most are tiny and in the maths functions; on Apple Silicon `ta-lib` uses
-vForce, whose last bits differ. One is not: on a series with a NaN inside it (not only leading), `ZIGZAG` can differ by
-`inf`, because the crate and the C library treat that NaN differently. fnquant gives the crate's answer.
+Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
+gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
+to: a nightly job publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the
+maths functions; on Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN
+inside it (not only leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN
+differently. fnquant gives the crate's answer.
 
 ## Known limits
 
 - In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
   `ta_candles` run uncached. Installed wheels cache normally.
-
-## Upgrading TA-Lib
-
-For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
-
-1. Bump the pin, the `ta_lib` version string in `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the
-   expectation in `tests/test_module.py`, then `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's
-   licence; `scripts/check.sh` fails while it is stale).
-2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
-   against `FuncUnstId` in the new version.
-3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
-   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
-   against the new version.
-4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
-5. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
 
 ## Stability
 
@@ -200,5 +192,22 @@ a star-import leaves the builtins alone; `fnquant.ta` lists them, since fnloom b
 
 ## Licence
 
-Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (rust-numpy, BSD-2-Clause; PyO3
-and others, MIT) are linked into every wheel; their notices are in [`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE).
+Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (ta-lib-dispatch, BSD-3-Clause;
+rust-numpy, BSD-2-Clause; PyO3 and others, MIT) are linked into every wheel; their notices are in
+[`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE).
+
+## Upgrading TA-Lib
+
+For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
+
+1. Bump the pin and run `cargo update -p ta-lib`. Then bump the `ta_lib` version string in
+   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the expectation in `tests/test_module.py`, and run
+   `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is
+   stale).
+2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
+   against `FuncUnstId` in the new version.
+3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
+   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
+   against the new version.
+4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
+5. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
