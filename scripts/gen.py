@@ -759,8 +759,8 @@ def ta_py(spec: Spec) -> str:
 \"\"\"The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
-`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candles`). Several outputs
-make one field node each, `<function>_<output>`.
+`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>` with the id in lower case, such as
+`ta_unstable_ema`, and `ta_candles`). Several outputs make one field node each, `<function>_<output>`.
 \"\"\"
 
 {typing}import numpy as np

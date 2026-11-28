@@ -144,7 +144,7 @@ def test_unstable_period_must_be_in_range(stream: ModuleType, form: str, period:
     with pytest.raises(fq.TALibError) as caught:
         unstable_forms(stream)[form]({"EMA": period})
     assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
-    assert f"EMA={period} (allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8)" in str(caught.value)
+    assert f"EMA={period} (allowed 0..={INDEX_MAX}, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8)" in str(caught.value)
 
 
 @pytest.mark.parametrize("form", ["plain", "node", "stream"])

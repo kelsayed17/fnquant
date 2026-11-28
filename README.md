@@ -83,7 +83,7 @@ assert len(dojis) == len(close)
 `fnquant`, which is no graph module). Series are `open`, `high`, `low`,
 `close`, `volume`, the generic `real`, `real0` and `real1` (the functions of two series) and `periods` (`mavp`);
 parameters are `<function>_<parameter>`; a multi-output function has one node per output (`macd_macdhist`); settings
-are inputs (`ta_unstable_<id>`, `ta_candles`).
+are inputs (`ta_unstable_<id>` with the id in lower case, such as `ta_unstable_ema`, and `ta_candles`).
 
 fnloom checks every input against its node's annotation, so the graph takes less than the plain functions do: series
 are numpy arrays (not lists or pandas Series), real parameters floats (`2.0`, not `2`), integer parameters Python ints
