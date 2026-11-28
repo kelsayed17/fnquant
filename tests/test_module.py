@@ -32,3 +32,10 @@ def test_native_error_is_talib_error() -> None:
 @pytest.mark.skipif(not sysconfig.get_config_var("Py_GIL_DISABLED"), reason="needs a free-threaded build")
 def test_free_threading_declared() -> None:
     assert not sys._is_gil_enabled()
+
+
+def test_no_public_stream() -> None:
+    """Streams stay private (`fnquant._stream`) until every function has one."""
+    assert not hasattr(fnquant, "stream")
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module("fnquant.stream")

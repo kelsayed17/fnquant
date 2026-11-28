@@ -12,15 +12,15 @@ import fnloom
 import fnquant as fq
 import numpy as np
 import pytest
-from cases import WALK, inputs_for
+from cases import WALK, changed, columns, inputs_for, moving_case
 from fnloom import source, value
 from fnquant import ta
+from numpy.typing import NDArray
 from support import FUNCS, assert_same_bits
 
-# Every generated plain function, each of which must have a node.
-SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"])]
-# Factor 5.0 moves CDLDOJI on WALK's bars; at 0.2 the result is the default's, so dropping it would go unseen.
-CANDLES = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 5.0))
+# Every function in the spec, each of which must have a node.
+ALL = list(FUNCS.values())
+PY_TYPES = {"int": int, "real": float, "int_list": int}
 
 
 def field_names(fn: dict[str, Any]) -> list[str]:
@@ -34,48 +34,51 @@ def plain_arrays(out: Any) -> list[Any]:  # noqa: ANN401
     return list(out.values()) if isinstance(out, dict) else [out]
 
 
-def expected_parameters(fn: dict[str, Any]) -> list[tuple[str, object]]:
-    """The node's parameters by the rules: series, `<py>_<param>`, then the settings in `reads`."""
-    params: list[tuple[str, object]] = [
-        (column, inspect.Parameter.empty) for i in fn["inputs"] for column in (i["columns"] or [i["name"]])
-    ]
-    params += [(f"{fn['py']}_{p['name']}", p["default"]) for p in fn["params"]]
-    params += [(f"ta_unstable_{u.lower()}", 0) for u in fn["reads"]["unstable"]]
+def expected_parameters(fn: dict[str, Any]) -> list[tuple[str, object, object]]:
+    """The node's parameters by the rules, with their annotations.
+
+    Series, `<py>_<param>`, then the settings in `reads`. fnloom refuses an int for a float input at run time, so a
+    real parameter must say `float`.
+    """
+    params: list[tuple[str, object, object]] = [(c, inspect.Parameter.empty, NDArray[np.float64]) for c in columns(fn)]
+    params += [(f"{fn['py']}_{p['name']}", p["default"], PY_TYPES[p["kind"]]) for p in fn["params"]]
+    params += [(f"ta_unstable_{u.lower()}", 0, int) for u in fn["reads"]["unstable"]]
     if fn["reads"]["candles"]:
-        params.append(("ta_candle_settings", fq.CandleSettings()))
+        params.append(("ta_candle_settings", fq.CandleSettings(), fq.CandleSettings))
     return params
-
-
-def test_slice() -> None:
-    assert {f["name"] for f in SLICE} >= {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
 
 
 def test_builds() -> None:
     names = set(fnloom.build(ta).node_names())
     assert names >= {"ema", "sin", "cdldoji", "maxindex", "macd", "macd_macd", "macd_macdsignal", "macd_macdhist"}
-    assert names >= {name for fn in SLICE for name in field_names(fn)}
-    assert set(ta.__all__) == {fn["py"] for fn in SLICE}
+    assert names >= {name for fn in ALL for name in field_names(fn)}
+    assert ta.__all__ == sorted(fn["py"] for fn in ALL)
+    assert {"max", "min", "sum"} <= set(ta.__all__)
 
 
-@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_node_inputs_follow_rules(fn: dict[str, Any]) -> None:
-    signature = inspect.signature(getattr(ta, fn["py"]))
-    assert [(p.name, p.default) for p in signature.parameters.values()] == expected_parameters(fn)
+    parameters = inspect.signature(getattr(ta, fn["py"])).parameters.values()
+    assert [(p.name, p.default, p.annotation) for p in parameters] == expected_parameters(fn)
+    for p in parameters:  # a default of another type than its annotation (`0` for a float) would not pass fnloom
+        assert p.default is inspect.Parameter.empty or type(p.default) is p.annotation, p.name
 
 
-def settings_for(fn: dict[str, Any]) -> tuple[dict[str, object], dict[str, object]]:
-    """Non-default settings: as the node's inputs, and as the plain function's keywords."""
-    node: dict[str, object] = {f"ta_unstable_{u.lower()}": 20 for u in fn["reads"]["unstable"]}
-    plain: dict[str, object] = {"unstable": dict.fromkeys(fn["reads"]["unstable"], 20)} if node else {}
-    if fn["reads"]["candles"]:
-        node["ta_candle_settings"] = CANDLES
-        plain["candles"] = CANDLES
+def settings_for(fn: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Non-default settings, every one the function reads: as the node's inputs, and as the plain function's."""
+    plain = changed(fn)
+    node: dict[str, Any] = {f"ta_unstable_{u.lower()}": v for u, v in plain.get("unstable", {}).items()}
+    if "candles" in plain:
+        node["ta_candle_settings"] = plain["candles"]
     return node, plain
 
 
-FORWARDING = [(fn, False) for fn in SLICE] + [
-    (fn, True) for fn in SLICE if fn["reads"]["unstable"] or fn["reads"]["candles"]
+FORWARDING = [(fn, False) for fn in ALL] + [
+    (fn, True) for fn in ALL if fn["reads"]["unstable"] or fn["reads"]["candles"]
 ]
+
+
+DAG = fnloom.build(ta)
 
 
 @pytest.mark.parametrize(
@@ -84,20 +87,21 @@ FORWARDING = [(fn, False) for fn in SLICE] + [
     ids=lambda case: case["name"] if isinstance(case, dict) else ("settings" if case else "defaults"),
 )
 def test_forwarding(fn: dict[str, Any], with_settings: bool) -> None:  # noqa: FBT001
-    xs = inputs_for(fn, WALK)
     node_settings, plain_settings = settings_for(fn) if with_settings else ({}, {})
-    want = plain_arrays(getattr(fq, fn["py"])(*xs, **plain_settings))
+    xs, params = inputs_for(fn, WALK), [p["default"] for p in fn["params"]]
     if with_settings:  # a setting that moves nothing would let a node drop it unseen
-        default = plain_arrays(getattr(fq, fn["py"])(*xs))
-        assert any(not np.array_equal(w, d, equal_nan=True) for w, d in zip(want, default, strict=True))
-    got = getattr(ta, fn["py"])(*xs, **node_settings)
+        case = moving_case(fn, plain_settings)
+        assert case is not None
+        params, xs = case
+    want = plain_arrays(getattr(fq, fn["py"])(*xs, *params, **plain_settings))
+    node_params = {f"{fn['py']}_{p['name']}": v for p, v in zip(fn["params"], params, strict=True)}
+    got = getattr(ta, fn["py"])(*xs, **node_params, **node_settings)
     for g, w in zip(plain_arrays(got), want, strict=True):
         assert_same_bits(g, w)
     if isinstance(got, dict):
         assert list(got) == field_names(fn)
-    columns = [c for i in fn["inputs"] for c in (i["columns"] or [i["name"]])]
-    run: dict[str, Any] = fnloom.build(ta).execute(
-        field_names(fn), inputs=dict(zip(columns, xs, strict=True)) | node_settings
+    run: dict[str, Any] = DAG.execute(
+        field_names(fn), inputs=dict(zip(columns(fn), xs, strict=True)) | node_params | node_settings
     )
     for name, w in zip(field_names(fn), want, strict=True):
         assert_same_bits(run[name], w)

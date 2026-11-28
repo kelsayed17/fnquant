@@ -6,9 +6,9 @@ import fnquant as fq
 import numpy as np
 from fnquant import _native
 
-out = fq.ema(np.arange(40.0), 30)
+out = fq.sma(np.arange(40.0), 30)
 assert out.shape == (40,)
-assert np.isnan(out[:29]).all(), "ema(30) must have 29 leading NaN"
+assert np.isnan(out[:29]).all(), "sma(30) must have 29 leading NaN"
 assert not np.isnan(out[29:]).any()
 assert out[29] == 14.5, out[29]
 

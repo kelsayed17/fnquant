@@ -8,7 +8,7 @@ import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
-from cases import WALK, datasets, inputs_for, ohlc, param_cases
+from cases import WALK, arrays, changed, datasets, inputs_for, moving_case, ohlc, param_cases
 from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
@@ -16,24 +16,23 @@ from support import FUNCS, SPEC, assert_same_bits, expected
 if TYPE_CHECKING:
     from numpy.typing import NDArray
 
-# Every generated function.
-SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"])]
+# Every function in the spec: the tests derive from it, not from what fnquant exports.
+ALL = list(FUNCS.values())
+UNSTABLE = [f for f in ALL if f["reads"]["unstable"]]
+CANDLE = [f for f in ALL if f["reads"]["candles"]]
+WITH_MATYPE = [f for f in ALL if any(p["kind"] == "int_list" for p in f["params"])]
 
 
 def call(fn: dict[str, Any], inputs: list[Any], params: list[int | float], **settings: object) -> Any:  # noqa: ANN401
     return getattr(fq, fn["py"])(*inputs, *params, **settings)
 
 
-def arrays(out: Any) -> list[Any]:  # noqa: ANN401
-    """A call's outputs in crate order: a several-output function returns a dict."""
-    return list(out.values()) if isinstance(out, dict) else [out]
+def test_every_function() -> None:
+    assert len(ALL) == 237
+    assert all(callable(getattr(fq, f["py"], None)) for f in ALL)
 
 
-def test_slice() -> None:
-    assert {f["name"] for f in SLICE} >= {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
-
-
-@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_matches_crate(fn: dict[str, Any]) -> None:
     for label, xs in datasets(fn):
         for params in param_cases(fn):
@@ -56,32 +55,93 @@ UNSTABLE_IDS = {u["name"]: u["id"] for u in SPEC["unstable_ids"]}
 
 
 @pytest.mark.parametrize("period", [20, fq.AUTO_PREC_4])
-@pytest.mark.parametrize("fn", [f for f in SLICE if f["reads"]["unstable"]], ids=lambda f: f["name"])
+@pytest.mark.parametrize("fn", UNSTABLE, ids=lambda f: f["name"])
 def test_unstable(fn: dict[str, Any], period: int) -> None:
-    params = [p["default"] for p in fn["params"]]
-    pairs = [(UNSTABLE_IDS[name], period) for name in fn["reads"]["unstable"]]
-    got = call(fn, [WALK], params, unstable=dict.fromkeys(fn["reads"]["unstable"], period))
-    for g, w in zip(arrays(got), expected(fn["name"], [WALK], params, unstable=pairs), strict=True):
+    unstable = dict.fromkeys(fn["reads"]["unstable"], period)
+    case = moving_case(fn, {"unstable": unstable})
+    assert case is not None, "the periods move nothing, so dropping them would go unseen"
+    params, xs = case
+    pairs = [(UNSTABLE_IDS[name], period) for name in unstable]
+    got = call(fn, xs, params, unstable=unstable)
+    for g, w in zip(arrays(got), expected(fn["name"], xs, params, unstable=pairs), strict=True):
         assert_same_bits(g, w)
-    by_enum = call(fn, [WALK], params, unstable={fq.UnstableId[name]: period for name in fn["reads"]["unstable"]})
+    by_enum = call(fn, xs, params, unstable={fq.UnstableId[name]: period for name in unstable})
     for g, w in zip(arrays(by_enum), arrays(got), strict=True):
         assert_same_bits(g, w)
-    assert any(
-        not np.array_equal(g, d, equal_nan=True)
-        for g, d in zip(arrays(got), arrays(call(fn, [WALK], params)), strict=True)
-    )
 
 
-def test_refuses_unread_setting() -> None:
-    with pytest.raises(ValueError, match="RSI"):
-        fq.ema(WALK, unstable={"RSI": 3})
-    with pytest.raises(TypeError):
-        fq.sin(WALK, unstable={})  # ty: ignore[unknown-argument]
-    with pytest.raises(TypeError):
-        fq.ema(WALK, candles=fq.CandleSettings())  # ty: ignore[unknown-argument]
+@pytest.mark.parametrize("fn", CANDLE, ids=lambda f: f["name"])
+def test_candles(fn: dict[str, Any]) -> None:
+    candles = changed(fn)["candles"]
+    case = moving_case(fn, {"candles": candles})
+    assert case is not None, "the candle settings move nothing, so dropping them would go unseen"
+    params, xs = case
+    got = call(fn, xs, params, candles=candles)
+    for g, w in zip(arrays(got), expected(fn["name"], xs, params, candles=candle_tuple(candles)), strict=True):
+        assert_same_bits(g, w)
+    for g, w in zip(
+        arrays(call(fn, xs, params, candles=fq.CandleSettings())), arrays(call(fn, xs, params)), strict=True
+    ):
+        assert_same_bits(g, w)
 
 
-@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_every_reads_setting_moves(fn: dict[str, Any]) -> None:
+    """Each setting in `reads` on its own changes the plain function's outputs at some parameters and inputs."""
+    for name in fn["reads"]["unstable"] + fn["reads"]["candles"]:
+        assert moving_case(fn, changed(fn, name)) is not None, name
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_refuses_unread_setting(fn: dict[str, Any]) -> None:
+    xs = inputs_for(fn, WALK)
+    params = [p["default"] for p in fn["params"]]
+    unread = sorted(set(UNSTABLE_IDS) - set(fn["reads"]["unstable"]))
+    if not fn["reads"]["unstable"]:
+        with pytest.raises(TypeError):
+            call(fn, xs, params, unstable={})
+    elif unread:
+        with pytest.raises(ValueError, match=unread[0]):
+            call(fn, xs, params, unstable={unread[0]: 3})
+    if not fn["reads"]["candles"]:
+        with pytest.raises(TypeError):
+            call(fn, xs, params, candles=fq.CandleSettings())
+
+
+@pytest.mark.parametrize("fn", WITH_MATYPE, ids=lambda f: f["name"])
+@pytest.mark.parametrize("x", [np.empty(0), WALK], ids=["empty", "walk"])
+def test_unknown_matype_refused(fn: dict[str, Any], x: NDArray[np.float64]) -> None:
+    """A matype outside 0..=15 is `BadParam`, as the oracle says, whatever the data."""
+    defaults = [p["default"] for p in fn["params"]]
+    for i, p in enumerate(fn["params"]):
+        if p["kind"] != "int_list":
+            continue
+        for value in (-1, 16):
+            params = [*defaults[:i], value, *defaults[i + 1 :]]
+            with pytest.raises(fq.TALibError) as caught:
+                expected(fn["name"], inputs_for(fn, x), params)
+            assert caught.value.code == "BadParam"
+            with pytest.raises(fq.TALibError) as caught:
+                call(fn, inputs_for(fn, x), params)
+            assert (caught.value.function, caught.value.code) == (fn["name"], "BadParam")
+            assert f"{p['name']}={value} (allowed 0..=15)" in str(caught.value)
+
+
+def test_matype_takes_the_enum() -> None:
+    assert_same_bits(fq.ma(WALK, 10, fq.MAType.KAMA), fq.ma(WALK, 10, 6))
+    assert not np.array_equal(fq.ma(WALK, 10, fq.MAType.KAMA), fq.ma(WALK, 10), equal_nan=True)
+
+
+def test_real_param_message() -> None:
+    with pytest.raises(fq.TALibError) as caught:
+        fq.bbands(WALK, nbdevup=4e37)
+    assert "nbdevup=4e37 (allowed -3e37..=3e37)" in str(caught.value)
+    with pytest.raises(fq.TALibError) as caught:
+        fq.mama(WALK, fastlimit=float("nan"))
+    assert "fastlimit=NaN (allowed 0.01..=0.99)" in str(caught.value)
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_all_nan(fn: dict[str, Any]) -> None:
     out = call(fn, inputs_for(fn, np.full(50, np.nan)), [p["default"] for p in fn["params"]])
     for part in arrays(out):
@@ -169,20 +229,6 @@ def test_exports() -> None:
     assert names | {"TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
     assert "_native" not in fq.__all__
     assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
-
-
-def test_cdldoji_matches_default_candles() -> None:
-    xs = ohlc(WALK)
-    assert_same_bits(fq.cdldoji(*xs, candles=fq.CandleSettings()), fq.cdldoji(*xs))
-
-
-def test_candles() -> None:
-    xs = ohlc(WALK)
-    custom = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.5))
-    numbers = candle_tuple(custom)
-    got = fq.cdldoji(*xs, candles=custom)
-    assert_same_bits(got, expected("CDLDOJI", xs, [], candles=numbers)[0])
-    assert not np.array_equal(got, fq.cdldoji(*xs))
 
 
 def test_int_output_dtype() -> None:

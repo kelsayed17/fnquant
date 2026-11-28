@@ -150,9 +150,10 @@ pub fn replay(
 """
 
 
-# shortcut: the functions generated so far; Task 13 widens this to every function in the spec.
+# shortcut: the functions with streams so far; Task 15 widens streams to every function in the spec.
 SLICE = {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
-RUST_PARAM = {"int": "i32", "real": "f64"}
+# A list parameter (every one is a `matype`) arrives as an i32 and is converted to the crate's `MAType` in the call.
+RUST_PARAM = {"int": "i32", "real": "f64", "int_list": "i32"}
 # shortcut: the slice has only integer parameters; a real one needs a `real_param` in testkit.rs.
 TESTKIT_PARAM = {"int": "int_param"}
 # Where the stream classes and constructors live: private until every function has a stream.
@@ -162,7 +163,7 @@ SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings
 
 
 def sliced(spec: Spec) -> list[Spec]:
-    """The functions generated so far, in spec order."""
+    """The functions with streams so far, in spec order."""
     return [f for f in spec["functions"] if f["name"] in SLICE]
 
 
@@ -178,13 +179,29 @@ def out_kind(output: Spec) -> str:
     return "Integer" if output["kind"] == "integer" else "Real"
 
 
+def bounds(p: Spec) -> tuple[float, float]:
+    """A parameter's allowed range: its min and max, or a list parameter's lowest and highest value."""
+    if p["values"] is None:
+        return float(p["min"]), float(p["max"])
+    values = sorted(v["value"] for v in p["values"])
+    # The message says `min..=max`, which is only the list's values when they leave no gap.
+    assert values == list(range(values[0], values[-1] + 1)), p
+    return float(values[0]), float(values[-1])
+
+
 def param_descs_rs(fn: Spec) -> str:
     """The parameters as the drivers get them, for the `BadParam` message."""
+    value = {"int": "f64::from({})", "real": "{}", "int_list": "f64::from({})"}
     return ", ".join(
-        f'call::ParamDesc {{ name: "{p["name"]}", value: f64::from({p["name"]}), '
-        f"min: {float(p['min'])!r}, max: {float(p['max'])!r} }}"
+        f'call::ParamDesc {{ name: "{p["name"]}", value: {value[p["kind"]].format(p["name"])}, '
+        f"min: {bounds(p)[0]!r}, max: {bounds(p)[1]!r} }}"
         for p in fn["params"]
     )
+
+
+def param_values_rs(fn: Spec) -> list[str]:
+    """The parameters as the crate takes them: a `matype` converted, a refusal returned as `BadParam`."""
+    return [f"MAType::try_from({p['name']})?" if p["kind"] == "int_list" else p["name"] for p in fn["params"]]
 
 
 def stream_type(fn: Spec) -> str:
@@ -288,7 +305,7 @@ def binding_rs(fn: Spec) -> str:
     args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in params]
     descs = param_descs_rs(fn)
-    values = [p["name"] for p in params]
+    values = param_values_rs(fn)
     outs = [f"o{k}" for k in range(len(outputs))]
     call_args = ["0", "end"] + [f"inputs[{k}]" for k in range(len(series(fn)))] + values
     call_args += [f"{o}.{'real' if out['kind'] == 'real' else 'int'}()" for o, out in zip(outs, outputs, strict=True)]
@@ -328,20 +345,27 @@ def native_rs(spec: Spec) -> str:
     """crates/native/src/generated.rs: the settings lookups, one binding per function, and their registration."""
     unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
     candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
-    bindings = "".join(binding_rs(fn) + stream_rs(fn) for fn in sliced(spec))
-    adds = "\n".join(
-        f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;\n"
-        f"    m.add_class::<{stream_type(fn)}>()?;\n"
-        f"    m.add_function(wrap_pyfunction!({fn['py']}_stream, m)?)?;"
+    bindings = "".join(binding_rs(fn) for fn in spec["functions"])
+    bindings += "".join(stream_rs(fn) for fn in sliced(spec))
+    adds = "\n".join(f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;" for fn in spec["functions"])
+    adds += "\n" + "\n".join(
+        f"    m.add_class::<{stream_type(fn)}>()?;\n    m.add_function(wrap_pyfunction!({fn['py']}_stream, m)?)?;"
         for fn in sliced(spec)
     )
     return f"""// {HEADER}
-// Generated literals and closures are kept uniform across functions, so they read as the spec does.
-#![allow(clippy::unreadable_literal, clippy::redundant_closure_for_method_calls)]
+// Generated literals and closures are kept uniform across functions, so they read as the spec does; names, hints and
+// output tuples are the crate's.
+#![allow(
+    clippy::unreadable_literal,
+    clippy::redundant_closure_for_method_calls,
+    clippy::doc_markdown,
+    clippy::similar_names,
+    clippy::type_complexity
+)]
 
 use numpy::PyReadonlyArray1;
 use pyo3::prelude::*;
-use ta_lib::{{CandleSettingType, FuncUnstId}};
+use ta_lib::{{CandleSettingType, FuncUnstId, MAType}};
 
 use crate::call;
 use crate::convert::owned;
@@ -407,10 +431,11 @@ def docstring_py(fn: Spec, returns: str) -> str:
     lines += [f"    {s}: input series." for s in series(fn)]
     for p in fn["params"]:
         if p["values"] is None:
-            allowed = f"{p['min']}..={p['max']}"
-        else:
-            allowed = ", ".join(f"{v['value']} ({v['name']})" for v in p["values"])
-        lines.append(f"    {p['name']}: {p['display']}, {allowed}, default {p['default']!r}.")
+            lines.append(f"    {p['name']}: {p['display']}, {p['min']}..={p['max']}, default {p['default']!r}.")
+        else:  # every list parameter is a `matype`
+            low, high = (int(b) for b in bounds(p))
+            default = next(v["name"] for v in p["values"] if v["value"] == p["default"])
+            lines.append(f"    {p['name']}: {p['display']}, an MAType {low}..={high}, default {default}.")
     if fn["reads"]["unstable"]:
         lines.append(f"    unstable: unstable periods by id; reads {', '.join(fn['reads']['unstable'])}.")
     if fn["reads"]["candles"]:
@@ -480,15 +505,16 @@ def settings_imports_py(fns: list[Spec]) -> tuple[str, str, str]:
 
 def functions_py(spec: Spec) -> str:
     """python/fnquant/_functions.py: the plain functions."""
-    fns = sliced(spec)
+    fns = spec["functions"]
     mapping, helpers, settings_import = settings_imports_py(fns)
     typing = "from typing import TypedDict\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
     body = "".join(typeddict_py(fn) for fn in fns if len(fn["outputs"]) > 1)
     body += "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them; `open` is the
-# crate's input name and the argument's.
-# ruff: noqa: A002, TC001, TC002, TC003
+# crate's input name and the argument's; `max`, `min` and `sum` are the crate's names; TypedDicts keep the crate's
+# upper-case names (`HT_SINE`).
+# ruff: noqa: A001, A002, N801, TC001, TC002, TC003
 \"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
 
 {mapping}{typing}
@@ -573,11 +599,13 @@ def export_key(name: str) -> tuple[bool, bool, str]:
 
 def init_py(spec: Spec) -> str:
     """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
-    functions = sorted(fn["py"] for fn in sliced(spec))
-    dicts = [fn["name"] for fn in sliced(spec) if len(fn["outputs"]) > 1]
+    functions = sorted(fn["py"] for fn in spec["functions"])
+    dicts = [fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1]
     names = [*functions, *dicts, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
     exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key))
     return f"""# {HEADER}
+# `max`, `min` and `sum` are the crate's names.
+# ruff: noqa: A004
 \"\"\"fnquant: TA-Lib's official Rust crate for Python.\"\"\"
 
 from importlib.metadata import version
@@ -641,13 +669,14 @@ def ta_py(spec: Spec) -> str:
     Nodes named `max`, `min` and `sum` shadow the built-ins in that module: code generated there that needs one
     must write `builtins.max` and so on. Nodes call `fq.<name>`, so none does yet.
     """
-    fns = sliced(spec)
+    fns = spec["functions"]
     typing = "from typing import TypedDict\n\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
     exports = "\n".join(f'    "{fn["py"]}",' for fn in sorted(fns, key=lambda f: f["py"]))
     return f"""# {HEADER}
 # Annotations are imported at runtime, since fnloom reads them at build; `open` is the price column's name.
-# A `CandleSettings()` default is safe: the dataclass is frozen.
-# ruff: noqa: A002, B008, TC002
+# A `CandleSettings()` default is safe: the dataclass is frozen. `max`, `min` and `sum` are nodes, so code here that
+# needs a built-in writes `builtins.max`; `HT_SINEFields` keeps the crate's name.
+# ruff: noqa: A001, A002, B008, N801, TC002
 \"\"\"The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
@@ -708,10 +737,10 @@ def native_pyi(spec: Spec) -> str:
         + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
         + "".join(f"{p['name']}: {PY_PARAM[p['kind']]}, " for p in fn["params"])
         + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /) -> {native_returns_py(fn)}: ..."
-        for fn in sliced(spec)
+        for fn in spec["functions"]
     )
     return f"""# {HEADER}
-# ruff: noqa: A002
+# ruff: noqa: A001, A002
 from typing import Self
 
 import numpy as np

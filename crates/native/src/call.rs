@@ -143,9 +143,21 @@ pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
             let _ = write!(
                 text,
                 "; {}={} (allowed {}..={})",
-                p.name, p.value, p.min, p.max
+                p.name,
+                number(p.value),
+                number(p.min),
+                number(p.max)
             );
         }
     }
     text
+}
+
+/// `x` as Rust prints it, but in scientific notation once it is large: `3e37`, not thirty-eight digits.
+fn number(x: f64) -> String {
+    if x.abs() < 1e16 {
+        format!("{x}")
+    } else {
+        format!("{x:e}")
+    }
 }
