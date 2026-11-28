@@ -1,7 +1,8 @@
 """The native module's stub against the runtime.
 
 So a stub cannot promise what the runtime refuses, or refuse what it takes: every stub function and public method has
-the runtime's parameters, by name and kind, and each side has the other's names.
+the runtime's parameters, by name and kind, and each side has the other's names. Editors read the stub's docstrings and
+help() the runtime's, so the stream classes' say the same in both.
 """
 
 import ast
@@ -56,3 +57,13 @@ def test_parameters_match() -> None:
     wrong = [(name, stub_parameters(node), runtime_parameters(obj)) for name, node, obj in pairs]
     assert len(pairs) > 237
     assert [w for w in wrong if w[1] != w[2]] == []
+
+
+def test_stream_docstrings_match() -> None:
+    streams = {name: node for name, node in CLASSES.items() if name.endswith("Stream")}
+    assert len(streams) == 237
+    for name, node in streams.items():
+        runtime = getattr(_native, name)
+        assert ast.get_docstring(node) == inspect.getdoc(runtime), name
+        for member, item in methods(node).items():
+            assert ast.get_docstring(item) == inspect.getdoc(vars(runtime)[member]), f"{name}.{member}"

@@ -9628,6 +9628,9 @@ const AC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AC` as a stream: Accelerator/Decelerator Oscillator.
+///
+/// Open one with `fnquant.stream.ac`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AcStream", module = "fnquant.stream")]
 struct AcStream {
     inner: ta_lib::AcStream,
@@ -9758,6 +9761,9 @@ const ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ACCBANDS` as a stream: Acceleration Bands.
+///
+/// Open one with `fnquant.stream.accbands`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.ACCBANDS`.
 #[pyclass(name = "AccbandsStream", module = "fnquant.stream")]
 struct AccbandsStream {
     inner: ta_lib::AccbandsStream,
@@ -9873,6 +9879,9 @@ const ACOS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ACOS` as a stream: Vector Trigonometric ACos.
+///
+/// Open one with `fnquant.stream.acos`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AcosStream", module = "fnquant.stream")]
 struct AcosStream {
     inner: ta_lib::AcosStream,
@@ -9964,6 +9973,9 @@ const AD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AD` as a stream: Chaikin A/D Line.
+///
+/// Open one with `fnquant.stream.ad`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AdStream", module = "fnquant.stream")]
 struct AdStream {
     inner: ta_lib::AdStream,
@@ -10085,6 +10097,9 @@ const ADD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ADD` as a stream: Vector Arithmetic Add.
+///
+/// Open one with `fnquant.stream.add`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AddStream", module = "fnquant.stream")]
 struct AddStream {
     inner: ta_lib::AddStream,
@@ -10185,6 +10200,9 @@ const ADOSC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ADOSC` as a stream: Chaikin A/D Oscillator.
+///
+/// Open one with `fnquant.stream.adosc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AdoscStream", module = "fnquant.stream")]
 struct AdoscStream {
     inner: ta_lib::AdoscStream,
@@ -10330,6 +10348,9 @@ const ADR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ADR` as a stream: Average Day Range.
+///
+/// Open one with `fnquant.stream.adr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AdrStream", module = "fnquant.stream")]
 struct AdrStream {
     inner: ta_lib::AdrStream,
@@ -10432,6 +10453,9 @@ const ADX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ADX` as a stream: Average Directional Movement Index.
+///
+/// Open one with `fnquant.stream.adx`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AdxStream", module = "fnquant.stream")]
 struct AdxStream {
     inner: ta_lib::AdxStream,
@@ -10547,6 +10571,9 @@ const ADXR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ADXR` as a stream: Average Directional Movement Index Rating.
+///
+/// Open one with `fnquant.stream.adxr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AdxrStream", module = "fnquant.stream")]
 struct AdxrStream {
     inner: ta_lib::AdxrStream,
@@ -10662,6 +10689,9 @@ const ALMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ALMA` as a stream: Arnaud Legoux Moving Average.
+///
+/// Open one with `fnquant.stream.alma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AlmaStream", module = "fnquant.stream")]
 struct AlmaStream {
     inner: ta_lib::AlmaStream,
@@ -10781,6 +10811,9 @@ const AO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AO` as a stream: Awesome Oscillator.
+///
+/// Open one with `fnquant.stream.ao`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AoStream", module = "fnquant.stream")]
 struct AoStream {
     inner: ta_lib::AoStream,
@@ -10893,6 +10926,9 @@ const APO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `APO` as a stream: Absolute Price Oscillator.
+///
+/// Open one with `fnquant.stream.apo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ApoStream", module = "fnquant.stream")]
 struct ApoStream {
     inner: ta_lib::ApoStream,
@@ -11023,6 +11059,9 @@ const AROON_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AROON` as a stream: Aroon.
+///
+/// Open one with `fnquant.stream.aroon`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.AROON`.
 #[pyclass(name = "AroonStream", module = "fnquant.stream")]
 struct AroonStream {
     inner: ta_lib::AroonStream,
@@ -11125,6 +11164,9 @@ const AROONOSC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AROONOSC` as a stream: Aroon Oscillator.
+///
+/// Open one with `fnquant.stream.aroonosc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AroonoscStream", module = "fnquant.stream")]
 struct AroonoscStream {
     inner: ta_lib::AroonoscStream,
@@ -11227,6 +11269,9 @@ const ASI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ASI` as a stream: Wilder Accumulative Swing Index.
+///
+/// Open one with `fnquant.stream.asi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AsiStream", module = "fnquant.stream")]
 struct AsiStream {
     inner: ta_lib::AsiStream,
@@ -11355,6 +11400,9 @@ const ASIN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ASIN` as a stream: Vector Trigonometric ASin.
+///
+/// Open one with `fnquant.stream.asin`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AsinStream", module = "fnquant.stream")]
 struct AsinStream {
     inner: ta_lib::AsinStream,
@@ -11446,6 +11494,9 @@ const ATAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ATAN` as a stream: Vector Trigonometric ATan.
+///
+/// Open one with `fnquant.stream.atan`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AtanStream", module = "fnquant.stream")]
 struct AtanStream {
     inner: ta_lib::AtanStream,
@@ -11537,6 +11588,9 @@ const ATR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ATR` as a stream: Average True Range.
+///
+/// Open one with `fnquant.stream.atr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AtrStream", module = "fnquant.stream")]
 struct AtrStream {
     inner: ta_lib::AtrStream,
@@ -11652,6 +11706,9 @@ const AVGDEV_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AVGDEV` as a stream: Average Deviation.
+///
+/// Open one with `fnquant.stream.avgdev`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AvgdevStream", module = "fnquant.stream")]
 struct AvgdevStream {
     inner: ta_lib::AvgdevStream,
@@ -11753,6 +11810,9 @@ const AVGPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `AVGPRICE` as a stream: Average Price.
+///
+/// Open one with `fnquant.stream.avgprice`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "AvgpriceStream", module = "fnquant.stream")]
 struct AvgpriceStream {
     inner: ta_lib::AvgpriceStream,
@@ -11878,6 +11938,9 @@ const BBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `BBANDS` as a stream: Bollinger Bands.
+///
+/// Open one with `fnquant.stream.bbands`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.BBANDS`.
 #[pyclass(name = "BbandsStream", module = "fnquant.stream")]
 struct BbandsStream {
     inner: ta_lib::BbandsStream,
@@ -12018,6 +12081,9 @@ const BBW_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `BBW` as a stream: Bollinger BandWidth.
+///
+/// Open one with `fnquant.stream.bbw`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "BbwStream", module = "fnquant.stream")]
 struct BbwStream {
     inner: ta_lib::BbwStream,
@@ -12158,6 +12224,9 @@ const BETA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `BETA` as a stream: Beta.
+///
+/// Open one with `fnquant.stream.beta`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "BetaStream", module = "fnquant.stream")]
 struct BetaStream {
     inner: ta_lib::BetaStream,
@@ -12265,6 +12334,9 @@ const BOP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `BOP` as a stream: Balance Of Power.
+///
+/// Open one with `fnquant.stream.bop`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "BopStream", module = "fnquant.stream")]
 struct BopStream {
     inner: ta_lib::BopStream,
@@ -12386,6 +12458,9 @@ const CCI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CCI` as a stream: Commodity Channel Index.
+///
+/// Open one with `fnquant.stream.cci`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CciStream", module = "fnquant.stream")]
 struct CciStream {
     inner: ta_lib::CciStream,
@@ -12501,6 +12576,9 @@ const CDL2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL2CROWS` as a stream: Two Crows.
+///
+/// Open one with `fnquant.stream.cdl2crows`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl2crowsStream", module = "fnquant.stream")]
 struct Cdl2crowsStream {
     inner: ta_lib::Cdl2crowsStream,
@@ -12622,6 +12700,9 @@ const CDL3BLACKCROWS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3BLACKCROWS` as a stream: Three Black Crows.
+///
+/// Open one with `fnquant.stream.cdl3blackcrows`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3blackcrowsStream", module = "fnquant.stream")]
 struct Cdl3blackcrowsStream {
     inner: ta_lib::Cdl3blackcrowsStream,
@@ -12745,6 +12826,9 @@ const CDL3INSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3INSIDE` as a stream: Three Inside Up/Down.
+///
+/// Open one with `fnquant.stream.cdl3inside`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3insideStream", module = "fnquant.stream")]
 struct Cdl3insideStream {
     inner: ta_lib::Cdl3insideStream,
@@ -12866,6 +12950,9 @@ const CDL3LINESTRIKE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3LINESTRIKE` as a stream: Three-Line Strike.
+///
+/// Open one with `fnquant.stream.cdl3linestrike`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3linestrikeStream", module = "fnquant.stream")]
 struct Cdl3linestrikeStream {
     inner: ta_lib::Cdl3linestrikeStream,
@@ -12989,6 +13076,9 @@ const CDL3OUTSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3OUTSIDE` as a stream: Three Outside Up/Down.
+///
+/// Open one with `fnquant.stream.cdl3outside`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3outsideStream", module = "fnquant.stream")]
 struct Cdl3outsideStream {
     inner: ta_lib::Cdl3outsideStream,
@@ -13110,6 +13200,9 @@ const CDL3STARSINSOUTH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3STARSINSOUTH` as a stream: Three Stars In The South.
+///
+/// Open one with `fnquant.stream.cdl3starsinsouth`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3starsinsouthStream", module = "fnquant.stream")]
 struct Cdl3starsinsouthStream {
     inner: ta_lib::Cdl3starsinsouthStream,
@@ -13233,6 +13326,9 @@ const CDL3WHITESOLDIERS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDL3WHITESOLDIERS` as a stream: Three Advancing White Soldiers.
+///
+/// Open one with `fnquant.stream.cdl3whitesoldiers`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdl3whitesoldiersStream", module = "fnquant.stream")]
 struct Cdl3whitesoldiersStream {
     inner: ta_lib::Cdl3whitesoldiersStream,
@@ -13356,6 +13452,9 @@ const CDLABANDONEDBABY_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLABANDONEDBABY` as a stream: Abandoned Baby.
+///
+/// Open one with `fnquant.stream.cdlabandonedbaby`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlabandonedbabyStream", module = "fnquant.stream")]
 struct CdlabandonedbabyStream {
     inner: ta_lib::CdlabandonedbabyStream,
@@ -13492,6 +13591,9 @@ const CDLADVANCEBLOCK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLADVANCEBLOCK` as a stream: Advance Block.
+///
+/// Open one with `fnquant.stream.cdladvanceblock`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdladvanceblockStream", module = "fnquant.stream")]
 struct CdladvanceblockStream {
     inner: ta_lib::CdladvanceblockStream,
@@ -13615,6 +13717,9 @@ const CDLBELTHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLBELTHOLD` as a stream: Belt-hold.
+///
+/// Open one with `fnquant.stream.cdlbelthold`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlbeltholdStream", module = "fnquant.stream")]
 struct CdlbeltholdStream {
     inner: ta_lib::CdlbeltholdStream,
@@ -13736,6 +13841,9 @@ const CDLBREAKAWAY_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLBREAKAWAY` as a stream: Breakaway.
+///
+/// Open one with `fnquant.stream.cdlbreakaway`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlbreakawayStream", module = "fnquant.stream")]
 struct CdlbreakawayStream {
     inner: ta_lib::CdlbreakawayStream,
@@ -13859,6 +13967,9 @@ const CDLCLOSINGMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLCLOSINGMARUBOZU` as a stream: Closing Marubozu.
+///
+/// Open one with `fnquant.stream.cdlclosingmarubozu`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlclosingmarubozuStream", module = "fnquant.stream")]
 struct CdlclosingmarubozuStream {
     inner: ta_lib::CdlclosingmarubozuStream,
@@ -13982,6 +14093,9 @@ const CDLCONCEALBABYSWALL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLCONCEALBABYSWALL` as a stream: Concealing Baby Swallow.
+///
+/// Open one with `fnquant.stream.cdlconcealbabyswall`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlconcealbabyswallStream", module = "fnquant.stream")]
 struct CdlconcealbabyswallStream {
     inner: ta_lib::CdlconcealbabyswallStream,
@@ -14105,6 +14219,9 @@ const CDLCOUNTERATTACK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLCOUNTERATTACK` as a stream: Counterattack.
+///
+/// Open one with `fnquant.stream.cdlcounterattack`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlcounterattackStream", module = "fnquant.stream")]
 struct CdlcounterattackStream {
     inner: ta_lib::CdlcounterattackStream,
@@ -14228,6 +14345,9 @@ const CDLDARKCLOUDCOVER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLDARKCLOUDCOVER` as a stream: Dark Cloud Cover.
+///
+/// Open one with `fnquant.stream.cdldarkcloudcover`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdldarkcloudcoverStream", module = "fnquant.stream")]
 struct CdldarkcloudcoverStream {
     inner: ta_lib::CdldarkcloudcoverStream,
@@ -14364,6 +14484,9 @@ const CDLDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLDOJI` as a stream: Doji.
+///
+/// Open one with `fnquant.stream.cdldoji`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdldojiStream", module = "fnquant.stream")]
 struct CdldojiStream {
     inner: ta_lib::CdldojiStream,
@@ -14485,6 +14608,9 @@ const CDLDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLDOJISTAR` as a stream: Doji Star.
+///
+/// Open one with `fnquant.stream.cdldojistar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdldojistarStream", module = "fnquant.stream")]
 struct CdldojistarStream {
     inner: ta_lib::CdldojistarStream,
@@ -14606,6 +14732,9 @@ const CDLDRAGONFLYDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLDRAGONFLYDOJI` as a stream: Dragonfly Doji.
+///
+/// Open one with `fnquant.stream.cdldragonflydoji`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdldragonflydojiStream", module = "fnquant.stream")]
 struct CdldragonflydojiStream {
     inner: ta_lib::CdldragonflydojiStream,
@@ -14729,6 +14858,9 @@ const CDLENGULFING_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLENGULFING` as a stream: Engulfing Pattern.
+///
+/// Open one with `fnquant.stream.cdlengulfing`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlengulfingStream", module = "fnquant.stream")]
 struct CdlengulfingStream {
     inner: ta_lib::CdlengulfingStream,
@@ -14852,6 +14984,9 @@ const CDLEVENINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLEVENINGDOJISTAR` as a stream: Evening Doji Star.
+///
+/// Open one with `fnquant.stream.cdleveningdojistar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdleveningdojistarStream", module = "fnquant.stream")]
 struct CdleveningdojistarStream {
     inner: ta_lib::CdleveningdojistarStream,
@@ -14988,6 +15123,9 @@ const CDLEVENINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLEVENINGSTAR` as a stream: Evening Star.
+///
+/// Open one with `fnquant.stream.cdleveningstar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdleveningstarStream", module = "fnquant.stream")]
 struct CdleveningstarStream {
     inner: ta_lib::CdleveningstarStream,
@@ -15118,6 +15256,9 @@ const CDLGAPSIDESIDEWHITE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLGAPSIDESIDEWHITE` as a stream: Up/Down-gap side-by-side white lines.
+///
+/// Open one with `fnquant.stream.cdlgapsidesidewhite`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlgapsidesidewhiteStream", module = "fnquant.stream")]
 struct CdlgapsidesidewhiteStream {
     inner: ta_lib::CdlgapsidesidewhiteStream,
@@ -15241,6 +15382,9 @@ const CDLGRAVESTONEDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLGRAVESTONEDOJI` as a stream: Gravestone Doji.
+///
+/// Open one with `fnquant.stream.cdlgravestonedoji`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlgravestonedojiStream", module = "fnquant.stream")]
 struct CdlgravestonedojiStream {
     inner: ta_lib::CdlgravestonedojiStream,
@@ -15364,6 +15508,9 @@ const CDLHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHAMMER` as a stream: Hammer.
+///
+/// Open one with `fnquant.stream.cdlhammer`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhammerStream", module = "fnquant.stream")]
 struct CdlhammerStream {
     inner: ta_lib::CdlhammerStream,
@@ -15485,6 +15632,9 @@ const CDLHANGINGMAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHANGINGMAN` as a stream: Hanging Man.
+///
+/// Open one with `fnquant.stream.cdlhangingman`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhangingmanStream", module = "fnquant.stream")]
 struct CdlhangingmanStream {
     inner: ta_lib::CdlhangingmanStream,
@@ -15608,6 +15758,9 @@ const CDLHARAMI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHARAMI` as a stream: Harami Pattern.
+///
+/// Open one with `fnquant.stream.cdlharami`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlharamiStream", module = "fnquant.stream")]
 struct CdlharamiStream {
     inner: ta_lib::CdlharamiStream,
@@ -15729,6 +15882,9 @@ const CDLHARAMICROSS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHARAMICROSS` as a stream: Harami Cross Pattern.
+///
+/// Open one with `fnquant.stream.cdlharamicross`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlharamicrossStream", module = "fnquant.stream")]
 struct CdlharamicrossStream {
     inner: ta_lib::CdlharamicrossStream,
@@ -15852,6 +16008,9 @@ const CDLHIGHWAVE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHIGHWAVE` as a stream: High-Wave Candle.
+///
+/// Open one with `fnquant.stream.cdlhighwave`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhighwaveStream", module = "fnquant.stream")]
 struct CdlhighwaveStream {
     inner: ta_lib::CdlhighwaveStream,
@@ -15973,6 +16132,9 @@ const CDLHIKKAKE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHIKKAKE` as a stream: Hikkake Pattern.
+///
+/// Open one with `fnquant.stream.cdlhikkake`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhikkakeStream", module = "fnquant.stream")]
 struct CdlhikkakeStream {
     inner: ta_lib::CdlhikkakeStream,
@@ -16094,6 +16256,9 @@ const CDLHIKKAKEMOD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHIKKAKEMOD` as a stream: Modified Hikkake Pattern.
+///
+/// Open one with `fnquant.stream.cdlhikkakemod`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhikkakemodStream", module = "fnquant.stream")]
 struct CdlhikkakemodStream {
     inner: ta_lib::CdlhikkakemodStream,
@@ -16217,6 +16382,9 @@ const CDLHOMINGPIGEON_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLHOMINGPIGEON` as a stream: Homing Pigeon.
+///
+/// Open one with `fnquant.stream.cdlhomingpigeon`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlhomingpigeonStream", module = "fnquant.stream")]
 struct CdlhomingpigeonStream {
     inner: ta_lib::CdlhomingpigeonStream,
@@ -16340,6 +16508,9 @@ const CDLIDENTICAL3CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLIDENTICAL3CROWS` as a stream: Identical Three Crows.
+///
+/// Open one with `fnquant.stream.cdlidentical3crows`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdlidentical3crowsStream", module = "fnquant.stream")]
 struct Cdlidentical3crowsStream {
     inner: ta_lib::Cdlidentical3crowsStream,
@@ -16463,6 +16634,9 @@ const CDLINNECK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLINNECK` as a stream: In-Neck Pattern.
+///
+/// Open one with `fnquant.stream.cdlinneck`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlinneckStream", module = "fnquant.stream")]
 struct CdlinneckStream {
     inner: ta_lib::CdlinneckStream,
@@ -16584,6 +16758,9 @@ const CDLINVERTEDHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLINVERTEDHAMMER` as a stream: Inverted Hammer.
+///
+/// Open one with `fnquant.stream.cdlinvertedhammer`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlinvertedhammerStream", module = "fnquant.stream")]
 struct CdlinvertedhammerStream {
     inner: ta_lib::CdlinvertedhammerStream,
@@ -16707,6 +16884,9 @@ const CDLKICKING_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLKICKING` as a stream: Kicking.
+///
+/// Open one with `fnquant.stream.cdlkicking`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlkickingStream", module = "fnquant.stream")]
 struct CdlkickingStream {
     inner: ta_lib::CdlkickingStream,
@@ -16828,6 +17008,9 @@ const CDLKICKINGBYLENGTH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLKICKINGBYLENGTH` as a stream: Kicking - bull/bear determined by the longer marubozu.
+///
+/// Open one with `fnquant.stream.cdlkickingbylength`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlkickingbylengthStream", module = "fnquant.stream")]
 struct CdlkickingbylengthStream {
     inner: ta_lib::CdlkickingbylengthStream,
@@ -16951,6 +17134,9 @@ const CDLLADDERBOTTOM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLLADDERBOTTOM` as a stream: Ladder Bottom.
+///
+/// Open one with `fnquant.stream.cdlladderbottom`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlladderbottomStream", module = "fnquant.stream")]
 struct CdlladderbottomStream {
     inner: ta_lib::CdlladderbottomStream,
@@ -17074,6 +17260,9 @@ const CDLLONGLEGGEDDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLLONGLEGGEDDOJI` as a stream: Long Legged Doji.
+///
+/// Open one with `fnquant.stream.cdllongleggeddoji`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdllongleggeddojiStream", module = "fnquant.stream")]
 struct CdllongleggeddojiStream {
     inner: ta_lib::CdllongleggeddojiStream,
@@ -17197,6 +17386,9 @@ const CDLLONGLINE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLLONGLINE` as a stream: Long Line Candle.
+///
+/// Open one with `fnquant.stream.cdllongline`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdllonglineStream", module = "fnquant.stream")]
 struct CdllonglineStream {
     inner: ta_lib::CdllonglineStream,
@@ -17318,6 +17510,9 @@ const CDLMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLMARUBOZU` as a stream: Marubozu.
+///
+/// Open one with `fnquant.stream.cdlmarubozu`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlmarubozuStream", module = "fnquant.stream")]
 struct CdlmarubozuStream {
     inner: ta_lib::CdlmarubozuStream,
@@ -17439,6 +17634,9 @@ const CDLMATCHINGLOW_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLMATCHINGLOW` as a stream: Matching Low.
+///
+/// Open one with `fnquant.stream.cdlmatchinglow`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlmatchinglowStream", module = "fnquant.stream")]
 struct CdlmatchinglowStream {
     inner: ta_lib::CdlmatchinglowStream,
@@ -17562,6 +17760,9 @@ const CDLMATHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLMATHOLD` as a stream: Mat Hold.
+///
+/// Open one with `fnquant.stream.cdlmathold`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlmatholdStream", module = "fnquant.stream")]
 struct CdlmatholdStream {
     inner: ta_lib::CdlmatholdStream,
@@ -17690,6 +17891,9 @@ const CDLMORNINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLMORNINGDOJISTAR` as a stream: Morning Doji Star.
+///
+/// Open one with `fnquant.stream.cdlmorningdojistar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlmorningdojistarStream", module = "fnquant.stream")]
 struct CdlmorningdojistarStream {
     inner: ta_lib::CdlmorningdojistarStream,
@@ -17826,6 +18030,9 @@ const CDLMORNINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLMORNINGSTAR` as a stream: Morning Star.
+///
+/// Open one with `fnquant.stream.cdlmorningstar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlmorningstarStream", module = "fnquant.stream")]
 struct CdlmorningstarStream {
     inner: ta_lib::CdlmorningstarStream,
@@ -17956,6 +18163,9 @@ const CDLONNECK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLONNECK` as a stream: On-Neck Pattern.
+///
+/// Open one with `fnquant.stream.cdlonneck`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlonneckStream", module = "fnquant.stream")]
 struct CdlonneckStream {
     inner: ta_lib::CdlonneckStream,
@@ -18077,6 +18287,9 @@ const CDLPIERCING_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLPIERCING` as a stream: Piercing Pattern.
+///
+/// Open one with `fnquant.stream.cdlpiercing`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlpiercingStream", module = "fnquant.stream")]
 struct CdlpiercingStream {
     inner: ta_lib::CdlpiercingStream,
@@ -18198,6 +18411,9 @@ const CDLRICKSHAWMAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLRICKSHAWMAN` as a stream: Rickshaw Man.
+///
+/// Open one with `fnquant.stream.cdlrickshawman`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlrickshawmanStream", module = "fnquant.stream")]
 struct CdlrickshawmanStream {
     inner: ta_lib::CdlrickshawmanStream,
@@ -18321,6 +18537,9 @@ const CDLRISEFALL3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLRISEFALL3METHODS` as a stream: Rising/Falling Three Methods.
+///
+/// Open one with `fnquant.stream.cdlrisefall3methods`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdlrisefall3methodsStream", module = "fnquant.stream")]
 struct Cdlrisefall3methodsStream {
     inner: ta_lib::Cdlrisefall3methodsStream,
@@ -18444,6 +18663,9 @@ const CDLSEPARATINGLINES_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSEPARATINGLINES` as a stream: Separating Lines.
+///
+/// Open one with `fnquant.stream.cdlseparatinglines`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlseparatinglinesStream", module = "fnquant.stream")]
 struct CdlseparatinglinesStream {
     inner: ta_lib::CdlseparatinglinesStream,
@@ -18567,6 +18789,9 @@ const CDLSHOOTINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSHOOTINGSTAR` as a stream: Shooting Star.
+///
+/// Open one with `fnquant.stream.cdlshootingstar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlshootingstarStream", module = "fnquant.stream")]
 struct CdlshootingstarStream {
     inner: ta_lib::CdlshootingstarStream,
@@ -18690,6 +18915,9 @@ const CDLSHORTLINE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSHORTLINE` as a stream: Short Line Candle.
+///
+/// Open one with `fnquant.stream.cdlshortline`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlshortlineStream", module = "fnquant.stream")]
 struct CdlshortlineStream {
     inner: ta_lib::CdlshortlineStream,
@@ -18813,6 +19041,9 @@ const CDLSPINNINGTOP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSPINNINGTOP` as a stream: Spinning Top.
+///
+/// Open one with `fnquant.stream.cdlspinningtop`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlspinningtopStream", module = "fnquant.stream")]
 struct CdlspinningtopStream {
     inner: ta_lib::CdlspinningtopStream,
@@ -18936,6 +19167,9 @@ const CDLSTALLEDPATTERN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSTALLEDPATTERN` as a stream: Stalled Pattern.
+///
+/// Open one with `fnquant.stream.cdlstalledpattern`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlstalledpatternStream", module = "fnquant.stream")]
 struct CdlstalledpatternStream {
     inner: ta_lib::CdlstalledpatternStream,
@@ -19059,6 +19293,9 @@ const CDLSTICKSANDWICH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLSTICKSANDWICH` as a stream: Stick Sandwich.
+///
+/// Open one with `fnquant.stream.cdlsticksandwich`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlsticksandwichStream", module = "fnquant.stream")]
 struct CdlsticksandwichStream {
     inner: ta_lib::CdlsticksandwichStream,
@@ -19182,6 +19419,9 @@ const CDLTAKURI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow).
+///
+/// Open one with `fnquant.stream.cdltakuri`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdltakuriStream", module = "fnquant.stream")]
 struct CdltakuriStream {
     inner: ta_lib::CdltakuriStream,
@@ -19303,6 +19543,9 @@ const CDLTASUKIGAP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLTASUKIGAP` as a stream: Tasuki Gap.
+///
+/// Open one with `fnquant.stream.cdltasukigap`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdltasukigapStream", module = "fnquant.stream")]
 struct CdltasukigapStream {
     inner: ta_lib::CdltasukigapStream,
@@ -19426,6 +19669,9 @@ const CDLTHRUSTING_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLTHRUSTING` as a stream: Thrusting Pattern.
+///
+/// Open one with `fnquant.stream.cdlthrusting`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdlthrustingStream", module = "fnquant.stream")]
 struct CdlthrustingStream {
     inner: ta_lib::CdlthrustingStream,
@@ -19549,6 +19795,9 @@ const CDLTRISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLTRISTAR` as a stream: Tristar Pattern.
+///
+/// Open one with `fnquant.stream.cdltristar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "CdltristarStream", module = "fnquant.stream")]
 struct CdltristarStream {
     inner: ta_lib::CdltristarStream,
@@ -19670,6 +19919,9 @@ const CDLUNIQUE3RIVER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLUNIQUE3RIVER` as a stream: Unique 3 River.
+///
+/// Open one with `fnquant.stream.cdlunique3river`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdlunique3riverStream", module = "fnquant.stream")]
 struct Cdlunique3riverStream {
     inner: ta_lib::Cdlunique3riverStream,
@@ -19793,6 +20045,9 @@ const CDLUPSIDEGAP2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLUPSIDEGAP2CROWS` as a stream: Upside Gap Two Crows.
+///
+/// Open one with `fnquant.stream.cdlupsidegap2crows`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdlupsidegap2crowsStream", module = "fnquant.stream")]
 struct Cdlupsidegap2crowsStream {
     inner: ta_lib::Cdlupsidegap2crowsStream,
@@ -19916,6 +20171,9 @@ const CDLXSIDEGAP3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CDLXSIDEGAP3METHODS` as a stream: Upside/Downside Gap Three Methods.
+///
+/// Open one with `fnquant.stream.cdlxsidegap3methods`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "Cdlxsidegap3methodsStream", module = "fnquant.stream")]
 struct Cdlxsidegap3methodsStream {
     inner: ta_lib::Cdlxsidegap3methodsStream,
@@ -20039,6 +20297,9 @@ const CEIL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CEIL` as a stream: Vector Ceil.
+///
+/// Open one with `fnquant.stream.ceil`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CeilStream", module = "fnquant.stream")]
 struct CeilStream {
     inner: ta_lib::CeilStream,
@@ -20130,6 +20391,9 @@ const CG_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CG` as a stream: Center of Gravity Oscillator.
+///
+/// Open one with `fnquant.stream.cg`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CgStream", module = "fnquant.stream")]
 struct CgStream {
     inner: ta_lib::CgStream,
@@ -20231,6 +20495,9 @@ const CHOP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CHOP` as a stream: Choppiness Index.
+///
+/// Open one with `fnquant.stream.chop`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ChopStream", module = "fnquant.stream")]
 struct ChopStream {
     inner: ta_lib::ChopStream,
@@ -20346,6 +20613,9 @@ const CHOPTR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CHOPTR` as a stream: Choppiness Index (True Range Box).
+///
+/// Open one with `fnquant.stream.choptr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ChoptrStream", module = "fnquant.stream")]
 struct ChoptrStream {
     inner: ta_lib::ChoptrStream,
@@ -20461,6 +20731,9 @@ const CKSP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CKSP` as a stream: Chande Kroll Stop.
+///
+/// Open one with `fnquant.stream.cksp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.CKSP`.
 #[pyclass(name = "CkspStream", module = "fnquant.stream")]
 struct CkspStream {
     inner: ta_lib::CkspStream,
@@ -20601,6 +20874,9 @@ const CMF_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CMF` as a stream: Chaikin Money Flow.
+///
+/// Open one with `fnquant.stream.cmf`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CmfStream", module = "fnquant.stream")]
 struct CmfStream {
     inner: ta_lib::CmfStream,
@@ -20729,6 +21005,9 @@ const CMO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CMO` as a stream: Chande Momentum Oscillator.
+///
+/// Open one with `fnquant.stream.cmo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CmoStream", module = "fnquant.stream")]
 struct CmoStream {
     inner: ta_lib::CmoStream,
@@ -20830,6 +21109,9 @@ const CMOU_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed).
+///
+/// Open one with `fnquant.stream.cmou`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CmouStream", module = "fnquant.stream")]
 struct CmouStream {
     inner: ta_lib::CmouStream,
@@ -20931,6 +21213,9 @@ const COPPOCK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `COPPOCK` as a stream: Coppock Curve.
+///
+/// Open one with `fnquant.stream.coppock`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CoppockStream", module = "fnquant.stream")]
 struct CoppockStream {
     inner: ta_lib::CoppockStream,
@@ -21055,6 +21340,9 @@ const CORREL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CORREL` as a stream: Pearson's Correlation Coefficient (r).
+///
+/// Open one with `fnquant.stream.correl`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CorrelStream", module = "fnquant.stream")]
 struct CorrelStream {
     inner: ta_lib::CorrelStream,
@@ -21162,6 +21450,9 @@ const COS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `COS` as a stream: Vector Trigonometric Cos.
+///
+/// Open one with `fnquant.stream.cos`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CosStream", module = "fnquant.stream")]
 struct CosStream {
     inner: ta_lib::CosStream,
@@ -21253,6 +21544,9 @@ const COSH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `COSH` as a stream: Vector Trigonometric Cosh.
+///
+/// Open one with `fnquant.stream.cosh`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CoshStream", module = "fnquant.stream")]
 struct CoshStream {
     inner: ta_lib::CoshStream,
@@ -21344,6 +21638,9 @@ const CRSI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CRSI` as a stream: Connors Relative Strength Index.
+///
+/// Open one with `fnquant.stream.crsi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CrsiStream", module = "fnquant.stream")]
 struct CrsiStream {
     inner: ta_lib::CrsiStream,
@@ -21468,6 +21765,9 @@ const CTI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CTI` as a stream: Correlation Trend Indicator.
+///
+/// Open one with `fnquant.stream.cti`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CtiStream", module = "fnquant.stream")]
 struct CtiStream {
     inner: ta_lib::CtiStream,
@@ -21569,6 +21869,9 @@ const CUMSUM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CUMSUM` as a stream: Cumulative Sum.
+///
+/// Open one with `fnquant.stream.cumsum`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CumsumStream", module = "fnquant.stream")]
 struct CumsumStream {
     inner: ta_lib::CumsumStream,
@@ -21660,6 +21963,9 @@ const CVI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `CVI` as a stream: Chaikin's Volatility.
+///
+/// Open one with `fnquant.stream.cvi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "CviStream", module = "fnquant.stream")]
 struct CviStream {
     inner: ta_lib::CviStream,
@@ -21772,6 +22078,9 @@ const DEMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DEMA` as a stream: Double Exponential Moving Average.
+///
+/// Open one with `fnquant.stream.dema`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "DemaStream", module = "fnquant.stream")]
 struct DemaStream {
     inner: ta_lib::DemaStream,
@@ -21873,6 +22182,9 @@ const DIV_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DIV` as a stream: Vector Arithmetic Div.
+///
+/// Open one with `fnquant.stream.div`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "DivStream", module = "fnquant.stream")]
 struct DivStream {
     inner: ta_lib::DivStream,
@@ -21977,6 +22289,9 @@ const DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DONCHIAN` as a stream: Donchian Channels.
+///
+/// Open one with `fnquant.stream.donchian`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.DONCHIAN`.
 #[pyclass(name = "DonchianStream", module = "fnquant.stream")]
 struct DonchianStream {
     inner: ta_lib::DonchianStream,
@@ -22079,6 +22394,9 @@ const DOSC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DOSC` as a stream: Derivative Oscillator.
+///
+/// Open one with `fnquant.stream.dosc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "DoscStream", module = "fnquant.stream")]
 struct DoscStream {
     inner: ta_lib::DoscStream,
@@ -22219,6 +22537,9 @@ const DPO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DPO` as a stream: Detrended Price Oscillator.
+///
+/// Open one with `fnquant.stream.dpo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "DpoStream", module = "fnquant.stream")]
 struct DpoStream {
     inner: ta_lib::DpoStream,
@@ -22320,6 +22641,9 @@ const DX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `DX` as a stream: Directional Movement Index.
+///
+/// Open one with `fnquant.stream.dx`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "DxStream", module = "fnquant.stream")]
 struct DxStream {
     inner: ta_lib::DxStream,
@@ -22435,6 +22759,9 @@ const EFI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `EFI` as a stream: Elder's Force Index.
+///
+/// Open one with `fnquant.stream.efi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "EfiStream", module = "fnquant.stream")]
 struct EfiStream {
     inner: ta_lib::EfiStream,
@@ -22542,6 +22869,9 @@ const EMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `EMA` as a stream: Exponential Moving Average.
+///
+/// Open one with `fnquant.stream.ema`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "EmaStream", module = "fnquant.stream")]
 struct EmaStream {
     inner: ta_lib::EmaStream,
@@ -22643,6 +22973,9 @@ const EMV_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `EMV` as a stream: Arms Ease of Movement.
+///
+/// Open one with `fnquant.stream.emv`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "EmvStream", module = "fnquant.stream")]
 struct EmvStream {
     inner: ta_lib::EmvStream,
@@ -22774,6 +23107,9 @@ const ER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ER` as a stream: Kaufman Efficiency Ratio.
+///
+/// Open one with `fnquant.stream.er`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ErStream", module = "fnquant.stream")]
 struct ErStream {
     inner: ta_lib::ErStream,
@@ -22875,6 +23211,9 @@ const ERI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
+///
+/// Open one with `fnquant.stream.eri`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.ERI`.
 #[pyclass(name = "EriStream", module = "fnquant.stream")]
 struct EriStream {
     inner: ta_lib::EriStream,
@@ -22990,6 +23329,9 @@ const EXP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `EXP` as a stream: Vector Arithmetic Exp.
+///
+/// Open one with `fnquant.stream.exp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ExpStream", module = "fnquant.stream")]
 struct ExpStream {
     inner: ta_lib::ExpStream,
@@ -23081,6 +23423,9 @@ const FISHER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `FISHER` as a stream: Fisher Transform.
+///
+/// Open one with `fnquant.stream.fisher`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.FISHER`.
 #[pyclass(name = "FisherStream", module = "fnquant.stream")]
 struct FisherStream {
     inner: ta_lib::FisherStream,
@@ -23183,6 +23528,9 @@ const FLOOR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `FLOOR` as a stream: Vector Floor.
+///
+/// Open one with `fnquant.stream.floor`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "FloorStream", module = "fnquant.stream")]
 struct FloorStream {
     inner: ta_lib::FloorStream,
@@ -23274,6 +23622,9 @@ const FOSC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `FOSC` as a stream: Forecast Oscillator.
+///
+/// Open one with `fnquant.stream.fosc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "FoscStream", module = "fnquant.stream")]
 struct FoscStream {
     inner: ta_lib::FoscStream,
@@ -23375,6 +23726,9 @@ const FRACTAL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `FRACTAL` as a stream: Williams Fractal.
+///
+/// Open one with `fnquant.stream.fractal`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.FRACTAL`.
 #[pyclass(name = "FractalStream", module = "fnquant.stream")]
 struct FractalStream {
     inner: ta_lib::FractalStream,
@@ -23487,6 +23841,9 @@ const FRAMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `FRAMA` as a stream: Fractal Adaptive Moving Average.
+///
+/// Open one with `fnquant.stream.frama`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "FramaStream", module = "fnquant.stream")]
 struct FramaStream {
     inner: ta_lib::FramaStream,
@@ -23594,6 +23951,9 @@ const HA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HA` as a stream: Heikin-Ashi Candles.
+///
+/// Open one with `fnquant.stream.ha`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.HA`.
 #[pyclass(name = "HaStream", module = "fnquant.stream")]
 struct HaStream {
     inner: ta_lib::HaStream,
@@ -23715,6 +24075,9 @@ const HMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HMA` as a stream: Hull Moving Average.
+///
+/// Open one with `fnquant.stream.hma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "HmaStream", module = "fnquant.stream")]
 struct HmaStream {
     inner: ta_lib::HmaStream,
@@ -23816,6 +24179,9 @@ const HT_DCPERIOD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period.
+///
+/// Open one with `fnquant.stream.ht_dcperiod`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "HtDcperiodStream", module = "fnquant.stream")]
 struct HtDcperiodStream {
     inner: ta_lib::HtDcperiodStream,
@@ -23907,6 +24273,9 @@ const HT_DCPHASE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase.
+///
+/// Open one with `fnquant.stream.ht_dcphase`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "HtDcphaseStream", module = "fnquant.stream")]
 struct HtDcphaseStream {
     inner: ta_lib::HtDcphaseStream,
@@ -23998,6 +24367,9 @@ const HT_PHASOR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
+///
+/// Open one with `fnquant.stream.ht_phasor`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.HT_PHASOR`.
 #[pyclass(name = "HtPhasorStream", module = "fnquant.stream")]
 struct HtPhasorStream {
     inner: ta_lib::HtPhasorStream,
@@ -24089,6 +24461,9 @@ const HT_SINE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_SINE` as a stream: Hilbert Transform - SineWave.
+///
+/// Open one with `fnquant.stream.ht_sine`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.HT_SINE`.
 #[pyclass(name = "HtSineStream", module = "fnquant.stream")]
 struct HtSineStream {
     inner: ta_lib::HtSineStream,
@@ -24180,6 +24555,9 @@ const HT_TRENDLINE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline.
+///
+/// Open one with `fnquant.stream.ht_trendline`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "HtTrendlineStream", module = "fnquant.stream")]
 struct HtTrendlineStream {
     inner: ta_lib::HtTrendlineStream,
@@ -24273,6 +24651,9 @@ const HT_TRENDMODE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `HT_TRENDMODE` as a stream: Hilbert Transform - Trend vs Cycle Mode.
+///
+/// Open one with `fnquant.stream.ht_trendmode`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "HtTrendmodeStream", module = "fnquant.stream")]
 struct HtTrendmodeStream {
     inner: ta_lib::HtTrendmodeStream,
@@ -24366,6 +24747,9 @@ const IBS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `IBS` as a stream: Internal Bar Strength.
+///
+/// Open one with `fnquant.stream.ibs`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "IbsStream", module = "fnquant.stream")]
 struct IbsStream {
     inner: ta_lib::IbsStream,
@@ -24479,6 +24863,9 @@ const ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
+///
+/// Open one with `fnquant.stream.ichimoku`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.ICHIMOKU`.
 #[pyclass(name = "IchimokuStream", module = "fnquant.stream")]
 struct IchimokuStream {
     inner: ta_lib::IchimokuStream,
@@ -24607,6 +24994,9 @@ const IMI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `IMI` as a stream: Intraday Momentum Index.
+///
+/// Open one with `fnquant.stream.imi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ImiStream", module = "fnquant.stream")]
 struct ImiStream {
     inner: ta_lib::ImiStream,
@@ -24714,6 +25104,9 @@ const KAMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KAMA` as a stream: Kaufman Adaptive Moving Average.
+///
+/// Open one with `fnquant.stream.kama`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "KamaStream", module = "fnquant.stream")]
 struct KamaStream {
     inner: ta_lib::KamaStream,
@@ -24819,6 +25212,9 @@ const KC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KC` as a stream: Keltner Channels.
+///
+/// Open one with `fnquant.stream.kc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.KC`.
 #[pyclass(name = "KcStream", module = "fnquant.stream")]
 struct KcStream {
     inner: ta_lib::KcStream,
@@ -24963,6 +25359,9 @@ const KDJ_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KDJ` as a stream: KDJ Stochastic.
+///
+/// Open one with `fnquant.stream.kdj`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.KDJ`.
 #[pyclass(name = "KdjStream", module = "fnquant.stream")]
 struct KdjStream {
     inner: ta_lib::KdjStream,
@@ -25129,6 +25528,9 @@ const KST_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KST` as a stream: Know Sure Thing (Pring).
+///
+/// Open one with `fnquant.stream.kst`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.KST`.
 #[pyclass(name = "KstStream", module = "fnquant.stream")]
 struct KstStream {
     inner: ta_lib::KstStream,
@@ -25319,6 +25721,9 @@ const KSTEXT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KSTEXT` as a stream: Know Sure Thing with controllable MA type.
+///
+/// Open one with `fnquant.stream.kstext`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.KSTEXT`.
 #[pyclass(name = "KstextStream", module = "fnquant.stream")]
 struct KstextStream {
     inner: ta_lib::KstextStream,
@@ -25529,6 +25934,9 @@ const KURTOSIS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KURTOSIS` as a stream: Rolling Excess Kurtosis.
+///
+/// Open one with `fnquant.stream.kurtosis`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "KurtosisStream", module = "fnquant.stream")]
 struct KurtosisStream {
     inner: ta_lib::KurtosisStream,
@@ -25630,6 +26038,9 @@ const KVO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `KVO` as a stream: Klinger Volume Oscillator.
+///
+/// Open one with `fnquant.stream.kvo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.KVO`.
 #[pyclass(name = "KvoStream", module = "fnquant.stream")]
 struct KvoStream {
     inner: ta_lib::KvoStream,
@@ -25784,6 +26195,9 @@ const LINEARREG_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LINEARREG` as a stream: Linear Regression.
+///
+/// Open one with `fnquant.stream.linearreg`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "LinearregStream", module = "fnquant.stream")]
 struct LinearregStream {
     inner: ta_lib::LinearregStream,
@@ -25885,6 +26299,9 @@ const LINEARREG_ANGLE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LINEARREG_ANGLE` as a stream: Linear Regression Angle.
+///
+/// Open one with `fnquant.stream.linearreg_angle`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "LinearregAngleStream", module = "fnquant.stream")]
 struct LinearregAngleStream {
     inner: ta_lib::LinearregAngleStream,
@@ -25988,6 +26405,9 @@ const LINEARREG_INTERCEPT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LINEARREG_INTERCEPT` as a stream: Linear Regression Intercept.
+///
+/// Open one with `fnquant.stream.linearreg_intercept`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "LinearregInterceptStream", module = "fnquant.stream")]
 struct LinearregInterceptStream {
     inner: ta_lib::LinearregInterceptStream,
@@ -26091,6 +26511,9 @@ const LINEARREG_SLOPE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LINEARREG_SLOPE` as a stream: Linear Regression Slope.
+///
+/// Open one with `fnquant.stream.linearreg_slope`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "LinearregSlopeStream", module = "fnquant.stream")]
 struct LinearregSlopeStream {
     inner: ta_lib::LinearregSlopeStream,
@@ -26194,6 +26617,9 @@ const LN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LN` as a stream: Vector Log Natural.
+///
+/// Open one with `fnquant.stream.ln`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "LnStream", module = "fnquant.stream")]
 struct LnStream {
     inner: ta_lib::LnStream,
@@ -26285,6 +26711,9 @@ const LOG10_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `LOG10` as a stream: Vector Log10.
+///
+/// Open one with `fnquant.stream.log10`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "Log10Stream", module = "fnquant.stream")]
 struct Log10Stream {
     inner: ta_lib::Log10Stream,
@@ -26376,6 +26805,9 @@ const MA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MA` as a stream: Moving average.
+///
+/// Open one with `fnquant.stream.ma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MaStream", module = "fnquant.stream")]
 struct MaStream {
     inner: ta_lib::MaStream,
@@ -26491,6 +26923,9 @@ const MACD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MACD` as a stream: Moving Average Convergence/Divergence.
+///
+/// Open one with `fnquant.stream.macd`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MACD`.
 #[pyclass(name = "MacdStream", module = "fnquant.stream")]
 struct MacdStream {
     inner: ta_lib::MacdStream,
@@ -26619,6 +27054,9 @@ const MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MACDEXT` as a stream: MACD with controllable MA type.
+///
+/// Open one with `fnquant.stream.macdext`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MACDEXT`.
 #[pyclass(name = "MacdextStream", module = "fnquant.stream")]
 struct MacdextStream {
     inner: ta_lib::MacdextStream,
@@ -26783,6 +27221,9 @@ const MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
+///
+/// Open one with `fnquant.stream.macdfix`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MACDFIX`.
 #[pyclass(name = "MacdfixStream", module = "fnquant.stream")]
 struct MacdfixStream {
     inner: ta_lib::MacdfixStream,
@@ -26884,6 +27325,9 @@ const MAMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MAMA` as a stream: MESA Adaptive Moving Average.
+///
+/// Open one with `fnquant.stream.mama`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MAMA`.
 #[pyclass(name = "MamaStream", module = "fnquant.stream")]
 struct MamaStream {
     inner: ta_lib::MamaStream,
@@ -26995,6 +27439,9 @@ const MARKETFI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MARKETFI` as a stream: Market Facilitation Index.
+///
+/// Open one with `fnquant.stream.marketfi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MarketfiStream", module = "fnquant.stream")]
 struct MarketfiStream {
     inner: ta_lib::MarketfiStream,
@@ -27103,6 +27550,9 @@ const MASSI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MASSI` as a stream: Mass Index.
+///
+/// Open one with `fnquant.stream.massi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MassiStream", module = "fnquant.stream")]
 struct MassiStream {
     inner: ta_lib::MassiStream,
@@ -27215,6 +27665,9 @@ const MAVP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MAVP` as a stream: Moving average with variable period.
+///
+/// Open one with `fnquant.stream.mavp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MavpStream", module = "fnquant.stream")]
 struct MavpStream {
     inner: ta_lib::MavpStream,
@@ -27352,6 +27805,9 @@ const MAX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MAX` as a stream: Highest value over a specified period.
+///
+/// Open one with `fnquant.stream.max`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MaxStream", module = "fnquant.stream")]
 struct MaxStream {
     inner: ta_lib::MaxStream,
@@ -27453,6 +27909,9 @@ const MAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MAXINDEX` as a stream: Index of highest value over a specified period.
+///
+/// Open one with `fnquant.stream.maxindex`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "MaxindexStream", module = "fnquant.stream")]
 struct MaxindexStream {
     inner: ta_lib::MaxindexStream,
@@ -27554,6 +28013,9 @@ const MCGD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MCGD` as a stream: McGinley Dynamic.
+///
+/// Open one with `fnquant.stream.mcgd`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "McgdStream", module = "fnquant.stream")]
 struct McgdStream {
     inner: ta_lib::McgdStream,
@@ -27655,6 +28117,9 @@ const MEDIAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MEDIAN` as a stream: Rolling Median.
+///
+/// Open one with `fnquant.stream.median`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MedianStream", module = "fnquant.stream")]
 struct MedianStream {
     inner: ta_lib::MedianStream,
@@ -27756,6 +28221,9 @@ const MEDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MEDPRICE` as a stream: Median Price.
+///
+/// Open one with `fnquant.stream.medprice`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MedpriceStream", module = "fnquant.stream")]
 struct MedpriceStream {
     inner: ta_lib::MedpriceStream,
@@ -27851,6 +28319,9 @@ const MFI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MFI` as a stream: Money Flow Index.
+///
+/// Open one with `fnquant.stream.mfi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MfiStream", module = "fnquant.stream")]
 struct MfiStream {
     inner: ta_lib::MfiStream,
@@ -27979,6 +28450,9 @@ const MIDPOINT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MIDPOINT` as a stream: MidPoint over period.
+///
+/// Open one with `fnquant.stream.midpoint`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MidpointStream", module = "fnquant.stream")]
 struct MidpointStream {
     inner: ta_lib::MidpointStream,
@@ -28080,6 +28554,9 @@ const MIDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MIDPRICE` as a stream: Midpoint Price over period.
+///
+/// Open one with `fnquant.stream.midprice`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MidpriceStream", module = "fnquant.stream")]
 struct MidpriceStream {
     inner: ta_lib::MidpriceStream,
@@ -28182,6 +28659,9 @@ const MIN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MIN` as a stream: Lowest value over a specified period.
+///
+/// Open one with `fnquant.stream.min`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MinStream", module = "fnquant.stream")]
 struct MinStream {
     inner: ta_lib::MinStream,
@@ -28283,6 +28763,9 @@ const MININDEX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MININDEX` as a stream: Index of lowest value over a specified period.
+///
+/// Open one with `fnquant.stream.minindex`; the class itself has no constructor.
+/// `update`, `peek` and `value` give an int.
 #[pyclass(name = "MinindexStream", module = "fnquant.stream")]
 struct MinindexStream {
     inner: ta_lib::MinindexStream,
@@ -28384,6 +28867,9 @@ const MINMAX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MINMAX` as a stream: Lowest and highest values over a specified period.
+///
+/// Open one with `fnquant.stream.minmax`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MINMAX`.
 #[pyclass(name = "MinmaxStream", module = "fnquant.stream")]
 struct MinmaxStream {
     inner: ta_lib::MinmaxStream,
@@ -28485,6 +28971,9 @@ const MINMAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
+///
+/// Open one with `fnquant.stream.minmaxindex`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.MINMAXINDEX`.
 #[pyclass(name = "MinmaxindexStream", module = "fnquant.stream")]
 struct MinmaxindexStream {
     inner: ta_lib::MinmaxindexStream,
@@ -28586,6 +29075,9 @@ const MINUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MINUS_DI` as a stream: Minus Directional Indicator.
+///
+/// Open one with `fnquant.stream.minus_di`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MinusDiStream", module = "fnquant.stream")]
 struct MinusDiStream {
     inner: ta_lib::MinusDiStream,
@@ -28701,6 +29193,9 @@ const MINUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MINUS_DM` as a stream: Minus Directional Movement.
+///
+/// Open one with `fnquant.stream.minus_dm`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MinusDmStream", module = "fnquant.stream")]
 struct MinusDmStream {
     inner: ta_lib::MinusDmStream,
@@ -28803,6 +29298,9 @@ const MOM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MOM` as a stream: Momentum.
+///
+/// Open one with `fnquant.stream.mom`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MomStream", module = "fnquant.stream")]
 struct MomStream {
     inner: ta_lib::MomStream,
@@ -28904,6 +29402,9 @@ const MULT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `MULT` as a stream: Vector Arithmetic Mult.
+///
+/// Open one with `fnquant.stream.mult`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "MultStream", module = "fnquant.stream")]
 struct MultStream {
     inner: ta_lib::MultStream,
@@ -29004,6 +29505,9 @@ const NATR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `NATR` as a stream: Normalized Average True Range.
+///
+/// Open one with `fnquant.stream.natr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "NatrStream", module = "fnquant.stream")]
 struct NatrStream {
     inner: ta_lib::NatrStream,
@@ -29119,6 +29623,9 @@ const NVI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `NVI` as a stream: Negative Volume Index.
+///
+/// Open one with `fnquant.stream.nvi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "NviStream", module = "fnquant.stream")]
 struct NviStream {
     inner: ta_lib::NviStream,
@@ -29219,6 +29726,9 @@ const OBV_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `OBV` as a stream: On Balance Volume.
+///
+/// Open one with `fnquant.stream.obv`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ObvStream", module = "fnquant.stream")]
 struct ObvStream {
     inner: ta_lib::ObvStream,
@@ -29319,6 +29829,9 @@ const PERCENTB_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PERCENTB` as a stream: Bollinger Bands %B.
+///
+/// Open one with `fnquant.stream.percentb`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PercentbStream", module = "fnquant.stream")]
 struct PercentbStream {
     inner: ta_lib::PercentbStream,
@@ -29459,6 +29972,9 @@ const PERCENTILE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PERCENTILE` as a stream: Percentile (nearest rank).
+///
+/// Open one with `fnquant.stream.percentile`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PercentileStream", module = "fnquant.stream")]
 struct PercentileStream {
     inner: ta_lib::PercentileStream,
@@ -29570,6 +30086,9 @@ const PERCENTRANK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PERCENTRANK` as a stream: Percent Rank.
+///
+/// Open one with `fnquant.stream.percentrank`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PercentrankStream", module = "fnquant.stream")]
 struct PercentrankStream {
     inner: ta_lib::PercentrankStream,
@@ -29671,6 +30190,9 @@ const PLUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PLUS_DI` as a stream: Plus Directional Indicator.
+///
+/// Open one with `fnquant.stream.plus_di`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PlusDiStream", module = "fnquant.stream")]
 struct PlusDiStream {
     inner: ta_lib::PlusDiStream,
@@ -29786,6 +30308,9 @@ const PLUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PLUS_DM` as a stream: Plus Directional Movement.
+///
+/// Open one with `fnquant.stream.plus_dm`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PlusDmStream", module = "fnquant.stream")]
 struct PlusDmStream {
     inner: ta_lib::PlusDmStream,
@@ -29888,6 +30413,9 @@ const PPO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PPO` as a stream: Percentage Price Oscillator.
+///
+/// Open one with `fnquant.stream.ppo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PpoStream", module = "fnquant.stream")]
 struct PpoStream {
     inner: ta_lib::PpoStream,
@@ -30018,6 +30546,9 @@ const PSO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PSO` as a stream: Premier Stochastic Oscillator.
+///
+/// Open one with `fnquant.stream.pso`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PsoStream", module = "fnquant.stream")]
 struct PsoStream {
     inner: ta_lib::PsoStream,
@@ -30149,6 +30680,9 @@ const PVI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PVI` as a stream: Positive Volume Index.
+///
+/// Open one with `fnquant.stream.pvi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PviStream", module = "fnquant.stream")]
 struct PviStream {
     inner: ta_lib::PviStream,
@@ -30249,6 +30783,9 @@ const PVO_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PVO` as a stream: Percentage Volume Oscillator.
+///
+/// Open one with `fnquant.stream.pvo`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PvoStream", module = "fnquant.stream")]
 struct PvoStream {
     inner: ta_lib::PvoStream,
@@ -30379,6 +30916,9 @@ const PVT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `PVT` as a stream: Price Volume Trend.
+///
+/// Open one with `fnquant.stream.pvt`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "PvtStream", module = "fnquant.stream")]
 struct PvtStream {
     inner: ta_lib::PvtStream,
@@ -30479,6 +31019,9 @@ const QSTICK_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `QSTICK` as a stream: Qstick.
+///
+/// Open one with `fnquant.stream.qstick`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "QstickStream", module = "fnquant.stream")]
 struct QstickStream {
     inner: ta_lib::QstickStream,
@@ -30586,6 +31129,9 @@ const RMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `RMA` as a stream: Wilder's Smoothed Moving Average.
+///
+/// Open one with `fnquant.stream.rma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RmaStream", module = "fnquant.stream")]
 struct RmaStream {
     inner: ta_lib::RmaStream,
@@ -30687,6 +31233,9 @@ const ROC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100.
+///
+/// Open one with `fnquant.stream.roc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RocStream", module = "fnquant.stream")]
 struct RocStream {
     inner: ta_lib::RocStream,
@@ -30788,6 +31337,9 @@ const ROCP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice.
+///
+/// Open one with `fnquant.stream.rocp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RocpStream", module = "fnquant.stream")]
 struct RocpStream {
     inner: ta_lib::RocpStream,
@@ -30889,6 +31441,9 @@ const ROCR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ROCR` as a stream: Rate of change ratio: (price/prevPrice).
+///
+/// Open one with `fnquant.stream.rocr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RocrStream", module = "fnquant.stream")]
 struct RocrStream {
     inner: ta_lib::RocrStream,
@@ -30990,6 +31545,9 @@ const ROCR100_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100.
+///
+/// Open one with `fnquant.stream.rocr100`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "Rocr100Stream", module = "fnquant.stream")]
 struct Rocr100Stream {
     inner: ta_lib::Rocr100Stream,
@@ -31091,6 +31649,9 @@ const ROGERSSATCHELL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ROGERSSATCHELL` as a stream: Rogers-Satchell Volatility.
+///
+/// Open one with `fnquant.stream.rogerssatchell`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RogerssatchellStream", module = "fnquant.stream")]
 struct RogerssatchellStream {
     inner: ta_lib::RogerssatchellStream,
@@ -31238,6 +31799,9 @@ const RSI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `RSI` as a stream: Relative Strength Index.
+///
+/// Open one with `fnquant.stream.rsi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RsiStream", module = "fnquant.stream")]
 struct RsiStream {
     inner: ta_lib::RsiStream,
@@ -31339,6 +31903,9 @@ const RVI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `RVI` as a stream: Relative Volatility Index.
+///
+/// Open one with `fnquant.stream.rvi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RviStream", module = "fnquant.stream")]
 struct RviStream {
     inner: ta_lib::RviStream,
@@ -31450,6 +32017,9 @@ const RVIR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `RVIR` as a stream: Relative Volatility Index, refined high/low form.
+///
+/// Open one with `fnquant.stream.rvir`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RvirStream", module = "fnquant.stream")]
 struct RvirStream {
     inner: ta_lib::RvirStream,
@@ -31562,6 +32132,9 @@ const RVOL_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `RVOL` as a stream: Relative Volume.
+///
+/// Open one with `fnquant.stream.rvol`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "RvolStream", module = "fnquant.stream")]
 struct RvolStream {
     inner: ta_lib::RvolStream,
@@ -31663,6 +32236,9 @@ const SAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SAR` as a stream: Parabolic SAR.
+///
+/// Open one with `fnquant.stream.sar`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SarStream", module = "fnquant.stream")]
 struct SarStream {
     inner: ta_lib::SarStream,
@@ -31775,6 +32351,9 @@ const SAREXT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SAREXT` as a stream: Parabolic SAR - Extended.
+///
+/// Open one with `fnquant.stream.sarext`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SarextStream", module = "fnquant.stream")]
 struct SarextStream {
     inner: ta_lib::SarextStream,
@@ -31957,6 +32536,9 @@ const SI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SI` as a stream: Wilder Swing Index.
+///
+/// Open one with `fnquant.stream.si`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SiStream", module = "fnquant.stream")]
 struct SiStream {
     inner: ta_lib::SiStream,
@@ -32085,6 +32667,9 @@ const SIN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SIN` as a stream: Vector Trigonometric Sin.
+///
+/// Open one with `fnquant.stream.sin`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SinStream", module = "fnquant.stream")]
 struct SinStream {
     inner: ta_lib::SinStream,
@@ -32176,6 +32761,9 @@ const SINH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SINH` as a stream: Vector Trigonometric Sinh.
+///
+/// Open one with `fnquant.stream.sinh`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SinhStream", module = "fnquant.stream")]
 struct SinhStream {
     inner: ta_lib::SinhStream,
@@ -32267,6 +32855,9 @@ const SMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SMA` as a stream: Simple Moving Average.
+///
+/// Open one with `fnquant.stream.sma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SmaStream", module = "fnquant.stream")]
 struct SmaStream {
     inner: ta_lib::SmaStream,
@@ -32368,6 +32959,9 @@ const SMI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SMI` as a stream: Stochastic Momentum Index.
+///
+/// Open one with `fnquant.stream.smi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.SMI`.
 #[pyclass(name = "SmiStream", module = "fnquant.stream")]
 struct SmiStream {
     inner: ta_lib::SmiStream,
@@ -32524,6 +33118,9 @@ const SQRT_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SQRT` as a stream: Vector Square Root.
+///
+/// Open one with `fnquant.stream.sqrt`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SqrtStream", module = "fnquant.stream")]
 struct SqrtStream {
     inner: ta_lib::SqrtStream,
@@ -32615,6 +33212,9 @@ const SQZMOM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SQZMOM` as a stream: Squeeze Momentum and Level.
+///
+/// Open one with `fnquant.stream.sqzmom`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.SQZMOM`.
 #[pyclass(name = "SqzmomStream", module = "fnquant.stream")]
 struct SqzmomStream {
     inner: ta_lib::SqzmomStream,
@@ -32791,6 +33391,9 @@ const STC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `STC` as a stream: Schaff Trend Cycle.
+///
+/// Open one with `fnquant.stream.stc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "StcStream", module = "fnquant.stream")]
 struct StcStream {
     inner: ta_lib::StcStream,
@@ -32915,6 +33518,9 @@ const STDDEV_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `STDDEV` as a stream: Standard Deviation.
+///
+/// Open one with `fnquant.stream.stddev`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "StddevStream", module = "fnquant.stream")]
 struct StddevStream {
     inner: ta_lib::StddevStream,
@@ -33026,6 +33632,9 @@ const STOCH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `STOCH` as a stream: Stochastic.
+///
+/// Open one with `fnquant.stream.stoch`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.STOCH`.
 #[pyclass(name = "StochStream", module = "fnquant.stream")]
 struct StochStream {
     inner: ta_lib::StochStream,
@@ -33192,6 +33801,9 @@ const STOCHF_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `STOCHF` as a stream: Stochastic Fast.
+///
+/// Open one with `fnquant.stream.stochf`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.STOCHF`.
 #[pyclass(name = "StochfStream", module = "fnquant.stream")]
 struct StochfStream {
     inner: ta_lib::StochfStream,
@@ -33338,6 +33950,9 @@ const STOCHRSI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `STOCHRSI` as a stream: Stochastic Relative Strength Index.
+///
+/// Open one with `fnquant.stream.stochrsi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.STOCHRSI`.
 #[pyclass(name = "StochrsiStream", module = "fnquant.stream")]
 struct StochrsiStream {
     inner: ta_lib::StochrsiStream,
@@ -33478,6 +34093,9 @@ const SUB_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SUB` as a stream: Vector Arithmetic Subtraction.
+///
+/// Open one with `fnquant.stream.sub`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SubStream", module = "fnquant.stream")]
 struct SubStream {
     inner: ta_lib::SubStream,
@@ -33578,6 +34196,9 @@ const SUM_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SUM` as a stream: Summation.
+///
+/// Open one with `fnquant.stream.sum`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SumStream", module = "fnquant.stream")]
 struct SumStream {
     inner: ta_lib::SumStream,
@@ -33679,6 +34300,9 @@ const SUPERTREND_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SUPERTREND` as a stream: SuperTrend.
+///
+/// Open one with `fnquant.stream.supertrend`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.SUPERTREND`.
 #[pyclass(name = "SupertrendStream", module = "fnquant.stream")]
 struct SupertrendStream {
     inner: ta_lib::SupertrendStream,
@@ -33810,6 +34434,9 @@ const SWAK_2PHP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter.
+///
+/// Open one with `fnquant.stream.swak_2php`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "Swak2phpStream", module = "fnquant.stream")]
 struct Swak2phpStream {
     inner: ta_lib::Swak2phpStream,
@@ -33911,6 +34538,9 @@ const SWAK_BP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter.
+///
+/// Open one with `fnquant.stream.swak_bp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SwakBpStream", module = "fnquant.stream")]
 struct SwakBpStream {
     inner: ta_lib::SwakBpStream,
@@ -34022,6 +34652,9 @@ const SWAK_BUTTER_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter.
+///
+/// Open one with `fnquant.stream.swak_butter`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SwakButterStream", module = "fnquant.stream")]
 struct SwakButterStream {
     inner: ta_lib::SwakButterStream,
@@ -34123,6 +34756,9 @@ const SWAK_GAUSS_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter.
+///
+/// Open one with `fnquant.stream.swak_gauss`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SwakGaussStream", module = "fnquant.stream")]
 struct SwakGaussStream {
     inner: ta_lib::SwakGaussStream,
@@ -34224,6 +34860,9 @@ const SWAK_HP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter.
+///
+/// Open one with `fnquant.stream.swak_hp`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "SwakHpStream", module = "fnquant.stream")]
 struct SwakHpStream {
     inner: ta_lib::SwakHpStream,
@@ -34325,6 +34964,9 @@ const T3_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `T3` as a stream: Triple Exponential Moving Average (T3).
+///
+/// Open one with `fnquant.stream.t3`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "T3Stream", module = "fnquant.stream")]
 struct T3Stream {
     inner: ta_lib::T3Stream,
@@ -34436,6 +35078,9 @@ const TAN_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TAN` as a stream: Vector Trigonometric Tan.
+///
+/// Open one with `fnquant.stream.tan`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TanStream", module = "fnquant.stream")]
 struct TanStream {
     inner: ta_lib::TanStream,
@@ -34527,6 +35172,9 @@ const TANH_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TANH` as a stream: Vector Trigonometric Tanh.
+///
+/// Open one with `fnquant.stream.tanh`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TanhStream", module = "fnquant.stream")]
 struct TanhStream {
     inner: ta_lib::TanhStream,
@@ -34618,6 +35266,9 @@ const TEMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TEMA` as a stream: Triple Exponential Moving Average.
+///
+/// Open one with `fnquant.stream.tema`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TemaStream", module = "fnquant.stream")]
 struct TemaStream {
     inner: ta_lib::TemaStream,
@@ -34719,6 +35370,9 @@ const TRANGE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TRANGE` as a stream: True Range.
+///
+/// Open one with `fnquant.stream.trange`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TrangeStream", module = "fnquant.stream")]
 struct TrangeStream {
     inner: ta_lib::TrangeStream,
@@ -34827,6 +35481,9 @@ const TRIMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TRIMA` as a stream: Triangular Moving Average.
+///
+/// Open one with `fnquant.stream.trima`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TrimaStream", module = "fnquant.stream")]
 struct TrimaStream {
     inner: ta_lib::TrimaStream,
@@ -34928,6 +35585,9 @@ const TRIX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
+///
+/// Open one with `fnquant.stream.trix`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TrixStream", module = "fnquant.stream")]
 struct TrixStream {
     inner: ta_lib::TrixStream,
@@ -35029,6 +35689,9 @@ const TSF_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TSF` as a stream: Time Series Forecast.
+///
+/// Open one with `fnquant.stream.tsf`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TsfStream", module = "fnquant.stream")]
 struct TsfStream {
     inner: ta_lib::TsfStream,
@@ -35130,6 +35793,9 @@ const TSI_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TSI` as a stream: True Strength Index.
+///
+/// Open one with `fnquant.stream.tsi`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TsiStream", module = "fnquant.stream")]
 struct TsiStream {
     inner: ta_lib::TsiStream,
@@ -35241,6 +35907,9 @@ const TYPPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `TYPPRICE` as a stream: Typical Price.
+///
+/// Open one with `fnquant.stream.typprice`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "TyppriceStream", module = "fnquant.stream")]
 struct TyppriceStream {
     inner: ta_lib::TyppriceStream,
@@ -35349,6 +36018,9 @@ const ULTOSC_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ULTOSC` as a stream: Ultimate Oscillator.
+///
+/// Open one with `fnquant.stream.ultosc`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "UltoscStream", module = "fnquant.stream")]
 struct UltoscStream {
     inner: ta_lib::UltoscStream,
@@ -35489,6 +36161,9 @@ const VAR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VAR` as a stream: Variance.
+///
+/// Open one with `fnquant.stream.var`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "VarStream", module = "fnquant.stream")]
 struct VarStream {
     inner: ta_lib::VarStream,
@@ -35600,6 +36275,9 @@ const VHF_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VHF` as a stream: Vertical Horizontal Filter.
+///
+/// Open one with `fnquant.stream.vhf`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "VhfStream", module = "fnquant.stream")]
 struct VhfStream {
     inner: ta_lib::VhfStream,
@@ -35701,6 +36379,9 @@ const VIDYA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VIDYA` as a stream: Variable Index Dynamic Average.
+///
+/// Open one with `fnquant.stream.vidya`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "VidyaStream", module = "fnquant.stream")]
 struct VidyaStream {
     inner: ta_lib::VidyaStream,
@@ -35812,6 +36493,9 @@ const VORTEX_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VORTEX` as a stream: Vortex Indicator.
+///
+/// Open one with `fnquant.stream.vortex`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.VORTEX`.
 #[pyclass(name = "VortexStream", module = "fnquant.stream")]
 struct VortexStream {
     inner: ta_lib::VortexStream,
@@ -35927,6 +36611,9 @@ const VWAP_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VWAP` as a stream: Volume Weighted Average Price.
+///
+/// Open one with `fnquant.stream.vwap`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "VwapStream", module = "fnquant.stream")]
 struct VwapStream {
     inner: ta_lib::VwapStream,
@@ -36048,6 +36735,9 @@ const VWMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `VWMA` as a stream: Volume Weighted Moving Average.
+///
+/// Open one with `fnquant.stream.vwma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "VwmaStream", module = "fnquant.stream")]
 struct VwmaStream {
     inner: ta_lib::VwmaStream,
@@ -36155,6 +36845,9 @@ const WAD_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `WAD` as a stream: Williams' Accumulation/Distribution.
+///
+/// Open one with `fnquant.stream.wad`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "WadStream", module = "fnquant.stream")]
 struct WadStream {
     inner: ta_lib::WadStream,
@@ -36263,6 +36956,9 @@ const WAVETREND_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `WAVETREND` as a stream: WaveTrend Oscillator.
+///
+/// Open one with `fnquant.stream.wavetrend`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.WAVETREND`.
 #[pyclass(name = "WavetrendStream", module = "fnquant.stream")]
 struct WavetrendStream {
     inner: ta_lib::WavetrendStream,
@@ -36409,6 +37105,9 @@ const WCLPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `WCLPRICE` as a stream: Weighted Close Price.
+///
+/// Open one with `fnquant.stream.wclprice`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "WclpriceStream", module = "fnquant.stream")]
 struct WclpriceStream {
     inner: ta_lib::WclpriceStream,
@@ -36517,6 +37216,9 @@ const WILLR_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `WILLR` as a stream: Williams' %R.
+///
+/// Open one with `fnquant.stream.willr`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "WillrStream", module = "fnquant.stream")]
 struct WillrStream {
     inner: ta_lib::WillrStream,
@@ -36632,6 +37334,9 @@ const WMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `WMA` as a stream: Weighted Moving Average.
+///
+/// Open one with `fnquant.stream.wma`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "WmaStream", module = "fnquant.stream")]
 struct WmaStream {
     inner: ta_lib::WmaStream,
@@ -36737,6 +37442,9 @@ const ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ZIGZAG` as a stream: Zig Zag.
+///
+/// Open one with `fnquant.stream.zigzag`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a `fnquant.stream.ZIGZAG`.
 #[pyclass(name = "ZigzagStream", module = "fnquant.stream")]
 struct ZigzagStream {
     inner: ta_lib::ZigzagStream,
@@ -36849,6 +37557,9 @@ const ZLEMA_OUTPUTS: stream::Outputs = stream::Outputs {
 };
 
 /// `ZLEMA` as a stream: Zero-Lag Exponential Moving Average.
+///
+/// Open one with `fnquant.stream.zlema`; the class itself has no constructor.
+/// `update`, `peek` and `value` give a float.
 #[pyclass(name = "ZlemaStream", module = "fnquant.stream")]
 struct ZlemaStream {
     inner: ta_lib::ZlemaStream,

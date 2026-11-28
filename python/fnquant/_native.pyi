@@ -1764,7 +1764,11 @@ def zlema(
 
 @final
 class AcStream:
-    """`AC` as a stream: Accelerator/Decelerator Oscillator."""
+    """`AC` as a stream: Accelerator/Decelerator Oscillator.
+
+    Open one with `fnquant.stream.ac`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -1791,7 +1795,11 @@ def ac_stream(
 
 @final
 class AccbandsStream:
-    """`ACCBANDS` as a stream: Acceleration Bands."""
+    """`ACCBANDS` as a stream: Acceleration Bands.
+
+    Open one with `fnquant.stream.accbands`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.ACCBANDS`.
+    """
 
     def update(
         self,
@@ -1827,7 +1835,11 @@ def accbands_stream(
 
 @final
 class AcosStream:
-    """`ACOS` as a stream: Vector Trigonometric ACos."""
+    """`ACOS` as a stream: Vector Trigonometric ACos.
+
+    Open one with `fnquant.stream.acos`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -1848,7 +1860,11 @@ def acos_stream(
 
 @final
 class AdStream:
-    """`AD` as a stream: Chaikin A/D Line."""
+    """`AD` as a stream: Chaikin A/D Line.
+
+    Open one with `fnquant.stream.ad`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -1886,7 +1902,11 @@ def ad_stream(
 
 @final
 class AddStream:
-    """`ADD` as a stream: Vector Arithmetic Add."""
+    """`ADD` as a stream: Vector Arithmetic Add.
+
+    Open one with `fnquant.stream.add`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -1910,7 +1930,11 @@ def add_stream(
 
 @final
 class AdoscStream:
-    """`ADOSC` as a stream: Chaikin A/D Oscillator."""
+    """`ADOSC` as a stream: Chaikin A/D Oscillator.
+
+    Open one with `fnquant.stream.adosc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -1950,7 +1974,11 @@ def adosc_stream(
 
 @final
 class AdrStream:
-    """`ADR` as a stream: Average Day Range."""
+    """`ADR` as a stream: Average Day Range.
+
+    Open one with `fnquant.stream.adr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -1975,7 +2003,11 @@ def adr_stream(
 
 @final
 class AdxStream:
-    """`ADX` as a stream: Average Directional Movement Index."""
+    """`ADX` as a stream: Average Directional Movement Index.
+
+    Open one with `fnquant.stream.adx`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2011,7 +2043,11 @@ def adx_stream(
 
 @final
 class AdxrStream:
-    """`ADXR` as a stream: Average Directional Movement Index Rating."""
+    """`ADXR` as a stream: Average Directional Movement Index Rating.
+
+    Open one with `fnquant.stream.adxr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2047,7 +2083,11 @@ def adxr_stream(
 
 @final
 class AlmaStream:
-    """`ALMA` as a stream: Arnaud Legoux Moving Average."""
+    """`ALMA` as a stream: Arnaud Legoux Moving Average.
+
+    Open one with `fnquant.stream.alma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2073,7 +2113,11 @@ def alma_stream(
 
 @final
 class AoStream:
-    """`AO` as a stream: Awesome Oscillator."""
+    """`AO` as a stream: Awesome Oscillator.
+
+    Open one with `fnquant.stream.ao`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2099,7 +2143,11 @@ def ao_stream(
 
 @final
 class ApoStream:
-    """`APO` as a stream: Absolute Price Oscillator."""
+    """`APO` as a stream: Absolute Price Oscillator.
+
+    Open one with `fnquant.stream.apo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2125,7 +2173,11 @@ def apo_stream(
 
 @final
 class AroonStream:
-    """`AROON` as a stream: Aroon."""
+    """`AROON` as a stream: Aroon.
+
+    Open one with `fnquant.stream.aroon`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.AROON`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AROON:
         """Takes the bar; returns the new output."""
@@ -2150,7 +2202,11 @@ def aroon_stream(
 
 @final
 class AroonoscStream:
-    """`AROONOSC` as a stream: Aroon Oscillator."""
+    """`AROONOSC` as a stream: Aroon Oscillator.
+
+    Open one with `fnquant.stream.aroonosc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2175,7 +2231,11 @@ def aroonosc_stream(
 
 @final
 class AsiStream:
-    """`ASI` as a stream: Wilder Accumulative Swing Index."""
+    """`ASI` as a stream: Wilder Accumulative Swing Index.
+
+    Open one with `fnquant.stream.asi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2214,7 +2274,11 @@ def asi_stream(
 
 @final
 class AsinStream:
-    """`ASIN` as a stream: Vector Trigonometric ASin."""
+    """`ASIN` as a stream: Vector Trigonometric ASin.
+
+    Open one with `fnquant.stream.asin`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2235,7 +2299,11 @@ def asin_stream(
 
 @final
 class AtanStream:
-    """`ATAN` as a stream: Vector Trigonometric ATan."""
+    """`ATAN` as a stream: Vector Trigonometric ATan.
+
+    Open one with `fnquant.stream.atan`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2256,7 +2324,11 @@ def atan_stream(
 
 @final
 class AtrStream:
-    """`ATR` as a stream: Average True Range."""
+    """`ATR` as a stream: Average True Range.
+
+    Open one with `fnquant.stream.atr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2292,7 +2364,11 @@ def atr_stream(
 
 @final
 class AvgdevStream:
-    """`AVGDEV` as a stream: Average Deviation."""
+    """`AVGDEV` as a stream: Average Deviation.
+
+    Open one with `fnquant.stream.avgdev`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2316,7 +2392,11 @@ def avgdev_stream(
 
 @final
 class AvgpriceStream:
-    """`AVGPRICE` as a stream: Average Price."""
+    """`AVGPRICE` as a stream: Average Price.
+
+    Open one with `fnquant.stream.avgprice`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2354,7 +2434,11 @@ def avgprice_stream(
 
 @final
 class BbandsStream:
-    """`BBANDS` as a stream: Bollinger Bands."""
+    """`BBANDS` as a stream: Bollinger Bands.
+
+    Open one with `fnquant.stream.bbands`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.BBANDS`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> BBANDS:
         """Takes the bar; returns the new output."""
@@ -2381,7 +2465,11 @@ def bbands_stream(
 
 @final
 class BbwStream:
-    """`BBW` as a stream: Bollinger BandWidth."""
+    """`BBW` as a stream: Bollinger BandWidth.
+
+    Open one with `fnquant.stream.bbw`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2408,7 +2496,11 @@ def bbw_stream(
 
 @final
 class BetaStream:
-    """`BETA` as a stream: Beta."""
+    """`BETA` as a stream: Beta.
+
+    Open one with `fnquant.stream.beta`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -2433,7 +2525,11 @@ def beta_stream(
 
 @final
 class BopStream:
-    """`BOP` as a stream: Balance Of Power."""
+    """`BOP` as a stream: Balance Of Power.
+
+    Open one with `fnquant.stream.bop`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2471,7 +2567,11 @@ def bop_stream(
 
 @final
 class CciStream:
-    """`CCI` as a stream: Commodity Channel Index."""
+    """`CCI` as a stream: Commodity Channel Index.
+
+    Open one with `fnquant.stream.cci`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -2507,7 +2607,11 @@ def cci_stream(
 
 @final
 class Cdl2crowsStream:
-    """`CDL2CROWS` as a stream: Two Crows."""
+    """`CDL2CROWS` as a stream: Two Crows.
+
+    Open one with `fnquant.stream.cdl2crows`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2545,7 +2649,11 @@ def cdl2crows_stream(
 
 @final
 class Cdl3blackcrowsStream:
-    """`CDL3BLACKCROWS` as a stream: Three Black Crows."""
+    """`CDL3BLACKCROWS` as a stream: Three Black Crows.
+
+    Open one with `fnquant.stream.cdl3blackcrows`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2583,7 +2691,11 @@ def cdl3blackcrows_stream(
 
 @final
 class Cdl3insideStream:
-    """`CDL3INSIDE` as a stream: Three Inside Up/Down."""
+    """`CDL3INSIDE` as a stream: Three Inside Up/Down.
+
+    Open one with `fnquant.stream.cdl3inside`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2621,7 +2733,11 @@ def cdl3inside_stream(
 
 @final
 class Cdl3linestrikeStream:
-    """`CDL3LINESTRIKE` as a stream: Three-Line Strike."""
+    """`CDL3LINESTRIKE` as a stream: Three-Line Strike.
+
+    Open one with `fnquant.stream.cdl3linestrike`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2659,7 +2775,11 @@ def cdl3linestrike_stream(
 
 @final
 class Cdl3outsideStream:
-    """`CDL3OUTSIDE` as a stream: Three Outside Up/Down."""
+    """`CDL3OUTSIDE` as a stream: Three Outside Up/Down.
+
+    Open one with `fnquant.stream.cdl3outside`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2697,7 +2817,11 @@ def cdl3outside_stream(
 
 @final
 class Cdl3starsinsouthStream:
-    """`CDL3STARSINSOUTH` as a stream: Three Stars In The South."""
+    """`CDL3STARSINSOUTH` as a stream: Three Stars In The South.
+
+    Open one with `fnquant.stream.cdl3starsinsouth`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2735,7 +2859,11 @@ def cdl3starsinsouth_stream(
 
 @final
 class Cdl3whitesoldiersStream:
-    """`CDL3WHITESOLDIERS` as a stream: Three Advancing White Soldiers."""
+    """`CDL3WHITESOLDIERS` as a stream: Three Advancing White Soldiers.
+
+    Open one with `fnquant.stream.cdl3whitesoldiers`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2773,7 +2901,11 @@ def cdl3whitesoldiers_stream(
 
 @final
 class CdlabandonedbabyStream:
-    """`CDLABANDONEDBABY` as a stream: Abandoned Baby."""
+    """`CDLABANDONEDBABY` as a stream: Abandoned Baby.
+
+    Open one with `fnquant.stream.cdlabandonedbaby`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2812,7 +2944,11 @@ def cdlabandonedbaby_stream(
 
 @final
 class CdladvanceblockStream:
-    """`CDLADVANCEBLOCK` as a stream: Advance Block."""
+    """`CDLADVANCEBLOCK` as a stream: Advance Block.
+
+    Open one with `fnquant.stream.cdladvanceblock`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2850,7 +2986,11 @@ def cdladvanceblock_stream(
 
 @final
 class CdlbeltholdStream:
-    """`CDLBELTHOLD` as a stream: Belt-hold."""
+    """`CDLBELTHOLD` as a stream: Belt-hold.
+
+    Open one with `fnquant.stream.cdlbelthold`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2888,7 +3028,11 @@ def cdlbelthold_stream(
 
 @final
 class CdlbreakawayStream:
-    """`CDLBREAKAWAY` as a stream: Breakaway."""
+    """`CDLBREAKAWAY` as a stream: Breakaway.
+
+    Open one with `fnquant.stream.cdlbreakaway`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2926,7 +3070,11 @@ def cdlbreakaway_stream(
 
 @final
 class CdlclosingmarubozuStream:
-    """`CDLCLOSINGMARUBOZU` as a stream: Closing Marubozu."""
+    """`CDLCLOSINGMARUBOZU` as a stream: Closing Marubozu.
+
+    Open one with `fnquant.stream.cdlclosingmarubozu`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -2964,7 +3112,11 @@ def cdlclosingmarubozu_stream(
 
 @final
 class CdlconcealbabyswallStream:
-    """`CDLCONCEALBABYSWALL` as a stream: Concealing Baby Swallow."""
+    """`CDLCONCEALBABYSWALL` as a stream: Concealing Baby Swallow.
+
+    Open one with `fnquant.stream.cdlconcealbabyswall`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3002,7 +3154,11 @@ def cdlconcealbabyswall_stream(
 
 @final
 class CdlcounterattackStream:
-    """`CDLCOUNTERATTACK` as a stream: Counterattack."""
+    """`CDLCOUNTERATTACK` as a stream: Counterattack.
+
+    Open one with `fnquant.stream.cdlcounterattack`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3040,7 +3196,11 @@ def cdlcounterattack_stream(
 
 @final
 class CdldarkcloudcoverStream:
-    """`CDLDARKCLOUDCOVER` as a stream: Dark Cloud Cover."""
+    """`CDLDARKCLOUDCOVER` as a stream: Dark Cloud Cover.
+
+    Open one with `fnquant.stream.cdldarkcloudcover`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3079,7 +3239,11 @@ def cdldarkcloudcover_stream(
 
 @final
 class CdldojiStream:
-    """`CDLDOJI` as a stream: Doji."""
+    """`CDLDOJI` as a stream: Doji.
+
+    Open one with `fnquant.stream.cdldoji`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3117,7 +3281,11 @@ def cdldoji_stream(
 
 @final
 class CdldojistarStream:
-    """`CDLDOJISTAR` as a stream: Doji Star."""
+    """`CDLDOJISTAR` as a stream: Doji Star.
+
+    Open one with `fnquant.stream.cdldojistar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3155,7 +3323,11 @@ def cdldojistar_stream(
 
 @final
 class CdldragonflydojiStream:
-    """`CDLDRAGONFLYDOJI` as a stream: Dragonfly Doji."""
+    """`CDLDRAGONFLYDOJI` as a stream: Dragonfly Doji.
+
+    Open one with `fnquant.stream.cdldragonflydoji`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3193,7 +3365,11 @@ def cdldragonflydoji_stream(
 
 @final
 class CdlengulfingStream:
-    """`CDLENGULFING` as a stream: Engulfing Pattern."""
+    """`CDLENGULFING` as a stream: Engulfing Pattern.
+
+    Open one with `fnquant.stream.cdlengulfing`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3231,7 +3407,11 @@ def cdlengulfing_stream(
 
 @final
 class CdleveningdojistarStream:
-    """`CDLEVENINGDOJISTAR` as a stream: Evening Doji Star."""
+    """`CDLEVENINGDOJISTAR` as a stream: Evening Doji Star.
+
+    Open one with `fnquant.stream.cdleveningdojistar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3270,7 +3450,11 @@ def cdleveningdojistar_stream(
 
 @final
 class CdleveningstarStream:
-    """`CDLEVENINGSTAR` as a stream: Evening Star."""
+    """`CDLEVENINGSTAR` as a stream: Evening Star.
+
+    Open one with `fnquant.stream.cdleveningstar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3309,7 +3493,11 @@ def cdleveningstar_stream(
 
 @final
 class CdlgapsidesidewhiteStream:
-    """`CDLGAPSIDESIDEWHITE` as a stream: Up/Down-gap side-by-side white lines."""
+    """`CDLGAPSIDESIDEWHITE` as a stream: Up/Down-gap side-by-side white lines.
+
+    Open one with `fnquant.stream.cdlgapsidesidewhite`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3347,7 +3535,11 @@ def cdlgapsidesidewhite_stream(
 
 @final
 class CdlgravestonedojiStream:
-    """`CDLGRAVESTONEDOJI` as a stream: Gravestone Doji."""
+    """`CDLGRAVESTONEDOJI` as a stream: Gravestone Doji.
+
+    Open one with `fnquant.stream.cdlgravestonedoji`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3385,7 +3577,11 @@ def cdlgravestonedoji_stream(
 
 @final
 class CdlhammerStream:
-    """`CDLHAMMER` as a stream: Hammer."""
+    """`CDLHAMMER` as a stream: Hammer.
+
+    Open one with `fnquant.stream.cdlhammer`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3423,7 +3619,11 @@ def cdlhammer_stream(
 
 @final
 class CdlhangingmanStream:
-    """`CDLHANGINGMAN` as a stream: Hanging Man."""
+    """`CDLHANGINGMAN` as a stream: Hanging Man.
+
+    Open one with `fnquant.stream.cdlhangingman`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3461,7 +3661,11 @@ def cdlhangingman_stream(
 
 @final
 class CdlharamiStream:
-    """`CDLHARAMI` as a stream: Harami Pattern."""
+    """`CDLHARAMI` as a stream: Harami Pattern.
+
+    Open one with `fnquant.stream.cdlharami`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3499,7 +3703,11 @@ def cdlharami_stream(
 
 @final
 class CdlharamicrossStream:
-    """`CDLHARAMICROSS` as a stream: Harami Cross Pattern."""
+    """`CDLHARAMICROSS` as a stream: Harami Cross Pattern.
+
+    Open one with `fnquant.stream.cdlharamicross`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3537,7 +3745,11 @@ def cdlharamicross_stream(
 
 @final
 class CdlhighwaveStream:
-    """`CDLHIGHWAVE` as a stream: High-Wave Candle."""
+    """`CDLHIGHWAVE` as a stream: High-Wave Candle.
+
+    Open one with `fnquant.stream.cdlhighwave`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3575,7 +3787,11 @@ def cdlhighwave_stream(
 
 @final
 class CdlhikkakeStream:
-    """`CDLHIKKAKE` as a stream: Hikkake Pattern."""
+    """`CDLHIKKAKE` as a stream: Hikkake Pattern.
+
+    Open one with `fnquant.stream.cdlhikkake`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3613,7 +3829,11 @@ def cdlhikkake_stream(
 
 @final
 class CdlhikkakemodStream:
-    """`CDLHIKKAKEMOD` as a stream: Modified Hikkake Pattern."""
+    """`CDLHIKKAKEMOD` as a stream: Modified Hikkake Pattern.
+
+    Open one with `fnquant.stream.cdlhikkakemod`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3651,7 +3871,11 @@ def cdlhikkakemod_stream(
 
 @final
 class CdlhomingpigeonStream:
-    """`CDLHOMINGPIGEON` as a stream: Homing Pigeon."""
+    """`CDLHOMINGPIGEON` as a stream: Homing Pigeon.
+
+    Open one with `fnquant.stream.cdlhomingpigeon`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3689,7 +3913,11 @@ def cdlhomingpigeon_stream(
 
 @final
 class Cdlidentical3crowsStream:
-    """`CDLIDENTICAL3CROWS` as a stream: Identical Three Crows."""
+    """`CDLIDENTICAL3CROWS` as a stream: Identical Three Crows.
+
+    Open one with `fnquant.stream.cdlidentical3crows`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3727,7 +3955,11 @@ def cdlidentical3crows_stream(
 
 @final
 class CdlinneckStream:
-    """`CDLINNECK` as a stream: In-Neck Pattern."""
+    """`CDLINNECK` as a stream: In-Neck Pattern.
+
+    Open one with `fnquant.stream.cdlinneck`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3765,7 +3997,11 @@ def cdlinneck_stream(
 
 @final
 class CdlinvertedhammerStream:
-    """`CDLINVERTEDHAMMER` as a stream: Inverted Hammer."""
+    """`CDLINVERTEDHAMMER` as a stream: Inverted Hammer.
+
+    Open one with `fnquant.stream.cdlinvertedhammer`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3803,7 +4039,11 @@ def cdlinvertedhammer_stream(
 
 @final
 class CdlkickingStream:
-    """`CDLKICKING` as a stream: Kicking."""
+    """`CDLKICKING` as a stream: Kicking.
+
+    Open one with `fnquant.stream.cdlkicking`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3841,7 +4081,11 @@ def cdlkicking_stream(
 
 @final
 class CdlkickingbylengthStream:
-    """`CDLKICKINGBYLENGTH` as a stream: Kicking - bull/bear determined by the longer marubozu."""
+    """`CDLKICKINGBYLENGTH` as a stream: Kicking - bull/bear determined by the longer marubozu.
+
+    Open one with `fnquant.stream.cdlkickingbylength`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3879,7 +4123,11 @@ def cdlkickingbylength_stream(
 
 @final
 class CdlladderbottomStream:
-    """`CDLLADDERBOTTOM` as a stream: Ladder Bottom."""
+    """`CDLLADDERBOTTOM` as a stream: Ladder Bottom.
+
+    Open one with `fnquant.stream.cdlladderbottom`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3917,7 +4165,11 @@ def cdlladderbottom_stream(
 
 @final
 class CdllongleggeddojiStream:
-    """`CDLLONGLEGGEDDOJI` as a stream: Long Legged Doji."""
+    """`CDLLONGLEGGEDDOJI` as a stream: Long Legged Doji.
+
+    Open one with `fnquant.stream.cdllongleggeddoji`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3955,7 +4207,11 @@ def cdllongleggeddoji_stream(
 
 @final
 class CdllonglineStream:
-    """`CDLLONGLINE` as a stream: Long Line Candle."""
+    """`CDLLONGLINE` as a stream: Long Line Candle.
+
+    Open one with `fnquant.stream.cdllongline`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -3993,7 +4249,11 @@ def cdllongline_stream(
 
 @final
 class CdlmarubozuStream:
-    """`CDLMARUBOZU` as a stream: Marubozu."""
+    """`CDLMARUBOZU` as a stream: Marubozu.
+
+    Open one with `fnquant.stream.cdlmarubozu`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4031,7 +4291,11 @@ def cdlmarubozu_stream(
 
 @final
 class CdlmatchinglowStream:
-    """`CDLMATCHINGLOW` as a stream: Matching Low."""
+    """`CDLMATCHINGLOW` as a stream: Matching Low.
+
+    Open one with `fnquant.stream.cdlmatchinglow`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4069,7 +4333,11 @@ def cdlmatchinglow_stream(
 
 @final
 class CdlmatholdStream:
-    """`CDLMATHOLD` as a stream: Mat Hold."""
+    """`CDLMATHOLD` as a stream: Mat Hold.
+
+    Open one with `fnquant.stream.cdlmathold`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4108,7 +4376,11 @@ def cdlmathold_stream(
 
 @final
 class CdlmorningdojistarStream:
-    """`CDLMORNINGDOJISTAR` as a stream: Morning Doji Star."""
+    """`CDLMORNINGDOJISTAR` as a stream: Morning Doji Star.
+
+    Open one with `fnquant.stream.cdlmorningdojistar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4147,7 +4419,11 @@ def cdlmorningdojistar_stream(
 
 @final
 class CdlmorningstarStream:
-    """`CDLMORNINGSTAR` as a stream: Morning Star."""
+    """`CDLMORNINGSTAR` as a stream: Morning Star.
+
+    Open one with `fnquant.stream.cdlmorningstar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4186,7 +4462,11 @@ def cdlmorningstar_stream(
 
 @final
 class CdlonneckStream:
-    """`CDLONNECK` as a stream: On-Neck Pattern."""
+    """`CDLONNECK` as a stream: On-Neck Pattern.
+
+    Open one with `fnquant.stream.cdlonneck`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4224,7 +4504,11 @@ def cdlonneck_stream(
 
 @final
 class CdlpiercingStream:
-    """`CDLPIERCING` as a stream: Piercing Pattern."""
+    """`CDLPIERCING` as a stream: Piercing Pattern.
+
+    Open one with `fnquant.stream.cdlpiercing`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4262,7 +4546,11 @@ def cdlpiercing_stream(
 
 @final
 class CdlrickshawmanStream:
-    """`CDLRICKSHAWMAN` as a stream: Rickshaw Man."""
+    """`CDLRICKSHAWMAN` as a stream: Rickshaw Man.
+
+    Open one with `fnquant.stream.cdlrickshawman`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4300,7 +4588,11 @@ def cdlrickshawman_stream(
 
 @final
 class Cdlrisefall3methodsStream:
-    """`CDLRISEFALL3METHODS` as a stream: Rising/Falling Three Methods."""
+    """`CDLRISEFALL3METHODS` as a stream: Rising/Falling Three Methods.
+
+    Open one with `fnquant.stream.cdlrisefall3methods`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4338,7 +4630,11 @@ def cdlrisefall3methods_stream(
 
 @final
 class CdlseparatinglinesStream:
-    """`CDLSEPARATINGLINES` as a stream: Separating Lines."""
+    """`CDLSEPARATINGLINES` as a stream: Separating Lines.
+
+    Open one with `fnquant.stream.cdlseparatinglines`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4376,7 +4672,11 @@ def cdlseparatinglines_stream(
 
 @final
 class CdlshootingstarStream:
-    """`CDLSHOOTINGSTAR` as a stream: Shooting Star."""
+    """`CDLSHOOTINGSTAR` as a stream: Shooting Star.
+
+    Open one with `fnquant.stream.cdlshootingstar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4414,7 +4714,11 @@ def cdlshootingstar_stream(
 
 @final
 class CdlshortlineStream:
-    """`CDLSHORTLINE` as a stream: Short Line Candle."""
+    """`CDLSHORTLINE` as a stream: Short Line Candle.
+
+    Open one with `fnquant.stream.cdlshortline`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4452,7 +4756,11 @@ def cdlshortline_stream(
 
 @final
 class CdlspinningtopStream:
-    """`CDLSPINNINGTOP` as a stream: Spinning Top."""
+    """`CDLSPINNINGTOP` as a stream: Spinning Top.
+
+    Open one with `fnquant.stream.cdlspinningtop`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4490,7 +4798,11 @@ def cdlspinningtop_stream(
 
 @final
 class CdlstalledpatternStream:
-    """`CDLSTALLEDPATTERN` as a stream: Stalled Pattern."""
+    """`CDLSTALLEDPATTERN` as a stream: Stalled Pattern.
+
+    Open one with `fnquant.stream.cdlstalledpattern`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4528,7 +4840,11 @@ def cdlstalledpattern_stream(
 
 @final
 class CdlsticksandwichStream:
-    """`CDLSTICKSANDWICH` as a stream: Stick Sandwich."""
+    """`CDLSTICKSANDWICH` as a stream: Stick Sandwich.
+
+    Open one with `fnquant.stream.cdlsticksandwich`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4566,7 +4882,11 @@ def cdlsticksandwich_stream(
 
 @final
 class CdltakuriStream:
-    """`CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow)."""
+    """`CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow).
+
+    Open one with `fnquant.stream.cdltakuri`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4604,7 +4924,11 @@ def cdltakuri_stream(
 
 @final
 class CdltasukigapStream:
-    """`CDLTASUKIGAP` as a stream: Tasuki Gap."""
+    """`CDLTASUKIGAP` as a stream: Tasuki Gap.
+
+    Open one with `fnquant.stream.cdltasukigap`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4642,7 +4966,11 @@ def cdltasukigap_stream(
 
 @final
 class CdlthrustingStream:
-    """`CDLTHRUSTING` as a stream: Thrusting Pattern."""
+    """`CDLTHRUSTING` as a stream: Thrusting Pattern.
+
+    Open one with `fnquant.stream.cdlthrusting`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4680,7 +5008,11 @@ def cdlthrusting_stream(
 
 @final
 class CdltristarStream:
-    """`CDLTRISTAR` as a stream: Tristar Pattern."""
+    """`CDLTRISTAR` as a stream: Tristar Pattern.
+
+    Open one with `fnquant.stream.cdltristar`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4718,7 +5050,11 @@ def cdltristar_stream(
 
 @final
 class Cdlunique3riverStream:
-    """`CDLUNIQUE3RIVER` as a stream: Unique 3 River."""
+    """`CDLUNIQUE3RIVER` as a stream: Unique 3 River.
+
+    Open one with `fnquant.stream.cdlunique3river`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4756,7 +5092,11 @@ def cdlunique3river_stream(
 
 @final
 class Cdlupsidegap2crowsStream:
-    """`CDLUPSIDEGAP2CROWS` as a stream: Upside Gap Two Crows."""
+    """`CDLUPSIDEGAP2CROWS` as a stream: Upside Gap Two Crows.
+
+    Open one with `fnquant.stream.cdlupsidegap2crows`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4794,7 +5134,11 @@ def cdlupsidegap2crows_stream(
 
 @final
 class Cdlxsidegap3methodsStream:
-    """`CDLXSIDEGAP3METHODS` as a stream: Upside/Downside Gap Three Methods."""
+    """`CDLXSIDEGAP3METHODS` as a stream: Upside/Downside Gap Three Methods.
+
+    Open one with `fnquant.stream.cdlxsidegap3methods`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(
         self,
@@ -4832,7 +5176,11 @@ def cdlxsidegap3methods_stream(
 
 @final
 class CeilStream:
-    """`CEIL` as a stream: Vector Ceil."""
+    """`CEIL` as a stream: Vector Ceil.
+
+    Open one with `fnquant.stream.ceil`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -4853,7 +5201,11 @@ def ceil_stream(
 
 @final
 class CgStream:
-    """`CG` as a stream: Center of Gravity Oscillator."""
+    """`CG` as a stream: Center of Gravity Oscillator.
+
+    Open one with `fnquant.stream.cg`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -4877,7 +5229,11 @@ def cg_stream(
 
 @final
 class ChopStream:
-    """`CHOP` as a stream: Choppiness Index."""
+    """`CHOP` as a stream: Choppiness Index.
+
+    Open one with `fnquant.stream.chop`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -4913,7 +5269,11 @@ def chop_stream(
 
 @final
 class ChoptrStream:
-    """`CHOPTR` as a stream: Choppiness Index (True Range Box)."""
+    """`CHOPTR` as a stream: Choppiness Index (True Range Box).
+
+    Open one with `fnquant.stream.choptr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -4949,7 +5309,11 @@ def choptr_stream(
 
 @final
 class CkspStream:
-    """`CKSP` as a stream: Chande Kroll Stop."""
+    """`CKSP` as a stream: Chande Kroll Stop.
+
+    Open one with `fnquant.stream.cksp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.CKSP`.
+    """
 
     def update(
         self,
@@ -4987,7 +5351,11 @@ def cksp_stream(
 
 @final
 class CmfStream:
-    """`CMF` as a stream: Chaikin Money Flow."""
+    """`CMF` as a stream: Chaikin Money Flow.
+
+    Open one with `fnquant.stream.cmf`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -5026,7 +5394,11 @@ def cmf_stream(
 
 @final
 class CmoStream:
-    """`CMO` as a stream: Chande Momentum Oscillator."""
+    """`CMO` as a stream: Chande Momentum Oscillator.
+
+    Open one with `fnquant.stream.cmo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5050,7 +5422,11 @@ def cmo_stream(
 
 @final
 class CmouStream:
-    """`CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed)."""
+    """`CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed).
+
+    Open one with `fnquant.stream.cmou`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5074,7 +5450,11 @@ def cmou_stream(
 
 @final
 class CoppockStream:
-    """`COPPOCK` as a stream: Coppock Curve."""
+    """`COPPOCK` as a stream: Coppock Curve.
+
+    Open one with `fnquant.stream.coppock`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5100,7 +5480,11 @@ def coppock_stream(
 
 @final
 class CorrelStream:
-    """`CORREL` as a stream: Pearson's Correlation Coefficient (r)."""
+    """`CORREL` as a stream: Pearson's Correlation Coefficient (r).
+
+    Open one with `fnquant.stream.correl`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5125,7 +5509,11 @@ def correl_stream(
 
 @final
 class CosStream:
-    """`COS` as a stream: Vector Trigonometric Cos."""
+    """`COS` as a stream: Vector Trigonometric Cos.
+
+    Open one with `fnquant.stream.cos`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5146,7 +5534,11 @@ def cos_stream(
 
 @final
 class CoshStream:
-    """`COSH` as a stream: Vector Trigonometric Cosh."""
+    """`COSH` as a stream: Vector Trigonometric Cosh.
+
+    Open one with `fnquant.stream.cosh`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5167,7 +5559,11 @@ def cosh_stream(
 
 @final
 class CrsiStream:
-    """`CRSI` as a stream: Connors Relative Strength Index."""
+    """`CRSI` as a stream: Connors Relative Strength Index.
+
+    Open one with `fnquant.stream.crsi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5193,7 +5589,11 @@ def crsi_stream(
 
 @final
 class CtiStream:
-    """`CTI` as a stream: Correlation Trend Indicator."""
+    """`CTI` as a stream: Correlation Trend Indicator.
+
+    Open one with `fnquant.stream.cti`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5217,7 +5617,11 @@ def cti_stream(
 
 @final
 class CumsumStream:
-    """`CUMSUM` as a stream: Cumulative Sum."""
+    """`CUMSUM` as a stream: Cumulative Sum.
+
+    Open one with `fnquant.stream.cumsum`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5238,7 +5642,11 @@ def cumsum_stream(
 
 @final
 class CviStream:
-    """`CVI` as a stream: Chaikin's Volatility."""
+    """`CVI` as a stream: Chaikin's Volatility.
+
+    Open one with `fnquant.stream.cvi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5264,7 +5672,11 @@ def cvi_stream(
 
 @final
 class DemaStream:
-    """`DEMA` as a stream: Double Exponential Moving Average."""
+    """`DEMA` as a stream: Double Exponential Moving Average.
+
+    Open one with `fnquant.stream.dema`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5288,7 +5700,11 @@ def dema_stream(
 
 @final
 class DivStream:
-    """`DIV` as a stream: Vector Arithmetic Div."""
+    """`DIV` as a stream: Vector Arithmetic Div.
+
+    Open one with `fnquant.stream.div`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5312,7 +5728,11 @@ def div_stream(
 
 @final
 class DonchianStream:
-    """`DONCHIAN` as a stream: Donchian Channels."""
+    """`DONCHIAN` as a stream: Donchian Channels.
+
+    Open one with `fnquant.stream.donchian`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.DONCHIAN`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DONCHIAN:
         """Takes the bar; returns the new output."""
@@ -5337,7 +5757,11 @@ def donchian_stream(
 
 @final
 class DoscStream:
-    """`DOSC` as a stream: Derivative Oscillator."""
+    """`DOSC` as a stream: Derivative Oscillator.
+
+    Open one with `fnquant.stream.dosc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5364,7 +5788,11 @@ def dosc_stream(
 
 @final
 class DpoStream:
-    """`DPO` as a stream: Detrended Price Oscillator."""
+    """`DPO` as a stream: Detrended Price Oscillator.
+
+    Open one with `fnquant.stream.dpo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5388,7 +5816,11 @@ def dpo_stream(
 
 @final
 class DxStream:
-    """`DX` as a stream: Directional Movement Index."""
+    """`DX` as a stream: Directional Movement Index.
+
+    Open one with `fnquant.stream.dx`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -5424,7 +5856,11 @@ def dx_stream(
 
 @final
 class EfiStream:
-    """`EFI` as a stream: Elder's Force Index."""
+    """`EFI` as a stream: Elder's Force Index.
+
+    Open one with `fnquant.stream.efi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5449,7 +5885,11 @@ def efi_stream(
 
 @final
 class EmaStream:
-    """`EMA` as a stream: Exponential Moving Average."""
+    """`EMA` as a stream: Exponential Moving Average.
+
+    Open one with `fnquant.stream.ema`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5473,7 +5913,11 @@ def ema_stream(
 
 @final
 class EmvStream:
-    """`EMV` as a stream: Arms Ease of Movement."""
+    """`EMV` as a stream: Arms Ease of Movement.
+
+    Open one with `fnquant.stream.emv`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -5510,7 +5954,11 @@ def emv_stream(
 
 @final
 class ErStream:
-    """`ER` as a stream: Kaufman Efficiency Ratio."""
+    """`ER` as a stream: Kaufman Efficiency Ratio.
+
+    Open one with `fnquant.stream.er`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5534,7 +5982,11 @@ def er_stream(
 
 @final
 class EriStream:
-    """`ERI` as a stream: Elder Ray Index (Bull Power / Bear Power)."""
+    """`ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
+
+    Open one with `fnquant.stream.eri`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.ERI`.
+    """
 
     def update(
         self,
@@ -5570,7 +6022,11 @@ def eri_stream(
 
 @final
 class ExpStream:
-    """`EXP` as a stream: Vector Arithmetic Exp."""
+    """`EXP` as a stream: Vector Arithmetic Exp.
+
+    Open one with `fnquant.stream.exp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5591,7 +6047,11 @@ def exp_stream(
 
 @final
 class FisherStream:
-    """`FISHER` as a stream: Fisher Transform."""
+    """`FISHER` as a stream: Fisher Transform.
+
+    Open one with `fnquant.stream.fisher`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.FISHER`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FISHER:
         """Takes the bar; returns the new output."""
@@ -5616,7 +6076,11 @@ def fisher_stream(
 
 @final
 class FloorStream:
-    """`FLOOR` as a stream: Vector Floor."""
+    """`FLOOR` as a stream: Vector Floor.
+
+    Open one with `fnquant.stream.floor`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5637,7 +6101,11 @@ def floor_stream(
 
 @final
 class FoscStream:
-    """`FOSC` as a stream: Forecast Oscillator."""
+    """`FOSC` as a stream: Forecast Oscillator.
+
+    Open one with `fnquant.stream.fosc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5661,7 +6129,11 @@ def fosc_stream(
 
 @final
 class FractalStream:
-    """`FRACTAL` as a stream: Williams Fractal."""
+    """`FRACTAL` as a stream: Williams Fractal.
+
+    Open one with `fnquant.stream.fractal`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.FRACTAL`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FRACTAL:
         """Takes the bar; returns the new output."""
@@ -5687,7 +6159,11 @@ def fractal_stream(
 
 @final
 class FramaStream:
-    """`FRAMA` as a stream: Fractal Adaptive Moving Average."""
+    """`FRAMA` as a stream: Fractal Adaptive Moving Average.
+
+    Open one with `fnquant.stream.frama`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5712,7 +6188,11 @@ def frama_stream(
 
 @final
 class HaStream:
-    """`HA` as a stream: Heikin-Ashi Candles."""
+    """`HA` as a stream: Heikin-Ashi Candles.
+
+    Open one with `fnquant.stream.ha`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.HA`.
+    """
 
     def update(
         self,
@@ -5750,7 +6230,11 @@ def ha_stream(
 
 @final
 class HmaStream:
-    """`HMA` as a stream: Hull Moving Average."""
+    """`HMA` as a stream: Hull Moving Average.
+
+    Open one with `fnquant.stream.hma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5774,7 +6258,11 @@ def hma_stream(
 
 @final
 class HtDcperiodStream:
-    """`HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period."""
+    """`HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period.
+
+    Open one with `fnquant.stream.ht_dcperiod`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5795,7 +6283,11 @@ def ht_dcperiod_stream(
 
 @final
 class HtDcphaseStream:
-    """`HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase."""
+    """`HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase.
+
+    Open one with `fnquant.stream.ht_dcphase`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5816,7 +6308,11 @@ def ht_dcphase_stream(
 
 @final
 class HtPhasorStream:
-    """`HT_PHASOR` as a stream: Hilbert Transform - Phasor Components."""
+    """`HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
+
+    Open one with `fnquant.stream.ht_phasor`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.HT_PHASOR`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> HT_PHASOR:
         """Takes the bar; returns the new output."""
@@ -5837,7 +6333,11 @@ def ht_phasor_stream(
 
 @final
 class HtSineStream:
-    """`HT_SINE` as a stream: Hilbert Transform - SineWave."""
+    """`HT_SINE` as a stream: Hilbert Transform - SineWave.
+
+    Open one with `fnquant.stream.ht_sine`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.HT_SINE`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> HT_SINE:
         """Takes the bar; returns the new output."""
@@ -5858,7 +6358,11 @@ def ht_sine_stream(
 
 @final
 class HtTrendlineStream:
-    """`HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline."""
+    """`HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline.
+
+    Open one with `fnquant.stream.ht_trendline`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5879,7 +6383,11 @@ def ht_trendline_stream(
 
 @final
 class HtTrendmodeStream:
-    """`HT_TRENDMODE` as a stream: Hilbert Transform - Trend vs Cycle Mode."""
+    """`HT_TRENDMODE` as a stream: Hilbert Transform - Trend vs Cycle Mode.
+
+    Open one with `fnquant.stream.ht_trendmode`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> int:
         """Takes the bar; returns the new output."""
@@ -5900,7 +6408,11 @@ def ht_trendmode_stream(
 
 @final
 class IbsStream:
-    """`IBS` as a stream: Internal Bar Strength."""
+    """`IBS` as a stream: Internal Bar Strength.
+
+    Open one with `fnquant.stream.ibs`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -5935,7 +6447,11 @@ def ibs_stream(
 
 @final
 class IchimokuStream:
-    """`ICHIMOKU` as a stream: Ichimoku Kinko Hyo."""
+    """`ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
+
+    Open one with `fnquant.stream.ichimoku`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.ICHIMOKU`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ICHIMOKU:
         """Takes the bar; returns the new output."""
@@ -5962,7 +6478,11 @@ def ichimoku_stream(
 
 @final
 class ImiStream:
-    """`IMI` as a stream: Intraday Momentum Index."""
+    """`IMI` as a stream: Intraday Momentum Index.
+
+    Open one with `fnquant.stream.imi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -5987,7 +6507,11 @@ def imi_stream(
 
 @final
 class KamaStream:
-    """`KAMA` as a stream: Kaufman Adaptive Moving Average."""
+    """`KAMA` as a stream: Kaufman Adaptive Moving Average.
+
+    Open one with `fnquant.stream.kama`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6011,7 +6535,11 @@ def kama_stream(
 
 @final
 class KcStream:
-    """`KC` as a stream: Keltner Channels."""
+    """`KC` as a stream: Keltner Channels.
+
+    Open one with `fnquant.stream.kc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.KC`.
+    """
 
     def update(
         self,
@@ -6049,7 +6577,11 @@ def kc_stream(
 
 @final
 class KdjStream:
-    """`KDJ` as a stream: KDJ Stochastic."""
+    """`KDJ` as a stream: KDJ Stochastic.
+
+    Open one with `fnquant.stream.kdj`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.KDJ`.
+    """
 
     def update(
         self,
@@ -6089,7 +6621,11 @@ def kdj_stream(
 
 @final
 class KstStream:
-    """`KST` as a stream: Know Sure Thing (Pring)."""
+    """`KST` as a stream: Know Sure Thing (Pring).
+
+    Open one with `fnquant.stream.kst`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.KST`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> KST:
         """Takes the bar; returns the new output."""
@@ -6121,7 +6657,11 @@ def kst_stream(
 
 @final
 class KstextStream:
-    """`KSTEXT` as a stream: Know Sure Thing with controllable MA type."""
+    """`KSTEXT` as a stream: Know Sure Thing with controllable MA type.
+
+    Open one with `fnquant.stream.kstext`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.KSTEXT`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> KSTEXT:
         """Takes the bar; returns the new output."""
@@ -6155,7 +6695,11 @@ def kstext_stream(
 
 @final
 class KurtosisStream:
-    """`KURTOSIS` as a stream: Rolling Excess Kurtosis."""
+    """`KURTOSIS` as a stream: Rolling Excess Kurtosis.
+
+    Open one with `fnquant.stream.kurtosis`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6179,7 +6723,11 @@ def kurtosis_stream(
 
 @final
 class KvoStream:
-    """`KVO` as a stream: Klinger Volume Oscillator."""
+    """`KVO` as a stream: Klinger Volume Oscillator.
+
+    Open one with `fnquant.stream.kvo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.KVO`.
+    """
 
     def update(
         self,
@@ -6220,7 +6768,11 @@ def kvo_stream(
 
 @final
 class LinearregStream:
-    """`LINEARREG` as a stream: Linear Regression."""
+    """`LINEARREG` as a stream: Linear Regression.
+
+    Open one with `fnquant.stream.linearreg`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6244,7 +6796,11 @@ def linearreg_stream(
 
 @final
 class LinearregAngleStream:
-    """`LINEARREG_ANGLE` as a stream: Linear Regression Angle."""
+    """`LINEARREG_ANGLE` as a stream: Linear Regression Angle.
+
+    Open one with `fnquant.stream.linearreg_angle`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6268,7 +6824,11 @@ def linearreg_angle_stream(
 
 @final
 class LinearregInterceptStream:
-    """`LINEARREG_INTERCEPT` as a stream: Linear Regression Intercept."""
+    """`LINEARREG_INTERCEPT` as a stream: Linear Regression Intercept.
+
+    Open one with `fnquant.stream.linearreg_intercept`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6292,7 +6852,11 @@ def linearreg_intercept_stream(
 
 @final
 class LinearregSlopeStream:
-    """`LINEARREG_SLOPE` as a stream: Linear Regression Slope."""
+    """`LINEARREG_SLOPE` as a stream: Linear Regression Slope.
+
+    Open one with `fnquant.stream.linearreg_slope`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6316,7 +6880,11 @@ def linearreg_slope_stream(
 
 @final
 class LnStream:
-    """`LN` as a stream: Vector Log Natural."""
+    """`LN` as a stream: Vector Log Natural.
+
+    Open one with `fnquant.stream.ln`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6337,7 +6905,11 @@ def ln_stream(
 
 @final
 class Log10Stream:
-    """`LOG10` as a stream: Vector Log10."""
+    """`LOG10` as a stream: Vector Log10.
+
+    Open one with `fnquant.stream.log10`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6358,7 +6930,11 @@ def log10_stream(
 
 @final
 class MaStream:
-    """`MA` as a stream: Moving average."""
+    """`MA` as a stream: Moving average.
+
+    Open one with `fnquant.stream.ma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6383,7 +6959,11 @@ def ma_stream(
 
 @final
 class MacdStream:
-    """`MACD` as a stream: Moving Average Convergence/Divergence."""
+    """`MACD` as a stream: Moving Average Convergence/Divergence.
+
+    Open one with `fnquant.stream.macd`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MACD`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MACD:
         """Takes the bar; returns the new output."""
@@ -6409,7 +6989,11 @@ def macd_stream(
 
 @final
 class MacdextStream:
-    """`MACDEXT` as a stream: MACD with controllable MA type."""
+    """`MACDEXT` as a stream: MACD with controllable MA type.
+
+    Open one with `fnquant.stream.macdext`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MACDEXT`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MACDEXT:
         """Takes the bar; returns the new output."""
@@ -6438,7 +7022,11 @@ def macdext_stream(
 
 @final
 class MacdfixStream:
-    """`MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26."""
+    """`MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
+
+    Open one with `fnquant.stream.macdfix`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MACDFIX`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MACDFIX:
         """Takes the bar; returns the new output."""
@@ -6462,7 +7050,11 @@ def macdfix_stream(
 
 @final
 class MamaStream:
-    """`MAMA` as a stream: MESA Adaptive Moving Average."""
+    """`MAMA` as a stream: MESA Adaptive Moving Average.
+
+    Open one with `fnquant.stream.mama`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MAMA`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MAMA:
         """Takes the bar; returns the new output."""
@@ -6487,7 +7079,11 @@ def mama_stream(
 
 @final
 class MarketfiStream:
-    """`MARKETFI` as a stream: Market Facilitation Index."""
+    """`MARKETFI` as a stream: Market Facilitation Index.
+
+    Open one with `fnquant.stream.marketfi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -6522,7 +7118,11 @@ def marketfi_stream(
 
 @final
 class MassiStream:
-    """`MASSI` as a stream: Mass Index."""
+    """`MASSI` as a stream: Mass Index.
+
+    Open one with `fnquant.stream.massi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6548,7 +7148,11 @@ def massi_stream(
 
 @final
 class MavpStream:
-    """`MAVP` as a stream: Moving average with variable period."""
+    """`MAVP` as a stream: Moving average with variable period.
+
+    Open one with `fnquant.stream.mavp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer, periods: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6575,7 +7179,11 @@ def mavp_stream(
 
 @final
 class MaxStream:
-    """`MAX` as a stream: Highest value over a specified period."""
+    """`MAX` as a stream: Highest value over a specified period.
+
+    Open one with `fnquant.stream.max`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6599,7 +7207,11 @@ def max_stream(
 
 @final
 class MaxindexStream:
-    """`MAXINDEX` as a stream: Index of highest value over a specified period."""
+    """`MAXINDEX` as a stream: Index of highest value over a specified period.
+
+    Open one with `fnquant.stream.maxindex`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> int:
         """Takes the bar; returns the new output."""
@@ -6623,7 +7235,11 @@ def maxindex_stream(
 
 @final
 class McgdStream:
-    """`MCGD` as a stream: McGinley Dynamic."""
+    """`MCGD` as a stream: McGinley Dynamic.
+
+    Open one with `fnquant.stream.mcgd`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6647,7 +7263,11 @@ def mcgd_stream(
 
 @final
 class MedianStream:
-    """`MEDIAN` as a stream: Rolling Median."""
+    """`MEDIAN` as a stream: Rolling Median.
+
+    Open one with `fnquant.stream.median`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6671,7 +7291,11 @@ def median_stream(
 
 @final
 class MedpriceStream:
-    """`MEDPRICE` as a stream: Median Price."""
+    """`MEDPRICE` as a stream: Median Price.
+
+    Open one with `fnquant.stream.medprice`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6695,7 +7319,11 @@ def medprice_stream(
 
 @final
 class MfiStream:
-    """`MFI` as a stream: Money Flow Index."""
+    """`MFI` as a stream: Money Flow Index.
+
+    Open one with `fnquant.stream.mfi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -6734,7 +7362,11 @@ def mfi_stream(
 
 @final
 class MidpointStream:
-    """`MIDPOINT` as a stream: MidPoint over period."""
+    """`MIDPOINT` as a stream: MidPoint over period.
+
+    Open one with `fnquant.stream.midpoint`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6758,7 +7390,11 @@ def midpoint_stream(
 
 @final
 class MidpriceStream:
-    """`MIDPRICE` as a stream: Midpoint Price over period."""
+    """`MIDPRICE` as a stream: Midpoint Price over period.
+
+    Open one with `fnquant.stream.midprice`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6783,7 +7419,11 @@ def midprice_stream(
 
 @final
 class MinStream:
-    """`MIN` as a stream: Lowest value over a specified period."""
+    """`MIN` as a stream: Lowest value over a specified period.
+
+    Open one with `fnquant.stream.min`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6807,7 +7447,11 @@ def min_stream(
 
 @final
 class MinindexStream:
-    """`MININDEX` as a stream: Index of lowest value over a specified period."""
+    """`MININDEX` as a stream: Index of lowest value over a specified period.
+
+    Open one with `fnquant.stream.minindex`; the class itself has no constructor.
+    `update`, `peek` and `value` give an int.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> int:
         """Takes the bar; returns the new output."""
@@ -6831,7 +7475,11 @@ def minindex_stream(
 
 @final
 class MinmaxStream:
-    """`MINMAX` as a stream: Lowest and highest values over a specified period."""
+    """`MINMAX` as a stream: Lowest and highest values over a specified period.
+
+    Open one with `fnquant.stream.minmax`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MINMAX`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MINMAX:
         """Takes the bar; returns the new output."""
@@ -6855,7 +7503,11 @@ def minmax_stream(
 
 @final
 class MinmaxindexStream:
-    """`MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period."""
+    """`MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
+
+    Open one with `fnquant.stream.minmaxindex`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.MINMAXINDEX`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> MINMAXINDEX:
         """Takes the bar; returns the new output."""
@@ -6879,7 +7531,11 @@ def minmaxindex_stream(
 
 @final
 class MinusDiStream:
-    """`MINUS_DI` as a stream: Minus Directional Indicator."""
+    """`MINUS_DI` as a stream: Minus Directional Indicator.
+
+    Open one with `fnquant.stream.minus_di`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -6915,7 +7571,11 @@ def minus_di_stream(
 
 @final
 class MinusDmStream:
-    """`MINUS_DM` as a stream: Minus Directional Movement."""
+    """`MINUS_DM` as a stream: Minus Directional Movement.
+
+    Open one with `fnquant.stream.minus_dm`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6940,7 +7600,11 @@ def minus_dm_stream(
 
 @final
 class MomStream:
-    """`MOM` as a stream: Momentum."""
+    """`MOM` as a stream: Momentum.
+
+    Open one with `fnquant.stream.mom`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6964,7 +7628,11 @@ def mom_stream(
 
 @final
 class MultStream:
-    """`MULT` as a stream: Vector Arithmetic Mult."""
+    """`MULT` as a stream: Vector Arithmetic Mult.
+
+    Open one with `fnquant.stream.mult`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -6988,7 +7656,11 @@ def mult_stream(
 
 @final
 class NatrStream:
-    """`NATR` as a stream: Normalized Average True Range."""
+    """`NATR` as a stream: Normalized Average True Range.
+
+    Open one with `fnquant.stream.natr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -7024,7 +7696,11 @@ def natr_stream(
 
 @final
 class NviStream:
-    """`NVI` as a stream: Negative Volume Index."""
+    """`NVI` as a stream: Negative Volume Index.
+
+    Open one with `fnquant.stream.nvi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7048,7 +7724,11 @@ def nvi_stream(
 
 @final
 class ObvStream:
-    """`OBV` as a stream: On Balance Volume."""
+    """`OBV` as a stream: On Balance Volume.
+
+    Open one with `fnquant.stream.obv`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7072,7 +7752,11 @@ def obv_stream(
 
 @final
 class PercentbStream:
-    """`PERCENTB` as a stream: Bollinger Bands %B."""
+    """`PERCENTB` as a stream: Bollinger Bands %B.
+
+    Open one with `fnquant.stream.percentb`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7099,7 +7783,11 @@ def percentb_stream(
 
 @final
 class PercentileStream:
-    """`PERCENTILE` as a stream: Percentile (nearest rank)."""
+    """`PERCENTILE` as a stream: Percentile (nearest rank).
+
+    Open one with `fnquant.stream.percentile`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7124,7 +7812,11 @@ def percentile_stream(
 
 @final
 class PercentrankStream:
-    """`PERCENTRANK` as a stream: Percent Rank."""
+    """`PERCENTRANK` as a stream: Percent Rank.
+
+    Open one with `fnquant.stream.percentrank`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7148,7 +7840,11 @@ def percentrank_stream(
 
 @final
 class PlusDiStream:
-    """`PLUS_DI` as a stream: Plus Directional Indicator."""
+    """`PLUS_DI` as a stream: Plus Directional Indicator.
+
+    Open one with `fnquant.stream.plus_di`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -7184,7 +7880,11 @@ def plus_di_stream(
 
 @final
 class PlusDmStream:
-    """`PLUS_DM` as a stream: Plus Directional Movement."""
+    """`PLUS_DM` as a stream: Plus Directional Movement.
+
+    Open one with `fnquant.stream.plus_dm`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7209,7 +7909,11 @@ def plus_dm_stream(
 
 @final
 class PpoStream:
-    """`PPO` as a stream: Percentage Price Oscillator."""
+    """`PPO` as a stream: Percentage Price Oscillator.
+
+    Open one with `fnquant.stream.ppo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7235,7 +7939,11 @@ def ppo_stream(
 
 @final
 class PsoStream:
-    """`PSO` as a stream: Premier Stochastic Oscillator."""
+    """`PSO` as a stream: Premier Stochastic Oscillator.
+
+    Open one with `fnquant.stream.pso`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -7272,7 +7980,11 @@ def pso_stream(
 
 @final
 class PviStream:
-    """`PVI` as a stream: Positive Volume Index."""
+    """`PVI` as a stream: Positive Volume Index.
+
+    Open one with `fnquant.stream.pvi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7296,7 +8008,11 @@ def pvi_stream(
 
 @final
 class PvoStream:
-    """`PVO` as a stream: Percentage Volume Oscillator."""
+    """`PVO` as a stream: Percentage Volume Oscillator.
+
+    Open one with `fnquant.stream.pvo`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7322,7 +8038,11 @@ def pvo_stream(
 
 @final
 class PvtStream:
-    """`PVT` as a stream: Price Volume Trend."""
+    """`PVT` as a stream: Price Volume Trend.
+
+    Open one with `fnquant.stream.pvt`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7346,7 +8066,11 @@ def pvt_stream(
 
 @final
 class QstickStream:
-    """`QSTICK` as a stream: Qstick."""
+    """`QSTICK` as a stream: Qstick.
+
+    Open one with `fnquant.stream.qstick`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7371,7 +8095,11 @@ def qstick_stream(
 
 @final
 class RmaStream:
-    """`RMA` as a stream: Wilder's Smoothed Moving Average."""
+    """`RMA` as a stream: Wilder's Smoothed Moving Average.
+
+    Open one with `fnquant.stream.rma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7395,7 +8123,11 @@ def rma_stream(
 
 @final
 class RocStream:
-    """`ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100."""
+    """`ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100.
+
+    Open one with `fnquant.stream.roc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7419,7 +8151,11 @@ def roc_stream(
 
 @final
 class RocpStream:
-    """`ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice."""
+    """`ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice.
+
+    Open one with `fnquant.stream.rocp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7443,7 +8179,11 @@ def rocp_stream(
 
 @final
 class RocrStream:
-    """`ROCR` as a stream: Rate of change ratio: (price/prevPrice)."""
+    """`ROCR` as a stream: Rate of change ratio: (price/prevPrice).
+
+    Open one with `fnquant.stream.rocr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7467,7 +8207,11 @@ def rocr_stream(
 
 @final
 class Rocr100Stream:
-    """`ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100."""
+    """`ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100.
+
+    Open one with `fnquant.stream.rocr100`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7491,7 +8235,11 @@ def rocr100_stream(
 
 @final
 class RogerssatchellStream:
-    """`ROGERSSATCHELL` as a stream: Rogers-Satchell Volatility."""
+    """`ROGERSSATCHELL` as a stream: Rogers-Satchell Volatility.
+
+    Open one with `fnquant.stream.rogerssatchell`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -7531,7 +8279,11 @@ def rogerssatchell_stream(
 
 @final
 class RsiStream:
-    """`RSI` as a stream: Relative Strength Index."""
+    """`RSI` as a stream: Relative Strength Index.
+
+    Open one with `fnquant.stream.rsi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7555,7 +8307,11 @@ def rsi_stream(
 
 @final
 class RviStream:
-    """`RVI` as a stream: Relative Volatility Index."""
+    """`RVI` as a stream: Relative Volatility Index.
+
+    Open one with `fnquant.stream.rvi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7580,7 +8336,11 @@ def rvi_stream(
 
 @final
 class RvirStream:
-    """`RVIR` as a stream: Relative Volatility Index, refined high/low form."""
+    """`RVIR` as a stream: Relative Volatility Index, refined high/low form.
+
+    Open one with `fnquant.stream.rvir`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7606,7 +8366,11 @@ def rvir_stream(
 
 @final
 class RvolStream:
-    """`RVOL` as a stream: Relative Volume."""
+    """`RVOL` as a stream: Relative Volume.
+
+    Open one with `fnquant.stream.rvol`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7630,7 +8394,11 @@ def rvol_stream(
 
 @final
 class SarStream:
-    """`SAR` as a stream: Parabolic SAR."""
+    """`SAR` as a stream: Parabolic SAR.
+
+    Open one with `fnquant.stream.sar`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7656,7 +8424,11 @@ def sar_stream(
 
 @final
 class SarextStream:
-    """`SAREXT` as a stream: Parabolic SAR - Extended."""
+    """`SAREXT` as a stream: Parabolic SAR - Extended.
+
+    Open one with `fnquant.stream.sarext`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7688,7 +8460,11 @@ def sarext_stream(
 
 @final
 class SiStream:
-    """`SI` as a stream: Wilder Swing Index."""
+    """`SI` as a stream: Wilder Swing Index.
+
+    Open one with `fnquant.stream.si`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -7727,7 +8503,11 @@ def si_stream(
 
 @final
 class SinStream:
-    """`SIN` as a stream: Vector Trigonometric Sin."""
+    """`SIN` as a stream: Vector Trigonometric Sin.
+
+    Open one with `fnquant.stream.sin`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7748,7 +8528,11 @@ def sin_stream(
 
 @final
 class SinhStream:
-    """`SINH` as a stream: Vector Trigonometric Sinh."""
+    """`SINH` as a stream: Vector Trigonometric Sinh.
+
+    Open one with `fnquant.stream.sinh`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7769,7 +8553,11 @@ def sinh_stream(
 
 @final
 class SmaStream:
-    """`SMA` as a stream: Simple Moving Average."""
+    """`SMA` as a stream: Simple Moving Average.
+
+    Open one with `fnquant.stream.sma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7793,7 +8581,11 @@ def sma_stream(
 
 @final
 class SmiStream:
-    """`SMI` as a stream: Stochastic Momentum Index."""
+    """`SMI` as a stream: Stochastic Momentum Index.
+
+    Open one with `fnquant.stream.smi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.SMI`.
+    """
 
     def update(
         self,
@@ -7832,7 +8624,11 @@ def smi_stream(
 
 @final
 class SqrtStream:
-    """`SQRT` as a stream: Vector Square Root."""
+    """`SQRT` as a stream: Vector Square Root.
+
+    Open one with `fnquant.stream.sqrt`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7853,7 +8649,11 @@ def sqrt_stream(
 
 @final
 class SqzmomStream:
-    """`SQZMOM` as a stream: Squeeze Momentum and Level."""
+    """`SQZMOM` as a stream: Squeeze Momentum and Level.
+
+    Open one with `fnquant.stream.sqzmom`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.SQZMOM`.
+    """
 
     def update(
         self,
@@ -7894,7 +8694,11 @@ def sqzmom_stream(
 
 @final
 class StcStream:
-    """`STC` as a stream: Schaff Trend Cycle."""
+    """`STC` as a stream: Schaff Trend Cycle.
+
+    Open one with `fnquant.stream.stc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7920,7 +8724,11 @@ def stc_stream(
 
 @final
 class StddevStream:
-    """`STDDEV` as a stream: Standard Deviation."""
+    """`STDDEV` as a stream: Standard Deviation.
+
+    Open one with `fnquant.stream.stddev`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -7945,7 +8753,11 @@ def stddev_stream(
 
 @final
 class StochStream:
-    """`STOCH` as a stream: Stochastic."""
+    """`STOCH` as a stream: Stochastic.
+
+    Open one with `fnquant.stream.stoch`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.STOCH`.
+    """
 
     def update(
         self,
@@ -7985,7 +8797,11 @@ def stoch_stream(
 
 @final
 class StochfStream:
-    """`STOCHF` as a stream: Stochastic Fast."""
+    """`STOCHF` as a stream: Stochastic Fast.
+
+    Open one with `fnquant.stream.stochf`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.STOCHF`.
+    """
 
     def update(
         self,
@@ -8023,7 +8839,11 @@ def stochf_stream(
 
 @final
 class StochrsiStream:
-    """`STOCHRSI` as a stream: Stochastic Relative Strength Index."""
+    """`STOCHRSI` as a stream: Stochastic Relative Strength Index.
+
+    Open one with `fnquant.stream.stochrsi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.STOCHRSI`.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> STOCHRSI:
         """Takes the bar; returns the new output."""
@@ -8050,7 +8870,11 @@ def stochrsi_stream(
 
 @final
 class SubStream:
-    """`SUB` as a stream: Vector Arithmetic Subtraction."""
+    """`SUB` as a stream: Vector Arithmetic Subtraction.
+
+    Open one with `fnquant.stream.sub`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8074,7 +8898,11 @@ def sub_stream(
 
 @final
 class SumStream:
-    """`SUM` as a stream: Summation."""
+    """`SUM` as a stream: Summation.
+
+    Open one with `fnquant.stream.sum`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8098,7 +8926,11 @@ def sum_stream(
 
 @final
 class SupertrendStream:
-    """`SUPERTREND` as a stream: SuperTrend."""
+    """`SUPERTREND` as a stream: SuperTrend.
+
+    Open one with `fnquant.stream.supertrend`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.SUPERTREND`.
+    """
 
     def update(
         self,
@@ -8135,7 +8967,11 @@ def supertrend_stream(
 
 @final
 class Swak2phpStream:
-    """`SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter."""
+    """`SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter.
+
+    Open one with `fnquant.stream.swak_2php`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8159,7 +8995,11 @@ def swak_2php_stream(
 
 @final
 class SwakBpStream:
-    """`SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter."""
+    """`SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter.
+
+    Open one with `fnquant.stream.swak_bp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8184,7 +9024,11 @@ def swak_bp_stream(
 
 @final
 class SwakButterStream:
-    """`SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter."""
+    """`SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter.
+
+    Open one with `fnquant.stream.swak_butter`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8208,7 +9052,11 @@ def swak_butter_stream(
 
 @final
 class SwakGaussStream:
-    """`SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter."""
+    """`SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter.
+
+    Open one with `fnquant.stream.swak_gauss`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8232,7 +9080,11 @@ def swak_gauss_stream(
 
 @final
 class SwakHpStream:
-    """`SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter."""
+    """`SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter.
+
+    Open one with `fnquant.stream.swak_hp`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8256,7 +9108,11 @@ def swak_hp_stream(
 
 @final
 class T3Stream:
-    """`T3` as a stream: Triple Exponential Moving Average (T3)."""
+    """`T3` as a stream: Triple Exponential Moving Average (T3).
+
+    Open one with `fnquant.stream.t3`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8281,7 +9137,11 @@ def t3_stream(
 
 @final
 class TanStream:
-    """`TAN` as a stream: Vector Trigonometric Tan."""
+    """`TAN` as a stream: Vector Trigonometric Tan.
+
+    Open one with `fnquant.stream.tan`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8302,7 +9162,11 @@ def tan_stream(
 
 @final
 class TanhStream:
-    """`TANH` as a stream: Vector Trigonometric Tanh."""
+    """`TANH` as a stream: Vector Trigonometric Tanh.
+
+    Open one with `fnquant.stream.tanh`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8323,7 +9187,11 @@ def tanh_stream(
 
 @final
 class TemaStream:
-    """`TEMA` as a stream: Triple Exponential Moving Average."""
+    """`TEMA` as a stream: Triple Exponential Moving Average.
+
+    Open one with `fnquant.stream.tema`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8347,7 +9215,11 @@ def tema_stream(
 
 @final
 class TrangeStream:
-    """`TRANGE` as a stream: True Range."""
+    """`TRANGE` as a stream: True Range.
+
+    Open one with `fnquant.stream.trange`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8382,7 +9254,11 @@ def trange_stream(
 
 @final
 class TrimaStream:
-    """`TRIMA` as a stream: Triangular Moving Average."""
+    """`TRIMA` as a stream: Triangular Moving Average.
+
+    Open one with `fnquant.stream.trima`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8406,7 +9282,11 @@ def trima_stream(
 
 @final
 class TrixStream:
-    """`TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA."""
+    """`TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
+
+    Open one with `fnquant.stream.trix`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8430,7 +9310,11 @@ def trix_stream(
 
 @final
 class TsfStream:
-    """`TSF` as a stream: Time Series Forecast."""
+    """`TSF` as a stream: Time Series Forecast.
+
+    Open one with `fnquant.stream.tsf`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8454,7 +9338,11 @@ def tsf_stream(
 
 @final
 class TsiStream:
-    """`TSI` as a stream: True Strength Index."""
+    """`TSI` as a stream: True Strength Index.
+
+    Open one with `fnquant.stream.tsi`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8479,7 +9367,11 @@ def tsi_stream(
 
 @final
 class TyppriceStream:
-    """`TYPPRICE` as a stream: Typical Price."""
+    """`TYPPRICE` as a stream: Typical Price.
+
+    Open one with `fnquant.stream.typprice`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8514,7 +9406,11 @@ def typprice_stream(
 
 @final
 class UltoscStream:
-    """`ULTOSC` as a stream: Ultimate Oscillator."""
+    """`ULTOSC` as a stream: Ultimate Oscillator.
+
+    Open one with `fnquant.stream.ultosc`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8552,7 +9448,11 @@ def ultosc_stream(
 
 @final
 class VarStream:
-    """`VAR` as a stream: Variance."""
+    """`VAR` as a stream: Variance.
+
+    Open one with `fnquant.stream.var`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8577,7 +9477,11 @@ def var_stream(
 
 @final
 class VhfStream:
-    """`VHF` as a stream: Vertical Horizontal Filter."""
+    """`VHF` as a stream: Vertical Horizontal Filter.
+
+    Open one with `fnquant.stream.vhf`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8601,7 +9505,11 @@ def vhf_stream(
 
 @final
 class VidyaStream:
-    """`VIDYA` as a stream: Variable Index Dynamic Average."""
+    """`VIDYA` as a stream: Variable Index Dynamic Average.
+
+    Open one with `fnquant.stream.vidya`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8626,7 +9534,11 @@ def vidya_stream(
 
 @final
 class VortexStream:
-    """`VORTEX` as a stream: Vortex Indicator."""
+    """`VORTEX` as a stream: Vortex Indicator.
+
+    Open one with `fnquant.stream.vortex`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.VORTEX`.
+    """
 
     def update(
         self,
@@ -8662,7 +9574,11 @@ def vortex_stream(
 
 @final
 class VwapStream:
-    """`VWAP` as a stream: Volume Weighted Average Price."""
+    """`VWAP` as a stream: Volume Weighted Average Price.
+
+    Open one with `fnquant.stream.vwap`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8700,7 +9616,11 @@ def vwap_stream(
 
 @final
 class VwmaStream:
-    """`VWMA` as a stream: Volume Weighted Moving Average."""
+    """`VWMA` as a stream: Volume Weighted Moving Average.
+
+    Open one with `fnquant.stream.vwma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8725,7 +9645,11 @@ def vwma_stream(
 
 @final
 class WadStream:
-    """`WAD` as a stream: Williams' Accumulation/Distribution."""
+    """`WAD` as a stream: Williams' Accumulation/Distribution.
+
+    Open one with `fnquant.stream.wad`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8760,7 +9684,11 @@ def wad_stream(
 
 @final
 class WavetrendStream:
-    """`WAVETREND` as a stream: WaveTrend Oscillator."""
+    """`WAVETREND` as a stream: WaveTrend Oscillator.
+
+    Open one with `fnquant.stream.wavetrend`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.WAVETREND`.
+    """
 
     def update(
         self,
@@ -8798,7 +9726,11 @@ def wavetrend_stream(
 
 @final
 class WclpriceStream:
-    """`WCLPRICE` as a stream: Weighted Close Price."""
+    """`WCLPRICE` as a stream: Weighted Close Price.
+
+    Open one with `fnquant.stream.wclprice`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8833,7 +9765,11 @@ def wclprice_stream(
 
 @final
 class WillrStream:
-    """`WILLR` as a stream: Williams' %R."""
+    """`WILLR` as a stream: Williams' %R.
+
+    Open one with `fnquant.stream.willr`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(
         self,
@@ -8869,7 +9805,11 @@ def willr_stream(
 
 @final
 class WmaStream:
-    """`WMA` as a stream: Weighted Moving Average."""
+    """`WMA` as a stream: Weighted Moving Average.
+
+    Open one with `fnquant.stream.wma`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""
@@ -8893,7 +9833,11 @@ def wma_stream(
 
 @final
 class ZigzagStream:
-    """`ZIGZAG` as a stream: Zig Zag."""
+    """`ZIGZAG` as a stream: Zig Zag.
+
+    Open one with `fnquant.stream.zigzag`; the class itself has no constructor.
+    `update`, `peek` and `value` give a `fnquant.stream.ZIGZAG`.
+    """
 
     def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZIGZAG:
         """Takes the bar; returns the new output."""
@@ -8919,7 +9863,11 @@ def zigzag_stream(
 
 @final
 class ZlemaStream:
-    """`ZLEMA` as a stream: Zero-Lag Exponential Moving Average."""
+    """`ZLEMA` as a stream: Zero-Lag Exponential Moving Average.
+
+    Open one with `fnquant.stream.zlema`; the class itself has no constructor.
+    `update`, `peek` and `value` give a float.
+    """
 
     def update(self, real: float | np.floating | np.integer) -> float:
         """Takes the bar; returns the new output."""

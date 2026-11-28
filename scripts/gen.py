@@ -25,13 +25,15 @@ def settings_py(spec: Spec) -> str:
     ma = "\n".join(f"    {m['name']} = {m['value']}" for m in spec["ma_types"])
     unstable = "\n".join(f"    {u['name']} = {u['id']}" for u in spec["unstable_ids"])
     ranges = "\n".join(f"    {name} = {value}" for name, value in RANGE_TYPES.values())
-    consts = "\n".join(
-        f"_{c['name'].upper()} = CandleSetting(RangeType.{RANGE_TYPES[c['range_type']][0]}, "
+    # Each default is written out, so an editor shows its value and not a private name.
+    fields = "\n".join(
+        f"    {c['name']}: CandleSetting = CandleSetting(RangeType.{RANGE_TYPES[c['range_type']][0]}, "
         f"{c['avg_period']}, {c['factor']!r})"
         for c in spec["candle_settings"]
     )
-    fields = "\n".join(f"    {c['name']}: CandleSetting = _{c['name'].upper()}" for c in spec["candle_settings"])
     return f'''# {HEADER}
+# A CandleSetting is an immutable NamedTuple, so a call to one is a safe dataclass default.
+# ruff: noqa: RUF009
 """Settings types: moving-average types, unstable-period ids and candlestick settings."""
 
 import math
@@ -70,9 +72,6 @@ class CandleSetting(NamedTuple):
     range_type: RangeType
     avg_period: int
     factor: float
-
-
-{consts}
 
 
 @dataclass(frozen=True, repr=False)
@@ -241,9 +240,18 @@ STREAM_DOCS = {
 }
 
 
-def stream_doc(fn: Spec) -> str:
-    """A stream class's docstring."""
-    return f"`{fn['name']}` as a stream: {fn['hint']}."
+def stream_doc(fn: Spec) -> list[str]:
+    """A stream class's docstring, by line: what it is, then how to open one and what it gives."""
+    if len(fn["outputs"]) > 1:
+        gives = f"a `{STREAM_MODULE}.{fn['name']}`"
+    else:
+        gives = {"float": "a float", "int": "an int"}[scalar_py(fn["outputs"][0])]
+    return [
+        f"`{fn['name']}` as a stream: {fn['hint']}.",
+        "",
+        f"Open one with `{STREAM_MODULE}.{fn['py']}`; the class itself has no constructor.",
+        f"`update`, `peek` and `value` give {gives}.",
+    ]
 
 
 def stream_rs(fn: Spec) -> str:
@@ -260,12 +268,13 @@ def stream_rs(fn: Spec) -> str:
     values = param_values_rs(fn)
     open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
     owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    doc = "\n".join(f"/// {line}".rstrip() for line in stream_doc(fn))
     return f"""
 const {outputs}: stream::Outputs = stream::Outputs {{
     function: "{name}", class: "{cls}", kinds: &[{kinds}],
 }};
 
-/// {stream_doc(fn)}
+{doc}
 #[pyclass(name = "{cls}", module = "{STREAM_MODULE}")]
 struct {cls} {{
     inner: ta_lib::{cls},
@@ -491,6 +500,9 @@ def docstring_py(fn: Spec, returns: str) -> str:
     if fn["reads"]["unstable"]:
         reads = ", ".join(fn["reads"]["unstable"])
         lines.append(f"    unstable: unstable periods, keyed by UnstableId or its name; reads {reads}.")
+        lines.append(
+            "        A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation)."
+        )
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
     lines += ["", "Returns:", f"    {returns}", ""]
@@ -806,10 +818,12 @@ def stream_pyi(fn: Spec) -> str:
     args = [f"{s}: NDArray[np.float64]" for s in series(fn)] + [
         f"{p['name']}: {ARG_PARAM[p['kind']]}" for p in fn["params"]
     ]
+    doc = "\n".join(f"    {line}".rstrip() for line in stream_doc(fn)).lstrip()
     return f"""
 @final
 class {cls}:
-    \"\"\"{stream_doc(fn)}\"\"\"
+    \"\"\"{doc}
+    \"\"\"
 
     def update(self, {bar}) -> {value}:
         \"\"\"{STREAM_DOCS["update"]}\"\"\"
