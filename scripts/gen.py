@@ -577,6 +577,8 @@ class {fn["name"]}(TypedDict):
         for fn in dicts
     )
     body += "".join(stream_py(fn) for fn in fns)
+    public = [*(fn["py"] for fn in fns), *(stream_type(fn) for fn in fns), *(fn["name"] for fn in dicts), "OutRange"]
+    exports = "\n".join(f'    "{name}",' for name in sorted(public, key=export_key))
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them, and the classes
 # are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's,
@@ -594,6 +596,11 @@ from fnquant import _native
 from fnquant._inputs import {helpers}
 from fnquant._native import {classes}
 {settings_import}
+# The constructors, the classes they return and their output types: a star-import takes nothing else.
+__all__ = [
+{exports}
+]
+
 
 class OutRange(NamedTuple):
     \"\"\"The bars a stream has an output for: `nbelement` from `begidx`, counted from the history's start.\"\"\"

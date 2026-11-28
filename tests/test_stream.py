@@ -1,6 +1,7 @@
 """The streams against the crate's own stream types driven by `_testkit.replay`, bit for bit, plus their edges."""
 
 import copy
+import itertools
 import pickle
 import struct
 import sys
@@ -23,7 +24,7 @@ from cases import (
     param_cases,
 )
 from fnquant._inputs import candle_tuple
-from support import FUNCS, SPEC, replayed
+from support import FUNCS, SPEC, expected, replayed
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -333,3 +334,69 @@ def test_concurrent_use_raises(stream: ModuleType, fn: dict[str, Any]) -> None:
     want = replayed(fn["name"], history, defaults(fn), [bar] * len(results))
     assert sorted(bits(results)) == sorted(bits([updated for updated, _, _, _ in want]))
     assert bits((raw(fn, s.value), tuple(s.out_range))) == bits(want[-1][2:])
+
+
+def other_values(p: dict[str, Any]) -> list[int | float]:
+    """Values for parameter `p` other than its default, inside its range, nearest first."""
+    default = p["default"]
+    if p["values"] is not None:  # a `matype`: its other members
+        return [v["value"] for v in p["values"] if v["value"] != default]
+    if p["kind"] == "int":
+        near = [default + k for k in (1, 2, -1, 3, 4, -2, 5, 6, -3, 7, 8, 9, 10)]
+    else:
+        near = [default * f for f in (1.25, 0.8, 1.5, 0.6)] + [default + d for d in (0.1, 0.01, 1.0, -0.01, 0.2)]
+    return [v for v in near if p["min"] <= v <= p["max"] and v != default]
+
+
+def distinct_params(fn: dict[str, Any], n: int) -> tuple[list[int | float], int] | None:
+    """The first parameters, among the six nearest values of each, that the crate accepts at distinct values.
+
+    Each value differs from the others and from every default, and the lookback, returned with them, is under
+    `n - 20`; None when there is no such set. A search, not a pick: some functions refuse some combinations (FRAMA
+    an odd period, SQZMOM factors out of order).
+    """
+    defaults = {p["default"] for p in fn["params"]}
+    choices = [[v for v in other_values(p) if v not in defaults][:6] for p in fn["params"]]
+    for params in itertools.product(*choices):
+        if len(set(params)) < len(params):
+            continue
+        try:
+            lookback = fq._native._testkit.lookback(fn["name"], list(params), [], None)
+        except fq.TALibError:
+            continue
+        if lookback < n - 20:
+            return list(params), lookback
+    return None
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_matches_batch(stream: ModuleType, fn: dict[str, Any]) -> None:
+    """A stream opened past the lookback and fed the rest equals the batch oracle's tail, bit for bit.
+
+    The replay drives the crate's stream types with the spec's parameter order, as the classes do, so a crate whose
+    `*_open` took two same-typed parameters in another order would fool both; the batch oracle binds them by the
+    crate's own abstract API. Every parameter differs from the others and from the defaults, so a swap shows.
+    """
+    xs = inputs_for(fn, WALK)
+    found = distinct_params(fn, len(WALK))
+    assert found is not None, "no parameter set with distinct values"
+    params, lookback = found
+    want = expected(fn["name"], xs, params)
+    h = lookback + 10
+    s = open_stream(stream, fn, [x[:h] for x in xs], params)
+    for i in range(h, len(WALK)):
+        got = raw(fn, s.update(*(x[i] for x in xs)))
+        values = got if isinstance(got, tuple) else (got,)
+        row = tuple(float(w[i]) if o["kind"] == "real" else int(w[i]) for w, o in zip(want, fn["outputs"], strict=True))
+        assert bits(values) == bits(row), (i, params)
+
+
+def test_star_import_takes_only_the_streams(stream: ModuleType) -> None:
+    """`from fnquant.stream import *` gives the constructors, their classes, their output types and `OutRange`."""
+    dicts = [fn["name"] for fn in ALL if len(fn["outputs"]) > 1]
+    classes = [type(open_stream(stream, fn, inputs_for(fn, WALK), defaults(fn))).__name__ for fn in ALL]
+    want = {*(fn["py"] for fn in ALL), *classes, *dicts, "OutRange"}
+    namespace: dict[str, object] = {}
+    exec(f"from {stream.__name__} import *", namespace)  # noqa: S102
+    assert set(namespace) - {"__builtins__"} == want
+    assert stream.__all__ == sorted(want, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
