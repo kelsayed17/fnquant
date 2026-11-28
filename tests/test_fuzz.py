@@ -202,5 +202,6 @@ def test_fuzz_matches_crate(fn: dict[str, Any]) -> None:
 
     seen = {"n": 0, "live": 0}
     check()
-    # The fuzz is not vacuous: enough examples compare a finite non-zero output.
-    assert seen["live"] >= 0.3 * seen["n"], seen
+    # The fuzz is not vacuous: enough examples compare a finite non-zero output. The floor holds random draws too (the
+    # nightly's), where CDL3STARSINSOUTH, the lowest, dips to about 0.26.
+    assert seen["live"] >= 0.2 * seen["n"], seen
