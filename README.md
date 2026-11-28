@@ -39,15 +39,21 @@ assert len(sma) == len(close) and set(macd) == {"macd", "macdsignal", "macdhist"
 assert close[top[-1]] == close[-30:].max()
 ```
 
-Errors are `fnquant.TALibError`, a `ValueError` naming the function and the parameter's range.
+Errors are `fnquant.TALibError`, a `ValueError` naming the function and the parameter's range, for any value out of
+range (an integer past i32 included). A parameter of the wrong type, such as a float for an integer, raises `TypeError`;
+bool and numpy integers are integers. As in the crate, an integer parameter of `-2**31` and a real one of `-4e37` (C's
+`TA_INTEGER_DEFAULT` and `TA_REAL_DEFAULT`) mean "use the default": `fq.sma(x, -2**31)` is `fq.sma(x)`, and
+`fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range.
 
 ## Settings
 
 Every setting the crate has is reachable per call, as keyword-only arguments on the functions that can read them.
 Nothing is global.
 
-**Unstable periods.** `unstable=` maps an id (or its name) to a period. `AUTO_PREC_4` and `AUTO_PREC_8` are the crate's
-automatic stabilisation. An id the function can never read raises `ValueError`.
+**Unstable periods.** `unstable=` maps an id (or its name) to a period: an integer in `0..=100_000_000` (the
+crate's `INDEX_MAX`), or `AUTO_PREC_4` or `AUTO_PREC_8`, the crate's automatic stabilisation. Another type raises
+`TypeError`, another value `TALibError`. An id the function can never read, or one given twice (by name and by
+`UnstableId`), raises `ValueError`.
 
 ```python
 fq.ema(close, 30, unstable={"EMA": 20})
@@ -55,7 +61,9 @@ fq.ema(close, 30, unstable={fq.UnstableId.EMA: fq.AUTO_PREC_4})
 ```
 
 **Candle settings.** `candles=` takes a whole `CandleSettings`, a frozen dataclass of eleven `CandleSetting(range_type,
-avg_period, factor)` with the crate's defaults.
+avg_period, factor)` with the crate's defaults; a plain 3-tuple is taken as a `CandleSetting`. A wrong type (an
+`avg_period` that is not an integer, a `factor` that is not a number) raises `TypeError`, a value the crate refuses
+`ValueError`.
 
 ```python
 loose = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.2))
@@ -116,8 +124,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
 Hypothesis run. The crate is the reference, so Python `ta-lib` is only compared against, not held to: a nightly job
-publishes the differences on every platform. They are tiny and mostly in the maths functions; on Apple Silicon `ta-lib`
-uses vForce, whose last bits differ.
+publishes the differences on every platform. Most are tiny and in the maths functions; on Apple Silicon `ta-lib` uses
+vForce, whose last bits differ. One is not: on a series with a NaN inside it (not only leading), `ZIGZAG` can differ by
+`inf`, because the crate and the C library treat that NaN differently. fnquant gives the crate's answer.
 
 ## Known limits
 
@@ -131,7 +140,8 @@ uses vForce, whose last bits differ.
 For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
 
 1. Bump the pin, the `ta_lib` version string in `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the
-   expectation in `tests/test_module.py`, and refresh `NOTICE` if the crate's notice changed.
+   expectation in `tests/test_module.py`, then `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's
+   licence; `scripts/check.sh` fails while it is stale).
 2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
    against `FuncUnstId` in the new version.
 3. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
@@ -139,4 +149,5 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
 
 ## Licence
 
-Apache-2.0. The crate is BSD-3-Clause and is linked into every wheel; its notice is in [`NOTICE`](NOTICE).
+Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (rust-numpy, BSD-2-Clause; PyO3
+and others, MIT) are linked into every wheel; their notices are in [`NOTICE`](NOTICE).

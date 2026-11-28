@@ -5,7 +5,7 @@ use std::sync::LazyLock;
 
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
-use ta_lib::{CandleSetting, Core, RangeType, RetCode};
+use ta_lib::{CandleSetting, Core, CoreBuilder, RangeType, RetCode};
 
 use crate::generated::{CANDLE_TYPES, unstable_id};
 
@@ -46,26 +46,50 @@ impl Settings {
         Ok(Self { unstable, candles })
     }
 
-    /// The `Core` for these settings, through the crate's builder; the shared default when there are none.
-    pub fn core(&self) -> Result<Cow<'static, Core>, RetCode> {
+    /// The `Core` for these settings, through the crate's builder; the shared default when there are none. A
+    /// refusal comes with the setting refused, as `unstable EMA=100000001 (allowed ...)`.
+    pub fn core(&self) -> Result<Cow<'static, Core>, (RetCode, String)> {
         if self.unstable.is_empty() && self.candles.is_none() {
             return Ok(Cow::Borrowed(&*DEFAULT));
         }
+        // The builder reports one code at `build` for whichever setter refused, so each setting is built as it is
+        // added: the first refusal is the setting it names.
+        let refused = |builder: &CoreBuilder, what: &dyn Fn() -> String| {
+            builder
+                .clone()
+                .build()
+                .map(drop)
+                .map_err(|code| (code, what()))
+        };
         let mut builder = Core::builder();
         for &(id, period) in &self.unstable {
-            builder = builder.unstable_period(unstable_id(id).ok_or(RetCode::BadParam)?, period);
+            let id = unstable_id(id)
+                .ok_or_else(|| (RetCode::BadParam, format!("unknown unstable id {id}")))?;
+            builder = builder.unstable_period(id, period);
+            refused(&builder, &|| {
+                format!(
+                    "unstable {id:?}={period} (allowed 0..={}, AUTO_PREC_4 or AUTO_PREC_8)",
+                    Core::INDEX_MAX
+                )
+            })?;
         }
         for (kind, &(range_type, avg_period, factor)) in
             CANDLE_TYPES.iter().zip(self.candles.iter().flatten())
         {
+            let what = || format!("candle {kind:?}=({range_type}, {avg_period}, {factor:?})");
             let setting = CandleSetting {
-                range_type: RangeType::try_from(range_type)?,
+                range_type: RangeType::try_from(range_type).map_err(|code| (code, what()))?,
                 avg_period,
                 factor,
             };
             builder = builder.candle_setting(*kind, setting);
+            refused(&builder, &what)?;
         }
-        builder.build().map(Cow::Owned)
+        Ok(Cow::Owned(
+            builder
+                .build()
+                .map_err(|code| (code, "the settings".to_owned()))?,
+        ))
     }
 }
 

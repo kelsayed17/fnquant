@@ -14,6 +14,8 @@ from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
 
 if TYPE_CHECKING:
+    from types import ModuleType
+
     from numpy.typing import NDArray
 
 # Every function in the spec: the tests derive from it, not from what fnquant exports.
@@ -187,6 +189,33 @@ def test_int_param_types() -> None:
         fq.ema(WALK, 10.0)  # ty: ignore[invalid-argument-type]
 
 
+@pytest.mark.parametrize("value", [2**31, -(2**31) - 1, 2**63, -(2**64), 2**2000])
+def test_int_param_out_of_i32_is_bad_param(stream: ModuleType, value: int) -> None:
+    """An integer past i32 is the crate's `BadParam`, a `ValueError`, not an `OverflowError`; matype too."""
+    for run, name in [
+        (lambda: fq.ema(WALK, value), "timeperiod"),
+        (lambda: fq.ma(WALK, 10, value), "matype"),
+        (lambda: stream.ema(WALK, value), "timeperiod"),
+    ]:
+        with pytest.raises(fq.TALibError) as caught:
+            run()
+        assert caught.value.code == "BadParam"
+        assert f"{name}=" in str(caught.value)
+    (p,) = FUNCS["EMA"]["params"]
+    with pytest.raises(fq.TALibError) as caught:
+        fq.ema(WALK, 2**31)
+    assert f"timeperiod=2147483648 (allowed {p['min']}..={p['max']})" in str(caught.value)
+
+
+def test_crate_default_sentinels() -> None:
+    """The crate reads i32::MIN and -4e37 (C's TA_INTEGER_DEFAULT and TA_REAL_DEFAULT) as "use the default"."""
+    assert_same_bits(fq.sma(WALK, -(2**31)), expected("SMA", [WALK], [30])[0])
+    assert_same_bits(fq.ma(WALK, 10, -(2**31)), expected("MA", [WALK], [10, fq.MAType.DEFAULT])[0])
+    got = fq.bbands(WALK, nbdevup=-4e37)  # outside the documented -3e37..=3e37, and accepted
+    for g, w in zip(arrays(got), expected("BBANDS", [WALK], [20, 2.0, 2.0, 0]), strict=True):
+        assert_same_bits(g, w)
+
+
 def test_threads() -> None:
     series = [WALK + k for k in range(8)]
     with ThreadPoolExecutor(8) as pool:
@@ -221,6 +250,27 @@ def test_refusal_does_not_depend_on_data(x: NDArray[np.float64]) -> None:
     with pytest.raises(fq.TALibError) as caught:
         fq.ema(x, unstable={"EMA": too_long})
     assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+
+
+def test_settings_refusal_names_the_setting() -> None:
+    """The builder's refusal, past the Python checks, names the setting rather than reusing the parameter message."""
+    too_long = (fq.UnstableId.EMA.value, INDEX_MAX + 1)
+    for run in (
+        lambda: fq._native.ema(WALK, 10, [too_long], None),
+        lambda: fq._native.ema_stream(WALK, 10, [too_long], None),
+    ):
+        with pytest.raises(fq.TALibError) as caught:
+            run()
+        assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+        allowed = f"(allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8)"
+        assert f"unstable EMA={INDEX_MAX + 1} {allowed}" in str(caught.value)
+    with pytest.raises(fq.TALibError, match="unknown unstable id 99"):
+        fq._native.ema(WALK, 10, [(99, 1)], None)
+    candles = list(candle_tuple(fq.CandleSettings()) or ())
+    candles[1] = -1  # body_long's avg_period
+    with pytest.raises(fq.TALibError, match=r"candle BodyLong=\(0, -1, 1\.0\)") as caught:
+        fq._native.cdldoji(*ohlc(WALK), [], tuple(candles))
+    assert caught.value.code == "BadParam"
 
 
 def test_signature_and_docstring() -> None:

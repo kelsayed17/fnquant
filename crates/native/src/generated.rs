@@ -83,9 +83,9 @@ fn ac(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    signalperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -98,24 +98,24 @@ fn ac(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.ac_lookback(fastperiod, slowperiod, signalperiod),
+            |core| core.ac_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.ac(
@@ -123,9 +123,9 @@ fn ac(
                     end,
                     inputs[0],
                     inputs[1],
-                    fastperiod,
-                    slowperiod,
-                    signalperiod,
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
                     o0.real(),
                 )
             },
@@ -142,7 +142,7 @@ fn accbands(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -154,11 +154,11 @@ fn accbands(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.accbands_lookback(timeperiod),
+            |core| core.accbands_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.accbands(
@@ -167,7 +167,7 @@ fn accbands(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -281,8 +281,8 @@ fn adosc(
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -295,18 +295,18 @@ fn adosc(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.adosc_lookback(fastperiod, slowperiod),
+            |core| core.adosc_lookback(fastperiod.value, slowperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.adosc(
@@ -316,8 +316,8 @@ fn adosc(
                     inputs[1],
                     inputs[2],
                     inputs[3],
-                    fastperiod,
-                    slowperiod,
+                    fastperiod.value,
+                    slowperiod.value,
                     o0.real(),
                 )
             },
@@ -333,7 +333,7 @@ fn adr(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -345,14 +345,14 @@ fn adr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.adr_lookback(timeperiod),
+            |core| core.adr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.adr(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.adr(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -367,7 +367,7 @@ fn adx(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -379,11 +379,11 @@ fn adx(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.adx_lookback(timeperiod),
+            |core| core.adx_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.adx(
@@ -392,7 +392,7 @@ fn adx(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -409,7 +409,7 @@ fn adxr(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -421,11 +421,11 @@ fn adxr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.adxr_lookback(timeperiod),
+            |core| core.adxr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.adxr(
@@ -434,7 +434,7 @@ fn adxr(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -449,7 +449,7 @@ fn adxr(
 fn alma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     sigma: f64,
     offset: f64,
     unstable: Vec<(u32, u32)>,
@@ -464,7 +464,7 @@ fn alma(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -481,10 +481,18 @@ fn alma(
                     max: 1.0,
                 },
             ],
-            |core| core.alma_lookback(timeperiod, sigma, offset),
+            |core| core.alma_lookback(timeperiod.value, sigma, offset),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.alma(0, end, inputs[0], timeperiod, sigma, offset, o0.real())
+                core.alma(
+                    0,
+                    end,
+                    inputs[0],
+                    timeperiod.value,
+                    sigma,
+                    offset,
+                    o0.real(),
+                )
             },
             [call::OutKind::Real],
         )?;
@@ -498,8 +506,8 @@ fn ao(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -512,18 +520,18 @@ fn ao(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.ao_lookback(fastperiod, slowperiod),
+            |core| core.ao_lookback(fastperiod.value, slowperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.ao(
@@ -531,8 +539,8 @@ fn ao(
                     end,
                     inputs[0],
                     inputs[1],
-                    fastperiod,
-                    slowperiod,
+                    fastperiod.value,
+                    slowperiod.value,
                     o0.real(),
                 )
             },
@@ -547,9 +555,9 @@ fn ao(
 fn apo(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    matype: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -562,33 +570,39 @@ fn apo(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.apo_lookback(fastperiod, slowperiod, MAType::try_from(matype)?),
+            |core| {
+                core.apo_lookback(
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.apo(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    slowperiod,
-                    MAType::try_from(matype)?,
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -604,7 +618,7 @@ fn aroon(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -616,11 +630,11 @@ fn aroon(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.aroon_lookback(timeperiod),
+            |core| core.aroon_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.aroon(
@@ -628,7 +642,7 @@ fn aroon(
                     end,
                     inputs[0],
                     inputs[1],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -645,7 +659,7 @@ fn aroonosc(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -657,14 +671,14 @@ fn aroonosc(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.aroonosc_lookback(timeperiod),
+            |core| core.aroonosc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.aroonosc(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.aroonosc(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -775,7 +789,7 @@ fn atr(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -787,11 +801,11 @@ fn atr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.atr_lookback(timeperiod),
+            |core| core.atr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.atr(
@@ -800,7 +814,7 @@ fn atr(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -815,7 +829,7 @@ fn atr(
 fn avgdev(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -827,14 +841,14 @@ fn avgdev(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.avgdev_lookback(timeperiod),
+            |core| core.avgdev_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.avgdev(0, end, inputs[0], timeperiod, o0.real())
+                core.avgdev(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -884,10 +898,10 @@ fn avgprice(
 fn bbands(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     nbdevup: f64,
     nbdevdn: f64,
-    matype: i32,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -900,7 +914,7 @@ fn bbands(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -918,22 +932,29 @@ fn bbands(
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.bbands_lookback(timeperiod, nbdevup, nbdevdn, MAType::try_from(matype)?),
+            |core| {
+                core.bbands_lookback(
+                    timeperiod.value,
+                    nbdevup,
+                    nbdevdn,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.bbands(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
+                    timeperiod.value,
                     nbdevup,
                     nbdevdn,
-                    MAType::try_from(matype)?,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -954,10 +975,10 @@ fn bbands(
 fn bbw(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     nbdevup: f64,
     nbdevdn: f64,
-    matype: i32,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -970,7 +991,7 @@ fn bbw(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -988,22 +1009,29 @@ fn bbw(
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.bbw_lookback(timeperiod, nbdevup, nbdevdn, MAType::try_from(matype)?),
+            |core| {
+                core.bbw_lookback(
+                    timeperiod.value,
+                    nbdevup,
+                    nbdevdn,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.bbw(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
+                    timeperiod.value,
                     nbdevup,
                     nbdevdn,
-                    MAType::try_from(matype)?,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -1019,7 +1047,7 @@ fn beta(
     py: Python<'_>,
     real0: PyReadonlyArray1<'_, f64>,
     real1: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1031,14 +1059,14 @@ fn beta(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.beta_lookback(timeperiod),
+            |core| core.beta_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.beta(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.beta(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -1090,7 +1118,7 @@ fn cci(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1102,11 +1130,11 @@ fn cci(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cci_lookback(timeperiod),
+            |core| core.cci_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.cci(
@@ -1115,7 +1143,7 @@ fn cci(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -3102,7 +3130,7 @@ fn ceil(
 fn cg(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3114,14 +3142,14 @@ fn cg(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cg_lookback(timeperiod),
+            |core| core.cg_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.cg(0, end, inputs[0], timeperiod, o0.real())
+                core.cg(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3136,7 +3164,7 @@ fn chop(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3148,11 +3176,11 @@ fn chop(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.chop_lookback(timeperiod),
+            |core| core.chop_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.chop(
@@ -3161,7 +3189,7 @@ fn chop(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -3178,7 +3206,7 @@ fn choptr(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3190,11 +3218,11 @@ fn choptr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.choptr_lookback(timeperiod),
+            |core| core.choptr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.choptr(
@@ -3203,7 +3231,7 @@ fn choptr(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -3220,9 +3248,9 @@ fn cksp(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     multiplier: f64,
-    stopperiod: i32,
+    stopperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -3235,7 +3263,7 @@ fn cksp(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -3247,12 +3275,12 @@ fn cksp(
                 },
                 call::ParamDesc {
                     name: "stopperiod",
-                    value: f64::from(stopperiod),
+                    value: stopperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.cksp_lookback(timeperiod, multiplier, stopperiod),
+            |core| core.cksp_lookback(timeperiod.value, multiplier, stopperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.cksp(
@@ -3261,9 +3289,9 @@ fn cksp(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     multiplier,
-                    stopperiod,
+                    stopperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -3282,7 +3310,7 @@ fn cmf(
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3294,11 +3322,11 @@ fn cmf(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cmf_lookback(timeperiod),
+            |core| core.cmf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.cmf(
@@ -3308,7 +3336,7 @@ fn cmf(
                     inputs[1],
                     inputs[2],
                     inputs[3],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -3323,7 +3351,7 @@ fn cmf(
 fn cmo(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3335,14 +3363,14 @@ fn cmo(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cmo_lookback(timeperiod),
+            |core| core.cmo_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.cmo(0, end, inputs[0], timeperiod, o0.real())
+                core.cmo(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3355,7 +3383,7 @@ fn cmo(
 fn cmou(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3367,14 +3395,14 @@ fn cmou(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cmou_lookback(timeperiod),
+            |core| core.cmou_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.cmou(0, end, inputs[0], timeperiod, o0.real())
+                core.cmou(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3387,9 +3415,9 @@ fn cmou(
 fn coppock(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    wmaperiod: i32,
-    roc1period: i32,
-    roc2period: i32,
+    wmaperiod: call::Int,
+    roc1period: call::Int,
+    roc2period: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3402,33 +3430,33 @@ fn coppock(
             &[
                 call::ParamDesc {
                     name: "wmaperiod",
-                    value: f64::from(wmaperiod),
+                    value: wmaperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc1period",
-                    value: f64::from(roc1period),
+                    value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc2period",
-                    value: f64::from(roc2period),
+                    value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.coppock_lookback(wmaperiod, roc1period, roc2period),
+            |core| core.coppock_lookback(wmaperiod.value, roc1period.value, roc2period.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.coppock(
                     0,
                     end,
                     inputs[0],
-                    wmaperiod,
-                    roc1period,
-                    roc2period,
+                    wmaperiod.value,
+                    roc1period.value,
+                    roc2period.value,
                     o0.real(),
                 )
             },
@@ -3444,7 +3472,7 @@ fn correl(
     py: Python<'_>,
     real0: PyReadonlyArray1<'_, f64>,
     real1: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3456,14 +3484,14 @@ fn correl(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.correl_lookback(timeperiod),
+            |core| core.correl_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.correl(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.correl(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3528,9 +3556,9 @@ fn cosh(
 fn crsi(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    streakperiod: i32,
-    rankperiod: i32,
+    timeperiod: call::Int,
+    streakperiod: call::Int,
+    rankperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3543,33 +3571,33 @@ fn crsi(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "streakperiod",
-                    value: f64::from(streakperiod),
+                    value: streakperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "rankperiod",
-                    value: f64::from(rankperiod),
+                    value: rankperiod.given,
                     min: 2.0,
                     max: 10000.0,
                 },
             ],
-            |core| core.crsi_lookback(timeperiod, streakperiod, rankperiod),
+            |core| core.crsi_lookback(timeperiod.value, streakperiod.value, rankperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.crsi(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
-                    streakperiod,
-                    rankperiod,
+                    timeperiod.value,
+                    streakperiod.value,
+                    rankperiod.value,
                     o0.real(),
                 )
             },
@@ -3584,7 +3612,7 @@ fn crsi(
 fn cti(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3596,14 +3624,14 @@ fn cti(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.cti_lookback(timeperiod),
+            |core| core.cti_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.cti(0, end, inputs[0], timeperiod, o0.real())
+                core.cti(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3643,8 +3671,8 @@ fn cvi(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    rocperiod: i32,
+    timeperiod: call::Int,
+    rocperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3657,18 +3685,18 @@ fn cvi(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "rocperiod",
-                    value: f64::from(rocperiod),
+                    value: rocperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.cvi_lookback(timeperiod, rocperiod),
+            |core| core.cvi_lookback(timeperiod.value, rocperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.cvi(
@@ -3676,8 +3704,8 @@ fn cvi(
                     end,
                     inputs[0],
                     inputs[1],
-                    timeperiod,
-                    rocperiod,
+                    timeperiod.value,
+                    rocperiod.value,
                     o0.real(),
                 )
             },
@@ -3692,7 +3720,7 @@ fn cvi(
 fn dema(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3704,14 +3732,14 @@ fn dema(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.dema_lookback(timeperiod),
+            |core| core.dema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.dema(0, end, inputs[0], timeperiod, o0.real())
+                core.dema(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3752,7 +3780,7 @@ fn donchian(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -3764,11 +3792,11 @@ fn donchian(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.donchian_lookback(timeperiod),
+            |core| core.donchian_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.donchian(
@@ -3776,7 +3804,7 @@ fn donchian(
                     end,
                     inputs[0],
                     inputs[1],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -3797,10 +3825,10 @@ fn donchian(
 fn dosc(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    firstperiod: i32,
-    secondperiod: i32,
-    signalperiod: i32,
+    timeperiod: call::Int,
+    firstperiod: call::Int,
+    secondperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3813,40 +3841,47 @@ fn dosc(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "firstperiod",
-                    value: f64::from(firstperiod),
+                    value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
-                    value: f64::from(secondperiod),
+                    value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.dosc_lookback(timeperiod, firstperiod, secondperiod, signalperiod),
+            |core| {
+                core.dosc_lookback(
+                    timeperiod.value,
+                    firstperiod.value,
+                    secondperiod.value,
+                    signalperiod.value,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.dosc(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
-                    firstperiod,
-                    secondperiod,
-                    signalperiod,
+                    timeperiod.value,
+                    firstperiod.value,
+                    secondperiod.value,
+                    signalperiod.value,
                     o0.real(),
                 )
             },
@@ -3861,7 +3896,7 @@ fn dosc(
 fn dpo(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3873,14 +3908,14 @@ fn dpo(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.dpo_lookback(timeperiod),
+            |core| core.dpo_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.dpo(0, end, inputs[0], timeperiod, o0.real())
+                core.dpo(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3895,7 +3930,7 @@ fn dx(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3907,11 +3942,11 @@ fn dx(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.dx_lookback(timeperiod),
+            |core| core.dx_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.dx(
@@ -3920,7 +3955,7 @@ fn dx(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -3936,7 +3971,7 @@ fn efi(
     py: Python<'_>,
     close: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3948,14 +3983,14 @@ fn efi(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.efi_lookback(timeperiod),
+            |core| core.efi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.efi(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.efi(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -3968,7 +4003,7 @@ fn efi(
 fn ema(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3980,14 +4015,14 @@ fn ema(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.ema_lookback(timeperiod),
+            |core| core.ema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.ema(0, end, inputs[0], timeperiod, o0.real())
+                core.ema(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4002,7 +4037,7 @@ fn emv(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     volumedivisor: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4016,7 +4051,7 @@ fn emv(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -4027,7 +4062,7 @@ fn emv(
                     max: 3e+37,
                 },
             ],
-            |core| core.emv_lookback(timeperiod, volumedivisor),
+            |core| core.emv_lookback(timeperiod.value, volumedivisor),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.emv(
@@ -4036,7 +4071,7 @@ fn emv(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     volumedivisor,
                     o0.real(),
                 )
@@ -4052,7 +4087,7 @@ fn emv(
 fn er(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4064,14 +4099,14 @@ fn er(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.er_lookback(timeperiod),
+            |core| core.er_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.er(0, end, inputs[0], timeperiod, o0.real())
+                core.er(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4086,7 +4121,7 @@ fn eri(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4098,11 +4133,11 @@ fn eri(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.eri_lookback(timeperiod),
+            |core| core.eri_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.eri(
@@ -4111,7 +4146,7 @@ fn eri(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -4154,7 +4189,7 @@ fn fisher(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4166,11 +4201,11 @@ fn fisher(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.fisher_lookback(timeperiod),
+            |core| core.fisher_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.fisher(
@@ -4178,7 +4213,7 @@ fn fisher(
                     end,
                     inputs[0],
                     inputs[1],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -4220,7 +4255,7 @@ fn floor(
 fn fosc(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4232,14 +4267,14 @@ fn fosc(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.fosc_lookback(timeperiod),
+            |core| core.fosc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.fosc(0, end, inputs[0], timeperiod, o0.real())
+                core.fosc(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4253,8 +4288,8 @@ fn fractal(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    leftbars: i32,
-    rightbars: i32,
+    leftbars: call::Int,
+    rightbars: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4267,18 +4302,18 @@ fn fractal(
             &[
                 call::ParamDesc {
                     name: "leftbars",
-                    value: f64::from(leftbars),
+                    value: leftbars.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "rightbars",
-                    value: f64::from(rightbars),
+                    value: rightbars.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.fractal_lookback(leftbars, rightbars),
+            |core| core.fractal_lookback(leftbars.value, rightbars.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.fractal(
@@ -4286,8 +4321,8 @@ fn fractal(
                     end,
                     inputs[0],
                     inputs[1],
-                    leftbars,
-                    rightbars,
+                    leftbars.value,
+                    rightbars.value,
                     o0.int(),
                     o1.int(),
                 )
@@ -4304,7 +4339,7 @@ fn frama(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4316,14 +4351,14 @@ fn frama(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.frama_lookback(timeperiod),
+            |core| core.frama_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.frama(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.frama(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4381,7 +4416,7 @@ fn ha(
 fn hma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4393,14 +4428,14 @@ fn hma(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.hma_lookback(timeperiod),
+            |core| core.hma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.hma(0, end, inputs[0], timeperiod, o0.real())
+                core.hma(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4598,9 +4633,9 @@ fn ichimoku(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    tenkanperiod: i32,
-    kijunperiod: i32,
-    senkoubperiod: i32,
+    tenkanperiod: call::Int,
+    kijunperiod: call::Int,
+    senkoubperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -4613,24 +4648,26 @@ fn ichimoku(
             &[
                 call::ParamDesc {
                     name: "tenkanperiod",
-                    value: f64::from(tenkanperiod),
+                    value: tenkanperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "kijunperiod",
-                    value: f64::from(kijunperiod),
+                    value: kijunperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "senkoubperiod",
-                    value: f64::from(senkoubperiod),
+                    value: senkoubperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.ichimoku_lookback(tenkanperiod, kijunperiod, senkoubperiod),
+            |core| {
+                core.ichimoku_lookback(tenkanperiod.value, kijunperiod.value, senkoubperiod.value)
+            },
             move |core, end, inputs, outs| {
                 let [o0, o1, o2, o3] = outs;
                 core.ichimoku(
@@ -4638,9 +4675,9 @@ fn ichimoku(
                     end,
                     inputs[0],
                     inputs[1],
-                    tenkanperiod,
-                    kijunperiod,
-                    senkoubperiod,
+                    tenkanperiod.value,
+                    kijunperiod.value,
+                    senkoubperiod.value,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -4664,7 +4701,7 @@ fn imi(
     py: Python<'_>,
     open: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4676,14 +4713,14 @@ fn imi(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.imi_lookback(timeperiod),
+            |core| core.imi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.imi(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.imi(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4696,7 +4733,7 @@ fn imi(
 fn kama(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4708,14 +4745,14 @@ fn kama(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.kama_lookback(timeperiod),
+            |core| core.kama_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.kama(0, end, inputs[0], timeperiod, o0.real())
+                core.kama(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -4730,8 +4767,8 @@ fn kc(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    atrperiod: i32,
+    timeperiod: call::Int,
+    atrperiod: call::Int,
     nbdev: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4745,13 +4782,13 @@ fn kc(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "atrperiod",
-                    value: f64::from(atrperiod),
+                    value: atrperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -4762,7 +4799,7 @@ fn kc(
                     max: 3e+37,
                 },
             ],
-            |core| core.kc_lookback(timeperiod, atrperiod, nbdev),
+            |core| core.kc_lookback(timeperiod.value, atrperiod.value, nbdev),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.kc(
@@ -4771,8 +4808,8 @@ fn kc(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
-                    atrperiod,
+                    timeperiod.value,
+                    atrperiod.value,
                     nbdev,
                     o0.real(),
                     o1.real(),
@@ -4796,11 +4833,11 @@ fn kdj(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    fastk_period: i32,
-    slowk_period: i32,
-    slowk_matype: i32,
-    slowd_period: i32,
-    slowd_matype: i32,
+    fastk_period: call::Int,
+    slowk_period: call::Int,
+    slowk_matype: call::Int,
+    slowd_period: call::Int,
+    slowd_matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -4813,42 +4850,42 @@ fn kdj(
             &[
                 call::ParamDesc {
                     name: "fastk_period",
-                    value: f64::from(fastk_period),
+                    value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
-                    value: f64::from(slowk_period),
+                    value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
-                    value: f64::from(slowk_matype),
+                    value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
-                    value: f64::from(slowd_period),
+                    value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
-                    value: f64::from(slowd_matype),
+                    value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
                 core.kdj_lookback(
-                    fastk_period,
-                    slowk_period,
-                    MAType::try_from(slowk_matype)?,
-                    slowd_period,
-                    MAType::try_from(slowd_matype)?,
+                    fastk_period.value,
+                    slowk_period.value,
+                    MAType::try_from(slowk_matype.value)?,
+                    slowd_period.value,
+                    MAType::try_from(slowd_matype.value)?,
                 )
             },
             move |core, end, inputs, outs| {
@@ -4859,11 +4896,11 @@ fn kdj(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    fastk_period,
-                    slowk_period,
-                    MAType::try_from(slowk_matype)?,
-                    slowd_period,
-                    MAType::try_from(slowd_matype)?,
+                    fastk_period.value,
+                    slowk_period.value,
+                    MAType::try_from(slowk_matype.value)?,
+                    slowd_period.value,
+                    MAType::try_from(slowd_matype.value)?,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -4884,15 +4921,15 @@ fn kdj(
 fn kst(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    roc1period: i32,
-    roc2period: i32,
-    roc3period: i32,
-    roc4period: i32,
-    sma1period: i32,
-    sma2period: i32,
-    sma3period: i32,
-    sma4period: i32,
-    signalperiod: i32,
+    roc1period: call::Int,
+    roc2period: call::Int,
+    roc3period: call::Int,
+    roc4period: call::Int,
+    sma1period: call::Int,
+    sma2period: call::Int,
+    sma3period: call::Int,
+    sma4period: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4905,70 +4942,70 @@ fn kst(
             &[
                 call::ParamDesc {
                     name: "roc1period",
-                    value: f64::from(roc1period),
+                    value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc2period",
-                    value: f64::from(roc2period),
+                    value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc3period",
-                    value: f64::from(roc3period),
+                    value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc4period",
-                    value: f64::from(roc4period),
+                    value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "sma1period",
-                    value: f64::from(sma1period),
+                    value: sma1period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "sma2period",
-                    value: f64::from(sma2period),
+                    value: sma2period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "sma3period",
-                    value: f64::from(sma3period),
+                    value: sma3period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "sma4period",
-                    value: f64::from(sma4period),
+                    value: sma4period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
             |core| {
                 core.kst_lookback(
-                    roc1period,
-                    roc2period,
-                    roc3period,
-                    roc4period,
-                    sma1period,
-                    sma2period,
-                    sma3period,
-                    sma4period,
-                    signalperiod,
+                    roc1period.value,
+                    roc2period.value,
+                    roc3period.value,
+                    roc4period.value,
+                    sma1period.value,
+                    sma2period.value,
+                    sma3period.value,
+                    sma4period.value,
+                    signalperiod.value,
                 )
             },
             move |core, end, inputs, outs| {
@@ -4977,15 +5014,15 @@ fn kst(
                     0,
                     end,
                     inputs[0],
-                    roc1period,
-                    roc2period,
-                    roc3period,
-                    roc4period,
-                    sma1period,
-                    sma2period,
-                    sma3period,
-                    sma4period,
-                    signalperiod,
+                    roc1period.value,
+                    roc2period.value,
+                    roc3period.value,
+                    roc4period.value,
+                    sma1period.value,
+                    sma2period.value,
+                    sma3period.value,
+                    sma4period.value,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -5001,17 +5038,17 @@ fn kst(
 fn kstext(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    roc1period: i32,
-    roc2period: i32,
-    roc3period: i32,
-    roc4period: i32,
-    ma1period: i32,
-    ma2period: i32,
-    ma3period: i32,
-    ma4period: i32,
-    signalperiod: i32,
-    rocmatype: i32,
-    signalmatype: i32,
+    roc1period: call::Int,
+    roc2period: call::Int,
+    roc3period: call::Int,
+    roc4period: call::Int,
+    ma1period: call::Int,
+    ma2period: call::Int,
+    ma3period: call::Int,
+    ma4period: call::Int,
+    signalperiod: call::Int,
+    rocmatype: call::Int,
+    signalmatype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -5024,84 +5061,84 @@ fn kstext(
             &[
                 call::ParamDesc {
                     name: "roc1period",
-                    value: f64::from(roc1period),
+                    value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc2period",
-                    value: f64::from(roc2period),
+                    value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc3period",
-                    value: f64::from(roc3period),
+                    value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "roc4period",
-                    value: f64::from(roc4period),
+                    value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "ma1period",
-                    value: f64::from(ma1period),
+                    value: ma1period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "ma2period",
-                    value: f64::from(ma2period),
+                    value: ma2period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "ma3period",
-                    value: f64::from(ma3period),
+                    value: ma3period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "ma4period",
-                    value: f64::from(ma4period),
+                    value: ma4period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "rocmatype",
-                    value: f64::from(rocmatype),
+                    value: rocmatype.given,
                     min: 0.0,
                     max: 15.0,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
-                    value: f64::from(signalmatype),
+                    value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
                 core.kstext_lookback(
-                    roc1period,
-                    roc2period,
-                    roc3period,
-                    roc4period,
-                    ma1period,
-                    ma2period,
-                    ma3period,
-                    ma4period,
-                    signalperiod,
-                    MAType::try_from(rocmatype)?,
-                    MAType::try_from(signalmatype)?,
+                    roc1period.value,
+                    roc2period.value,
+                    roc3period.value,
+                    roc4period.value,
+                    ma1period.value,
+                    ma2period.value,
+                    ma3period.value,
+                    ma4period.value,
+                    signalperiod.value,
+                    MAType::try_from(rocmatype.value)?,
+                    MAType::try_from(signalmatype.value)?,
                 )
             },
             move |core, end, inputs, outs| {
@@ -5110,17 +5147,17 @@ fn kstext(
                     0,
                     end,
                     inputs[0],
-                    roc1period,
-                    roc2period,
-                    roc3period,
-                    roc4period,
-                    ma1period,
-                    ma2period,
-                    ma3period,
-                    ma4period,
-                    signalperiod,
-                    MAType::try_from(rocmatype)?,
-                    MAType::try_from(signalmatype)?,
+                    roc1period.value,
+                    roc2period.value,
+                    roc3period.value,
+                    roc4period.value,
+                    ma1period.value,
+                    ma2period.value,
+                    ma3period.value,
+                    ma4period.value,
+                    signalperiod.value,
+                    MAType::try_from(rocmatype.value)?,
+                    MAType::try_from(signalmatype.value)?,
                     o0.real(),
                     o1.real(),
                 )
@@ -5136,7 +5173,7 @@ fn kstext(
 fn kurtosis(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5148,14 +5185,14 @@ fn kurtosis(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 4.0,
                 max: 10000.0,
             }],
-            |core| core.kurtosis_lookback(timeperiod),
+            |core| core.kurtosis_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.kurtosis(0, end, inputs[0], timeperiod, o0.real())
+                core.kurtosis(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5171,9 +5208,9 @@ fn kvo(
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    signalperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -5186,24 +5223,24 @@ fn kvo(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.kvo_lookback(fastperiod, slowperiod, signalperiod),
+            |core| core.kvo_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.kvo(
@@ -5213,9 +5250,9 @@ fn kvo(
                     inputs[1],
                     inputs[2],
                     inputs[3],
-                    fastperiod,
-                    slowperiod,
-                    signalperiod,
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -5231,7 +5268,7 @@ fn kvo(
 fn linearreg(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5243,14 +5280,14 @@ fn linearreg(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.linearreg_lookback(timeperiod),
+            |core| core.linearreg_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.linearreg(0, end, inputs[0], timeperiod, o0.real())
+                core.linearreg(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5263,7 +5300,7 @@ fn linearreg(
 fn linearreg_angle(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5275,14 +5312,14 @@ fn linearreg_angle(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.linearreg_angle_lookback(timeperiod),
+            |core| core.linearreg_angle_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.linearreg_angle(0, end, inputs[0], timeperiod, o0.real())
+                core.linearreg_angle(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5295,7 +5332,7 @@ fn linearreg_angle(
 fn linearreg_intercept(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5307,14 +5344,14 @@ fn linearreg_intercept(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.linearreg_intercept_lookback(timeperiod),
+            |core| core.linearreg_intercept_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.linearreg_intercept(0, end, inputs[0], timeperiod, o0.real())
+                core.linearreg_intercept(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5327,7 +5364,7 @@ fn linearreg_intercept(
 fn linearreg_slope(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5339,14 +5376,14 @@ fn linearreg_slope(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.linearreg_slope_lookback(timeperiod),
+            |core| core.linearreg_slope_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.linearreg_slope(0, end, inputs[0], timeperiod, o0.real())
+                core.linearreg_slope(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5411,8 +5448,8 @@ fn log10(
 fn ma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    matype: i32,
+    timeperiod: call::Int,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5425,26 +5462,26 @@ fn ma(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.ma_lookback(timeperiod, MAType::try_from(matype)?),
+            |core| core.ma_lookback(timeperiod.value, MAType::try_from(matype.value)?),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.ma(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
-                    MAType::try_from(matype)?,
+                    timeperiod.value,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -5459,9 +5496,9 @@ fn ma(
 fn macd(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    signalperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -5474,33 +5511,33 @@ fn macd(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.macd_lookback(fastperiod, slowperiod, signalperiod),
+            |core| core.macd_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.macd(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    slowperiod,
-                    signalperiod,
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -5521,12 +5558,12 @@ fn macd(
 fn macdext(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    fastmatype: i32,
-    slowperiod: i32,
-    slowmatype: i32,
-    signalperiod: i32,
-    signalmatype: i32,
+    fastperiod: call::Int,
+    fastmatype: call::Int,
+    slowperiod: call::Int,
+    slowmatype: call::Int,
+    signalperiod: call::Int,
+    signalmatype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -5539,49 +5576,49 @@ fn macdext(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastmatype",
-                    value: f64::from(fastmatype),
+                    value: fastmatype.given,
                     min: 0.0,
                     max: 15.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowmatype",
-                    value: f64::from(slowmatype),
+                    value: slowmatype.given,
                     min: 0.0,
                     max: 15.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
-                    value: f64::from(signalmatype),
+                    value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
                 core.macdext_lookback(
-                    fastperiod,
-                    MAType::try_from(fastmatype)?,
-                    slowperiod,
-                    MAType::try_from(slowmatype)?,
-                    signalperiod,
-                    MAType::try_from(signalmatype)?,
+                    fastperiod.value,
+                    MAType::try_from(fastmatype.value)?,
+                    slowperiod.value,
+                    MAType::try_from(slowmatype.value)?,
+                    signalperiod.value,
+                    MAType::try_from(signalmatype.value)?,
                 )
             },
             move |core, end, inputs, outs| {
@@ -5590,12 +5627,12 @@ fn macdext(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    MAType::try_from(fastmatype)?,
-                    slowperiod,
-                    MAType::try_from(slowmatype)?,
-                    signalperiod,
-                    MAType::try_from(signalmatype)?,
+                    fastperiod.value,
+                    MAType::try_from(fastmatype.value)?,
+                    slowperiod.value,
+                    MAType::try_from(slowmatype.value)?,
+                    signalperiod.value,
+                    MAType::try_from(signalmatype.value)?,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -5616,7 +5653,7 @@ fn macdext(
 fn macdfix(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    signalperiod: i32,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -5628,18 +5665,18 @@ fn macdfix(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "signalperiod",
-                value: f64::from(signalperiod),
+                value: signalperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.macdfix_lookback(signalperiod),
+            |core| core.macdfix_lookback(signalperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.macdfix(
                     0,
                     end,
                     inputs[0],
-                    signalperiod,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                     o2.real(),
@@ -5738,8 +5775,8 @@ fn massi(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5752,18 +5789,18 @@ fn massi(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.massi_lookback(fastperiod, slowperiod),
+            |core| core.massi_lookback(fastperiod.value, slowperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.massi(
@@ -5771,8 +5808,8 @@ fn massi(
                     end,
                     inputs[0],
                     inputs[1],
-                    fastperiod,
-                    slowperiod,
+                    fastperiod.value,
+                    slowperiod.value,
                     o0.real(),
                 )
             },
@@ -5788,9 +5825,9 @@ fn mavp(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
     periods: PyReadonlyArray1<'_, f64>,
-    minperiod: i32,
-    maxperiod: i32,
-    matype: i32,
+    minperiod: call::Int,
+    maxperiod: call::Int,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5803,24 +5840,30 @@ fn mavp(
             &[
                 call::ParamDesc {
                     name: "minperiod",
-                    value: f64::from(minperiod),
+                    value: minperiod.given,
                     min: 1.0,
                     max: 10000.0,
                 },
                 call::ParamDesc {
                     name: "maxperiod",
-                    value: f64::from(maxperiod),
+                    value: maxperiod.given,
                     min: 1.0,
                     max: 10000.0,
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.mavp_lookback(minperiod, maxperiod, MAType::try_from(matype)?),
+            |core| {
+                core.mavp_lookback(
+                    minperiod.value,
+                    maxperiod.value,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.mavp(
@@ -5828,9 +5871,9 @@ fn mavp(
                     end,
                     inputs[0],
                     inputs[1],
-                    minperiod,
-                    maxperiod,
-                    MAType::try_from(matype)?,
+                    minperiod.value,
+                    maxperiod.value,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -5845,7 +5888,7 @@ fn mavp(
 fn max(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5857,14 +5900,14 @@ fn max(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.max_lookback(timeperiod),
+            |core| core.max_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.max(0, end, inputs[0], timeperiod, o0.real())
+                core.max(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5877,7 +5920,7 @@ fn max(
 fn maxindex(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5889,14 +5932,14 @@ fn maxindex(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.maxindex_lookback(timeperiod),
+            |core| core.maxindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.maxindex(0, end, inputs[0], timeperiod, o0.int())
+                core.maxindex(0, end, inputs[0], timeperiod.value, o0.int())
             },
             [call::OutKind::Index],
         )?;
@@ -5909,7 +5952,7 @@ fn maxindex(
 fn mcgd(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5921,14 +5964,14 @@ fn mcgd(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.mcgd_lookback(timeperiod),
+            |core| core.mcgd_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.mcgd(0, end, inputs[0], timeperiod, o0.real())
+                core.mcgd(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -5941,7 +5984,7 @@ fn mcgd(
 fn median(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5953,14 +5996,14 @@ fn median(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
             }],
-            |core| core.median_lookback(timeperiod),
+            |core| core.median_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.median(0, end, inputs[0], timeperiod, o0.real())
+                core.median(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6003,7 +6046,7 @@ fn mfi(
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6015,11 +6058,11 @@ fn mfi(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.mfi_lookback(timeperiod),
+            |core| core.mfi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.mfi(
@@ -6029,7 +6072,7 @@ fn mfi(
                     inputs[1],
                     inputs[2],
                     inputs[3],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -6044,7 +6087,7 @@ fn mfi(
 fn midpoint(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6056,14 +6099,14 @@ fn midpoint(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.midpoint_lookback(timeperiod),
+            |core| core.midpoint_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.midpoint(0, end, inputs[0], timeperiod, o0.real())
+                core.midpoint(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6077,7 +6120,7 @@ fn midprice(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6089,14 +6132,14 @@ fn midprice(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.midprice_lookback(timeperiod),
+            |core| core.midprice_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.midprice(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.midprice(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6109,7 +6152,7 @@ fn midprice(
 fn min(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6121,14 +6164,14 @@ fn min(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.min_lookback(timeperiod),
+            |core| core.min_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.min(0, end, inputs[0], timeperiod, o0.real())
+                core.min(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6141,7 +6184,7 @@ fn min(
 fn minindex(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6153,14 +6196,14 @@ fn minindex(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.minindex_lookback(timeperiod),
+            |core| core.minindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.minindex(0, end, inputs[0], timeperiod, o0.int())
+                core.minindex(0, end, inputs[0], timeperiod.value, o0.int())
             },
             [call::OutKind::Index],
         )?;
@@ -6173,7 +6216,7 @@ fn minindex(
 fn minmax(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -6185,14 +6228,14 @@ fn minmax(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.minmax_lookback(timeperiod),
+            |core| core.minmax_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
-                core.minmax(0, end, inputs[0], timeperiod, o0.real(), o1.real())
+                core.minmax(0, end, inputs[0], timeperiod.value, o0.real(), o1.real())
             },
             [call::OutKind::Real, call::OutKind::Real],
         )?;
@@ -6205,7 +6248,7 @@ fn minmax(
 fn minmaxindex(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -6217,14 +6260,14 @@ fn minmaxindex(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.minmaxindex_lookback(timeperiod),
+            |core| core.minmaxindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
-                core.minmaxindex(0, end, inputs[0], timeperiod, o0.int(), o1.int())
+                core.minmaxindex(0, end, inputs[0], timeperiod.value, o0.int(), o1.int())
             },
             [call::OutKind::Index, call::OutKind::Index],
         )?;
@@ -6239,7 +6282,7 @@ fn minus_di(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6251,11 +6294,11 @@ fn minus_di(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.minus_di_lookback(timeperiod),
+            |core| core.minus_di_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.minus_di(
@@ -6264,7 +6307,7 @@ fn minus_di(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -6280,7 +6323,7 @@ fn minus_dm(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6292,14 +6335,14 @@ fn minus_dm(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.minus_dm_lookback(timeperiod),
+            |core| core.minus_dm_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.minus_dm(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.minus_dm(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6312,7 +6355,7 @@ fn minus_dm(
 fn mom(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6324,14 +6367,14 @@ fn mom(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.mom_lookback(timeperiod),
+            |core| core.mom_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.mom(0, end, inputs[0], timeperiod, o0.real())
+                core.mom(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6373,7 +6416,7 @@ fn natr(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6385,11 +6428,11 @@ fn natr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.natr_lookback(timeperiod),
+            |core| core.natr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.natr(
@@ -6398,7 +6441,7 @@ fn natr(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -6467,10 +6510,10 @@ fn obv(
 fn percentb(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     nbdevup: f64,
     nbdevdn: f64,
-    matype: i32,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6483,7 +6526,7 @@ fn percentb(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -6501,22 +6544,29 @@ fn percentb(
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.percentb_lookback(timeperiod, nbdevup, nbdevdn, MAType::try_from(matype)?),
+            |core| {
+                core.percentb_lookback(
+                    timeperiod.value,
+                    nbdevup,
+                    nbdevdn,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.percentb(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
+                    timeperiod.value,
                     nbdevup,
                     nbdevdn,
-                    MAType::try_from(matype)?,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -6531,7 +6581,7 @@ fn percentb(
 fn percentile(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     percentile: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6545,7 +6595,7 @@ fn percentile(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 10000.0,
                 },
@@ -6556,10 +6606,10 @@ fn percentile(
                     max: 100.0,
                 },
             ],
-            |core| core.percentile_lookback(timeperiod, percentile),
+            |core| core.percentile_lookback(timeperiod.value, percentile),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.percentile(0, end, inputs[0], timeperiod, percentile, o0.real())
+                core.percentile(0, end, inputs[0], timeperiod.value, percentile, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6572,7 +6622,7 @@ fn percentile(
 fn percentrank(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6584,14 +6634,14 @@ fn percentrank(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
             }],
-            |core| core.percentrank_lookback(timeperiod),
+            |core| core.percentrank_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.percentrank(0, end, inputs[0], timeperiod, o0.real())
+                core.percentrank(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6606,7 +6656,7 @@ fn plus_di(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6618,11 +6668,11 @@ fn plus_di(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.plus_di_lookback(timeperiod),
+            |core| core.plus_di_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.plus_di(
@@ -6631,7 +6681,7 @@ fn plus_di(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -6647,7 +6697,7 @@ fn plus_dm(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6659,14 +6709,14 @@ fn plus_dm(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.plus_dm_lookback(timeperiod),
+            |core| core.plus_dm_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.plus_dm(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.plus_dm(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6679,9 +6729,9 @@ fn plus_dm(
 fn ppo(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    matype: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6694,33 +6744,39 @@ fn ppo(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.ppo_lookback(fastperiod, slowperiod, MAType::try_from(matype)?),
+            |core| {
+                core.ppo_lookback(
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.ppo(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    slowperiod,
-                    MAType::try_from(matype)?,
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -6737,8 +6793,8 @@ fn pso(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    fastk_period: i32,
-    emaperiod: i32,
+    fastk_period: call::Int,
+    emaperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6751,18 +6807,18 @@ fn pso(
             &[
                 call::ParamDesc {
                     name: "fastk_period",
-                    value: f64::from(fastk_period),
+                    value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "emaperiod",
-                    value: f64::from(emaperiod),
+                    value: emaperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.pso_lookback(fastk_period, emaperiod),
+            |core| core.pso_lookback(fastk_period.value, emaperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.pso(
@@ -6771,8 +6827,8 @@ fn pso(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    fastk_period,
-                    emaperiod,
+                    fastk_period.value,
+                    emaperiod.value,
                     o0.real(),
                 )
             },
@@ -6814,9 +6870,9 @@ fn pvi(
 fn pvo(
     py: Python<'_>,
     volume: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    matype: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6829,33 +6885,39 @@ fn pvo(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "matype",
-                    value: f64::from(matype),
+                    value: matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
-            |core| core.pvo_lookback(fastperiod, slowperiod, MAType::try_from(matype)?),
+            |core| {
+                core.pvo_lookback(
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.pvo(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    slowperiod,
-                    MAType::try_from(matype)?,
+                    fastperiod.value,
+                    slowperiod.value,
+                    MAType::try_from(matype.value)?,
                     o0.real(),
                 )
             },
@@ -6898,7 +6960,7 @@ fn qstick(
     py: Python<'_>,
     open: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6910,14 +6972,14 @@ fn qstick(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.qstick_lookback(timeperiod),
+            |core| core.qstick_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.qstick(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.qstick(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6930,7 +6992,7 @@ fn qstick(
 fn rma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6942,14 +7004,14 @@ fn rma(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.rma_lookback(timeperiod),
+            |core| core.rma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rma(0, end, inputs[0], timeperiod, o0.real())
+                core.rma(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6962,7 +7024,7 @@ fn rma(
 fn roc(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6974,14 +7036,14 @@ fn roc(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.roc_lookback(timeperiod),
+            |core| core.roc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.roc(0, end, inputs[0], timeperiod, o0.real())
+                core.roc(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -6994,7 +7056,7 @@ fn roc(
 fn rocp(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7006,14 +7068,14 @@ fn rocp(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.rocp_lookback(timeperiod),
+            |core| core.rocp_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rocp(0, end, inputs[0], timeperiod, o0.real())
+                core.rocp(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7026,7 +7088,7 @@ fn rocp(
 fn rocr(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7038,14 +7100,14 @@ fn rocr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.rocr_lookback(timeperiod),
+            |core| core.rocr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rocr(0, end, inputs[0], timeperiod, o0.real())
+                core.rocr(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7058,7 +7120,7 @@ fn rocr(
 fn rocr100(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7070,14 +7132,14 @@ fn rocr100(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.rocr100_lookback(timeperiod),
+            |core| core.rocr100_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rocr100(0, end, inputs[0], timeperiod, o0.real())
+                core.rocr100(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7093,7 +7155,7 @@ fn rogerssatchell(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     annualization: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7107,7 +7169,7 @@ fn rogerssatchell(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -7118,7 +7180,7 @@ fn rogerssatchell(
                     max: 3e+37,
                 },
             ],
-            |core| core.rogerssatchell_lookback(timeperiod, annualization),
+            |core| core.rogerssatchell_lookback(timeperiod.value, annualization),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.rogerssatchell(
@@ -7128,7 +7190,7 @@ fn rogerssatchell(
                     inputs[1],
                     inputs[2],
                     inputs[3],
-                    timeperiod,
+                    timeperiod.value,
                     annualization,
                     o0.real(),
                 )
@@ -7144,7 +7206,7 @@ fn rogerssatchell(
 fn rsi(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7156,14 +7218,14 @@ fn rsi(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.rsi_lookback(timeperiod),
+            |core| core.rsi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rsi(0, end, inputs[0], timeperiod, o0.real())
+                core.rsi(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7176,8 +7238,8 @@ fn rsi(
 fn rvi(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    stddevperiod: i32,
+    timeperiod: call::Int,
+    stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7190,21 +7252,28 @@ fn rvi(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
-                    value: f64::from(stddevperiod),
+                    value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.rvi_lookback(timeperiod, stddevperiod),
+            |core| core.rvi_lookback(timeperiod.value, stddevperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rvi(0, end, inputs[0], timeperiod, stddevperiod, o0.real())
+                core.rvi(
+                    0,
+                    end,
+                    inputs[0],
+                    timeperiod.value,
+                    stddevperiod.value,
+                    o0.real(),
+                )
             },
             [call::OutKind::Real],
         )?;
@@ -7218,8 +7287,8 @@ fn rvir(
     py: Python<'_>,
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    stddevperiod: i32,
+    timeperiod: call::Int,
+    stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7232,18 +7301,18 @@ fn rvir(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
-                    value: f64::from(stddevperiod),
+                    value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.rvir_lookback(timeperiod, stddevperiod),
+            |core| core.rvir_lookback(timeperiod.value, stddevperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.rvir(
@@ -7251,8 +7320,8 @@ fn rvir(
                     end,
                     inputs[0],
                     inputs[1],
-                    timeperiod,
-                    stddevperiod,
+                    timeperiod.value,
+                    stddevperiod.value,
                     o0.real(),
                 )
             },
@@ -7267,7 +7336,7 @@ fn rvir(
 fn rvol(
     py: Python<'_>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7279,14 +7348,14 @@ fn rvol(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.rvol_lookback(timeperiod),
+            |core| core.rvol_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.rvol(0, end, inputs[0], timeperiod, o0.real())
+                core.rvol(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7554,7 +7623,7 @@ fn sinh(
 fn sma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7566,14 +7635,14 @@ fn sma(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.sma_lookback(timeperiod),
+            |core| core.sma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.sma(0, end, inputs[0], timeperiod, o0.real())
+                core.sma(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7588,10 +7657,10 @@ fn smi(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    fastperiod: i32,
-    slowperiod: i32,
-    signalperiod: i32,
+    timeperiod: call::Int,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -7604,30 +7673,37 @@ fn smi(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.smi_lookback(timeperiod, fastperiod, slowperiod, signalperiod),
+            |core| {
+                core.smi_lookback(
+                    timeperiod.value,
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.smi(
@@ -7636,10 +7712,10 @@ fn smi(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
-                    fastperiod,
-                    slowperiod,
-                    signalperiod,
+                    timeperiod.value,
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -7683,9 +7759,9 @@ fn sqzmom(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    bbperiod: i32,
+    bbperiod: call::Int,
     nbdev: f64,
-    kcperiod: i32,
+    kcperiod: call::Int,
     factorwide: f64,
     factornormal: f64,
     factornarrow: f64,
@@ -7701,7 +7777,7 @@ fn sqzmom(
             &[
                 call::ParamDesc {
                     name: "bbperiod",
-                    value: f64::from(bbperiod),
+                    value: bbperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -7713,7 +7789,7 @@ fn sqzmom(
                 },
                 call::ParamDesc {
                     name: "kcperiod",
-                    value: f64::from(kcperiod),
+                    value: kcperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -7738,9 +7814,9 @@ fn sqzmom(
             ],
             |core| {
                 core.sqzmom_lookback(
-                    bbperiod,
+                    bbperiod.value,
                     nbdev,
-                    kcperiod,
+                    kcperiod.value,
                     factorwide,
                     factornormal,
                     factornarrow,
@@ -7754,9 +7830,9 @@ fn sqzmom(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    bbperiod,
+                    bbperiod.value,
                     nbdev,
-                    kcperiod,
+                    kcperiod.value,
                     factorwide,
                     factornormal,
                     factornarrow,
@@ -7775,9 +7851,9 @@ fn sqzmom(
 fn stc(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    cycleperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    cycleperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7790,33 +7866,33 @@ fn stc(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "cycleperiod",
-                    value: f64::from(cycleperiod),
+                    value: cycleperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.stc_lookback(fastperiod, slowperiod, cycleperiod),
+            |core| core.stc_lookback(fastperiod.value, slowperiod.value, cycleperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.stc(
                     0,
                     end,
                     inputs[0],
-                    fastperiod,
-                    slowperiod,
-                    cycleperiod,
+                    fastperiod.value,
+                    slowperiod.value,
+                    cycleperiod.value,
                     o0.real(),
                 )
             },
@@ -7831,7 +7907,7 @@ fn stc(
 fn stddev(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     nbdev: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7845,7 +7921,7 @@ fn stddev(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -7856,10 +7932,10 @@ fn stddev(
                     max: 3e+37,
                 },
             ],
-            |core| core.stddev_lookback(timeperiod, nbdev),
+            |core| core.stddev_lookback(timeperiod.value, nbdev),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.stddev(0, end, inputs[0], timeperiod, nbdev, o0.real())
+                core.stddev(0, end, inputs[0], timeperiod.value, nbdev, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -7874,11 +7950,11 @@ fn stoch(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    fastk_period: i32,
-    slowk_period: i32,
-    slowk_matype: i32,
-    slowd_period: i32,
-    slowd_matype: i32,
+    fastk_period: call::Int,
+    slowk_period: call::Int,
+    slowk_matype: call::Int,
+    slowd_period: call::Int,
+    slowd_matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -7891,42 +7967,42 @@ fn stoch(
             &[
                 call::ParamDesc {
                     name: "fastk_period",
-                    value: f64::from(fastk_period),
+                    value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
-                    value: f64::from(slowk_period),
+                    value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
-                    value: f64::from(slowk_matype),
+                    value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
-                    value: f64::from(slowd_period),
+                    value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
-                    value: f64::from(slowd_matype),
+                    value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
                 core.stoch_lookback(
-                    fastk_period,
-                    slowk_period,
-                    MAType::try_from(slowk_matype)?,
-                    slowd_period,
-                    MAType::try_from(slowd_matype)?,
+                    fastk_period.value,
+                    slowk_period.value,
+                    MAType::try_from(slowk_matype.value)?,
+                    slowd_period.value,
+                    MAType::try_from(slowd_matype.value)?,
                 )
             },
             move |core, end, inputs, outs| {
@@ -7937,11 +8013,11 @@ fn stoch(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    fastk_period,
-                    slowk_period,
-                    MAType::try_from(slowk_matype)?,
-                    slowd_period,
-                    MAType::try_from(slowd_matype)?,
+                    fastk_period.value,
+                    slowk_period.value,
+                    MAType::try_from(slowk_matype.value)?,
+                    slowd_period.value,
+                    MAType::try_from(slowd_matype.value)?,
                     o0.real(),
                     o1.real(),
                 )
@@ -7959,9 +8035,9 @@ fn stochf(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    fastk_period: i32,
-    fastd_period: i32,
-    fastd_matype: i32,
+    fastk_period: call::Int,
+    fastd_period: call::Int,
+    fastd_matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -7974,25 +8050,29 @@ fn stochf(
             &[
                 call::ParamDesc {
                     name: "fastk_period",
-                    value: f64::from(fastk_period),
+                    value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
-                    value: f64::from(fastd_period),
+                    value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
-                    value: f64::from(fastd_matype),
+                    value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
-                core.stochf_lookback(fastk_period, fastd_period, MAType::try_from(fastd_matype)?)
+                core.stochf_lookback(
+                    fastk_period.value,
+                    fastd_period.value,
+                    MAType::try_from(fastd_matype.value)?,
+                )
             },
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
@@ -8002,9 +8082,9 @@ fn stochf(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    fastk_period,
-                    fastd_period,
-                    MAType::try_from(fastd_matype)?,
+                    fastk_period.value,
+                    fastd_period.value,
+                    MAType::try_from(fastd_matype.value)?,
                     o0.real(),
                     o1.real(),
                 )
@@ -8020,10 +8100,10 @@ fn stochf(
 fn stochrsi(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    fastk_period: i32,
-    fastd_period: i32,
-    fastd_matype: i32,
+    timeperiod: call::Int,
+    fastk_period: call::Int,
+    fastd_period: call::Int,
+    fastd_matype: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -8036,35 +8116,35 @@ fn stochrsi(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastk_period",
-                    value: f64::from(fastk_period),
+                    value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
-                    value: f64::from(fastd_period),
+                    value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
-                    value: f64::from(fastd_matype),
+                    value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
                 },
             ],
             |core| {
                 core.stochrsi_lookback(
-                    timeperiod,
-                    fastk_period,
-                    fastd_period,
-                    MAType::try_from(fastd_matype)?,
+                    timeperiod.value,
+                    fastk_period.value,
+                    fastd_period.value,
+                    MAType::try_from(fastd_matype.value)?,
                 )
             },
             move |core, end, inputs, outs| {
@@ -8073,10 +8153,10 @@ fn stochrsi(
                     0,
                     end,
                     inputs[0],
-                    timeperiod,
-                    fastk_period,
-                    fastd_period,
-                    MAType::try_from(fastd_matype)?,
+                    timeperiod.value,
+                    fastk_period.value,
+                    fastd_period.value,
+                    MAType::try_from(fastd_matype.value)?,
                     o0.real(),
                     o1.real(),
                 )
@@ -8119,7 +8199,7 @@ fn sub(
 fn sum(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8131,14 +8211,14 @@ fn sum(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.sum_lookback(timeperiod),
+            |core| core.sum_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.sum(0, end, inputs[0], timeperiod, o0.real())
+                core.sum(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8153,7 +8233,7 @@ fn supertrend(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     multiplier: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8167,7 +8247,7 @@ fn supertrend(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
@@ -8178,7 +8258,7 @@ fn supertrend(
                     max: 3e+37,
                 },
             ],
-            |core| core.supertrend_lookback(timeperiod, multiplier),
+            |core| core.supertrend_lookback(timeperiod.value, multiplier),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.supertrend(
@@ -8187,7 +8267,7 @@ fn supertrend(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     multiplier,
                     o0.real(),
                     o1.int(),
@@ -8204,7 +8284,7 @@ fn supertrend(
 fn swak_2php(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8216,14 +8296,14 @@ fn swak_2php(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
             }],
-            |core| core.swak_2php_lookback(timeperiod),
+            |core| core.swak_2php_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.swak_2php(0, end, inputs[0], timeperiod, o0.real())
+                core.swak_2php(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8236,7 +8316,7 @@ fn swak_2php(
 fn swak_bp(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     delta: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8250,7 +8330,7 @@ fn swak_bp(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 5.0,
                     max: 2000.0,
                 },
@@ -8261,10 +8341,10 @@ fn swak_bp(
                     max: 0.5,
                 },
             ],
-            |core| core.swak_bp_lookback(timeperiod, delta),
+            |core| core.swak_bp_lookback(timeperiod.value, delta),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.swak_bp(0, end, inputs[0], timeperiod, delta, o0.real())
+                core.swak_bp(0, end, inputs[0], timeperiod.value, delta, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8277,7 +8357,7 @@ fn swak_bp(
 fn swak_butter(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8289,14 +8369,14 @@ fn swak_butter(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
             }],
-            |core| core.swak_butter_lookback(timeperiod),
+            |core| core.swak_butter_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.swak_butter(0, end, inputs[0], timeperiod, o0.real())
+                core.swak_butter(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8309,7 +8389,7 @@ fn swak_butter(
 fn swak_gauss(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8321,14 +8401,14 @@ fn swak_gauss(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
             }],
-            |core| core.swak_gauss_lookback(timeperiod),
+            |core| core.swak_gauss_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.swak_gauss(0, end, inputs[0], timeperiod, o0.real())
+                core.swak_gauss(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8341,7 +8421,7 @@ fn swak_gauss(
 fn swak_hp(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8353,14 +8433,14 @@ fn swak_hp(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 5.0,
                 max: 100000.0,
             }],
-            |core| core.swak_hp_lookback(timeperiod),
+            |core| core.swak_hp_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.swak_hp(0, end, inputs[0], timeperiod, o0.real())
+                core.swak_hp(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8373,7 +8453,7 @@ fn swak_hp(
 fn t3(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     vfactor: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8387,7 +8467,7 @@ fn t3(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -8398,10 +8478,10 @@ fn t3(
                     max: 1.0,
                 },
             ],
-            |core| core.t3_lookback(timeperiod, vfactor),
+            |core| core.t3_lookback(timeperiod.value, vfactor),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.t3(0, end, inputs[0], timeperiod, vfactor, o0.real())
+                core.t3(0, end, inputs[0], timeperiod.value, vfactor, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8466,7 +8546,7 @@ fn tanh(
 fn tema(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8478,14 +8558,14 @@ fn tema(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.tema_lookback(timeperiod),
+            |core| core.tema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.tema(0, end, inputs[0], timeperiod, o0.real())
+                core.tema(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8526,7 +8606,7 @@ fn trange(
 fn trima(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8538,14 +8618,14 @@ fn trima(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.trima_lookback(timeperiod),
+            |core| core.trima_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.trima(0, end, inputs[0], timeperiod, o0.real())
+                core.trima(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8558,7 +8638,7 @@ fn trima(
 fn trix(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8570,14 +8650,14 @@ fn trix(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.trix_lookback(timeperiod),
+            |core| core.trix_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.trix(0, end, inputs[0], timeperiod, o0.real())
+                core.trix(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8590,7 +8670,7 @@ fn trix(
 fn tsf(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8602,14 +8682,14 @@ fn tsf(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.tsf_lookback(timeperiod),
+            |core| core.tsf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.tsf(0, end, inputs[0], timeperiod, o0.real())
+                core.tsf(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8622,8 +8702,8 @@ fn tsf(
 fn tsi(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    firstperiod: i32,
-    secondperiod: i32,
+    firstperiod: call::Int,
+    secondperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8636,21 +8716,28 @@ fn tsi(
             &[
                 call::ParamDesc {
                     name: "firstperiod",
-                    value: f64::from(firstperiod),
+                    value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
-                    value: f64::from(secondperiod),
+                    value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.tsi_lookback(firstperiod, secondperiod),
+            |core| core.tsi_lookback(firstperiod.value, secondperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.tsi(0, end, inputs[0], firstperiod, secondperiod, o0.real())
+                core.tsi(
+                    0,
+                    end,
+                    inputs[0],
+                    firstperiod.value,
+                    secondperiod.value,
+                    o0.real(),
+                )
             },
             [call::OutKind::Real],
         )?;
@@ -8693,9 +8780,9 @@ fn ultosc(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod1: i32,
-    timeperiod2: i32,
-    timeperiod3: i32,
+    timeperiod1: call::Int,
+    timeperiod2: call::Int,
+    timeperiod3: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8708,24 +8795,24 @@ fn ultosc(
             &[
                 call::ParamDesc {
                     name: "timeperiod1",
-                    value: f64::from(timeperiod1),
+                    value: timeperiod1.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "timeperiod2",
-                    value: f64::from(timeperiod2),
+                    value: timeperiod2.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "timeperiod3",
-                    value: f64::from(timeperiod3),
+                    value: timeperiod3.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.ultosc_lookback(timeperiod1, timeperiod2, timeperiod3),
+            |core| core.ultosc_lookback(timeperiod1.value, timeperiod2.value, timeperiod3.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.ultosc(
@@ -8734,9 +8821,9 @@ fn ultosc(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod1,
-                    timeperiod2,
-                    timeperiod3,
+                    timeperiod1.value,
+                    timeperiod2.value,
+                    timeperiod3.value,
                     o0.real(),
                 )
             },
@@ -8751,7 +8838,7 @@ fn ultosc(
 fn var(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     nbdev: f64,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8765,7 +8852,7 @@ fn var(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
@@ -8776,10 +8863,10 @@ fn var(
                     max: 3e+37,
                 },
             ],
-            |core| core.var_lookback(timeperiod, nbdev),
+            |core| core.var_lookback(timeperiod.value, nbdev),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.var(0, end, inputs[0], timeperiod, nbdev, o0.real())
+                core.var(0, end, inputs[0], timeperiod.value, nbdev, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8792,7 +8879,7 @@ fn var(
 fn vhf(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8804,14 +8891,14 @@ fn vhf(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.vhf_lookback(timeperiod),
+            |core| core.vhf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.vhf(0, end, inputs[0], timeperiod, o0.real())
+                core.vhf(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -8824,8 +8911,8 @@ fn vhf(
 fn vidya(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
-    cmoperiod: i32,
+    timeperiod: call::Int,
+    cmoperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8838,21 +8925,28 @@ fn vidya(
             &[
                 call::ParamDesc {
                     name: "timeperiod",
-                    value: f64::from(timeperiod),
+                    value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "cmoperiod",
-                    value: f64::from(cmoperiod),
+                    value: cmoperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.vidya_lookback(timeperiod, cmoperiod),
+            |core| core.vidya_lookback(timeperiod.value, cmoperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.vidya(0, end, inputs[0], timeperiod, cmoperiod, o0.real())
+                core.vidya(
+                    0,
+                    end,
+                    inputs[0],
+                    timeperiod.value,
+                    cmoperiod.value,
+                    o0.real(),
+                )
             },
             [call::OutKind::Real],
         )?;
@@ -8867,7 +8961,7 @@ fn vortex(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -8879,11 +8973,11 @@ fn vortex(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.vortex_lookback(timeperiod),
+            |core| core.vortex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.vortex(
@@ -8892,7 +8986,7 @@ fn vortex(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -8946,7 +9040,7 @@ fn vwma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
     volume: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8958,14 +9052,14 @@ fn vwma(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.vwma_lookback(timeperiod),
+            |core| core.vwma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.vwma(0, end, inputs[0], inputs[1], timeperiod, o0.real())
+                core.vwma(0, end, inputs[0], inputs[1], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -9008,9 +9102,9 @@ fn wavetrend(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    channelperiod: i32,
-    averageperiod: i32,
-    signalperiod: i32,
+    channelperiod: call::Int,
+    averageperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -9023,24 +9117,30 @@ fn wavetrend(
             &[
                 call::ParamDesc {
                     name: "channelperiod",
-                    value: f64::from(channelperiod),
+                    value: channelperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "averageperiod",
-                    value: f64::from(averageperiod),
+                    value: averageperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.wavetrend_lookback(channelperiod, averageperiod, signalperiod),
+            |core| {
+                core.wavetrend_lookback(
+                    channelperiod.value,
+                    averageperiod.value,
+                    signalperiod.value,
+                )
+            },
             move |core, end, inputs, outs| {
                 let [o0, o1] = outs;
                 core.wavetrend(
@@ -9049,9 +9149,9 @@ fn wavetrend(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    channelperiod,
-                    averageperiod,
-                    signalperiod,
+                    channelperiod.value,
+                    averageperiod.value,
+                    signalperiod.value,
                     o0.real(),
                     o1.real(),
                 )
@@ -9097,7 +9197,7 @@ fn willr(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     close: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9109,11 +9209,11 @@ fn willr(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.willr_lookback(timeperiod),
+            |core| core.willr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
                 core.willr(
@@ -9122,7 +9222,7 @@ fn willr(
                     inputs[0],
                     inputs[1],
                     inputs[2],
-                    timeperiod,
+                    timeperiod.value,
                     o0.real(),
                 )
             },
@@ -9137,7 +9237,7 @@ fn willr(
 fn wma(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9149,14 +9249,14 @@ fn wma(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.wma_lookback(timeperiod),
+            |core| core.wma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.wma(0, end, inputs[0], timeperiod, o0.real())
+                core.wma(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -9171,7 +9271,7 @@ fn zigzag(
     high: PyReadonlyArray1<'_, f64>,
     low: PyReadonlyArray1<'_, f64>,
     sensitivity: f64,
-    mintrendlength: i32,
+    mintrendlength: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -9190,12 +9290,12 @@ fn zigzag(
                 },
                 call::ParamDesc {
                     name: "mintrendlength",
-                    value: f64::from(mintrendlength),
+                    value: mintrendlength.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.zigzag_lookback(sensitivity, mintrendlength),
+            |core| core.zigzag_lookback(sensitivity, mintrendlength.value),
             move |core, end, inputs, outs| {
                 let [o0, o1, o2] = outs;
                 core.zigzag(
@@ -9204,7 +9304,7 @@ fn zigzag(
                     inputs[0],
                     inputs[1],
                     sensitivity,
-                    mintrendlength,
+                    mintrendlength.value,
                     o0.real(),
                     o1.int(),
                     o2.int(),
@@ -9225,7 +9325,7 @@ fn zigzag(
 fn zlema(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9237,14 +9337,14 @@ fn zlema(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.zlema_lookback(timeperiod),
+            |core| core.zlema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
                 let [o0] = outs;
-                core.zlema(0, end, inputs[0], timeperiod, o0.real())
+                core.zlema(0, end, inputs[0], timeperiod.value, o0.real())
             },
             [call::OutKind::Real],
         )?;
@@ -9423,7 +9523,7 @@ impl EmaStream {
 fn ema_stream(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<EmaStream> {
@@ -9435,13 +9535,13 @@ fn ema_stream(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
             }],
-            |core| core.ema_lookback(timeperiod),
+            |core| core.ema_lookback(timeperiod.value),
             move |core, inputs| {
-                core.ema_open(inputs[0], timeperiod)
+                core.ema_open(inputs[0], timeperiod.value)
                     .map(|(opened, _)| opened)
             },
         )?;
@@ -9519,9 +9619,9 @@ impl MacdStream {
 fn macd_stream(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    fastperiod: i32,
-    slowperiod: i32,
-    signalperiod: i32,
+    fastperiod: call::Int,
+    slowperiod: call::Int,
+    signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<MacdStream> {
@@ -9534,27 +9634,32 @@ fn macd_stream(
             &[
                 call::ParamDesc {
                     name: "fastperiod",
-                    value: f64::from(fastperiod),
+                    value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
-                    value: f64::from(slowperiod),
+                    value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
-                    value: f64::from(signalperiod),
+                    value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
                 },
             ],
-            |core| core.macd_lookback(fastperiod, slowperiod, signalperiod),
+            |core| core.macd_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
             move |core, inputs| {
-                core.macd_open(inputs[0], fastperiod, slowperiod, signalperiod)
-                    .map(|(opened, _)| opened)
+                core.macd_open(
+                    inputs[0],
+                    fastperiod.value,
+                    slowperiod.value,
+                    signalperiod.value,
+                )
+                .map(|(opened, _)| opened)
             },
         )?;
         Ok(MacdStream { inner, begin })
@@ -9627,7 +9732,7 @@ impl MaxindexStream {
 fn maxindex_stream(
     py: Python<'_>,
     real: PyReadonlyArray1<'_, f64>,
-    timeperiod: i32,
+    timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<MaxindexStream> {
@@ -9639,13 +9744,13 @@ fn maxindex_stream(
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
-                value: f64::from(timeperiod),
+                value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
             }],
-            |core| core.maxindex_lookback(timeperiod),
+            |core| core.maxindex_lookback(timeperiod.value),
             move |core, inputs| {
-                core.maxindex_open(inputs[0], timeperiod)
+                core.maxindex_open(inputs[0], timeperiod.value)
                     .map(|(opened, _)| opened)
             },
         )?;

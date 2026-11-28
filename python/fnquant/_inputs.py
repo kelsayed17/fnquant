@@ -1,11 +1,13 @@
 """Input and settings helpers shared by every generated function."""
 
+import operator
 from dataclasses import astuple
 from typing import TYPE_CHECKING
 
 import numpy as np
 
-from fnquant._settings import CandleSettings, UnstableId
+from fnquant._errors import TALibError
+from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, INDEX_MAX, CandleSettings, UnstableId
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -25,8 +27,13 @@ def doubles(x: object, name: str) -> NDArray[np.float64]:
 def unstable_pairs(
     function: str, reads: frozenset[str], unstable: Mapping[str | UnstableId, int] | None
 ) -> list[tuple[int, int]]:
-    """The `(crate id, period)` pairs of an `unstable` mapping; a key the function does not read is an error."""
-    pairs = []
+    """The `(crate id, period)` pairs of an `unstable` mapping, checked as the integer parameters are.
+
+    A key the function does not read, or an id given twice (by name and by `UnstableId`), is a `ValueError`; a
+    period that is not an integer (bool is one) a `TypeError`; one outside 0..=INDEX_MAX that is not AUTO_PREC_4 or
+    AUTO_PREC_8 a `TALibError` (`BadParam`), as the crate would refuse it.
+    """
+    pairs: dict[str, int] = {}
     for key, period in (unstable or {}).items():
         name = key.name if isinstance(key, UnstableId) else key
         if name not in UnstableId.__members__:
@@ -35,8 +42,19 @@ def unstable_pairs(
         if name not in reads:
             msg = f"{function} does not read the unstable period {name}; it reads {sorted(reads) or 'none'}"
             raise ValueError(msg)
-        pairs.append((UnstableId[name].value, int(period)))
-    return pairs
+        if name in pairs:
+            msg = f"{function}: the unstable period {name} is given twice"
+            raise ValueError(msg)
+        try:
+            pairs[name] = operator.index(period)
+        except TypeError:
+            msg = f"{function}: the unstable period {name} must be an integer, got {period!r}"
+            raise TypeError(msg) from None
+        if not 0 <= pairs[name] <= INDEX_MAX and pairs[name] not in {AUTO_PREC_4, AUTO_PREC_8}:
+            allowed = f"allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8"
+            msg = f"{function}: bad parameter; unstable {name}={pairs[name]} ({allowed})"
+            raise TALibError(msg, function, "BadParam")
+    return [(UnstableId[name].value, period) for name, period in pairs.items()]
 
 
 def candle_tuple(candles: CandleSettings | None) -> tuple[float, ...] | None:

@@ -172,6 +172,10 @@ def test_short_history(stream: ModuleType, fn: dict[str, Any]) -> None:
         with pytest.raises(fq.TALibError) as caught:
             open_stream(stream, fn, inputs_for(fn, x), defaults(fn))
         assert (caught.value.function, caught.value.code) == (fn["name"], "InsufficientHistory")
+        usable = int((~np.isnan(x)).sum())
+        assert f"the lookback is {lookback(fn)} and the history has {usable} bars after its leading NaN" in str(
+            caught.value
+        )
 
 
 @pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])

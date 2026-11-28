@@ -2,6 +2,7 @@
 """Settings types: moving-average types, unstable-period ids and candlestick settings."""
 
 import math
+import numbers
 import operator
 from dataclasses import dataclass, fields
 from enum import IntEnum
@@ -117,17 +118,28 @@ class CandleSettings:
     equal: CandleSetting = _EQUAL
 
     def __post_init__(self) -> None:
-        """Reject what the crate rejects: `avg_period` outside 0..=INDEX_MAX, `factor` negative or not finite."""
+        """Check each setting, a plain 3-tuple taken as a `CandleSetting`.
+
+        As for the parameters, a wrong type is a `TypeError`: a range type or `avg_period` that is not an integer
+        (bool is one), a `factor` that is not a real number. A value the crate refuses is a `ValueError`: a range
+        type that is no `RangeType`, `avg_period` outside 0..=INDEX_MAX, `factor` negative or not finite.
+        """
         for field in fields(self):
-            setting = getattr(self, field.name)
+            given = getattr(self, field.name)
             try:
-                RangeType(operator.index(setting.range_type))
-                operator.index(setting.avg_period)
-            except TypeError, ValueError:
-                msg = f"{field.name} needs a RangeType and an integer avg_period, got {setting!r}"
-                raise ValueError(msg) from None
-            if not 0 <= setting.avg_period <= INDEX_MAX:
-                msg = f"{field.name}.avg_period must be in 0..={INDEX_MAX}, got {setting.avg_period}"
+                setting = CandleSetting(*given)
+                range_type, avg_period = operator.index(setting.range_type), operator.index(setting.avg_period)
+                if not isinstance(setting.factor, numbers.Real):
+                    raise TypeError  # noqa: TRY301  # the one message below
+            except TypeError:
+                msg = f"{field.name} needs an integer range type and avg_period and a real factor, got {given!r}"
+                raise TypeError(msg) from None
+            object.__setattr__(self, field.name, setting)
+            if range_type not in RangeType:
+                msg = f"{field.name}.range_type must be a RangeType value, got {range_type}"
+                raise ValueError(msg)
+            if not 0 <= avg_period <= INDEX_MAX:
+                msg = f"{field.name}.avg_period must be in 0..={INDEX_MAX}, got {avg_period}"
                 raise ValueError(msg)
             if not math.isfinite(setting.factor) or setting.factor < 0:
                 msg = f"{field.name}.factor must be finite and not negative, got {setting.factor}"
