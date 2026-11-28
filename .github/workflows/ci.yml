@@ -16,6 +16,7 @@ jobs:
   check:
     name: Check (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -39,9 +40,37 @@ jobs:
       - run: uv python install "$PYTHONS"
       - run: bash scripts/check.sh
 
+  # musllinux wheels are tested in Alpine, so the gates run there too. The runners are glibc, hence a container.
+  check-musl:
+    name: Check (Alpine, ${{ matrix.arch }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-24.04 }
+          - { arch: aarch64, os: ubuntu-24.04-arm }
+        python: ["3.14", "3.14t"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # check.sh needs bash and git; fnloom builds from source, so Rust and a C toolchain too.
+      - name: Run scripts/check.sh in Alpine
+        run: >
+          docker run --rm -v "$PWD:/src" -w /src -e PYTHONS="${{ matrix.python }}"
+          astral/uv:0.13.6-alpine@sha256:95f501aef734a5aaf167ff0640e02f215dcc7043ff48685de70328e5c55a57b0
+          sh -c 'apk add --no-cache bash git build-base rustup &&
+          rustup-init -y --profile minimal --default-toolchain stable --component clippy,rustfmt &&
+          . "$HOME/.cargo/env" &&
+          git config --global --add safe.directory /src &&
+          bash scripts/check.sh'
+
   msrv:
     name: Minimum Rust version
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

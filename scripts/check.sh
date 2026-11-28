@@ -4,6 +4,9 @@
 set -euo pipefail
 cargo fmt --check
 cargo clippy --workspace --all-targets --locked --release --features fnquant-native/testkit -- -D warnings
+# The spec is regenerated from the crate's source and must match what is committed.
+cargo run -p dump-spec --release --locked -- scripts/spec.json
+git diff --exit-code scripts/spec.json
 # The dev environments build the extension with the test oracle; release wheels do not.
 export MATURIN_PEP517_ARGS="--features testkit"
 first=1
