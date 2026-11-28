@@ -1,5 +1,180 @@
 # fnquant
 
-TA-Lib's official Rust crate (`ta-lib` 0.8.3) for Python: plain functions, streams and an fnloom graph.
+TA-Lib's official Rust crate ([`ta-lib` 0.8.3](https://crates.io/crates/ta-lib)) for Python. All 237 functions, in
+three forms:
 
-Work in progress. Apache-2.0; see `NOTICE` for the TA-Lib licence.
+- **Plain functions:** `fnquant.sma(close, 20)`, numpy in and numpy out.
+- **An [fnloom](https://github.com/kelsayed17/fnloom) graph:** `fnquant.ta`, a module where every function is a node.
+- **Streams:** one bar at a time. They arrive in 0.2.0 and are private until then.
+
+The crate is the reference: fnquant passes its values through unchanged (index outputs count from the start of your
+array).
+
+## Install
+
+```sh
+pip install fnquant              # plain functions
+pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
+```
+
+Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
+on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
+
+Plain functions and graph nodes release the GIL while the crate computes, so threads run them in parallel on long
+series; on the GIL build, threads slow short series down.
+
+## Plain functions
+
+Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
+arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
+input's. Outputs are NaN (integer outputs: 0) before the first value, over the function's lookback, and computation
+starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes to the crate as it is, and what
+follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0 from there on, which hides the gap.
+Fill or drop gaps first. A function with several outputs returns a NamedTuple named for it, in the crate's order, so
+`macd, macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
+
+```python
+import numpy as np
+import fnquant as fq
+
+rng = np.random.default_rng(0)
+close = 100 + np.cumsum(rng.standard_normal(300))
+open_, high, low = close * 0.999, close * 1.004, close * 0.996
+
+sma = fq.sma(close, timeperiod=20)  # NDArray[float64]
+macd = fq.macd(close)  # fq.MACD, a NamedTuple: macd, macdsignal, macdhist
+top = fq.maxindex(close, 30)  # NDArray[int32], indices into `close`
+assert len(sma) == len(close) and macd._fields == ("macd", "macdsignal", "macdhist")
+assert close[top[-1]] == close[-30:].max()
+```
+
+Errors are `fnquant.TALibError`, a `ValueError` naming the function and the parameter's range, for any value out of
+range (an integer past i32, or too big for a float, included). A parameter of the wrong type, such as a float for an
+integer, raises `TypeError`; bool and numpy integers are integers. As in the crate, an integer parameter of `-2**31` and
+a real one of `-4e37` (C's `TA_INTEGER_DEFAULT` and `TA_REAL_DEFAULT`) mean "use the default": `fq.sma(x, -2**31)` is
+`fq.sma(x)`, and `fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range.
+
+## Settings
+
+Every setting the crate has is reachable per call, as keyword-only arguments on the functions that can read them.
+Nothing is global.
+
+**Unstable periods.** `unstable=` maps an id (or its name) to a period: an integer in `0..=100_000_000` (the
+crate's `INDEX_MAX`), or `AUTO_PREC_4` or `AUTO_PREC_8`, the crate's automatic stabilisation. Another type raises
+`TypeError`, another value `TALibError`. An id the function can never read, or one given twice (by name and by
+`UnstableId`), raises `ValueError`.
+
+```python
+fq.ema(close, 30, unstable={"EMA": 20})
+fq.ema(close, 30, unstable={fq.UnstableId.EMA: fq.AUTO_PREC_4})
+```
+
+**Candle settings.** `candles=` takes a whole `CandleSettings`, a frozen dataclass of eleven `CandleSetting(range_type,
+avg_period, factor)` with the crate's defaults; a plain 3-tuple, or numpy numbers, are taken at run time (type checkers
+want a `CandleSetting` of a `RangeType`, an `int` and a `float`), and either is stored as that. A wrong type (an
+`avg_period` that is not an integer, a `factor` that is not a number) raises `TypeError`, a value the crate refuses
+`ValueError`.
+
+```python
+loose = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.2))
+dojis = fq.cdldoji(open_, high, low, close, candles=loose)  # NDArray[int32]
+assert len(dojis) == len(close)
+```
+
+## The graph
+
+`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring (build `fnquant.ta`, not the package
+`fnquant`, which is no graph module). Series are `open`, `high`, `low`,
+`close`, `volume`, the generic `real`, `real0` and `real1` (the functions of two series) and `periods` (`mavp`);
+parameters are `<function>_<parameter>`; a multi-output function has one node per output (`macd_macdhist`); settings
+are inputs (`ta_unstable_<id>` with the id in lower case, such as `ta_unstable_ema`, and `ta_candles`).
+
+fnloom checks every input against its node's annotation, so the graph takes less than the plain functions do: series
+are numpy arrays (not lists or pandas Series), real parameters floats (`2.0`, not `2`), integer parameters Python ints
+(not numpy integers), and `ta_candles` a `CandleSettings`; anything else is fnloom's `ValueError`.
+
+```python
+import fnloom
+from fnloom import source, value
+from fnquant import ta
+
+dag = (
+    fnloom.Builder()
+    .with_modules(ta)
+    .with_functions(fnloom.node(ta.sma, name="sma_50", bind={"sma_timeperiod": value(50)}))  # a second SMA
+    .with_modules(ta, namespace="fast", bind={"macd_fastperiod": value(5)})  # a second MACD
+    .with_modules(ta, namespace="of_sma", bind={"real": source("sma")})  # indicators of the SMA
+    .build()
+)
+out = dag.execute(["sma", "sma_50", "macd_macdhist", "fast.macd_macdhist", "of_sma.sma"], inputs={"real": close})
+assert len(out["sma_50"]) == len(close)
+```
+
+Rules for more instances:
+
+- An extra instance of a **single-output** node is `fnloom.node(ta.f, name=..., bind=...)`.
+- An extra instance of a **multi-output** node is a namespace, which copies its output nodes with it.
+- `@parameterize` goes in **your own module, over the plain functions**, never on `ta`'s functions: fnloom records the
+  rows on the function itself, so it would change `ta` for everything in the process.
+- Inputs are not namespaced, so a namespace shares settings inputs unless `bind=` gives it its own.
+
+Your own module, with your own edge names:
+
+```python
+from fnloom import extract_fields, parameterize, value
+
+
+@parameterize(sma_20={"timeperiod": value(20)}, sma_50={"timeperiod": value(50)})
+def close_sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
+    """SMA of the close over {timeperiod} bars."""
+    return fq.sma(close, timeperiod)
+
+
+@extract_fields("macd", "macdsignal", "macdhist")  # nodes named by key, so the producer
+def macd_lines(close: np.ndarray) -> dict[str, np.ndarray]:  # needs another name than `macd`
+    return fq.macd(close)._asdict()
+```
+
+## Correctness
+
+Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
+and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
+Hypothesis run. The crate is the reference, so Python `ta-lib` is only compared against, not held to: a nightly job
+publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the maths functions; on
+Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN inside it (not only
+leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN differently. fnquant gives
+the crate's answer.
+
+## Known limits
+
+- In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
+  `ta_candles` run uncached. Installed wheels cache normally.
+
+## Stability
+
+The names come from TA-Lib and stay: the functions, their parameters and defaults, and their outputs. Until 1.0, a
+minor release (0.x) may change anything else. A test pins every public name (`tests/test_public_api.py`), so no change
+to them is an accident. `max`, `min` and `sum` are public but not in `__all__`, so `from fnquant import *` leaves the
+builtins alone.
+
+## Licence
+
+Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (ta-lib-dispatch, BSD-3-Clause;
+rust-numpy, BSD-2-Clause; PyO3 and others, MIT) are linked into every wheel; their notices are in
+[`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE).
+
+## Upgrading TA-Lib
+
+For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
+
+1. Bump the pin and run `cargo update -p ta-lib`. Then bump the `ta_lib` version string in
+   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the expectation in `tests/test_module.py`, and run
+   `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is
+   stale).
+2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
+   against `FuncUnstId` in the new version.
+3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
+   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
+   against the new version.
+4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
+5. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.

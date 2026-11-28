@@ -11,6 +11,16 @@ use pyo3::sync::PyOnceLock;
 use pyo3::types::PyTuple;
 use ta_lib::RetCode;
 
+mod call;
+mod convert;
+mod generated;
+#[cfg(feature = "testkit")]
+mod generated_testkit;
+mod settings;
+mod stream;
+#[cfg(feature = "testkit")]
+mod testkit;
+
 /// `body()`, with a panic raised as `fnquant.KernelPanic` rather than `PyO3`'s `PanicException`.
 fn guarded<T>(body: impl FnOnce() -> PyResult<T>) -> PyResult<T> {
     catch_unwind(AssertUnwindSafe(body)).unwrap_or_else(|payload| {
@@ -78,5 +88,8 @@ fn bad_param_hook(py: Python<'_>) -> PyResult<()> {
 fn native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(panic_hook, m)?)?;
     m.add_function(wrap_pyfunction!(bad_param_hook, m)?)?;
+    generated::register(m)?;
+    #[cfg(feature = "testkit")]
+    testkit::register(m)?;
     Ok(())
 }

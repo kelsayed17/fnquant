@@ -1,8 +1,15 @@
+import copy
 import importlib.metadata
+import inspect
+import pickle
+import re
 import sys
 import sysconfig
+import typing
+from concurrent.futures import ProcessPoolExecutor
 
 import fnquant
+import numpy as np
 import pytest
 
 
@@ -15,6 +22,24 @@ def test_talib_error_is_value_error() -> None:
     assert issubclass(fnquant.TALibError, ValueError)
     error = fnquant.TALibError("bad", "SMA", "BadParam")
     assert (error.function, error.code, str(error)) == ("SMA", "BadParam", "bad")
+
+
+def test_talib_error_pickles_and_copies() -> None:
+    error = fnquant.TALibError("bad", "SMA", "BadParam")
+    twins = [pickle.loads(pickle.dumps(error)), copy.copy(error), copy.deepcopy(error)]  # noqa: S301  # our own bytes
+    for twin in twins:
+        assert type(twin) is fnquant.TALibError
+        assert (twin.function, twin.code, str(twin)) == ("SMA", "BadParam", "bad")
+
+
+def test_talib_error_crosses_processes() -> None:
+    """A refusal in a worker process reaches the parent as itself, not as `BrokenProcessPool`."""
+    with ProcessPoolExecutor(1) as pool:
+        future = pool.submit(fnquant.ema, np.arange(50.0), 0)
+        with pytest.raises(fnquant.TALibError) as caught:
+            future.result()
+    assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+    assert "timeperiod=0" in str(caught.value)
 
 
 def test_panic_becomes_kernel_panic() -> None:
@@ -32,3 +57,46 @@ def test_native_error_is_talib_error() -> None:
 @pytest.mark.skipif(not sysconfig.get_config_var("Py_GIL_DISABLED"), reason="needs a free-threaded build")
 def test_free_threading_declared() -> None:
     assert not sys._is_gil_enabled()
+
+
+def test_no_public_stream() -> None:
+    """Streams stay private (`fnquant._stream`) until every function has one."""
+    assert not hasattr(fnquant, "stream")
+    with pytest.raises(ModuleNotFoundError):
+        importlib.import_module("fnquant.stream")
+
+
+def test_public_functions_report_the_package() -> None:
+    """A public function names `fnquant` as its module, so pickles and `help` never show the private one."""
+    public = [getattr(fnquant, name) for name in [*fnquant.__all__, "max", "min", "sum"]]
+    functions = [obj for obj in public if callable(obj) and not isinstance(obj, type)]
+    assert len(functions) == 237
+    assert {f.__module__ for f in functions} == {"fnquant"}
+    assert b"fnquant._" not in pickle.dumps(functions)
+    assert inspect.getsource(fnquant.sma).startswith("def sma(")
+
+
+def test_public_classes_keep_their_source() -> None:
+    """A class keeps its defining module, through which `inspect.getsource` finds its file; its pickles work."""
+    classes = [obj for name in fnquant.__all__ if isinstance(obj := getattr(fnquant, name), type)]
+    for cls in classes:
+        assert re.search(rf"^class {cls.__name__}\b", inspect.getsource(cls), re.MULTILINE), cls
+        typing.get_type_hints(cls)
+    things = [
+        fnquant.macd(np.arange(40.0)),
+        fnquant.CandleSettings(),
+        fnquant.MAType.EMA,
+        fnquant.TALibError("x", "SMA", "BadParam"),
+    ]
+    back = pickle.loads(pickle.dumps(things))  # noqa: S301  # our own bytes
+    assert back[1:3] == things[1:3]
+    assert (type(back[0]), type(back[3])) == (fnquant.MACD, fnquant.TALibError)
+
+
+def test_star_import_leaves_the_builtins() -> None:
+    namespace: dict[str, object] = {}
+    exec("from fnquant import *", namespace)  # noqa: S102  # a fixed string
+    assert "sma" in namespace
+    assert not {"max", "min", "sum"} & namespace.keys()
+    functions = fnquant._functions
+    assert (fnquant.max, fnquant.min, fnquant.sum) == (functions.max, functions.min, functions.sum)

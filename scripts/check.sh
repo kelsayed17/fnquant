@@ -1,14 +1,23 @@
 #!/usr/bin/env bash
-# Every gate CI runs, in order. PYTHONS lists the interpreters to test under (default: both CI runs); each gets its
-# own environment, built from this checkout, and the lint gates run in the first.
+# Every gate CI runs, in order, except the minimum-Rust check (ci.yml's msrv job). PYTHONS lists the interpreters to
+# test under (default: both CI runs); each gets its own environment, built from this checkout, and the lint gates run
+# in the first.
 set -euo pipefail
 cargo fmt --check
-cargo clippy --workspace --all-targets --locked --release -- -D warnings
+cargo clippy --workspace --all-targets --locked --release --features fnquant-native/testkit -- -D warnings
+# The spec is regenerated from the crate's source and must match what is committed.
+cargo run -p dump-spec --release --locked -- scripts/spec.json
+git diff --exit-code scripts/spec.json
 first=1
 for py in ${PYTHONS:-3.14 3.14t}; do
     export UV_PROJECT_ENVIRONMENT=".venv-$py"
-    uv sync --python "$py" --reinstall-package fnquant
+    uv sync --python "$py" --no-install-project
+    # The dev environments build the extension with the test oracle; release wheels do not. Only fnquant takes the
+    # feature, so it is built apart from the dependencies (fnloom builds from source and has no such feature).
+    MATURIN_PEP517_ARGS="--features testkit" uv sync --python "$py" --reinstall-package fnquant
     if [ "$first" = 1 ]; then
+        uv run --no-sync python scripts/gen.py --check
+        uv run --no-sync python scripts/notice.py --check
         uv run --no-sync ruff check .
         uv run --no-sync ruff format --check .
         uv run --no-sync ty check
