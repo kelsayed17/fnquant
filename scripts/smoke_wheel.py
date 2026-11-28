@@ -15,8 +15,10 @@ assert out[29] == 14.5, out[29]
 files = distribution("fnquant").files or []
 notices = [f for f in files if f.name == "NOTICE" and "dist-info" in str(f)]
 assert notices, "NOTICE is not in the wheel's dist-info"
-# Everything installs under the package or its dist-info: nothing at the top of site-packages.
-stray = sorted({str(f) for f in files if f.parts[0] != "fnquant" and not f.parts[0].endswith(".dist-info")})
+# Everything installs under the package, the libraries a repaired wheel vendors beside it (auditwheel's and
+# delvewheel's `fnquant.libs`) or its dist-info: nothing else at the top of site-packages.
+tops = {f.parts[0] for f in files}
+stray = sorted(top for top in tops if top not in {"fnquant", "fnquant.libs"} and not top.endswith(".dist-info"))
 assert not stray, f"the wheel installs files outside fnquant/: {stray}"
 
 # The test build adds _testkit; a release wheel must not.
