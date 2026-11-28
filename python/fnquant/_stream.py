@@ -61,7 +61,9 @@ def cdldoji(
     )
 
 
-def ema(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None) -> EmaStream:
+def ema(
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
+) -> EmaStream:
     """Exponential Moving Average.
 
     Group: Overlap Studies.
@@ -69,7 +71,7 @@ def ema(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         a stream of real (`EmaStream`), opened on the history (leading NaN skipped).
@@ -89,7 +91,7 @@ def macd(
     slowperiod: int | np.integer = 26,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MacdStream:
     """Moving Average Convergence/Divergence.
 
@@ -100,7 +102,7 @@ def macd(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         a stream of macd, macdsignal, macdhist (`MacdStream`), opened on the history (leading NaN skipped).

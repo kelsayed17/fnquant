@@ -489,7 +489,8 @@ def docstring_py(fn: Spec, returns: str) -> str:
             default = next(v["name"] for v in p["values"] if v["value"] == p["default"])
             lines.append(f"    {p['name']}: {p['display']}, an MAType {low}..={high}, default {default}.")
     if fn["reads"]["unstable"]:
-        lines.append(f"    unstable: unstable periods by id; reads {', '.join(fn['reads']['unstable'])}.")
+        reads = ", ".join(fn["reads"]["unstable"])
+        lines.append(f"    unstable: unstable periods, keyed by UnstableId or its name; reads {reads}.")
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
     lines += ["", "Returns:", f"    {returns}", ""]
@@ -498,7 +499,7 @@ def docstring_py(fn: Spec, returns: str) -> str:
 
 # `Mapping` is invariant in its key, so no union of key types takes a dict of names, one of ids and a mixed literal
 # under both mypy and ty; `Any` does, and the runtime checks each key.
-UNSTABLE_TYPE = "Mapping[Any, int]"
+UNSTABLE_TYPE = "Mapping[Any, int | np.integer]"
 # A parameter's type, for the plain functions, the stream constructors and their stubs: Python's numbers and numpy's,
 # as the runtime takes them, so a numpy integer type-checks (`SupportsIndex` would too, but `inspect.signature` shows
 # it as `<class 'SupportsIndex'>`). Graph nodes keep `int` and `float`, which fnloom checks at run time.
@@ -766,9 +767,9 @@ import fnquant as fq
 
 try:
     import fnloom
-except ImportError as error:
-    msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
-    raise ImportError(msg) from error
+except ImportError as _error:
+    _msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
+    raise ImportError(_msg) from _error
 
 # Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
 # `max`, `min` and `sum` are listed too, since fnloom builds only a module's listed functions.

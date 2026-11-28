@@ -19,9 +19,9 @@ import fnquant as fq
 
 try:
     import fnloom
-except ImportError as error:
-    msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
-    raise ImportError(msg) from error
+except ImportError as _error:
+    _msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
+    raise ImportError(_msg) from _error
 
 # Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
 # `max`, `min` and `sum` are listed too, since fnloom builds only a module's listed functions.

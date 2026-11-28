@@ -204,5 +204,6 @@ def test_candle_settings_repr_shows_what_differs() -> None:
 
 
 def test_unknown_unstable_id_names_the_function() -> None:
-    with pytest.raises(ValueError, match=r"EMA: unknown unstable id 'ema'; an id is an UnstableId or its name"):
+    says = r"EMA: unknown unstable id 'ema'; it reads \['EMA'\], each as an UnstableId or its name"
+    with pytest.raises(ValueError, match=says):
         fq.ema(WALK, 30, unstable={"ema": 5})

@@ -47,7 +47,8 @@ def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> li
     for key, period in unstable.items():
         name = key.name if isinstance(key, UnstableId) else key
         if name not in UnstableId.__members__:
-            msg = f"{function}: unknown unstable id {name!r}; an id is an UnstableId or its name, such as 'EMA'"
+            reading = f"it reads {sorted(reads)}, each as an UnstableId or its name"
+            msg = f"{function}: unknown unstable id {name!r}; {reading}"
             raise ValueError(msg)
         if name not in reads:
             msg = f"{function} does not read the unstable period {name}; it reads {sorted(reads) or 'none'}"
