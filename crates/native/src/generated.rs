@@ -127,6 +127,100 @@ fn ema(
     })
 }
 
+/// `MACD`: Moving Average Convergence/Divergence.
+#[pyfunction]
+fn macd(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    fastperiod: i32,
+    slowperiod: i32,
+    signalperiod: i32,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
+    guarded(|| {
+        let [o0, o1, o2] = call::run(
+            py,
+            "MACD",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[
+                call::ParamDesc {
+                    name: "fastperiod",
+                    value: f64::from(fastperiod),
+                    min: 2.0,
+                    max: 100000.0,
+                },
+                call::ParamDesc {
+                    name: "slowperiod",
+                    value: f64::from(slowperiod),
+                    min: 2.0,
+                    max: 100000.0,
+                },
+                call::ParamDesc {
+                    name: "signalperiod",
+                    value: f64::from(signalperiod),
+                    min: 1.0,
+                    max: 100000.0,
+                },
+            ],
+            |core| core.macd_lookback(fastperiod, slowperiod, signalperiod),
+            move |core, end, inputs, outs| {
+                let [o0, o1, o2] = outs;
+                core.macd(
+                    0,
+                    end,
+                    inputs[0],
+                    fastperiod,
+                    slowperiod,
+                    signalperiod,
+                    o0.real(),
+                    o1.real(),
+                    o2.real(),
+                )
+            },
+            [
+                call::OutKind::Real,
+                call::OutKind::Real,
+                call::OutKind::Real,
+            ],
+        )?;
+        Ok((o0, o1, o2))
+    })
+}
+
+/// `MAXINDEX`: Index of highest value over a specified period.
+#[pyfunction]
+fn maxindex(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    timeperiod: i32,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<Py<PyAny>> {
+    guarded(|| {
+        let [o0] = call::run(
+            py,
+            "MAXINDEX",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[call::ParamDesc {
+                name: "timeperiod",
+                value: f64::from(timeperiod),
+                min: 2.0,
+                max: 100000.0,
+            }],
+            |core| core.maxindex_lookback(timeperiod),
+            move |core, end, inputs, outs| {
+                let [o0] = outs;
+                core.maxindex(0, end, inputs[0], timeperiod, o0.int())
+            },
+            [call::OutKind::Index],
+        )?;
+        Ok(o0)
+    })
+}
+
 /// `SIN`: Vector Trigonometric Sin.
 #[pyfunction]
 fn sin(
@@ -157,6 +251,8 @@ fn sin(
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(cdldoji, m)?)?;
     m.add_function(wrap_pyfunction!(ema, m)?)?;
+    m.add_function(wrap_pyfunction!(macd, m)?)?;
+    m.add_function(wrap_pyfunction!(maxindex, m)?)?;
     m.add_function(wrap_pyfunction!(sin, m)?)?;
     Ok(())
 }

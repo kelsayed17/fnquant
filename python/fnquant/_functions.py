@@ -5,6 +5,7 @@
 """The plain functions: numpy in, numpy out, the crate's numbers."""
 
 from collections.abc import Mapping
+from typing import TypedDict
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
@@ -12,6 +13,14 @@ from numpy.typing import ArrayLike, NDArray
 from fnquant import _native
 from fnquant._inputs import candle_tuple, doubles, unstable_pairs
 from fnquant._settings import CandleSettings, UnstableId
+
+
+class MACD(TypedDict):
+    """`macd`'s outputs, by name."""
+
+    macd: NDArray[np.float64]
+    macdsignal: NDArray[np.float64]
+    macdhist: NDArray[np.float64]
 
 
 def cdldoji(
@@ -59,6 +68,56 @@ def ema(
 
     """
     return _native.ema(doubles(real, "real"), timeperiod, unstable_pairs("EMA", frozenset({"EMA"}), unstable), None)
+
+
+def macd(
+    real: ArrayLike,
+    fastperiod: int = 12,
+    slowperiod: int = 26,
+    signalperiod: int = 9,
+    *,
+    unstable: Mapping[str | UnstableId, int] | None = None,
+) -> MACD:
+    """Moving Average Convergence/Divergence.
+
+    Group: Momentum Indicators.
+
+    Args:
+        real: input series.
+        fastperiod: Fast Period, 2..=100000, default 12.
+        slowperiod: Slow Period, 2..=100000, default 26.
+        signalperiod: Signal Period, 1..=100000, default 9.
+        unstable: unstable periods by id; reads EMA.
+
+    Returns:
+        macd, macdsignal, macdhist, at the input's length.
+
+    """
+    out = _native.macd(
+        doubles(real, "real"),
+        fastperiod,
+        slowperiod,
+        signalperiod,
+        unstable_pairs("MACD", frozenset({"EMA"}), unstable),
+        None,
+    )
+    return MACD(macd=out[0], macdsignal=out[1], macdhist=out[2])
+
+
+def maxindex(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.int32]:
+    """Index of highest value over a specified period.
+
+    Group: Math Operators.
+
+    Args:
+        real: input series.
+        timeperiod: Time Period, 2..=100000, default 30.
+
+    Returns:
+        integer, at the input's length.
+
+    """
+    return _native.maxindex(doubles(real, "real"), timeperiod, [], None)
 
 
 def sin(real: ArrayLike) -> NDArray[np.float64]:

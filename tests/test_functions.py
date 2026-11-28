@@ -25,8 +25,13 @@ def call(fn: dict[str, Any], inputs: list[Any], params: list[int | float], **set
     return getattr(fq, fn["py"])(*inputs, *params, **settings)
 
 
+def arrays(out: Any) -> list[Any]:  # noqa: ANN401
+    """A call's outputs in crate order: a several-output function returns a dict."""
+    return list(out.values()) if isinstance(out, dict) else [out]
+
+
 def test_slice() -> None:
-    assert {f["name"] for f in SLICE} >= {"EMA", "SIN", "CDLDOJI"}
+    assert {f["name"] for f in SLICE} >= {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
 
 
 @pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
@@ -34,11 +39,14 @@ def test_matches_crate(fn: dict[str, Any]) -> None:
     for label, xs in datasets(fn):
         for params in param_cases(fn):
             try:
-                want = expected(fn["name"], xs, params)[0]
+                want = expected(fn["name"], xs, params)
             except fq.TALibError as error:
                 refused = error.code
             else:
-                assert_same_bits(call(fn, xs, params), want)
+                got = arrays(call(fn, xs, params))
+                assert len(got) == len(want)
+                for g, w in zip(got, want, strict=True):
+                    assert_same_bits(g, w)
                 continue
             with pytest.raises(fq.TALibError) as caught:
                 call(fn, xs, params)
@@ -65,8 +73,9 @@ def test_refuses_unread_setting() -> None:
 @pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
 def test_all_nan(fn: dict[str, Any]) -> None:
     out = call(fn, inputs_for(fn, np.full(50, np.nan)), [p["default"] for p in fn["params"]])
-    assert out.shape == (50,)
-    assert (np.isnan(out) if out.dtype == np.float64 else out == 0).all()
+    for part in arrays(out):
+        assert part.shape == (50,)
+        assert (np.isnan(part) if part.dtype == np.float64 else part == 0).all()
 
 
 def test_shorter_than_lookback() -> None:
@@ -145,7 +154,8 @@ def test_signature_and_docstring() -> None:
 
 
 def test_exports() -> None:
-    assert {"ema", "sin", "TALibError", "CandleSettings", "TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
+    names = {"ema", "sin", "cdldoji", "maxindex", "macd", "MACD", "TALibError", "CandleSettings"}
+    assert names | {"TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
     assert "_native" not in fq.__all__
     assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
 
@@ -181,3 +191,23 @@ def test_unequal_lengths() -> None:
     o, h, lo, c = ohlc(WALK)
     with pytest.raises(ValueError, match="CDLDOJI"):
         fq.cdldoji(o, h, lo, c[:-1])
+
+
+def test_index_points_into_input() -> None:
+    x = WALK.copy()
+    x[:5] = np.nan
+    got = fq.maxindex(x, 5)
+    assert got.dtype == np.int32
+    written = np.nonzero(got)[0]
+    assert written.size
+    for i in written:
+        assert x[got[i]] == x[i - 4 : i + 1].max()
+
+
+def test_macd_typeddict() -> None:
+    keys = ["macd", "macdsignal", "macdhist"]
+    assert list(fq.macd(WALK)) == keys
+    assert list(fq.MACD.__annotations__) == keys
+    assert_same_bits(fq.macd(WALK)["macdhist"], expected("MACD", [WALK], [12, 26, 9])[2])
+    got = fq.macd(WALK, unstable={"EMA": 20})
+    assert not np.array_equal(got["macd"], fq.macd(WALK)["macd"], equal_nan=True)

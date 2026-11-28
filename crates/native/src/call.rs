@@ -16,10 +16,6 @@ use crate::talib_error;
 pub enum OutKind {
     Real,
     Integer,
-    #[expect(
-        dead_code,
-        reason = "index outputs arrive with the functions that have them"
-    )]
     Index,
 }
 

@@ -17,6 +17,18 @@ def cdldoji(
 def ema(
     real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
 ) -> NDArray[np.float64]: ...
+def macd(
+    real: NDArray[np.float64],
+    fastperiod: int,
+    slowperiod: int,
+    signalperiod: int,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
+    /,
+) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
+def maxindex(
+    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+) -> NDArray[np.int32]: ...
 def sin(
     real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
 ) -> NDArray[np.float64]: ...

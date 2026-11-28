@@ -116,7 +116,7 @@ pub fn func_id(name: &str) -> Option<FuncId> {{
 
 
 # shortcut: the functions generated so far; Task 13 widens this to every function in the spec.
-SLICE = {"EMA", "SIN", "CDLDOJI"}
+SLICE = {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
 RUST_PARAM = {"int": "i32", "real": "f64"}
 PY_PARAM = {"int": "int", "real": "float", "int_list": "int", "real_list": "float"}
 SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings", "MAType", "RangeType", "UnstableId"]
@@ -226,11 +226,32 @@ pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {{
 """
 
 
-def returns_py(fn: Spec) -> str:
-    """The plain function's return annotation."""
-    # shortcut: one output only; Task 8 adds the TypedDicts of functions with several.
-    (output,) = fn["outputs"]
+def array_type(output: Spec) -> str:
+    """One output's array type."""
     return "NDArray[np.float64]" if output["kind"] == "real" else "NDArray[np.int32]"
+
+
+def returns_py(fn: Spec) -> str:
+    """The plain function's return annotation: the array, or the TypedDict named for the function."""
+    return array_type(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
+
+
+def native_returns_py(fn: Spec) -> str:
+    """The binding's return annotation: the array, or a tuple of them in crate order."""
+    types = [array_type(o) for o in fn["outputs"]]
+    return types[0] if len(types) == 1 else f"tuple[{', '.join(types)}]"
+
+
+def typeddict_py(fn: Spec) -> str:
+    """The TypedDict of a function with several outputs."""
+    fields = "\n".join(f"    {o['name']}: {array_type(o)}" for o in fn["outputs"])
+    return f'''
+
+class {fn["name"]}(TypedDict):
+    """`{fn["py"]}`'s outputs, by name."""
+
+{fields}
+'''
 
 
 def docstring_py(fn: Spec) -> str:
@@ -268,12 +289,18 @@ def function_py(fn: Spec) -> str:
     values.append(f'unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)' if reads["unstable"] else "[]")
     values.append("candle_tuple(candles)" if reads["candles"] else "None")
     doc = docstring_py(fn)
+    call = f"_native.{fn['py']}({', '.join(values)})"
+    if len(fn["outputs"]) == 1:
+        result = f"return {call}"
+    else:
+        keys = ", ".join(f"{o['name']}=out[{k}]" for k, o in enumerate(fn["outputs"]))
+        result = f"out = {call}\n    return {fn['name']}({keys})"
     return f"""
 
 def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
     \"\"\"{doc}
     \"\"\"
-    return _native.{fn["py"]}({", ".join(values)})
+    {result}
 """
 
 
@@ -288,16 +315,19 @@ def functions_py(spec: Spec) -> str:
     if any(fn["reads"]["unstable"] for fn in fns):
         helpers.append("unstable_pairs")
         settings.append("UnstableId")
-    mapping = "from collections.abc import Mapping\n\n" if "UnstableId" in settings else ""
+    mapping = "from collections.abc import Mapping\n" if "UnstableId" in settings else ""
     settings_import = f"from fnquant._settings import {', '.join(settings)}\n" if settings else ""
-    body = "".join(function_py(fn) for fn in fns)
+    typing = "from typing import TypedDict\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
+    body = "".join(typeddict_py(fn) for fn in fns if len(fn["outputs"]) > 1)
+    body += "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them; `open` is the
 # crate's input name and the argument's.
 # ruff: noqa: A002, TC001, TC002, TC003
 \"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
 
-{mapping}import numpy as np
+{mapping}{typing}
+import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 from fnquant import _native
@@ -313,7 +343,8 @@ def export_key(name: str) -> tuple[bool, bool, str]:
 def init_py(spec: Spec) -> str:
     """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
     functions = sorted(fn["py"] for fn in sliced(spec))
-    names = [*functions, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
+    dicts = [fn["name"] for fn in sliced(spec) if len(fn["outputs"]) > 1]
+    names = [*functions, *dicts, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
     exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key))
     return f"""# {HEADER}
 \"\"\"fnquant: TA-Lib's official Rust crate for Python.\"\"\"
@@ -322,7 +353,7 @@ from importlib.metadata import version
 
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant._errors import KernelPanic, TALibError
-from fnquant._functions import {", ".join(functions)}
+from fnquant._functions import {", ".join(sorted([*functions, *dicts], key=export_key))}
 from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
 
 __version__ = version("fnquant")
@@ -340,7 +371,7 @@ def native_pyi(spec: Spec) -> str:
         f"def {fn['py']}("
         + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
         + "".join(f"{p['name']}: {PY_PARAM[p['kind']]}, " for p in fn["params"])
-        + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /) -> {returns_py(fn)}: ..."
+        + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /) -> {native_returns_py(fn)}: ..."
         for fn in sliced(spec)
     )
     return f"""# {HEADER}
