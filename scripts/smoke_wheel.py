@@ -1,4 +1,7 @@
-"""Smoke test against an installed release wheel: it imports, computes, streams, carries NOTICE, and has no testkit."""
+"""Smoke test of an installed release wheel.
+
+It imports, computes, streams, ships NOTICE and its typing files, and has no testkit.
+"""
 
 from importlib.metadata import distribution
 
@@ -24,6 +27,9 @@ assert notices, "NOTICE is not in the wheel's dist-info"
 tops = {f.parts[0] for f in files}
 stray = sorted(top for top in tops if top not in {"fnquant", "fnquant.libs"} and not top.endswith(".dist-info"))
 assert not stray, f"the wheel installs files outside fnquant/: {stray}"
+# The `Typing :: Typed` classifier rests on the marker and the native module's stub.
+missing = {"py.typed", "_native.pyi"} - {f.name for f in files if f.parts[0] == "fnquant"}
+assert not missing, f"the wheel lacks {sorted(missing)}"
 
 # The test build adds _testkit; a release wheel must not.
 assert not hasattr(_native, "_testkit"), "the wheel was built with the testkit feature"

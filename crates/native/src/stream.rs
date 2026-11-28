@@ -59,7 +59,10 @@ pub struct Outputs {
 }
 
 /// A `BadParam` on a bar whose every input is finite: the crate refused a value computed inside the stream.
-const INSIDE: &str = "; every input is finite, but a value inside the stream is not (a NaN in its history, or an overflow)";
+const INSIDE: &str = concat!(
+    "; every input is finite, but a value inside the stream is not",
+    " (a NaN in its history, or an overflow)"
+);
 
 impl Outputs {
     /// The crate's value as Python's output (index outputs moved past the `begin` bars skipped at open), or its
@@ -77,9 +80,9 @@ impl Outputs {
             .output(py, self, begin)
     }
 
-    /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not finite.
-    /// With every input finite, the crate refused a value computed inside the stream (a NaN its history left in its
-    /// state, or an overflow), and the message says so.
+    /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not
+    /// finite. With every input finite, the crate refused a value computed inside the stream (a NaN its history left
+    /// in its state, or an overflow), and the message says so.
     fn refused(&self, py: Python<'_>, method: &str, code: RetCode, bar: &[(&str, f64)]) -> PyErr {
         let mut text = format!("{}.{method}: {code}", self.class);
         if code == RetCode::BadParam {

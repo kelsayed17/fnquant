@@ -148,6 +148,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the main-branch check below needs history
+      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+        with:
+          enable-cache: false # no cache in a workflow that publishes
       # A tag pushed on a side branch would otherwise publish unreviewed code.
       - name: Check the tag is on main
         if: startsWith(github.ref, 'refs/tags/v')
@@ -168,6 +171,11 @@ jobs:
             echo "::error::tag $GITHUB_REF_NAME does not match the Cargo.toml version $cargo_version"
             exit 1
           fi
+      # Users install from PyPI alone, so every extra must resolve there: the dev setup's git sources
+      # (`[tool.uv.sources]`) are left out, and so is the repo's uv config, whose `exclude-newer` users lack.
+      - name: Check the dependencies resolve from PyPI alone
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: uv pip compile --no-config --no-sources --python-version 3.14 --all-extras pyproject.toml > /dev/null
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0
@@ -175,6 +183,13 @@ jobs:
           args: --out dist
       - name: Check NOTICE is in the sdist
         run: tar -tzf dist/*.tar.gz | grep -x '[^/]*/NOTICE' > /dev/null # not grep -q: it closes the pipe and tar dies under pipefail
+      # Users with no wheel (a newer Python, another platform) build from the sdist, and PyPI never takes a
+      # corrected file under the same version, so the sdist must build on its own. The wheel is not uploaded.
+      - name: Build a wheel from the sdist alone, and smoke-test it
+        run: |
+          uv build --wheel --python 3.14 --out-dir sdist-wheel dist/*.tar.gz
+          uv run --no-project --isolated --managed-python --python 3.14 --with sdist-wheel/*.whl \
+            python -I scripts/smoke_wheel.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sdist

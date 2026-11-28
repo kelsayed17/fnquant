@@ -285,7 +285,7 @@ def test_settings_refusal_names_the_setting() -> None:
         with pytest.raises(fq.TALibError) as caught:
             run()
         assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
-        allowed = f"(allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8)"
+        allowed = f"(allowed 0..={INDEX_MAX}, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8)"
         assert f"unstable EMA={INDEX_MAX + 1} {allowed}" in str(caught.value)
     with pytest.raises(fq.TALibError, match="unknown unstable id 99"):
         fq._native.ema(WALK, 10, [(99, 1)], None)

@@ -68,7 +68,7 @@ impl Settings {
             builder = builder.unstable_period(id, period);
             refused(&builder, &|| {
                 format!(
-                    "unstable {id:?}={period} (allowed 0..={}, AUTO_PREC_4 or AUTO_PREC_8)",
+                    "unstable {id:?}={period} (allowed 0..={}, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8)",
                     Core::INDEX_MAX
                 )
             })?;

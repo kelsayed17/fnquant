@@ -62,7 +62,7 @@ def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> li
             msg = f"{function}: the unstable period {name} must be an integer, got {period!r}"
             raise TypeError(msg) from None
         if not 0 <= pairs[name] <= INDEX_MAX and pairs[name] not in {AUTO_PREC_4, AUTO_PREC_8}:
-            allowed = f"allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8"
+            allowed = f"allowed 0..={INDEX_MAX}, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8"
             msg = f"{function}: bad parameter; unstable {name}={pairs[name]} ({allowed})"
             raise TALibError(msg, function, "BadParam")
     return [(UnstableId[name].value, period) for name, period in pairs.items()]
