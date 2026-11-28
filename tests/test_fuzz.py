@@ -1,7 +1,6 @@
 """Property-based fuzzing of every plain function against the oracle, the same comparison as test_matches_crate."""
 
 import dataclasses
-import functools
 from typing import TYPE_CHECKING, Any
 
 import fnquant as fq
@@ -40,40 +39,65 @@ def walk(seed: int, n: int, base: float, scale: float) -> np.ndarray:
     return base + scale * np.cumsum(steps)
 
 
-# Short runs of candle bars with many patterns in them, and where in them each pattern fires (default settings), so
-# a pattern's fuzz can draw runs it fires in. Runs are short because the bars drift: on a long run the candle averages'
+# Short runs of candle bars with many patterns in them, end to end, so a pattern's fuzz can draw a run it fires in
+# with the drawn parameters and settings. Runs are short because the bars drift: on one long run the candle averages'
 # rolling sums cancel catastrophically once prices have fallen by orders of magnitude, and fire on rounding.
-CANDLE_RUNS = [
-    {k: np.array(v[:250]) for k, v in probe_candles(seed, 250, 0.15, PATTERNS + RARE_PATTERNS).items()}
-    for seed in range(200)
-]
+RUN = 250
+# Bars kept before a fire: more than any drawn lookback (an `avg_period` up to 50, plus the pattern's own bars).
+LEAD = 60
+CANDLE_BARS = {
+    k: np.concatenate(v)
+    for k, v in zip(
+        ("open", "high", "low", "close"),
+        zip(
+            *(
+                [np.array(b[c][:RUN]) for c in ("open", "high", "low", "close")]
+                for b in (probe_candles(seed, RUN, 0.15, PATTERNS + RARE_PATTERNS) for seed in range(200))
+            ),
+            strict=True,
+        ),
+        strict=True,
+    )
+}
 
 
-@functools.cache
-def fires(fn: str) -> list[tuple[int, int]]:
-    """(run, bar) for every bar where pattern `fn` fires, at least 30 bars into its run."""
-    found: list[tuple[int, int]] = []
-    for k, run in enumerate(CANDLE_RUNS):
-        out = getattr(fq, fn)(*(run[c] for c in ("open", "high", "low", "close")))
-        found += [(k, int(bar)) for bar in np.flatnonzero(out) if bar >= 30]
-    return found
+def fires(fn: dict[str, Any], params: tuple[Any, ...], settings: dict[str, Any]) -> list[int]:
+    """The bars of `CANDLE_BARS` where pattern `fn` fires with these parameters and settings, `LEAD` or more into a run.
+
+    With the defaults if these are refused or it never fires with them.
+    """
+    f = getattr(fq, fn["py"])
+    bars = [CANDLE_BARS[c] for c in ("open", "high", "low", "close")]
+    try:
+        at = np.flatnonzero(f(*bars, *params, **settings))
+    except fq.TALibError:
+        at = np.empty(0, dtype=np.int64)
+    if not at[at % RUN >= LEAD].size:
+        at = np.flatnonzero(f(*bars))
+    return [int(bar) for bar in at if bar % RUN >= LEAD]
 
 
 @st.composite
-def inputs(draw: st.DrawFn, fn: dict[str, Any]) -> list[np.ndarray]:
+def inputs(draw: st.DrawFn, fn: dict[str, Any], params: tuple[Any, ...], settings: dict[str, Any]) -> list[np.ndarray]:
     """The function's inputs, of a drawn length 0-300, from a clean, sprinkled (up to three specials) or hostile series.
 
-    A candle pattern's are more often a run of candle bars it fires in. A clean series walks from 1000, or near 0 in
-    steps of a hundredth, so functions of [-1, 1] (ACOS) compute too. Hypothesis favours a choice's first (simplest)
-    option, so the long, clean one comes first: a hostile first drew all-zero series again and again.
+    A candle pattern's are more often a run of candle bars it fires in with `params` and `settings`. A clean series
+    walks from 1000, or near 0 in steps of a hundredth, so functions of [-1, 1] (ACOS) compute too. Hypothesis
+    favours a choice's first (simplest) option, so the long, clean one comes first: a hostile first drew all-zero
+    series again and again.
     """
     n = draw(weighted((4, st.integers(120, 300)), (1, st.integers(0, 300))))
-    patterns = ["candles"] * 16 if fn["group"] == "Pattern Recognition" else []
-    mode = draw(st.sampled_from([*patterns, *["clean"] * 6, "sprinkled", "hostile"]))
-    if mode == "candles":  # a run from up to 30 bars before a bar where the pattern fires, to its end
-        run, bar = draw(st.sampled_from(fires(fn["py"]) or [(0, 30)]))
-        cut = draw(st.integers(0, bar - 30))
-        return [CANDLE_RUNS[run][c][cut:] for c in columns(fn)]
+    # A pattern's: candles 10/18, clean 1/18, sprinkled 3/18, hostile 4/18; any other's: clean 3/4, sprinkled and
+    # hostile 1/8 each. Hypothesis draws earlier options more often than their weight, so the later get more.
+    if fn["group"] == "Pattern Recognition":
+        modes = [*["candles"] * 10, "clean", *["sprinkled"] * 3, *["hostile"] * 4]
+    else:
+        modes = [*["clean"] * 6, "sprinkled", "hostile"]
+    mode = draw(st.sampled_from(modes))
+    if mode == "candles":  # from LEAD or more bars before a bar where the pattern fires, to the end of its run
+        bar = draw(st.sampled_from(fires(fn, params, settings) or [LEAD]))
+        start = bar - draw(st.integers(LEAD, bar % RUN))
+        return [CANDLE_BARS[c][start : (bar // RUN + 1) * RUN] for c in columns(fn)]
     if mode == "hostile":
         return inputs_for(fn, np.array(draw(st.lists(hostile, min_size=n, max_size=n)), dtype=np.float64))
     base, scale = draw(st.sampled_from([(1000.0, 1.0), (0.0, 0.01)]))
@@ -84,16 +108,27 @@ def inputs(draw: st.DrawFn, fn: dict[str, Any]) -> list[np.ndarray]:
     return inputs_for(fn, x)
 
 
-setting = st.builds(
-    fq.CandleSetting,
-    st.sampled_from(fq.RangeType),
-    st.integers(0, 50),
-    st.one_of(st.floats(0, 2), st.floats(0, 1e300, allow_nan=False, allow_infinity=False)),
-)
-# Each setting is mostly its default, so patterns still fire; the rest anywhere the builder allows.
+def setting(default: fq.CandleSetting) -> st.SearchStrategy[fq.CandleSetting]:
+    """A candle setting other than `default`, mostly one patterns can still fire at.
+
+    The factor is up to twice the default's (3 in 6), up to 2 (2 in 6), or anything the builder allows; the range
+    type and the average period are each the default's half the time, else any.
+    """
+    huge = st.floats(0, 1e300, allow_nan=False, allow_infinity=False)
+    factor = weighted((3, st.floats(0, 2 * default.factor)), (2, st.floats(0, 2)), (1, huge))
+    range_type = weighted((1, st.just(default.range_type)), (1, st.sampled_from(fq.RangeType)))
+    avg_period = weighted((1, st.just(default.avg_period)), (1, st.integers(0, 50)))
+    return st.builds(fq.CandleSetting, range_type, avg_period, factor)
+
+
+# Each setting is its default half the time, so patterns still fire, and otherwise drawn by `setting`.
 candles = st.builds(
     fq.CandleSettings,
-    **{f.name: weighted((7, st.just(f.default)), (1, setting)) for f in dataclasses.fields(fq.CandleSettings)},
+    **{
+        f.name: weighted((1, st.just(default)), (1, setting(default)))
+        for f in dataclasses.fields(fq.CandleSettings)
+        for default in [getattr(fq.CandleSettings(), f.name)]
+    },
 )
 
 
@@ -137,7 +172,9 @@ def cases(fn: dict[str, Any]) -> st.SearchStrategy[tuple[Any, ...]]:
 
     seeded = st.randoms(use_true_random=False)
     near, wide = (seeded.flatmap(lambda rnd, w=w: params(rnd, wide=w)) for w in (False, True))
-    return st.tuples(inputs(fn), weighted((7, near), (1, wide)), st.fixed_dictionaries(settings))
+    return st.tuples(weighted((7, near), (1, wide)), st.fixed_dictionaries(settings)).flatmap(
+        lambda drawn: st.tuples(inputs(fn, *drawn), st.just(drawn[0]), st.just(drawn[1]))
+    )
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])

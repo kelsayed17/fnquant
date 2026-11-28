@@ -153,9 +153,10 @@ pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
     text
 }
 
-/// `x` as Rust prints it, but in scientific notation once it is large: `3e37`, not thirty-eight digits.
+/// `x` as Rust prints it, but in scientific notation once it is large or tiny: `3e37`, not thirty-eight digits, and
+/// `1e-8`, not `0.00000001`.
 fn number(x: f64) -> String {
-    if x.abs() < 1e16 {
+    if x == 0.0 || (1e-4..1e16).contains(&x.abs()) {
         format!("{x}")
     } else {
         format!("{x:e}")

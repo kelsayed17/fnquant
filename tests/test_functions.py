@@ -89,7 +89,14 @@ def test_candles(fn: dict[str, Any]) -> None:
 def test_every_reads_setting_moves(fn: dict[str, Any]) -> None:
     """Each setting in `reads` on its own changes the plain function's outputs at some parameters and inputs."""
     for name in fn["reads"]["unstable"] + fn["reads"]["candles"]:
-        assert moving_case(fn, changed(fn, name)) is not None, name
+        kw = changed(fn, name)
+        case = moving_case(fn, kw)
+        assert case is not None, name
+        params, xs = case
+        pairs = [(UNSTABLE_IDS[u], period) for u, period in kw.get("unstable", {}).items()]
+        want = expected(fn["name"], xs, params, pairs, candle_tuple(kw.get("candles")))
+        for g, w in zip(arrays(call(fn, xs, params, **kw)), want, strict=True):
+            assert_same_bits(g, w)
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
@@ -139,6 +146,10 @@ def test_real_param_message() -> None:
     with pytest.raises(fq.TALibError) as caught:
         fq.mama(WALK, fastlimit=float("nan"))
     assert "fastlimit=NaN (allowed 0.01..=0.99)" in str(caught.value)
+    o, h, lo, c = ohlc(WALK)
+    with pytest.raises(fq.TALibError) as caught:
+        fq.asi(o, h, lo, c, limitmove=0.0)
+    assert "limitmove=0 (allowed 1e-8..=3e37)" in str(caught.value)
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])

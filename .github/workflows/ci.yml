@@ -42,13 +42,14 @@ jobs:
 
   # musllinux wheels are tested in Alpine, so the gates run there too. The runners are glibc, hence a container.
   check-musl:
-    name: Check (Alpine, ${{ matrix.arch }}, Python ${{ matrix.python }})
-    runs-on: ${{ matrix.os }}
+    name: Check (Alpine, ${{ matrix.platform.arch }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.platform.os }}
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        include:
+        # A dimension of its own: `include` entries that match no other key collapse into one job per python.
+        platform:
           - { arch: x86_64, os: ubuntu-24.04 }
           - { arch: aarch64, os: ubuntu-24.04-arm }
         python: ["3.14", "3.14t"]
