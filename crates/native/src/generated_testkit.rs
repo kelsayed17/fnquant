@@ -284,7 +284,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ACCBANDS" => drive(
             py,
@@ -301,7 +300,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ACOS" => drive(
             py,
@@ -314,7 +312,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AD" => drive(
             py,
@@ -327,7 +324,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ADD" => drive(
             py,
@@ -340,7 +336,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ADOSC" => drive(
             py,
@@ -364,7 +359,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ADR" => drive(
             py,
@@ -377,7 +371,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ADX" => drive(
             py,
@@ -390,7 +383,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ADXR" => drive(
             py,
@@ -403,7 +395,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ALMA" => drive(
             py,
@@ -425,7 +416,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AO" => drive(
             py,
@@ -442,7 +432,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "APO" => drive(
             py,
@@ -464,7 +453,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AROON" => drive(
             py,
@@ -477,7 +465,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AROONOSC" => drive(
             py,
@@ -490,7 +477,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ASI" => drive(
             py,
@@ -507,7 +493,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ASIN" => drive(
             py,
@@ -520,7 +505,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ATAN" => drive(
             py,
@@ -533,7 +517,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ATR" => drive(
             py,
@@ -546,7 +529,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AVGDEV" => drive(
             py,
@@ -559,7 +541,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "AVGPRICE" => drive(
             py,
@@ -572,7 +553,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "BBANDS" => drive(
             py,
@@ -595,7 +575,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "BBW" => drive(
             py,
@@ -618,7 +597,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "BETA" => drive(
             py,
@@ -631,7 +609,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "BOP" => drive(
             py,
@@ -644,7 +621,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CCI" => drive(
             py,
@@ -657,7 +633,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL2CROWS" => drive(
             py,
@@ -670,7 +645,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3BLACKCROWS" => drive(
             py,
@@ -683,7 +657,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3INSIDE" => drive(
             py,
@@ -696,7 +669,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3LINESTRIKE" => drive(
             py,
@@ -709,7 +681,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3OUTSIDE" => drive(
             py,
@@ -722,7 +693,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3STARSINSOUTH" => drive(
             py,
@@ -735,7 +705,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDL3WHITESOLDIERS" => drive(
             py,
@@ -748,7 +717,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLABANDONEDBABY" => drive(
             py,
@@ -765,7 +733,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLADVANCEBLOCK" => drive(
             py,
@@ -778,7 +745,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLBELTHOLD" => drive(
             py,
@@ -791,7 +757,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLBREAKAWAY" => drive(
             py,
@@ -804,7 +769,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLCLOSINGMARUBOZU" => drive(
             py,
@@ -817,7 +781,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLCONCEALBABYSWALL" => drive(
             py,
@@ -830,7 +793,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLCOUNTERATTACK" => drive(
             py,
@@ -843,7 +805,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLDARKCLOUDCOVER" => drive(
             py,
@@ -860,7 +821,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLDOJI" => drive(
             py,
@@ -873,7 +833,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLDOJISTAR" => drive(
             py,
@@ -886,7 +845,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLDRAGONFLYDOJI" => drive(
             py,
@@ -899,7 +857,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLENGULFING" => drive(
             py,
@@ -912,7 +869,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLEVENINGDOJISTAR" => drive(
             py,
@@ -929,7 +885,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLEVENINGSTAR" => drive(
             py,
@@ -946,7 +901,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLGAPSIDESIDEWHITE" => drive(
             py,
@@ -959,7 +913,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLGRAVESTONEDOJI" => drive(
             py,
@@ -972,7 +925,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHAMMER" => drive(
             py,
@@ -985,7 +937,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHANGINGMAN" => drive(
             py,
@@ -998,7 +949,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHARAMI" => drive(
             py,
@@ -1011,7 +961,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHARAMICROSS" => drive(
             py,
@@ -1024,7 +973,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHIGHWAVE" => drive(
             py,
@@ -1037,7 +985,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHIKKAKE" => drive(
             py,
@@ -1050,7 +997,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHIKKAKEMOD" => drive(
             py,
@@ -1063,7 +1009,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLHOMINGPIGEON" => drive(
             py,
@@ -1076,7 +1021,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLIDENTICAL3CROWS" => drive(
             py,
@@ -1089,7 +1033,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLINNECK" => drive(
             py,
@@ -1102,7 +1045,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLINVERTEDHAMMER" => drive(
             py,
@@ -1115,7 +1057,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLKICKING" => drive(
             py,
@@ -1128,7 +1069,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLKICKINGBYLENGTH" => drive(
             py,
@@ -1141,7 +1081,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLLADDERBOTTOM" => drive(
             py,
@@ -1154,7 +1093,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLLONGLEGGEDDOJI" => drive(
             py,
@@ -1167,7 +1105,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLLONGLINE" => drive(
             py,
@@ -1180,7 +1117,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLMARUBOZU" => drive(
             py,
@@ -1193,7 +1129,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLMATCHINGLOW" => drive(
             py,
@@ -1206,7 +1141,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLMATHOLD" => drive(
             py,
@@ -1223,7 +1157,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLMORNINGDOJISTAR" => drive(
             py,
@@ -1240,7 +1173,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLMORNINGSTAR" => drive(
             py,
@@ -1257,7 +1189,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLONNECK" => drive(
             py,
@@ -1270,7 +1201,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLPIERCING" => drive(
             py,
@@ -1283,7 +1213,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLRICKSHAWMAN" => drive(
             py,
@@ -1296,7 +1225,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLRISEFALL3METHODS" => drive(
             py,
@@ -1309,7 +1237,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSEPARATINGLINES" => drive(
             py,
@@ -1322,7 +1249,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSHOOTINGSTAR" => drive(
             py,
@@ -1335,7 +1261,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSHORTLINE" => drive(
             py,
@@ -1348,7 +1273,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSPINNINGTOP" => drive(
             py,
@@ -1361,7 +1285,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSTALLEDPATTERN" => drive(
             py,
@@ -1374,7 +1297,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLSTICKSANDWICH" => drive(
             py,
@@ -1387,7 +1309,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLTAKURI" => drive(
             py,
@@ -1400,7 +1321,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLTASUKIGAP" => drive(
             py,
@@ -1413,7 +1333,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLTHRUSTING" => drive(
             py,
@@ -1426,7 +1345,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLTRISTAR" => drive(
             py,
@@ -1439,7 +1357,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLUNIQUE3RIVER" => drive(
             py,
@@ -1452,7 +1369,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLUPSIDEGAP2CROWS" => drive(
             py,
@@ -1465,7 +1381,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CDLXSIDEGAP3METHODS" => drive(
             py,
@@ -1478,7 +1393,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CEIL" => drive(
             py,
@@ -1491,7 +1405,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CG" => drive(
             py,
@@ -1504,7 +1417,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CHOP" => drive(
             py,
@@ -1517,7 +1429,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CHOPTR" => drive(
             py,
@@ -1530,7 +1441,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CKSP" => drive(
             py,
@@ -1554,7 +1464,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CMF" => drive(
             py,
@@ -1571,7 +1480,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CMO" => drive(
             py,
@@ -1584,7 +1492,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CMOU" => drive(
             py,
@@ -1597,7 +1504,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "COPPOCK" => drive(
             py,
@@ -1619,7 +1525,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CORREL" => drive(
             py,
@@ -1632,7 +1537,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "COS" => drive(
             py,
@@ -1645,7 +1549,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "COSH" => drive(
             py,
@@ -1658,7 +1561,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CRSI" => drive(
             py,
@@ -1680,7 +1582,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CTI" => drive(
             py,
@@ -1693,7 +1594,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CUMSUM" => drive(
             py,
@@ -1706,7 +1606,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "CVI" => drive(
             py,
@@ -1723,7 +1622,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DEMA" => drive(
             py,
@@ -1736,7 +1634,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DIV" => drive(
             py,
@@ -1749,7 +1646,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DONCHIAN" => drive(
             py,
@@ -1762,7 +1658,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DOSC" => drive(
             py,
@@ -1785,7 +1680,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DPO" => drive(
             py,
@@ -1798,7 +1692,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "DX" => drive(
             py,
@@ -1811,7 +1704,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "EFI" => drive(
             py,
@@ -1824,7 +1716,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "EMA" => drive(
             py,
@@ -1837,7 +1728,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "EMV" => drive(
             py,
@@ -1860,7 +1750,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ER" => drive(
             py,
@@ -1873,7 +1762,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ERI" => drive(
             py,
@@ -1886,7 +1774,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "EXP" => drive(
             py,
@@ -1899,7 +1786,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "FISHER" => drive(
             py,
@@ -1912,7 +1798,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "FLOOR" => drive(
             py,
@@ -1925,7 +1810,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "FOSC" => drive(
             py,
@@ -1938,7 +1822,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "FRACTAL" => drive(
             py,
@@ -1955,7 +1838,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "FRAMA" => drive(
             py,
@@ -1968,7 +1850,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HA" => drive(
             py,
@@ -1981,7 +1862,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HMA" => drive(
             py,
@@ -1994,7 +1874,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_DCPERIOD" => drive(
             py,
@@ -2007,7 +1886,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_DCPHASE" => drive(
             py,
@@ -2020,7 +1898,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_PHASOR" => drive(
             py,
@@ -2033,7 +1910,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_SINE" => drive(
             py,
@@ -2046,7 +1922,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_TRENDLINE" => drive(
             py,
@@ -2059,7 +1934,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "HT_TRENDMODE" => drive(
             py,
@@ -2072,7 +1946,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "IBS" => drive(
             py,
@@ -2085,7 +1958,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ICHIMOKU" => drive(
             py,
@@ -2108,7 +1980,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "IMI" => drive(
             py,
@@ -2121,7 +1992,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KAMA" => drive(
             py,
@@ -2134,7 +2004,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KC" => drive(
             py,
@@ -2158,7 +2027,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KDJ" => drive(
             py,
@@ -2184,7 +2052,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KST" => drive(
             py,
@@ -2212,7 +2079,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KSTEXT" => drive(
             py,
@@ -2242,7 +2108,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KURTOSIS" => drive(
             py,
@@ -2255,7 +2120,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "KVO" => drive(
             py,
@@ -2280,7 +2144,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LINEARREG" => drive(
             py,
@@ -2293,7 +2156,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LINEARREG_ANGLE" => drive(
             py,
@@ -2306,7 +2168,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LINEARREG_INTERCEPT" => drive(
             py,
@@ -2323,7 +2184,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LINEARREG_SLOPE" => drive(
             py,
@@ -2336,7 +2196,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LN" => drive(
             py,
@@ -2349,7 +2208,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "LOG10" => drive(
             py,
@@ -2362,7 +2220,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MA" => drive(
             py,
@@ -2383,7 +2240,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MACD" => drive(
             py,
@@ -2405,7 +2261,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MACDEXT" => drive(
             py,
@@ -2430,7 +2285,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MACDFIX" => drive(
             py,
@@ -2443,7 +2297,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MAMA" => drive(
             py,
@@ -2460,7 +2313,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MARKETFI" => drive(
             py,
@@ -2473,7 +2325,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MASSI" => drive(
             py,
@@ -2490,7 +2341,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MAVP" => drive(
             py,
@@ -2513,7 +2363,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MAX" => drive(
             py,
@@ -2526,7 +2375,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MAXINDEX" => drive(
             py,
@@ -2539,7 +2387,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MCGD" => drive(
             py,
@@ -2552,7 +2399,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MEDIAN" => drive(
             py,
@@ -2565,7 +2411,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MEDPRICE" => drive(
             py,
@@ -2578,7 +2423,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MFI" => drive(
             py,
@@ -2595,7 +2439,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MIDPOINT" => drive(
             py,
@@ -2608,7 +2451,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MIDPRICE" => drive(
             py,
@@ -2621,7 +2463,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MIN" => drive(
             py,
@@ -2634,7 +2475,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MININDEX" => drive(
             py,
@@ -2647,7 +2487,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MINMAX" => drive(
             py,
@@ -2660,7 +2499,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MINMAXINDEX" => drive(
             py,
@@ -2673,7 +2511,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MINUS_DI" => drive(
             py,
@@ -2690,7 +2527,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MINUS_DM" => drive(
             py,
@@ -2703,7 +2539,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MOM" => drive(
             py,
@@ -2716,7 +2551,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "MULT" => drive(
             py,
@@ -2729,7 +2563,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "NATR" => drive(
             py,
@@ -2742,7 +2575,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "NVI" => drive(
             py,
@@ -2755,7 +2587,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "OBV" => drive(
             py,
@@ -2768,7 +2599,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PERCENTB" => drive(
             py,
@@ -2791,7 +2621,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PERCENTILE" => drive(
             py,
@@ -2808,7 +2637,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PERCENTRANK" => drive(
             py,
@@ -2821,7 +2649,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PLUS_DI" => drive(
             py,
@@ -2838,7 +2665,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PLUS_DM" => drive(
             py,
@@ -2851,7 +2677,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PPO" => drive(
             py,
@@ -2873,7 +2698,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PSO" => drive(
             py,
@@ -2896,7 +2720,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PVI" => drive(
             py,
@@ -2909,7 +2732,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PVO" => drive(
             py,
@@ -2931,7 +2753,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "PVT" => drive(
             py,
@@ -2944,7 +2765,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "QSTICK" => drive(
             py,
@@ -2957,7 +2777,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "RMA" => drive(
             py,
@@ -2970,7 +2789,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ROC" => drive(
             py,
@@ -2983,7 +2801,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ROCP" => drive(
             py,
@@ -2996,7 +2813,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ROCR" => drive(
             py,
@@ -3009,7 +2825,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ROCR100" => drive(
             py,
@@ -3022,7 +2837,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ROGERSSATCHELL" => drive(
             py,
@@ -3046,7 +2860,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "RSI" => drive(
             py,
@@ -3059,7 +2872,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "RVI" => drive(
             py,
@@ -3076,7 +2888,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "RVIR" => drive(
             py,
@@ -3093,7 +2904,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "RVOL" => drive(
             py,
@@ -3106,7 +2916,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SAR" => drive(
             py,
@@ -3123,7 +2932,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SAREXT" => drive(
             py,
@@ -3151,7 +2959,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SI" => drive(
             py,
@@ -3168,7 +2975,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SIN" => drive(
             py,
@@ -3181,7 +2987,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SINH" => drive(
             py,
@@ -3194,7 +2999,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SMA" => drive(
             py,
@@ -3207,7 +3011,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SMI" => drive(
             py,
@@ -3232,7 +3035,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SQRT" => drive(
             py,
@@ -3245,7 +3047,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SQZMOM" => drive(
             py,
@@ -3272,7 +3073,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "STC" => drive(
             py,
@@ -3294,7 +3094,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "STDDEV" => drive(
             py,
@@ -3311,7 +3110,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "STOCH" => drive(
             py,
@@ -3337,7 +3135,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "STOCHF" => drive(
             py,
@@ -3361,7 +3158,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "STOCHRSI" => drive(
             py,
@@ -3384,7 +3180,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SUB" => drive(
             py,
@@ -3397,7 +3192,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SUM" => drive(
             py,
@@ -3410,7 +3204,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SUPERTREND" => drive(
             py,
@@ -3433,7 +3226,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SWAK_2PHP" => drive(
             py,
@@ -3446,7 +3238,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SWAK_BP" => drive(
             py,
@@ -3463,7 +3254,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SWAK_BUTTER" => drive(
             py,
@@ -3476,7 +3266,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SWAK_GAUSS" => drive(
             py,
@@ -3489,7 +3278,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "SWAK_HP" => drive(
             py,
@@ -3502,7 +3290,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "T3" => drive(
             py,
@@ -3519,7 +3306,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TAN" => drive(
             py,
@@ -3532,7 +3318,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TANH" => drive(
             py,
@@ -3545,7 +3330,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TEMA" => drive(
             py,
@@ -3558,7 +3342,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TRANGE" => drive(
             py,
@@ -3571,7 +3354,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TRIMA" => drive(
             py,
@@ -3584,7 +3366,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TRIX" => drive(
             py,
@@ -3597,7 +3378,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TSF" => drive(
             py,
@@ -3610,7 +3390,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TSI" => drive(
             py,
@@ -3627,7 +3406,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "TYPPRICE" => drive(
             py,
@@ -3640,7 +3418,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ULTOSC" => drive(
             py,
@@ -3664,7 +3441,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VAR" => drive(
             py,
@@ -3681,7 +3457,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VHF" => drive(
             py,
@@ -3694,7 +3469,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VIDYA" => drive(
             py,
@@ -3711,7 +3485,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VORTEX" => drive(
             py,
@@ -3724,7 +3497,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VWAP" => drive(
             py,
@@ -3737,7 +3509,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2], b[3]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "VWMA" => drive(
             py,
@@ -3750,7 +3521,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "WAD" => drive(
             py,
@@ -3763,7 +3533,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "WAVETREND" => drive(
             py,
@@ -3787,7 +3556,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "WCLPRICE" => drive(
             py,
@@ -3800,7 +3568,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "WILLR" => drive(
             py,
@@ -3813,7 +3580,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1], b[2]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "WMA" => drive(
             py,
@@ -3826,7 +3592,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ZIGZAG" => drive(
             py,
@@ -3843,7 +3608,6 @@ pub fn replay(
             |s, b| s.peek(b[0], b[1]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         "ZLEMA" => drive(
             py,
@@ -3856,7 +3620,6 @@ pub fn replay(
             |s, b| s.peek(b[0]),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),
         _ => return None,
     })

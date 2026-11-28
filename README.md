@@ -27,6 +27,8 @@ input is NaN. A function with several outputs returns a NamedTuple named for it,
 macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
 
 ```python
+import copy
+
 import numpy as np
 import fnquant as fq
 
@@ -80,14 +82,14 @@ types. A stream opens on a history and then takes one bar at a time.
 
 ```python
 s = fq.stream.sma(close[:-1], timeperiod=20)  # opens on the history; leading NaN skipped
-assert s.value == fq.sma(close[:-1], 20)[-1]  # the latest output: float, int, or a dict
+assert s.value == fq.sma(close[:-1], 20)[-1]  # the latest output: float, int, or a NamedTuple
 forming = s.peek(close[-1])  # what this bar would give; the stream is unchanged
 assert s.update(close[-1]) == forming == fq.sma(close, 20)[-1]  # takes the bar, returns the new output
 assert s.out_range == (19, len(close) - 19)  # OutRange(begidx, nbelement), begidx into the history
 
 m = fq.stream.macd(close[:-1])
-assert list(m.update(close[-1])) == ["macd", "macdsignal", "macdhist"]
-fork = m.copy()  # an independent stream in the same state; copy.copy and copy.deepcopy call it
+macd, macdsignal, macdhist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
+fork = copy.copy(m)  # an independent stream in the same state; copy.deepcopy too
 doji = fq.stream.cdldoji(open_[:-1], high[:-1], low[:-1], close[:-1])
 doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separate arguments, in input order
 ```
@@ -95,8 +97,6 @@ doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separat
 - Parameters and settings (`unstable=`, `candles=`) are taken at open and fixed for the stream's life.
 - A NaN or infinite bar is refused with `TALibError` (code `BadParam`, naming the input) and changes nothing. A
   history no longer than the lookback is `InsufficientHistory`.
-- `advance()` counts a bar the stream was not fed: `out_range` moves and the value stays. As in the crate, index outputs
-  (`maxindex` and the like) count only the bars fed, so they lag one bar per `advance`.
 - A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph

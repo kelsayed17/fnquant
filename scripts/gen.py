@@ -125,7 +125,6 @@ def replay_rs(fn: Spec) -> str:
             |s, b| s.peek({bar}),
             |s| s.value(),
             |s| s.out_range(),
-            |s| s.advance(),
         ),"""
 
 
@@ -226,7 +225,6 @@ def stream_rs(fn: Spec) -> str:
     bar = ", ".join(series(fn))
     named = ", ".join(f'("{s}", {s})' for s in series(fn))
     kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in fn["outputs"])
-    keys = ", ".join(f'"{o["name"]}"' for o in fn["outputs"]) if len(fn["outputs"]) > 1 else ""
     args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in fn["params"]]
     values = param_values_rs(fn)
@@ -234,7 +232,7 @@ def stream_rs(fn: Spec) -> str:
     owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
     return f"""
 const {outputs}: stream::Outputs = stream::Outputs {{
-    function: "{name}", class: "{cls}", kinds: &[{kinds}], keys: &[{keys}],
+    function: "{name}", class: "{cls}", kinds: &[{kinds}],
 }};
 
 /// `{name}` as a stream: {fn["hint"]}.
@@ -268,23 +266,14 @@ impl {cls} {{
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }}
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {{
-        guarded(|| {outputs}.done(py, "advance", self.inner.advance()))
-    }}
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {{
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {{
         guarded(|| Ok(Self {{ inner: self.inner.clone(), begin: self.begin }}))
     }}
 
-    fn __copy__(&self) -> PyResult<Self> {{
-        guarded(|| self.copy())
-    }}
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {{
-        guarded(|| self.copy())
+        self.__copy__()
     }}
 }}
 
@@ -539,7 +528,7 @@ def scalar_py(output: Spec) -> str:
 
 
 def stream_value_py(fn: Spec) -> str:
-    """A stream's output type: `float`, `int`, or the TypedDict named for the function in the stream module."""
+    """A stream's output type: `float`, `int`, or the NamedTuple named for the function in the stream module."""
     return scalar_py(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
 
 
@@ -561,13 +550,13 @@ def streams_py(spec: Spec) -> str:
     fns = spec["functions"]
     mapping, helpers, settings_import = settings_imports_py(fns)
     dicts = [fn for fn in fns if len(fn["outputs"]) > 1]
-    typing = f"from typing import NamedTuple{', TypedDict' if dicts else ''}\n"
+    typing = "from typing import NamedTuple\n"
     classes = ", ".join(sorted((stream_type(fn) for fn in fns), key=str.lower))  # isort's order
     body = "".join(
         f'''
 
-class {fn["name"]}(TypedDict):
-    """`{fn["py"]}`'s stream outputs, by name."""
+class {fn["name"]}(NamedTuple):
+    """`{fn["py"]}`'s stream outputs, in crate order."""
 
 {"\n".join(f"    {o['name']}: {scalar_py(o)}" for o in fn["outputs"])}
 '''
@@ -579,7 +568,7 @@ class {fn["name"]}(TypedDict):
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them, and the classes
 # are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's,
-# `max`, `min` and `sum` the crate's names, and `HT_SINE` and the like name the output TypedDicts as `fnquant` does.
+# `max`, `min` and `sum` the crate's names, and `HT_SINE` and the like name the output NamedTuples as `fnquant` does.
 # ruff: noqa: A001, A002, N801, TC001, TC002, TC003
 \"\"\"Streams: the crate's stream types, each opened on a history (leading NaN skipped) and fed one bar at a time.
 
@@ -742,8 +731,6 @@ class {cls}:
     def value(self) -> {value}: ...
     @property
     def out_range(self) -> OutRange: ...
-    def advance(self) -> None: ...
-    def copy(self) -> Self: ...
     def __copy__(self) -> Self: ...
     def __deepcopy__(self, memo: object, /) -> Self: ...
 

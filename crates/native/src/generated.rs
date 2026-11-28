@@ -9356,7 +9356,6 @@ const AC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AC",
     class: "AcStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AC` as a stream: Accelerator/Decelerator Oscillator.
@@ -9406,14 +9405,8 @@ impl AcStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -9422,12 +9415,9 @@ impl AcStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -9493,7 +9483,6 @@ const ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["upperband", "middleband", "lowerband"],
 };
 
 /// `ACCBANDS` as a stream: Acceleration Bands.
@@ -9543,14 +9532,8 @@ impl AccbandsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ACCBANDS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -9559,12 +9542,9 @@ impl AccbandsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -9605,7 +9585,6 @@ const ACOS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ACOS",
     class: "AcosStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ACOS` as a stream: Vector Trigonometric ACos.
@@ -9655,14 +9634,8 @@ impl AcosStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ACOS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -9671,12 +9644,9 @@ impl AcosStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -9706,7 +9676,6 @@ const AD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AD",
     class: "AdStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AD` as a stream: Chaikin A/D Line.
@@ -9780,14 +9749,8 @@ impl AdStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -9796,12 +9759,9 @@ impl AdStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -9837,7 +9797,6 @@ const ADD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ADD",
     class: "AddStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ADD` as a stream: Vector Arithmetic Add.
@@ -9887,14 +9846,8 @@ impl AddStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ADD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -9903,12 +9856,9 @@ impl AddStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -9942,7 +9892,6 @@ const ADOSC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ADOSC",
     class: "AdoscStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ADOSC` as a stream: Chaikin A/D Oscillator.
@@ -10016,14 +9965,8 @@ impl AdoscStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ADOSC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10032,12 +9975,9 @@ impl AdoscStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10095,7 +10035,6 @@ const ADR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ADR",
     class: "AdrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ADR` as a stream: Average Day Range.
@@ -10145,14 +10084,8 @@ impl AdrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ADR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10161,12 +10094,9 @@ impl AdrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10206,7 +10136,6 @@ const ADX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ADX",
     class: "AdxStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ADX` as a stream: Average Directional Movement Index.
@@ -10256,14 +10185,8 @@ impl AdxStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ADX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10272,12 +10195,9 @@ impl AdxStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10318,7 +10238,6 @@ const ADXR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ADXR",
     class: "AdxrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ADXR` as a stream: Average Directional Movement Index Rating.
@@ -10368,14 +10287,8 @@ impl AdxrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ADXR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10384,12 +10297,9 @@ impl AdxrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10430,7 +10340,6 @@ const ALMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ALMA",
     class: "AlmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ALMA` as a stream: Arnaud Legoux Moving Average.
@@ -10480,14 +10389,8 @@ impl AlmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ALMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10496,12 +10399,9 @@ impl AlmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10556,7 +10456,6 @@ const AO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AO",
     class: "AoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AO` as a stream: Awesome Oscillator.
@@ -10606,14 +10505,8 @@ impl AoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10622,12 +10515,9 @@ impl AoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10676,7 +10566,6 @@ const APO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "APO",
     class: "ApoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `APO` as a stream: Absolute Price Oscillator.
@@ -10726,14 +10615,8 @@ impl ApoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| APO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10742,12 +10625,9 @@ impl ApoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10813,7 +10693,6 @@ const AROON_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AROON",
     class: "AroonStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["aroondown", "aroonup"],
 };
 
 /// `AROON` as a stream: Aroon.
@@ -10863,14 +10742,8 @@ impl AroonStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AROON_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10879,12 +10752,9 @@ impl AroonStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -10924,7 +10794,6 @@ const AROONOSC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AROONOSC",
     class: "AroonoscStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AROONOSC` as a stream: Aroon Oscillator.
@@ -10974,14 +10843,8 @@ impl AroonoscStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AROONOSC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -10990,12 +10853,9 @@ impl AroonoscStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11035,7 +10895,6 @@ const ASI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ASI",
     class: "AsiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ASI` as a stream: Wilder Accumulative Swing Index.
@@ -11109,14 +10968,8 @@ impl AsiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ASI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11125,12 +10978,9 @@ impl AsiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11172,7 +11022,6 @@ const ASIN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ASIN",
     class: "AsinStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ASIN` as a stream: Vector Trigonometric ASin.
@@ -11222,14 +11071,8 @@ impl AsinStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ASIN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11238,12 +11081,9 @@ impl AsinStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11273,7 +11113,6 @@ const ATAN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ATAN",
     class: "AtanStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ATAN` as a stream: Vector Trigonometric ATan.
@@ -11323,14 +11162,8 @@ impl AtanStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ATAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11339,12 +11172,9 @@ impl AtanStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11374,7 +11204,6 @@ const ATR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ATR",
     class: "AtrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ATR` as a stream: Average True Range.
@@ -11424,14 +11253,8 @@ impl AtrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ATR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11440,12 +11263,9 @@ impl AtrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11486,7 +11306,6 @@ const AVGDEV_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AVGDEV",
     class: "AvgdevStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AVGDEV` as a stream: Average Deviation.
@@ -11536,14 +11355,8 @@ impl AvgdevStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AVGDEV_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11552,12 +11365,9 @@ impl AvgdevStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11596,7 +11406,6 @@ const AVGPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "AVGPRICE",
     class: "AvgpriceStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `AVGPRICE` as a stream: Average Price.
@@ -11670,14 +11479,8 @@ impl AvgpriceStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| AVGPRICE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11686,12 +11489,9 @@ impl AvgpriceStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11731,7 +11531,6 @@ const BBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["upperband", "middleband", "lowerband"],
 };
 
 /// `BBANDS` as a stream: Bollinger Bands.
@@ -11781,14 +11580,8 @@ impl BbandsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| BBANDS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11797,12 +11590,9 @@ impl BbandsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -11877,7 +11667,6 @@ const BBW_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "BBW",
     class: "BbwStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `BBW` as a stream: Bollinger BandWidth.
@@ -11927,14 +11716,8 @@ impl BbwStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| BBW_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -11943,12 +11726,9 @@ impl BbwStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12023,7 +11803,6 @@ const BETA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "BETA",
     class: "BetaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `BETA` as a stream: Beta.
@@ -12073,14 +11852,8 @@ impl BetaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| BETA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12089,12 +11862,9 @@ impl BetaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12134,7 +11904,6 @@ const BOP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "BOP",
     class: "BopStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `BOP` as a stream: Balance Of Power.
@@ -12208,14 +11977,8 @@ impl BopStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| BOP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12224,12 +11987,9 @@ impl BopStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12265,7 +12025,6 @@ const CCI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CCI",
     class: "CciStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CCI` as a stream: Commodity Channel Index.
@@ -12315,14 +12074,8 @@ impl CciStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CCI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12331,12 +12084,9 @@ impl CciStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12377,7 +12127,6 @@ const CDL2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL2CROWS",
     class: "Cdl2crowsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL2CROWS` as a stream: Two Crows.
@@ -12451,14 +12200,8 @@ impl Cdl2crowsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL2CROWS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12467,12 +12210,9 @@ impl Cdl2crowsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12508,7 +12248,6 @@ const CDL3BLACKCROWS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3BLACKCROWS",
     class: "Cdl3blackcrowsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3BLACKCROWS` as a stream: Three Black Crows.
@@ -12584,14 +12323,8 @@ impl Cdl3blackcrowsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3BLACKCROWS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12600,12 +12333,9 @@ impl Cdl3blackcrowsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12641,7 +12371,6 @@ const CDL3INSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3INSIDE",
     class: "Cdl3insideStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3INSIDE` as a stream: Three Inside Up/Down.
@@ -12715,14 +12444,8 @@ impl Cdl3insideStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3INSIDE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12731,12 +12454,9 @@ impl Cdl3insideStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12772,7 +12492,6 @@ const CDL3LINESTRIKE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3LINESTRIKE",
     class: "Cdl3linestrikeStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3LINESTRIKE` as a stream: Three-Line Strike.
@@ -12848,14 +12567,8 @@ impl Cdl3linestrikeStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3LINESTRIKE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12864,12 +12577,9 @@ impl Cdl3linestrikeStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -12905,7 +12615,6 @@ const CDL3OUTSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3OUTSIDE",
     class: "Cdl3outsideStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3OUTSIDE` as a stream: Three Outside Up/Down.
@@ -12979,14 +12688,8 @@ impl Cdl3outsideStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3OUTSIDE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -12995,12 +12698,9 @@ impl Cdl3outsideStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13036,7 +12736,6 @@ const CDL3STARSINSOUTH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3STARSINSOUTH",
     class: "Cdl3starsinsouthStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3STARSINSOUTH` as a stream: Three Stars In The South.
@@ -13112,14 +12811,8 @@ impl Cdl3starsinsouthStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3STARSINSOUTH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13128,12 +12821,9 @@ impl Cdl3starsinsouthStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13169,7 +12859,6 @@ const CDL3WHITESOLDIERS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDL3WHITESOLDIERS",
     class: "Cdl3whitesoldiersStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDL3WHITESOLDIERS` as a stream: Three Advancing White Soldiers.
@@ -13245,14 +12934,8 @@ impl Cdl3whitesoldiersStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDL3WHITESOLDIERS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13261,12 +12944,9 @@ impl Cdl3whitesoldiersStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13302,7 +12982,6 @@ const CDLABANDONEDBABY_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLABANDONEDBABY",
     class: "CdlabandonedbabyStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLABANDONEDBABY` as a stream: Abandoned Baby.
@@ -13378,14 +13057,8 @@ impl CdlabandonedbabyStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLABANDONEDBABY_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13394,12 +13067,9 @@ impl CdlabandonedbabyStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13447,7 +13117,6 @@ const CDLADVANCEBLOCK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLADVANCEBLOCK",
     class: "CdladvanceblockStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLADVANCEBLOCK` as a stream: Advance Block.
@@ -13523,14 +13192,8 @@ impl CdladvanceblockStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLADVANCEBLOCK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13539,12 +13202,9 @@ impl CdladvanceblockStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13580,7 +13240,6 @@ const CDLBELTHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLBELTHOLD",
     class: "CdlbeltholdStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLBELTHOLD` as a stream: Belt-hold.
@@ -13654,14 +13313,8 @@ impl CdlbeltholdStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLBELTHOLD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13670,12 +13323,9 @@ impl CdlbeltholdStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13711,7 +13361,6 @@ const CDLBREAKAWAY_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLBREAKAWAY",
     class: "CdlbreakawayStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLBREAKAWAY` as a stream: Breakaway.
@@ -13787,14 +13436,8 @@ impl CdlbreakawayStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLBREAKAWAY_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13803,12 +13446,9 @@ impl CdlbreakawayStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13844,7 +13484,6 @@ const CDLCLOSINGMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLCLOSINGMARUBOZU",
     class: "CdlclosingmarubozuStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLCLOSINGMARUBOZU` as a stream: Closing Marubozu.
@@ -13920,14 +13559,8 @@ impl CdlclosingmarubozuStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLCLOSINGMARUBOZU_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -13936,12 +13569,9 @@ impl CdlclosingmarubozuStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -13977,7 +13607,6 @@ const CDLCONCEALBABYSWALL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLCONCEALBABYSWALL",
     class: "CdlconcealbabyswallStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLCONCEALBABYSWALL` as a stream: Concealing Baby Swallow.
@@ -14053,14 +13682,8 @@ impl CdlconcealbabyswallStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLCONCEALBABYSWALL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14069,12 +13692,9 @@ impl CdlconcealbabyswallStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14110,7 +13730,6 @@ const CDLCOUNTERATTACK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLCOUNTERATTACK",
     class: "CdlcounterattackStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLCOUNTERATTACK` as a stream: Counterattack.
@@ -14186,14 +13805,8 @@ impl CdlcounterattackStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLCOUNTERATTACK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14202,12 +13815,9 @@ impl CdlcounterattackStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14243,7 +13853,6 @@ const CDLDARKCLOUDCOVER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLDARKCLOUDCOVER",
     class: "CdldarkcloudcoverStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLDARKCLOUDCOVER` as a stream: Dark Cloud Cover.
@@ -14319,14 +13928,8 @@ impl CdldarkcloudcoverStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLDARKCLOUDCOVER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14335,12 +13938,9 @@ impl CdldarkcloudcoverStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14388,7 +13988,6 @@ const CDLDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLDOJI",
     class: "CdldojiStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLDOJI` as a stream: Doji.
@@ -14462,14 +14061,8 @@ impl CdldojiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLDOJI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14478,12 +14071,9 @@ impl CdldojiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14519,7 +14109,6 @@ const CDLDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLDOJISTAR",
     class: "CdldojistarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLDOJISTAR` as a stream: Doji Star.
@@ -14593,14 +14182,8 @@ impl CdldojistarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLDOJISTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14609,12 +14192,9 @@ impl CdldojistarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14650,7 +14230,6 @@ const CDLDRAGONFLYDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLDRAGONFLYDOJI",
     class: "CdldragonflydojiStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLDRAGONFLYDOJI` as a stream: Dragonfly Doji.
@@ -14726,14 +14305,8 @@ impl CdldragonflydojiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLDRAGONFLYDOJI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14742,12 +14315,9 @@ impl CdldragonflydojiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14783,7 +14353,6 @@ const CDLENGULFING_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLENGULFING",
     class: "CdlengulfingStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLENGULFING` as a stream: Engulfing Pattern.
@@ -14859,14 +14428,8 @@ impl CdlengulfingStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLENGULFING_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -14875,12 +14438,9 @@ impl CdlengulfingStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -14916,7 +14476,6 @@ const CDLEVENINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLEVENINGDOJISTAR",
     class: "CdleveningdojistarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLEVENINGDOJISTAR` as a stream: Evening Doji Star.
@@ -14992,14 +14551,8 @@ impl CdleveningdojistarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLEVENINGDOJISTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15008,12 +14561,9 @@ impl CdleveningdojistarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15061,7 +14611,6 @@ const CDLEVENINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLEVENINGSTAR",
     class: "CdleveningstarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLEVENINGSTAR` as a stream: Evening Star.
@@ -15137,14 +14686,8 @@ impl CdleveningstarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLEVENINGSTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15153,12 +14696,9 @@ impl CdleveningstarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15200,7 +14740,6 @@ const CDLGAPSIDESIDEWHITE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLGAPSIDESIDEWHITE",
     class: "CdlgapsidesidewhiteStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLGAPSIDESIDEWHITE` as a stream: Up/Down-gap side-by-side white lines.
@@ -15276,14 +14815,8 @@ impl CdlgapsidesidewhiteStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLGAPSIDESIDEWHITE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15292,12 +14825,9 @@ impl CdlgapsidesidewhiteStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15333,7 +14863,6 @@ const CDLGRAVESTONEDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLGRAVESTONEDOJI",
     class: "CdlgravestonedojiStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLGRAVESTONEDOJI` as a stream: Gravestone Doji.
@@ -15409,14 +14938,8 @@ impl CdlgravestonedojiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLGRAVESTONEDOJI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15425,12 +14948,9 @@ impl CdlgravestonedojiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15466,7 +14986,6 @@ const CDLHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHAMMER",
     class: "CdlhammerStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHAMMER` as a stream: Hammer.
@@ -15540,14 +15059,8 @@ impl CdlhammerStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHAMMER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15556,12 +15069,9 @@ impl CdlhammerStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15597,7 +15107,6 @@ const CDLHANGINGMAN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHANGINGMAN",
     class: "CdlhangingmanStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHANGINGMAN` as a stream: Hanging Man.
@@ -15673,14 +15182,8 @@ impl CdlhangingmanStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHANGINGMAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15689,12 +15192,9 @@ impl CdlhangingmanStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15730,7 +15230,6 @@ const CDLHARAMI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHARAMI",
     class: "CdlharamiStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHARAMI` as a stream: Harami Pattern.
@@ -15804,14 +15303,8 @@ impl CdlharamiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHARAMI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15820,12 +15313,9 @@ impl CdlharamiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15861,7 +15351,6 @@ const CDLHARAMICROSS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHARAMICROSS",
     class: "CdlharamicrossStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHARAMICROSS` as a stream: Harami Cross Pattern.
@@ -15937,14 +15426,8 @@ impl CdlharamicrossStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHARAMICROSS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -15953,12 +15436,9 @@ impl CdlharamicrossStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -15994,7 +15474,6 @@ const CDLHIGHWAVE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHIGHWAVE",
     class: "CdlhighwaveStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHIGHWAVE` as a stream: High-Wave Candle.
@@ -16068,14 +15547,8 @@ impl CdlhighwaveStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHIGHWAVE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16084,12 +15557,9 @@ impl CdlhighwaveStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16125,7 +15595,6 @@ const CDLHIKKAKE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHIKKAKE",
     class: "CdlhikkakeStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHIKKAKE` as a stream: Hikkake Pattern.
@@ -16199,14 +15668,8 @@ impl CdlhikkakeStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHIKKAKE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16215,12 +15678,9 @@ impl CdlhikkakeStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16256,7 +15716,6 @@ const CDLHIKKAKEMOD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHIKKAKEMOD",
     class: "CdlhikkakemodStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHIKKAKEMOD` as a stream: Modified Hikkake Pattern.
@@ -16332,14 +15791,8 @@ impl CdlhikkakemodStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHIKKAKEMOD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16348,12 +15801,9 @@ impl CdlhikkakemodStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16389,7 +15839,6 @@ const CDLHOMINGPIGEON_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLHOMINGPIGEON",
     class: "CdlhomingpigeonStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLHOMINGPIGEON` as a stream: Homing Pigeon.
@@ -16465,14 +15914,8 @@ impl CdlhomingpigeonStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLHOMINGPIGEON_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16481,12 +15924,9 @@ impl CdlhomingpigeonStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16522,7 +15962,6 @@ const CDLIDENTICAL3CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLIDENTICAL3CROWS",
     class: "Cdlidentical3crowsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLIDENTICAL3CROWS` as a stream: Identical Three Crows.
@@ -16598,14 +16037,8 @@ impl Cdlidentical3crowsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLIDENTICAL3CROWS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16614,12 +16047,9 @@ impl Cdlidentical3crowsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16655,7 +16085,6 @@ const CDLINNECK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLINNECK",
     class: "CdlinneckStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLINNECK` as a stream: In-Neck Pattern.
@@ -16729,14 +16158,8 @@ impl CdlinneckStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLINNECK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16745,12 +16168,9 @@ impl CdlinneckStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16786,7 +16206,6 @@ const CDLINVERTEDHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLINVERTEDHAMMER",
     class: "CdlinvertedhammerStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLINVERTEDHAMMER` as a stream: Inverted Hammer.
@@ -16862,14 +16281,8 @@ impl CdlinvertedhammerStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLINVERTEDHAMMER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -16878,12 +16291,9 @@ impl CdlinvertedhammerStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -16919,7 +16329,6 @@ const CDLKICKING_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLKICKING",
     class: "CdlkickingStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLKICKING` as a stream: Kicking.
@@ -16993,14 +16402,8 @@ impl CdlkickingStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLKICKING_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17009,12 +16412,9 @@ impl CdlkickingStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17050,7 +16450,6 @@ const CDLKICKINGBYLENGTH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLKICKINGBYLENGTH",
     class: "CdlkickingbylengthStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLKICKINGBYLENGTH` as a stream: Kicking - bull/bear determined by the longer marubozu.
@@ -17126,14 +16525,8 @@ impl CdlkickingbylengthStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLKICKINGBYLENGTH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17142,12 +16535,9 @@ impl CdlkickingbylengthStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17183,7 +16573,6 @@ const CDLLADDERBOTTOM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLLADDERBOTTOM",
     class: "CdlladderbottomStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLLADDERBOTTOM` as a stream: Ladder Bottom.
@@ -17259,14 +16648,8 @@ impl CdlladderbottomStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLLADDERBOTTOM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17275,12 +16658,9 @@ impl CdlladderbottomStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17316,7 +16696,6 @@ const CDLLONGLEGGEDDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLLONGLEGGEDDOJI",
     class: "CdllongleggeddojiStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLLONGLEGGEDDOJI` as a stream: Long Legged Doji.
@@ -17392,14 +16771,8 @@ impl CdllongleggeddojiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLLONGLEGGEDDOJI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17408,12 +16781,9 @@ impl CdllongleggeddojiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17449,7 +16819,6 @@ const CDLLONGLINE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLLONGLINE",
     class: "CdllonglineStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLLONGLINE` as a stream: Long Line Candle.
@@ -17523,14 +16892,8 @@ impl CdllonglineStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLLONGLINE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17539,12 +16902,9 @@ impl CdllonglineStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17580,7 +16940,6 @@ const CDLMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLMARUBOZU",
     class: "CdlmarubozuStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLMARUBOZU` as a stream: Marubozu.
@@ -17654,14 +17013,8 @@ impl CdlmarubozuStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLMARUBOZU_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17670,12 +17023,9 @@ impl CdlmarubozuStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17711,7 +17061,6 @@ const CDLMATCHINGLOW_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLMATCHINGLOW",
     class: "CdlmatchinglowStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLMATCHINGLOW` as a stream: Matching Low.
@@ -17787,14 +17136,8 @@ impl CdlmatchinglowStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLMATCHINGLOW_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17803,12 +17146,9 @@ impl CdlmatchinglowStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17844,7 +17184,6 @@ const CDLMATHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLMATHOLD",
     class: "CdlmatholdStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLMATHOLD` as a stream: Mat Hold.
@@ -17918,14 +17257,8 @@ impl CdlmatholdStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLMATHOLD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -17934,12 +17267,9 @@ impl CdlmatholdStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -17981,7 +17311,6 @@ const CDLMORNINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLMORNINGDOJISTAR",
     class: "CdlmorningdojistarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLMORNINGDOJISTAR` as a stream: Morning Doji Star.
@@ -18057,14 +17386,8 @@ impl CdlmorningdojistarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLMORNINGDOJISTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18073,12 +17396,9 @@ impl CdlmorningdojistarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18126,7 +17446,6 @@ const CDLMORNINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLMORNINGSTAR",
     class: "CdlmorningstarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLMORNINGSTAR` as a stream: Morning Star.
@@ -18202,14 +17521,8 @@ impl CdlmorningstarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLMORNINGSTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18218,12 +17531,9 @@ impl CdlmorningstarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18265,7 +17575,6 @@ const CDLONNECK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLONNECK",
     class: "CdlonneckStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLONNECK` as a stream: On-Neck Pattern.
@@ -18339,14 +17648,8 @@ impl CdlonneckStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLONNECK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18355,12 +17658,9 @@ impl CdlonneckStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18396,7 +17696,6 @@ const CDLPIERCING_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLPIERCING",
     class: "CdlpiercingStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLPIERCING` as a stream: Piercing Pattern.
@@ -18470,14 +17769,8 @@ impl CdlpiercingStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLPIERCING_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18486,12 +17779,9 @@ impl CdlpiercingStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18527,7 +17817,6 @@ const CDLRICKSHAWMAN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLRICKSHAWMAN",
     class: "CdlrickshawmanStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLRICKSHAWMAN` as a stream: Rickshaw Man.
@@ -18603,14 +17892,8 @@ impl CdlrickshawmanStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLRICKSHAWMAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18619,12 +17902,9 @@ impl CdlrickshawmanStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18660,7 +17940,6 @@ const CDLRISEFALL3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLRISEFALL3METHODS",
     class: "Cdlrisefall3methodsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLRISEFALL3METHODS` as a stream: Rising/Falling Three Methods.
@@ -18736,14 +18015,8 @@ impl Cdlrisefall3methodsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLRISEFALL3METHODS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18752,12 +18025,9 @@ impl Cdlrisefall3methodsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18793,7 +18063,6 @@ const CDLSEPARATINGLINES_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSEPARATINGLINES",
     class: "CdlseparatinglinesStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSEPARATINGLINES` as a stream: Separating Lines.
@@ -18869,14 +18138,8 @@ impl CdlseparatinglinesStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSEPARATINGLINES_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -18885,12 +18148,9 @@ impl CdlseparatinglinesStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -18926,7 +18186,6 @@ const CDLSHOOTINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSHOOTINGSTAR",
     class: "CdlshootingstarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSHOOTINGSTAR` as a stream: Shooting Star.
@@ -19002,14 +18261,8 @@ impl CdlshootingstarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSHOOTINGSTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19018,12 +18271,9 @@ impl CdlshootingstarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19059,7 +18309,6 @@ const CDLSHORTLINE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSHORTLINE",
     class: "CdlshortlineStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSHORTLINE` as a stream: Short Line Candle.
@@ -19135,14 +18384,8 @@ impl CdlshortlineStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSHORTLINE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19151,12 +18394,9 @@ impl CdlshortlineStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19192,7 +18432,6 @@ const CDLSPINNINGTOP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSPINNINGTOP",
     class: "CdlspinningtopStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSPINNINGTOP` as a stream: Spinning Top.
@@ -19268,14 +18507,8 @@ impl CdlspinningtopStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSPINNINGTOP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19284,12 +18517,9 @@ impl CdlspinningtopStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19325,7 +18555,6 @@ const CDLSTALLEDPATTERN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSTALLEDPATTERN",
     class: "CdlstalledpatternStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSTALLEDPATTERN` as a stream: Stalled Pattern.
@@ -19401,14 +18630,8 @@ impl CdlstalledpatternStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSTALLEDPATTERN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19417,12 +18640,9 @@ impl CdlstalledpatternStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19458,7 +18678,6 @@ const CDLSTICKSANDWICH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLSTICKSANDWICH",
     class: "CdlsticksandwichStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLSTICKSANDWICH` as a stream: Stick Sandwich.
@@ -19534,14 +18753,8 @@ impl CdlsticksandwichStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLSTICKSANDWICH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19550,12 +18763,9 @@ impl CdlsticksandwichStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19591,7 +18801,6 @@ const CDLTAKURI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLTAKURI",
     class: "CdltakuriStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow).
@@ -19665,14 +18874,8 @@ impl CdltakuriStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLTAKURI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19681,12 +18884,9 @@ impl CdltakuriStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19722,7 +18922,6 @@ const CDLTASUKIGAP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLTASUKIGAP",
     class: "CdltasukigapStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLTASUKIGAP` as a stream: Tasuki Gap.
@@ -19798,14 +18997,8 @@ impl CdltasukigapStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLTASUKIGAP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19814,12 +19007,9 @@ impl CdltasukigapStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19855,7 +19045,6 @@ const CDLTHRUSTING_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLTHRUSTING",
     class: "CdlthrustingStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLTHRUSTING` as a stream: Thrusting Pattern.
@@ -19931,14 +19120,8 @@ impl CdlthrustingStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLTHRUSTING_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -19947,12 +19130,9 @@ impl CdlthrustingStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -19988,7 +19168,6 @@ const CDLTRISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLTRISTAR",
     class: "CdltristarStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLTRISTAR` as a stream: Tristar Pattern.
@@ -20062,14 +19241,8 @@ impl CdltristarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLTRISTAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20078,12 +19251,9 @@ impl CdltristarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20119,7 +19289,6 @@ const CDLUNIQUE3RIVER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLUNIQUE3RIVER",
     class: "Cdlunique3riverStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLUNIQUE3RIVER` as a stream: Unique 3 River.
@@ -20195,14 +19364,8 @@ impl Cdlunique3riverStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLUNIQUE3RIVER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20211,12 +19374,9 @@ impl Cdlunique3riverStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20252,7 +19412,6 @@ const CDLUPSIDEGAP2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLUPSIDEGAP2CROWS",
     class: "Cdlupsidegap2crowsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLUPSIDEGAP2CROWS` as a stream: Upside Gap Two Crows.
@@ -20328,14 +19487,8 @@ impl Cdlupsidegap2crowsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLUPSIDEGAP2CROWS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20344,12 +19497,9 @@ impl Cdlupsidegap2crowsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20385,7 +19535,6 @@ const CDLXSIDEGAP3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CDLXSIDEGAP3METHODS",
     class: "Cdlxsidegap3methodsStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `CDLXSIDEGAP3METHODS` as a stream: Upside/Downside Gap Three Methods.
@@ -20461,14 +19610,8 @@ impl Cdlxsidegap3methodsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CDLXSIDEGAP3METHODS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20477,12 +19620,9 @@ impl Cdlxsidegap3methodsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20518,7 +19658,6 @@ const CEIL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CEIL",
     class: "CeilStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CEIL` as a stream: Vector Ceil.
@@ -20568,14 +19707,8 @@ impl CeilStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CEIL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20584,12 +19717,9 @@ impl CeilStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20619,7 +19749,6 @@ const CG_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CG",
     class: "CgStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CG` as a stream: Center of Gravity Oscillator.
@@ -20669,14 +19798,8 @@ impl CgStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CG_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20685,12 +19808,9 @@ impl CgStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20729,7 +19849,6 @@ const CHOP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CHOP",
     class: "ChopStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CHOP` as a stream: Choppiness Index.
@@ -20779,14 +19898,8 @@ impl ChopStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CHOP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20795,12 +19908,9 @@ impl ChopStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20841,7 +19951,6 @@ const CHOPTR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CHOPTR",
     class: "ChoptrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CHOPTR` as a stream: Choppiness Index (True Range Box).
@@ -20891,14 +20000,8 @@ impl ChoptrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CHOPTR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -20907,12 +20010,9 @@ impl ChoptrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -20953,7 +20053,6 @@ const CKSP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CKSP",
     class: "CkspStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["highstop", "lowstop"],
 };
 
 /// `CKSP` as a stream: Chande Kroll Stop.
@@ -21003,14 +20102,8 @@ impl CkspStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CKSP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21019,12 +20112,9 @@ impl CkspStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21088,7 +20178,6 @@ const CMF_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CMF",
     class: "CmfStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CMF` as a stream: Chaikin Money Flow.
@@ -21162,14 +20251,8 @@ impl CmfStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CMF_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21178,12 +20261,9 @@ impl CmfStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21225,7 +20305,6 @@ const CMO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CMO",
     class: "CmoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CMO` as a stream: Chande Momentum Oscillator.
@@ -21275,14 +20354,8 @@ impl CmoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CMO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21291,12 +20364,9 @@ impl CmoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21335,7 +20405,6 @@ const CMOU_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CMOU",
     class: "CmouStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed).
@@ -21385,14 +20454,8 @@ impl CmouStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CMOU_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21401,12 +20464,9 @@ impl CmouStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21445,7 +20505,6 @@ const COPPOCK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "COPPOCK",
     class: "CoppockStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `COPPOCK` as a stream: Coppock Curve.
@@ -21495,14 +20554,8 @@ impl CoppockStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| COPPOCK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21511,12 +20564,9 @@ impl CoppockStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21576,7 +20626,6 @@ const CORREL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CORREL",
     class: "CorrelStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CORREL` as a stream: Pearson's Correlation Coefficient (r).
@@ -21626,14 +20675,8 @@ impl CorrelStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CORREL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21642,12 +20685,9 @@ impl CorrelStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21687,7 +20727,6 @@ const COS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "COS",
     class: "CosStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `COS` as a stream: Vector Trigonometric Cos.
@@ -21737,14 +20776,8 @@ impl CosStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| COS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21753,12 +20786,9 @@ impl CosStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21788,7 +20818,6 @@ const COSH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "COSH",
     class: "CoshStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `COSH` as a stream: Vector Trigonometric Cosh.
@@ -21838,14 +20867,8 @@ impl CoshStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| COSH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21854,12 +20877,9 @@ impl CoshStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -21889,7 +20909,6 @@ const CRSI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CRSI",
     class: "CrsiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CRSI` as a stream: Connors Relative Strength Index.
@@ -21939,14 +20958,8 @@ impl CrsiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CRSI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -21955,12 +20968,9 @@ impl CrsiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22020,7 +21030,6 @@ const CTI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CTI",
     class: "CtiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CTI` as a stream: Correlation Trend Indicator.
@@ -22070,14 +21079,8 @@ impl CtiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CTI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22086,12 +21089,9 @@ impl CtiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22130,7 +21130,6 @@ const CUMSUM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CUMSUM",
     class: "CumsumStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CUMSUM` as a stream: Cumulative Sum.
@@ -22180,14 +21179,8 @@ impl CumsumStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CUMSUM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22196,12 +21189,9 @@ impl CumsumStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22231,7 +21221,6 @@ const CVI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "CVI",
     class: "CviStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `CVI` as a stream: Chaikin's Volatility.
@@ -22281,14 +21270,8 @@ impl CviStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| CVI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22297,12 +21280,9 @@ impl CviStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22351,7 +21331,6 @@ const DEMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "DEMA",
     class: "DemaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `DEMA` as a stream: Double Exponential Moving Average.
@@ -22401,14 +21380,8 @@ impl DemaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DEMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22417,12 +21390,9 @@ impl DemaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22461,7 +21431,6 @@ const DIV_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "DIV",
     class: "DivStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `DIV` as a stream: Vector Arithmetic Div.
@@ -22511,14 +21480,8 @@ impl DivStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DIV_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22527,12 +21490,9 @@ impl DivStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22570,7 +21530,6 @@ const DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["upperband", "middleband", "lowerband"],
 };
 
 /// `DONCHIAN` as a stream: Donchian Channels.
@@ -22620,14 +21579,8 @@ impl DonchianStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DONCHIAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22636,12 +21589,9 @@ impl DonchianStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22681,7 +21631,6 @@ const DOSC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "DOSC",
     class: "DoscStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `DOSC` as a stream: Derivative Oscillator.
@@ -22731,14 +21680,8 @@ impl DoscStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DOSC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22747,12 +21690,9 @@ impl DoscStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22827,7 +21767,6 @@ const DPO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "DPO",
     class: "DpoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `DPO` as a stream: Detrended Price Oscillator.
@@ -22877,14 +21816,8 @@ impl DpoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DPO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -22893,12 +21826,9 @@ impl DpoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -22937,7 +21867,6 @@ const DX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "DX",
     class: "DxStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `DX` as a stream: Directional Movement Index.
@@ -22987,14 +21916,8 @@ impl DxStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| DX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23003,12 +21926,9 @@ impl DxStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23049,7 +21969,6 @@ const EFI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "EFI",
     class: "EfiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `EFI` as a stream: Elder's Force Index.
@@ -23099,14 +22018,8 @@ impl EfiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| EFI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23115,12 +22028,9 @@ impl EfiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23160,7 +22070,6 @@ const EMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "EMA",
     class: "EmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `EMA` as a stream: Exponential Moving Average.
@@ -23210,14 +22119,8 @@ impl EmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| EMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23226,12 +22129,9 @@ impl EmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23270,7 +22170,6 @@ const EMV_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "EMV",
     class: "EmvStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `EMV` as a stream: Arms Ease of Movement.
@@ -23320,14 +22219,8 @@ impl EmvStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| EMV_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23336,12 +22229,9 @@ impl EmvStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23397,7 +22287,6 @@ const ER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ER",
     class: "ErStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ER` as a stream: Kaufman Efficiency Ratio.
@@ -23447,14 +22336,8 @@ impl ErStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23463,12 +22346,9 @@ impl ErStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23507,7 +22387,6 @@ const ERI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ERI",
     class: "EriStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["bullpower", "bearpower"],
 };
 
 /// `ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
@@ -23557,14 +22436,8 @@ impl EriStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ERI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23573,12 +22446,9 @@ impl EriStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23619,7 +22489,6 @@ const EXP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "EXP",
     class: "ExpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `EXP` as a stream: Vector Arithmetic Exp.
@@ -23669,14 +22538,8 @@ impl ExpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| EXP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23685,12 +22548,9 @@ impl ExpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23720,7 +22580,6 @@ const FISHER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "FISHER",
     class: "FisherStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["fisher", "trigger"],
 };
 
 /// `FISHER` as a stream: Fisher Transform.
@@ -23770,14 +22629,8 @@ impl FisherStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| FISHER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23786,12 +22639,9 @@ impl FisherStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23831,7 +22681,6 @@ const FLOOR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "FLOOR",
     class: "FloorStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `FLOOR` as a stream: Vector Floor.
@@ -23881,14 +22730,8 @@ impl FloorStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| FLOOR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23897,12 +22740,9 @@ impl FloorStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -23932,7 +22772,6 @@ const FOSC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "FOSC",
     class: "FoscStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `FOSC` as a stream: Forecast Oscillator.
@@ -23982,14 +22821,8 @@ impl FoscStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| FOSC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -23998,12 +22831,9 @@ impl FoscStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24042,7 +22872,6 @@ const FRACTAL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "FRACTAL",
     class: "FractalStream",
     kinds: &[call::OutKind::Integer, call::OutKind::Integer],
-    keys: &["swinghigh", "swinglow"],
 };
 
 /// `FRACTAL` as a stream: Williams Fractal.
@@ -24092,14 +22921,8 @@ impl FractalStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| FRACTAL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24108,12 +22931,9 @@ impl FractalStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24162,7 +22982,6 @@ const FRAMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "FRAMA",
     class: "FramaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `FRAMA` as a stream: Fractal Adaptive Moving Average.
@@ -24212,14 +23031,8 @@ impl FramaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| FRAMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24228,12 +23041,9 @@ impl FramaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24278,7 +23088,6 @@ const HA_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["haopen", "hahigh", "halow", "haclose"],
 };
 
 /// `HA` as a stream: Heikin-Ashi Candles.
@@ -24352,14 +23161,8 @@ impl HaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24368,12 +23171,9 @@ impl HaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24409,7 +23209,6 @@ const HMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HMA",
     class: "HmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `HMA` as a stream: Hull Moving Average.
@@ -24459,14 +23258,8 @@ impl HmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24475,12 +23268,9 @@ impl HmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24519,7 +23309,6 @@ const HT_DCPERIOD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_DCPERIOD",
     class: "HtDcperiodStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period.
@@ -24569,14 +23358,8 @@ impl HtDcperiodStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_DCPERIOD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24585,12 +23368,9 @@ impl HtDcperiodStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24620,7 +23400,6 @@ const HT_DCPHASE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_DCPHASE",
     class: "HtDcphaseStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase.
@@ -24670,14 +23449,8 @@ impl HtDcphaseStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_DCPHASE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24686,12 +23459,9 @@ impl HtDcphaseStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24721,7 +23491,6 @@ const HT_PHASOR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_PHASOR",
     class: "HtPhasorStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["inphase", "quadrature"],
 };
 
 /// `HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
@@ -24771,14 +23540,8 @@ impl HtPhasorStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_PHASOR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24787,12 +23550,9 @@ impl HtPhasorStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24822,7 +23582,6 @@ const HT_SINE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_SINE",
     class: "HtSineStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["sine", "leadsine"],
 };
 
 /// `HT_SINE` as a stream: Hilbert Transform - SineWave.
@@ -24872,14 +23631,8 @@ impl HtSineStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_SINE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24888,12 +23641,9 @@ impl HtSineStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -24923,7 +23673,6 @@ const HT_TRENDLINE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_TRENDLINE",
     class: "HtTrendlineStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline.
@@ -24975,14 +23724,8 @@ impl HtTrendlineStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_TRENDLINE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -24991,12 +23734,9 @@ impl HtTrendlineStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25026,7 +23766,6 @@ const HT_TRENDMODE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "HT_TRENDMODE",
     class: "HtTrendmodeStream",
     kinds: &[call::OutKind::Integer],
-    keys: &[],
 };
 
 /// `HT_TRENDMODE` as a stream: Hilbert Transform - Trend vs Cycle Mode.
@@ -25078,14 +23817,8 @@ impl HtTrendmodeStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| HT_TRENDMODE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25094,12 +23827,9 @@ impl HtTrendmodeStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25129,7 +23859,6 @@ const IBS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "IBS",
     class: "IbsStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `IBS` as a stream: Internal Bar Strength.
@@ -25179,14 +23908,8 @@ impl IbsStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| IBS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25195,12 +23918,9 @@ impl IbsStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25240,7 +23960,6 @@ const ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["tenkansen", "kijunsen", "senkouspana", "senkouspanb"],
 };
 
 /// `ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
@@ -25290,14 +24009,8 @@ impl IchimokuStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ICHIMOKU_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25306,12 +24019,9 @@ impl IchimokuStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25375,7 +24085,6 @@ const IMI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "IMI",
     class: "ImiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `IMI` as a stream: Intraday Momentum Index.
@@ -25425,14 +24134,8 @@ impl ImiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| IMI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25441,12 +24144,9 @@ impl ImiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25486,7 +24186,6 @@ const KAMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "KAMA",
     class: "KamaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `KAMA` as a stream: Kaufman Adaptive Moving Average.
@@ -25536,14 +24235,8 @@ impl KamaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KAMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25552,12 +24245,9 @@ impl KamaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25600,7 +24290,6 @@ const KC_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["upperband", "middleband", "lowerband"],
 };
 
 /// `KC` as a stream: Keltner Channels.
@@ -25650,14 +24339,8 @@ impl KcStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25666,12 +24349,9 @@ impl KcStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25739,7 +24419,6 @@ const KDJ_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["k", "d", "j"],
 };
 
 /// `KDJ` as a stream: KDJ Stochastic.
@@ -25789,14 +24468,8 @@ impl KdjStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KDJ_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25805,12 +24478,9 @@ impl KdjStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -25898,7 +24568,6 @@ const KST_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "KST",
     class: "KstStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["kst", "kstsignal"],
 };
 
 /// `KST` as a stream: Know Sure Thing (Pring).
@@ -25948,14 +24617,8 @@ impl KstStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KST_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -25964,12 +24627,9 @@ impl KstStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26089,7 +24749,6 @@ const KSTEXT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "KSTEXT",
     class: "KstextStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["kst", "kstsignal"],
 };
 
 /// `KSTEXT` as a stream: Know Sure Thing with controllable MA type.
@@ -26139,14 +24798,8 @@ impl KstextStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KSTEXT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26155,12 +24808,9 @@ impl KstextStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26298,7 +24948,6 @@ const KURTOSIS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "KURTOSIS",
     class: "KurtosisStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `KURTOSIS` as a stream: Rolling Excess Kurtosis.
@@ -26348,14 +24997,8 @@ impl KurtosisStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KURTOSIS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26364,12 +25007,9 @@ impl KurtosisStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26408,7 +25048,6 @@ const KVO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "KVO",
     class: "KvoStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["kvo", "kvosignal"],
 };
 
 /// `KVO` as a stream: Klinger Volume Oscillator.
@@ -26482,14 +25121,8 @@ impl KvoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| KVO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26498,12 +25131,9 @@ impl KvoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26569,7 +25199,6 @@ const LINEARREG_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LINEARREG",
     class: "LinearregStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LINEARREG` as a stream: Linear Regression.
@@ -26619,14 +25248,8 @@ impl LinearregStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LINEARREG_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26635,12 +25258,9 @@ impl LinearregStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26679,7 +25299,6 @@ const LINEARREG_ANGLE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LINEARREG_ANGLE",
     class: "LinearregAngleStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LINEARREG_ANGLE` as a stream: Linear Regression Angle.
@@ -26731,14 +25350,8 @@ impl LinearregAngleStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LINEARREG_ANGLE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26747,12 +25360,9 @@ impl LinearregAngleStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26791,7 +25401,6 @@ const LINEARREG_INTERCEPT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LINEARREG_INTERCEPT",
     class: "LinearregInterceptStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LINEARREG_INTERCEPT` as a stream: Linear Regression Intercept.
@@ -26843,14 +25452,8 @@ impl LinearregInterceptStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LINEARREG_INTERCEPT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26859,12 +25462,9 @@ impl LinearregInterceptStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -26903,7 +25503,6 @@ const LINEARREG_SLOPE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LINEARREG_SLOPE",
     class: "LinearregSlopeStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LINEARREG_SLOPE` as a stream: Linear Regression Slope.
@@ -26955,14 +25554,8 @@ impl LinearregSlopeStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LINEARREG_SLOPE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -26971,12 +25564,9 @@ impl LinearregSlopeStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27015,7 +25605,6 @@ const LN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LN",
     class: "LnStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LN` as a stream: Vector Log Natural.
@@ -27065,14 +25654,8 @@ impl LnStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27081,12 +25664,9 @@ impl LnStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27116,7 +25696,6 @@ const LOG10_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "LOG10",
     class: "Log10Stream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `LOG10` as a stream: Vector Log10.
@@ -27166,14 +25745,8 @@ impl Log10Stream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| LOG10_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27182,12 +25755,9 @@ impl Log10Stream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27217,7 +25787,6 @@ const MA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MA",
     class: "MaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MA` as a stream: Moving average.
@@ -27267,14 +25836,8 @@ impl MaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27283,12 +25846,9 @@ impl MaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27340,7 +25900,6 @@ const MACD_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["macd", "macdsignal", "macdhist"],
 };
 
 /// `MACD` as a stream: Moving Average Convergence/Divergence.
@@ -27390,14 +25949,8 @@ impl MacdStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MACD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27406,12 +25959,9 @@ impl MacdStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27475,7 +26025,6 @@ const MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["macd", "macdsignal", "macdhist"],
 };
 
 /// `MACDEXT` as a stream: MACD with controllable MA type.
@@ -27525,14 +26074,8 @@ impl MacdextStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MACDEXT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27541,12 +26084,9 @@ impl MacdextStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27643,7 +26183,6 @@ const MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-    keys: &["macd", "macdsignal", "macdhist"],
 };
 
 /// `MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
@@ -27693,14 +26232,8 @@ impl MacdfixStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MACDFIX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27709,12 +26242,9 @@ impl MacdfixStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27753,7 +26283,6 @@ const MAMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MAMA",
     class: "MamaStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["mama", "fama"],
 };
 
 /// `MAMA` as a stream: MESA Adaptive Moving Average.
@@ -27803,14 +26332,8 @@ impl MamaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MAMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27819,12 +26342,9 @@ impl MamaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27872,7 +26392,6 @@ const MARKETFI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MARKETFI",
     class: "MarketfiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MARKETFI` as a stream: Market Facilitation Index.
@@ -27922,14 +26441,8 @@ impl MarketfiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MARKETFI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -27938,12 +26451,9 @@ impl MarketfiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -27978,7 +26488,6 @@ const MASSI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MASSI",
     class: "MassiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MASSI` as a stream: Mass Index.
@@ -28028,14 +26537,8 @@ impl MassiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MASSI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28044,12 +26547,9 @@ impl MassiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28098,7 +26598,6 @@ const MAVP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MAVP",
     class: "MavpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MAVP` as a stream: Moving average with variable period.
@@ -28148,14 +26647,8 @@ impl MavpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MAVP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28164,12 +26657,9 @@ impl MavpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28237,7 +26727,6 @@ const MAX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MAX",
     class: "MaxStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MAX` as a stream: Highest value over a specified period.
@@ -28287,14 +26776,8 @@ impl MaxStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MAX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28303,12 +26786,9 @@ impl MaxStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28347,7 +26827,6 @@ const MAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MAXINDEX",
     class: "MaxindexStream",
     kinds: &[call::OutKind::Index],
-    keys: &[],
 };
 
 /// `MAXINDEX` as a stream: Index of highest value over a specified period.
@@ -28397,14 +26876,8 @@ impl MaxindexStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MAXINDEX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28413,12 +26886,9 @@ impl MaxindexStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28457,7 +26927,6 @@ const MCGD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MCGD",
     class: "McgdStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MCGD` as a stream: McGinley Dynamic.
@@ -28507,14 +26976,8 @@ impl McgdStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MCGD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28523,12 +26986,9 @@ impl McgdStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28567,7 +27027,6 @@ const MEDIAN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MEDIAN",
     class: "MedianStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MEDIAN` as a stream: Rolling Median.
@@ -28617,14 +27076,8 @@ impl MedianStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MEDIAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28633,12 +27086,9 @@ impl MedianStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28677,7 +27127,6 @@ const MEDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MEDPRICE",
     class: "MedpriceStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MEDPRICE` as a stream: Median Price.
@@ -28727,14 +27176,8 @@ impl MedpriceStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MEDPRICE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28743,12 +27186,9 @@ impl MedpriceStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28782,7 +27222,6 @@ const MFI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MFI",
     class: "MfiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MFI` as a stream: Money Flow Index.
@@ -28856,14 +27295,8 @@ impl MfiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MFI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28872,12 +27305,9 @@ impl MfiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -28919,7 +27349,6 @@ const MIDPOINT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MIDPOINT",
     class: "MidpointStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MIDPOINT` as a stream: MidPoint over period.
@@ -28969,14 +27398,8 @@ impl MidpointStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MIDPOINT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -28985,12 +27408,9 @@ impl MidpointStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29029,7 +27449,6 @@ const MIDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MIDPRICE",
     class: "MidpriceStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MIDPRICE` as a stream: Midpoint Price over period.
@@ -29079,14 +27498,8 @@ impl MidpriceStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MIDPRICE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29095,12 +27508,9 @@ impl MidpriceStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29140,7 +27550,6 @@ const MIN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MIN",
     class: "MinStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MIN` as a stream: Lowest value over a specified period.
@@ -29190,14 +27599,8 @@ impl MinStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MIN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29206,12 +27609,9 @@ impl MinStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29250,7 +27650,6 @@ const MININDEX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MININDEX",
     class: "MinindexStream",
     kinds: &[call::OutKind::Index],
-    keys: &[],
 };
 
 /// `MININDEX` as a stream: Index of lowest value over a specified period.
@@ -29300,14 +27699,8 @@ impl MinindexStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MININDEX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29316,12 +27709,9 @@ impl MinindexStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29360,7 +27750,6 @@ const MINMAX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MINMAX",
     class: "MinmaxStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["min", "max"],
 };
 
 /// `MINMAX` as a stream: Lowest and highest values over a specified period.
@@ -29410,14 +27799,8 @@ impl MinmaxStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MINMAX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29426,12 +27809,9 @@ impl MinmaxStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29470,7 +27850,6 @@ const MINMAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MINMAXINDEX",
     class: "MinmaxindexStream",
     kinds: &[call::OutKind::Index, call::OutKind::Index],
-    keys: &["minidx", "maxidx"],
 };
 
 /// `MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
@@ -29520,14 +27899,8 @@ impl MinmaxindexStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MINMAXINDEX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29536,12 +27909,9 @@ impl MinmaxindexStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29580,7 +27950,6 @@ const MINUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MINUS_DI",
     class: "MinusDiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MINUS_DI` as a stream: Minus Directional Indicator.
@@ -29630,14 +27999,8 @@ impl MinusDiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MINUS_DI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29646,12 +28009,9 @@ impl MinusDiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29692,7 +28052,6 @@ const MINUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MINUS_DM",
     class: "MinusDmStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MINUS_DM` as a stream: Minus Directional Movement.
@@ -29742,14 +28101,8 @@ impl MinusDmStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MINUS_DM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29758,12 +28111,9 @@ impl MinusDmStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29803,7 +28153,6 @@ const MOM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MOM",
     class: "MomStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MOM` as a stream: Momentum.
@@ -29853,14 +28202,8 @@ impl MomStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MOM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29869,12 +28212,9 @@ impl MomStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -29913,7 +28253,6 @@ const MULT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "MULT",
     class: "MultStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `MULT` as a stream: Vector Arithmetic Mult.
@@ -29963,14 +28302,8 @@ impl MultStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| MULT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -29979,12 +28312,9 @@ impl MultStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30018,7 +28348,6 @@ const NATR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "NATR",
     class: "NatrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `NATR` as a stream: Normalized Average True Range.
@@ -30068,14 +28397,8 @@ impl NatrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| NATR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30084,12 +28407,9 @@ impl NatrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30130,7 +28450,6 @@ const NVI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "NVI",
     class: "NviStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `NVI` as a stream: Negative Volume Index.
@@ -30180,14 +28499,8 @@ impl NviStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| NVI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30196,12 +28509,9 @@ impl NviStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30235,7 +28545,6 @@ const OBV_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "OBV",
     class: "ObvStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `OBV` as a stream: On Balance Volume.
@@ -30285,14 +28594,8 @@ impl ObvStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| OBV_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30301,12 +28604,9 @@ impl ObvStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30340,7 +28640,6 @@ const PERCENTB_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PERCENTB",
     class: "PercentbStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PERCENTB` as a stream: Bollinger Bands %B.
@@ -30390,14 +28689,8 @@ impl PercentbStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PERCENTB_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30406,12 +28699,9 @@ impl PercentbStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30486,7 +28776,6 @@ const PERCENTILE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PERCENTILE",
     class: "PercentileStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PERCENTILE` as a stream: Percentile (nearest rank).
@@ -30536,14 +28825,8 @@ impl PercentileStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PERCENTILE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30552,12 +28835,9 @@ impl PercentileStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30605,7 +28885,6 @@ const PERCENTRANK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PERCENTRANK",
     class: "PercentrankStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PERCENTRANK` as a stream: Percent Rank.
@@ -30655,14 +28934,8 @@ impl PercentrankStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PERCENTRANK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30671,12 +28944,9 @@ impl PercentrankStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30715,7 +28985,6 @@ const PLUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PLUS_DI",
     class: "PlusDiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PLUS_DI` as a stream: Plus Directional Indicator.
@@ -30765,14 +29034,8 @@ impl PlusDiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PLUS_DI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30781,12 +29044,9 @@ impl PlusDiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30827,7 +29087,6 @@ const PLUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PLUS_DM",
     class: "PlusDmStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PLUS_DM` as a stream: Plus Directional Movement.
@@ -30877,14 +29136,8 @@ impl PlusDmStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PLUS_DM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -30893,12 +29146,9 @@ impl PlusDmStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -30938,7 +29188,6 @@ const PPO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PPO",
     class: "PpoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PPO` as a stream: Percentage Price Oscillator.
@@ -30988,14 +29237,8 @@ impl PpoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PPO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31004,12 +29247,9 @@ impl PpoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31075,7 +29315,6 @@ const PSO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PSO",
     class: "PsoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PSO` as a stream: Premier Stochastic Oscillator.
@@ -31125,14 +29364,8 @@ impl PsoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PSO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31141,12 +29374,9 @@ impl PsoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31202,7 +29432,6 @@ const PVI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PVI",
     class: "PviStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PVI` as a stream: Positive Volume Index.
@@ -31252,14 +29481,8 @@ impl PviStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PVI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31268,12 +29491,9 @@ impl PviStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31307,7 +29527,6 @@ const PVO_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PVO",
     class: "PvoStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PVO` as a stream: Percentage Volume Oscillator.
@@ -31357,14 +29576,8 @@ impl PvoStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PVO_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31373,12 +29586,9 @@ impl PvoStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31444,7 +29654,6 @@ const PVT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "PVT",
     class: "PvtStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `PVT` as a stream: Price Volume Trend.
@@ -31494,14 +29703,8 @@ impl PvtStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| PVT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31510,12 +29713,9 @@ impl PvtStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31549,7 +29749,6 @@ const QSTICK_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "QSTICK",
     class: "QstickStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `QSTICK` as a stream: Qstick.
@@ -31599,14 +29798,8 @@ impl QstickStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| QSTICK_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31615,12 +29808,9 @@ impl QstickStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31660,7 +29850,6 @@ const RMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "RMA",
     class: "RmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `RMA` as a stream: Wilder's Smoothed Moving Average.
@@ -31710,14 +29899,8 @@ impl RmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| RMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31726,12 +29909,9 @@ impl RmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31770,7 +29950,6 @@ const ROC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ROC",
     class: "RocStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100.
@@ -31820,14 +29999,8 @@ impl RocStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ROC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31836,12 +30009,9 @@ impl RocStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31880,7 +30050,6 @@ const ROCP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ROCP",
     class: "RocpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice.
@@ -31930,14 +30099,8 @@ impl RocpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ROCP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -31946,12 +30109,9 @@ impl RocpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -31990,7 +30150,6 @@ const ROCR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ROCR",
     class: "RocrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ROCR` as a stream: Rate of change ratio: (price/prevPrice).
@@ -32040,14 +30199,8 @@ impl RocrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ROCR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32056,12 +30209,9 @@ impl RocrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32100,7 +30250,6 @@ const ROCR100_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ROCR100",
     class: "Rocr100Stream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100.
@@ -32150,14 +30299,8 @@ impl Rocr100Stream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ROCR100_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32166,12 +30309,9 @@ impl Rocr100Stream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32210,7 +30350,6 @@ const ROGERSSATCHELL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ROGERSSATCHELL",
     class: "RogerssatchellStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ROGERSSATCHELL` as a stream: Rogers-Satchell Volatility.
@@ -32286,14 +30425,8 @@ impl RogerssatchellStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ROGERSSATCHELL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32302,12 +30435,9 @@ impl RogerssatchellStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32365,7 +30495,6 @@ const RSI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "RSI",
     class: "RsiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `RSI` as a stream: Relative Strength Index.
@@ -32415,14 +30544,8 @@ impl RsiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| RSI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32431,12 +30554,9 @@ impl RsiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32475,7 +30595,6 @@ const RVI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "RVI",
     class: "RviStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `RVI` as a stream: Relative Volatility Index.
@@ -32525,14 +30644,8 @@ impl RviStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| RVI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32541,12 +30654,9 @@ impl RviStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32594,7 +30704,6 @@ const RVIR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "RVIR",
     class: "RvirStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `RVIR` as a stream: Relative Volatility Index, refined high/low form.
@@ -32644,14 +30753,8 @@ impl RvirStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| RVIR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32660,12 +30763,9 @@ impl RvirStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32714,7 +30814,6 @@ const RVOL_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "RVOL",
     class: "RvolStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `RVOL` as a stream: Relative Volume.
@@ -32764,14 +30863,8 @@ impl RvolStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| RVOL_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32780,12 +30873,9 @@ impl RvolStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32824,7 +30914,6 @@ const SAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SAR",
     class: "SarStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SAR` as a stream: Parabolic SAR.
@@ -32874,14 +30963,8 @@ impl SarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -32890,12 +30973,9 @@ impl SarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -32944,7 +31024,6 @@ const SAREXT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SAREXT",
     class: "SarextStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SAREXT` as a stream: Parabolic SAR - Extended.
@@ -32994,14 +31073,8 @@ impl SarextStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SAREXT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33010,12 +31083,9 @@ impl SarextStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33128,7 +31198,6 @@ const SI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SI",
     class: "SiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SI` as a stream: Wilder Swing Index.
@@ -33202,14 +31271,8 @@ impl SiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33218,12 +31281,9 @@ impl SiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33265,7 +31325,6 @@ const SIN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SIN",
     class: "SinStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SIN` as a stream: Vector Trigonometric Sin.
@@ -33315,14 +31374,8 @@ impl SinStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SIN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33331,12 +31384,9 @@ impl SinStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33366,7 +31416,6 @@ const SINH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SINH",
     class: "SinhStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SINH` as a stream: Vector Trigonometric Sinh.
@@ -33416,14 +31465,8 @@ impl SinhStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SINH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33432,12 +31475,9 @@ impl SinhStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33467,7 +31507,6 @@ const SMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SMA",
     class: "SmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SMA` as a stream: Simple Moving Average.
@@ -33517,14 +31556,8 @@ impl SmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33533,12 +31566,9 @@ impl SmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33577,7 +31607,6 @@ const SMI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SMI",
     class: "SmiStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["smi", "smisignal"],
 };
 
 /// `SMI` as a stream: Stochastic Momentum Index.
@@ -33627,14 +31656,8 @@ impl SmiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SMI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33643,12 +31666,9 @@ impl SmiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33727,7 +31747,6 @@ const SQRT_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SQRT",
     class: "SqrtStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SQRT` as a stream: Vector Square Root.
@@ -33777,14 +31796,8 @@ impl SqrtStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SQRT_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33793,12 +31806,9 @@ impl SqrtStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33828,7 +31838,6 @@ const SQZMOM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SQZMOM",
     class: "SqzmomStream",
     kinds: &[call::OutKind::Real, call::OutKind::Integer],
-    keys: &["momentum", "squeeze"],
 };
 
 /// `SQZMOM` as a stream: Squeeze Momentum and Level.
@@ -33878,14 +31887,8 @@ impl SqzmomStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SQZMOM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -33894,12 +31897,9 @@ impl SqzmomStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -33996,7 +31996,6 @@ const STC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "STC",
     class: "StcStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `STC` as a stream: Schaff Trend Cycle.
@@ -34046,14 +32045,8 @@ impl StcStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| STC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34062,12 +32055,9 @@ impl StcStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34127,7 +32117,6 @@ const STDDEV_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "STDDEV",
     class: "StddevStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `STDDEV` as a stream: Standard Deviation.
@@ -34177,14 +32166,8 @@ impl StddevStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| STDDEV_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34193,12 +32176,9 @@ impl StddevStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34246,7 +32226,6 @@ const STOCH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "STOCH",
     class: "StochStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["slowk", "slowd"],
 };
 
 /// `STOCH` as a stream: Stochastic.
@@ -34296,14 +32275,8 @@ impl StochStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| STOCH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34312,12 +32285,9 @@ impl StochStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34405,7 +32375,6 @@ const STOCHF_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "STOCHF",
     class: "StochfStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["fastk", "fastd"],
 };
 
 /// `STOCHF` as a stream: Stochastic Fast.
@@ -34455,14 +32424,8 @@ impl StochfStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| STOCHF_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34471,12 +32434,9 @@ impl StochfStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34546,7 +32506,6 @@ const STOCHRSI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "STOCHRSI",
     class: "StochrsiStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["fastk", "fastd"],
 };
 
 /// `STOCHRSI` as a stream: Stochastic Relative Strength Index.
@@ -34596,14 +32555,8 @@ impl StochrsiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| STOCHRSI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34612,12 +32565,9 @@ impl StochrsiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34692,7 +32642,6 @@ const SUB_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SUB",
     class: "SubStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SUB` as a stream: Vector Arithmetic Subtraction.
@@ -34742,14 +32691,8 @@ impl SubStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SUB_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34758,12 +32701,9 @@ impl SubStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34797,7 +32737,6 @@ const SUM_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SUM",
     class: "SumStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SUM` as a stream: Summation.
@@ -34847,14 +32786,8 @@ impl SumStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SUM_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34863,12 +32796,9 @@ impl SumStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -34907,7 +32837,6 @@ const SUPERTREND_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SUPERTREND",
     class: "SupertrendStream",
     kinds: &[call::OutKind::Real, call::OutKind::Integer],
-    keys: &["supertrend", "trend"],
 };
 
 /// `SUPERTREND` as a stream: SuperTrend.
@@ -34957,14 +32886,8 @@ impl SupertrendStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SUPERTREND_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -34973,12 +32896,9 @@ impl SupertrendStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35034,7 +32954,6 @@ const SWAK_2PHP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SWAK_2PHP",
     class: "Swak2phpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter.
@@ -35084,14 +33003,8 @@ impl Swak2phpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SWAK_2PHP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35100,12 +33013,9 @@ impl Swak2phpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35144,7 +33054,6 @@ const SWAK_BP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SWAK_BP",
     class: "SwakBpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter.
@@ -35194,14 +33103,8 @@ impl SwakBpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SWAK_BP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35210,12 +33113,9 @@ impl SwakBpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35263,7 +33163,6 @@ const SWAK_BUTTER_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SWAK_BUTTER",
     class: "SwakButterStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter.
@@ -35313,14 +33212,8 @@ impl SwakButterStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SWAK_BUTTER_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35329,12 +33222,9 @@ impl SwakButterStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35373,7 +33263,6 @@ const SWAK_GAUSS_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SWAK_GAUSS",
     class: "SwakGaussStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter.
@@ -35423,14 +33312,8 @@ impl SwakGaussStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SWAK_GAUSS_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35439,12 +33322,9 @@ impl SwakGaussStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35483,7 +33363,6 @@ const SWAK_HP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "SWAK_HP",
     class: "SwakHpStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter.
@@ -35533,14 +33412,8 @@ impl SwakHpStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| SWAK_HP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35549,12 +33422,9 @@ impl SwakHpStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35593,7 +33463,6 @@ const T3_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "T3",
     class: "T3Stream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `T3` as a stream: Triple Exponential Moving Average (T3).
@@ -35643,14 +33512,8 @@ impl T3Stream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| T3_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35659,12 +33522,9 @@ impl T3Stream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35712,7 +33572,6 @@ const TAN_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TAN",
     class: "TanStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TAN` as a stream: Vector Trigonometric Tan.
@@ -35762,14 +33621,8 @@ impl TanStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TAN_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35778,12 +33631,9 @@ impl TanStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35813,7 +33663,6 @@ const TANH_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TANH",
     class: "TanhStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TANH` as a stream: Vector Trigonometric Tanh.
@@ -35863,14 +33712,8 @@ impl TanhStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TANH_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35879,12 +33722,9 @@ impl TanhStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -35914,7 +33754,6 @@ const TEMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TEMA",
     class: "TemaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TEMA` as a stream: Triple Exponential Moving Average.
@@ -35964,14 +33803,8 @@ impl TemaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TEMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -35980,12 +33813,9 @@ impl TemaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36024,7 +33854,6 @@ const TRANGE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TRANGE",
     class: "TrangeStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TRANGE` as a stream: True Range.
@@ -36074,14 +33903,8 @@ impl TrangeStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TRANGE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36090,12 +33913,9 @@ impl TrangeStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36130,7 +33950,6 @@ const TRIMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TRIMA",
     class: "TrimaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TRIMA` as a stream: Triangular Moving Average.
@@ -36180,14 +33999,8 @@ impl TrimaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TRIMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36196,12 +34009,9 @@ impl TrimaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36240,7 +34050,6 @@ const TRIX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TRIX",
     class: "TrixStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
@@ -36290,14 +34099,8 @@ impl TrixStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TRIX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36306,12 +34109,9 @@ impl TrixStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36350,7 +34150,6 @@ const TSF_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TSF",
     class: "TsfStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TSF` as a stream: Time Series Forecast.
@@ -36400,14 +34199,8 @@ impl TsfStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TSF_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36416,12 +34209,9 @@ impl TsfStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36460,7 +34250,6 @@ const TSI_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TSI",
     class: "TsiStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TSI` as a stream: True Strength Index.
@@ -36510,14 +34299,8 @@ impl TsiStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TSI_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36526,12 +34309,9 @@ impl TsiStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36579,7 +34359,6 @@ const TYPPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "TYPPRICE",
     class: "TyppriceStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `TYPPRICE` as a stream: Typical Price.
@@ -36629,14 +34408,8 @@ impl TyppriceStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| TYPPRICE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36645,12 +34418,9 @@ impl TyppriceStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36685,7 +34455,6 @@ const ULTOSC_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ULTOSC",
     class: "UltoscStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ULTOSC` as a stream: Ultimate Oscillator.
@@ -36735,14 +34504,8 @@ impl UltoscStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ULTOSC_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36751,12 +34514,9 @@ impl UltoscStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36820,7 +34580,6 @@ const VAR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VAR",
     class: "VarStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `VAR` as a stream: Variance.
@@ -36870,14 +34629,8 @@ impl VarStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VAR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -36886,12 +34639,9 @@ impl VarStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -36939,7 +34689,6 @@ const VHF_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VHF",
     class: "VhfStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `VHF` as a stream: Vertical Horizontal Filter.
@@ -36989,14 +34738,8 @@ impl VhfStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VHF_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37005,12 +34748,9 @@ impl VhfStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37049,7 +34789,6 @@ const VIDYA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VIDYA",
     class: "VidyaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `VIDYA` as a stream: Variable Index Dynamic Average.
@@ -37099,14 +34838,8 @@ impl VidyaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VIDYA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37115,12 +34848,9 @@ impl VidyaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37168,7 +34898,6 @@ const VORTEX_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VORTEX",
     class: "VortexStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["plusvi", "minusvi"],
 };
 
 /// `VORTEX` as a stream: Vortex Indicator.
@@ -37218,14 +34947,8 @@ impl VortexStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VORTEX_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37234,12 +34957,9 @@ impl VortexStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37280,7 +35000,6 @@ const VWAP_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VWAP",
     class: "VwapStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `VWAP` as a stream: Volume Weighted Average Price.
@@ -37354,14 +35073,8 @@ impl VwapStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VWAP_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37370,12 +35083,9 @@ impl VwapStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37411,7 +35121,6 @@ const VWMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "VWMA",
     class: "VwmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `VWMA` as a stream: Volume Weighted Moving Average.
@@ -37461,14 +35170,8 @@ impl VwmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| VWMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37477,12 +35180,9 @@ impl VwmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37522,7 +35222,6 @@ const WAD_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "WAD",
     class: "WadStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `WAD` as a stream: Williams' Accumulation/Distribution.
@@ -37572,14 +35271,8 @@ impl WadStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| WAD_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37588,12 +35281,9 @@ impl WadStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37628,7 +35318,6 @@ const WAVETREND_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "WAVETREND",
     class: "WavetrendStream",
     kinds: &[call::OutKind::Real, call::OutKind::Real],
-    keys: &["wt1", "wt2"],
 };
 
 /// `WAVETREND` as a stream: WaveTrend Oscillator.
@@ -37678,14 +35367,8 @@ impl WavetrendStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| WAVETREND_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37694,12 +35377,9 @@ impl WavetrendStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37769,7 +35449,6 @@ const WCLPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "WCLPRICE",
     class: "WclpriceStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `WCLPRICE` as a stream: Weighted Close Price.
@@ -37819,14 +35498,8 @@ impl WclpriceStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| WCLPRICE_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37835,12 +35508,9 @@ impl WclpriceStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37875,7 +35545,6 @@ const WILLR_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "WILLR",
     class: "WillrStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `WILLR` as a stream: Williams' %R.
@@ -37925,14 +35594,8 @@ impl WillrStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| WILLR_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -37941,12 +35604,9 @@ impl WillrStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -37987,7 +35647,6 @@ const WMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "WMA",
     class: "WmaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `WMA` as a stream: Weighted Moving Average.
@@ -38037,14 +35696,8 @@ impl WmaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| WMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -38053,12 +35706,9 @@ impl WmaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -38101,7 +35751,6 @@ const ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs {
         call::OutKind::Integer,
         call::OutKind::Index,
     ],
-    keys: &["zigzag", "trend", "pivotidx"],
 };
 
 /// `ZIGZAG` as a stream: Zig Zag.
@@ -38151,14 +35800,8 @@ impl ZigzagStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ZIGZAG_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -38167,12 +35810,9 @@ impl ZigzagStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 
@@ -38221,7 +35861,6 @@ const ZLEMA_OUTPUTS: stream::Outputs = stream::Outputs {
     function: "ZLEMA",
     class: "ZlemaStream",
     kinds: &[call::OutKind::Real],
-    keys: &[],
 };
 
 /// `ZLEMA` as a stream: Zero-Lag Exponential Moving Average.
@@ -38271,14 +35910,8 @@ impl ZlemaStream {
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }
 
-    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
-    /// after it lag one bar per `advance`.
-    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
-        guarded(|| ZLEMA_OUTPUTS.done(py, "advance", self.inner.advance()))
-    }
-
-    /// An independent stream in the same state.
-    fn copy(&self) -> PyResult<Self> {
+    /// An independent stream in the same state, for `copy.copy`.
+    fn __copy__(&self) -> PyResult<Self> {
         guarded(|| {
             Ok(Self {
                 inner: self.inner.clone(),
@@ -38287,12 +35920,9 @@ impl ZlemaStream {
         })
     }
 
-    fn __copy__(&self) -> PyResult<Self> {
-        guarded(|| self.copy())
-    }
-
+    /// The same as `__copy__`: the state holds no Python objects.
     fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
-        guarded(|| self.copy())
+        self.__copy__()
     }
 }
 

@@ -1,8 +1,8 @@
 //! The stream driver every generated stream class goes through: open on the history with the batch driver's
 //! leading-NaN skip and settings, and the crate's values and refusals as Python's outputs and `TALibError`.
 //!
-//! A class holds the crate's stream and `begin`, the bars skipped at open. It is not frozen: `update` and `advance`
-//! take `&mut self`, so `PyO3`'s borrow flag (atomic on free-threaded builds) refuses a second thread with
+//! A class holds the crate's stream and `begin`, the bars skipped at open. It is not frozen: `update` takes
+//! `&mut self`, so `PyO3`'s borrow flag (atomic on free-threaded builds) refuses a second thread with
 //! `RuntimeError("Already borrowed")` rather than letting two updates race.
 
 use std::fmt::Write as _;
@@ -10,7 +10,6 @@ use std::fmt::Write as _;
 use pyo3::IntoPyObjectExt;
 use pyo3::prelude::*;
 use pyo3::sync::PyOnceLock;
-use pyo3::types::PyDict;
 use ta_lib::{Core, OutRange, RetCode};
 
 use crate::call::{self, OutKind, ParamDesc};
@@ -57,8 +56,6 @@ pub struct Outputs {
     /// The stream class's name, for refusals.
     pub class: &'static str,
     pub kinds: &'static [OutKind],
-    /// The keys of the function's `TypedDict`, for several outputs.
-    pub keys: &'static [&'static str],
 }
 
 impl Outputs {
@@ -75,11 +72,6 @@ impl Outputs {
         result
             .map_err(|code| self.refused(py, method, code, bar))?
             .output(py, self, begin)
-    }
-
-    /// The crate's refusal of a call with no value, as `TALibError`.
-    pub fn done(&self, py: Python<'_>, method: &str, result: Result<(), RetCode>) -> PyResult<()> {
-        result.map_err(|code| self.refused(py, method, code, &[]))
     }
 
     /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not finite,
@@ -126,15 +118,14 @@ impl<T: Scalar> Value for T {
     }
 }
 
-/// Several outputs, `$v` the `$i`th of `$t`, as the function's `TypedDict`.
+/// Several outputs, `$v` the `$i`th of `$t`, as the function's `NamedTuple` in the stream module.
 macro_rules! tuple_value {
     ($($t:ident $v:ident $i:tt),+) => {
         impl<$($t: Scalar),+> Value for ($($t,)+) {
             fn output(self, py: Python<'_>, outputs: &Outputs, begin: usize) -> PyResult<Py<PyAny>> {
                 let ($($v,)+) = self;
-                let dict = PyDict::new(py);
-                $(dict.set_item(outputs.keys[$i], $v.scalar(py, outputs.kinds[$i], begin)?)?;)+
-                Ok(dict.into_any().unbind())
+                let values = ($($v.scalar(py, outputs.kinds[$i], begin)?,)+);
+                module(py)?.getattr(outputs.function)?.call1(values).map(Bound::unbind)
             }
         }
     };
@@ -144,14 +135,18 @@ tuple_value!(A a 0, B b 1);
 tuple_value!(A a 0, B b 1, C c 2);
 tuple_value!(A a 0, B b 1, C c 2, D d 3);
 
+/// The stream module, where the output classes live.
+fn module(py: Python<'_>) -> PyResult<&Bound<'_, PyModule>> {
+    static MODULE: PyOnceLock<Py<PyModule>> = PyOnceLock::new();
+    Ok(MODULE
+        .get_or_try_init(py, || py.import(STREAM_MODULE).map(Bound::unbind))?
+        .bind(py))
+}
+
 /// `OutRange(begidx, nbelement)`, with `begidx` counted from the start of the history, skipped bars included.
 pub fn out_range(py: Python<'_>, range: OutRange, begin: usize) -> PyResult<Py<PyAny>> {
     static CLASS: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
-    let class = CLASS.get_or_try_init(py, || {
-        py.import(STREAM_MODULE)?
-            .getattr("OutRange")
-            .map(Bound::unbind)
-    })?;
+    let class = CLASS.get_or_try_init(py, || module(py)?.getattr("OutRange").map(Bound::unbind))?;
     class
         .bind(py)
         .call1((range.beg_idx + begin, range.count))

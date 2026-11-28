@@ -39,16 +39,12 @@ CANDLES = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10
 
 
 def bars_for(fn: dict[str, Any]) -> list[tuple[float, ...]]:
-    """100 update bars continuing WALK, with NaN, +inf and -inf in every input, and NaN in the first input alone.
-
-    Two `advance`s (empty bars) come after bar 60, then updates again: index outputs lag one bar per advance.
-    """
+    """100 update bars continuing WALK, with NaN, +inf and -inf in every input, and NaN in the first input alone."""
     tail = WALK[400:].copy()
     tail[[10, 20, 30]] = [np.nan, np.inf, -np.inf]
     columns = inputs_for(fn, tail)
     columns[0][40] = np.nan
-    bars: list[tuple[float, ...]] = list(zip(*(c.tolist() for c in columns), strict=True))
-    return [*bars[:61], (), (), *bars[61:]]
+    return list(zip(*(c.tolist() for c in columns), strict=True))
 
 
 def open_stream(
@@ -58,13 +54,14 @@ def open_stream(
 
 
 def raw(fn: dict[str, Any], out: Any) -> Any:  # noqa: ANN401
-    """A stream output as the crate gives it: several outputs are a dict keyed by the spec's names, in crate order."""
+    """A stream output as the crate gives it: several outputs are a NamedTuple of the spec's names, in crate order."""
     names = [o["name"] for o in fn["outputs"]]
     if len(names) == 1:
-        assert not isinstance(out, dict)
+        assert not isinstance(out, tuple)
         return out
-    assert list(out) == names
-    return tuple(out.values())
+    assert type(out).__name__ == fn["name"]
+    assert out._fields == tuple(names)
+    return tuple(out)
 
 
 def attempt(method: Any, fn: dict[str, Any], bar: tuple[float, ...]) -> Any:  # noqa: ANN401
@@ -75,21 +72,15 @@ def attempt(method: Any, fn: dict[str, Any], bar: tuple[float, ...]) -> Any:  # 
         if error.function != fn["name"]:
             raise
         return error.code
-    return raw(fn, out) if bar else out
+    return raw(fn, out)
 
 
 def drive(s: Any, fn: dict[str, Any], bars: list[tuple[float, ...]]) -> list[tuple[Any, Any, Any, tuple[int, int]]]:  # noqa: ANN401
-    """Per bar, as the replay records it: `(update, peek, value, out_range)`, the peek taken before the update.
-
-    An empty bar is an `advance`: `(its outcome, None, value, out_range)`.
-    """
+    """Per bar, as the replay records it: `(update, peek, value, out_range)`, the peek taken before the update."""
     steps = []
     for bar in bars:
-        if bar:
-            peeked = attempt(s.peek, fn, bar)
-            updated = attempt(s.update, fn, bar)
-        else:
-            peeked, updated = None, attempt(s.advance, fn, bar)
+        peeked = attempt(s.peek, fn, bar)
+        updated = attempt(s.update, fn, bar)
         steps.append((updated, peeked, raw(fn, s.value), tuple(s.out_range)))
     return steps
 
@@ -229,7 +220,7 @@ def test_copy_forks(stream: ModuleType, fn: dict[str, Any]) -> None:
     history, bars = inputs_for(fn, WALK[:300]), bars_for(fn)
     s = open_stream(stream, fn, history, defaults(fn))
     before = bits((raw(fn, s.value), tuple(s.out_range)))
-    forks = [s.copy(), copy.copy(s), copy.deepcopy(s)]
+    forks = [copy.copy(s), copy.deepcopy(s)]
     ahead = drive(s, fn, bars)
     for fork in forks:
         assert type(fork) is type(s)
@@ -248,24 +239,6 @@ def test_out_range_counts_leading_nan(stream: ModuleType, fn: dict[str, Any]) ->
     for g, (updated, peeked, value, (begidx, nbelement)) in zip(got, want, strict=True):
         moved = (shifted(fn, updated, 5), shifted(fn, peeked, 5), shifted(fn, value, 5), (begidx + 5, nbelement))
         assert bits(g) == bits(moved)
-    value, (begidx, nbelement) = raw(fn, s.value), s.out_range
-    s.advance()
-    assert bits((raw(fn, s.value), s.out_range.begidx, s.out_range.nbelement)) == bits((value, begidx, nbelement + 1))
-
-
-@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
-def test_advance_moves_only_out_range(stream: ModuleType, fn: dict[str, Any]) -> None:
-    """As in the crate, `advance` counts a bar and nothing else: the next updates equal a twin's that never advanced.
-
-    So index outputs count only the bars fed, and lag one bar per `advance` behind `out_range`.
-    """
-    history, bars = inputs_for(fn, WALK[:300]), [bar for bar in bars_for(fn) if bar]
-    s, twin = open_stream(stream, fn, history, defaults(fn)), open_stream(stream, fn, history, defaults(fn))
-    s.advance()
-    s.advance()
-    for got, want in zip(drive(s, fn, bars), drive(twin, fn, bars), strict=True):
-        assert bits(got[:3]) == bits(want[:3])
-        assert (got[3][0], got[3][1]) == (want[3][0], want[3][1] + 2)
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])

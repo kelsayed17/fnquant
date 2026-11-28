@@ -37,8 +37,7 @@ pub fn real_param(params: &[Param], index: usize) -> Result<f64, RetCode> {
 }
 
 /// One replayed bar: the update (or its refusal's code name), the peek before it (likewise), then the value and
-/// `(beg_idx, count)` after it, all raw. An empty bar is an `advance`: its outcome (`None`, or the code's name),
-/// `None`, then the value and range after it.
+/// `(beg_idx, count)` after it, all raw.
 pub type Step = (Py<PyAny>, Py<PyAny>, Py<PyAny>, (usize, usize));
 
 /// A call's output, or its refusal as the code's name.
@@ -52,8 +51,7 @@ fn outcome<'py, T: IntoPyObject<'py>>(
     }
 }
 
-/// The stream `open` makes from `history` (`series` columns), driven over `bars` of `series` numbers each (or none,
-/// for an `advance`).
+/// The stream `open` makes from `history` (`series` columns), driven over `bars` of `series` numbers each.
 pub fn drive<'py, S, T: IntoPyObject<'py>>(
     py: Python<'py>,
     name: &str,
@@ -65,13 +63,8 @@ pub fn drive<'py, S, T: IntoPyObject<'py>>(
     peek: impl Fn(&S, &[f64]) -> Result<T, RetCode>,
     value: impl Fn(&S) -> T,
     range: impl Fn(&S) -> OutRange,
-    advance: impl Fn(&mut S) -> Result<(), RetCode>,
 ) -> PyResult<Vec<Step>> {
-    if history.len() != series
-        || bars
-            .iter()
-            .any(|bar| !bar.is_empty() && bar.len() != series)
-    {
+    if history.len() != series || bars.iter().any(|bar| bar.len() != series) {
         return Err(value_error(format!(
             "{name} takes {series} series and {series} numbers a bar"
         )));
@@ -80,15 +73,8 @@ pub fn drive<'py, S, T: IntoPyObject<'py>>(
         open(history).map_err(|code| talib_error(py, name, code, format!("{name}: {code}")))?;
     bars.iter()
         .map(|bar| {
-            let (updated, peeked) = if bar.is_empty() {
-                (
-                    outcome(py, advance(&mut stream).map(|()| None::<()>))?,
-                    py.None(),
-                )
-            } else {
-                let peeked = outcome(py, peek(&stream, bar))?;
-                (outcome(py, update(&mut stream, bar))?, peeked)
-            };
+            let peeked = outcome(py, peek(&stream, bar))?;
+            let updated = outcome(py, update(&mut stream, bar))?;
             let OutRange { beg_idx, count } = range(&stream);
             Ok((
                 updated,

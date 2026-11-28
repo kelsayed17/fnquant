@@ -12,26 +12,32 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import fnquant as fq
+import fnquant.stream
 import fnquant.ta
 
 if TYPE_CHECKING:
     from types import ModuleType
 
 SNAPSHOT = Path(__file__).with_name("public_api.json")
-MODULES = [fq, fnquant.ta]
+MODULES = [fq, fnquant.stream, fnquant.ta]
 
 
 def shape(obj: object) -> str:
-    """A public name's shape: a callable's signature, a NamedTuple's fields, an enum's members, a constant's value."""
+    """A public name's shape: what a change to it would change.
+
+    A callable's signature, a NamedTuple's fields, an enum's members, a class's signature and own public members, a
+    constant's value.
+    """
     if isinstance(obj, type) and issubclass(obj, enum.Enum):
         return f"enum {[m.name for m in obj]}"
     if isinstance(obj, type) and issubclass(obj, tuple) and (fields := vars(obj).get("_fields")):
         return f"namedtuple {list(fields)}"
     if isinstance(obj, type):
+        members = sorted(name for name in vars(obj) if not name.startswith("_"))
         try:
-            return f"class {inspect.signature(obj)}"
-        except ValueError:  # a native class with no text signature
-            return "class"
+            return f"class {inspect.signature(obj)} {members}"
+        except ValueError:  # a class with no text signature
+            return f"class {members}"
     if callable(obj):
         return str(inspect.signature(obj))
     return repr(obj)
