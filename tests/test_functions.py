@@ -217,6 +217,17 @@ def test_real_param_past_f64_is_bad_param(stream: ModuleType, value: int) -> Non
         assert "nbdevup=" in str(caught.value)
 
 
+def test_several_outputs_unpack_in_crate_order() -> None:
+    """A function with several outputs returns a NamedTuple: it unpacks to the arrays, in the crate's order."""
+    got = fq.macd(WALK)
+    macd, macdsignal, macdhist = got
+    assert isinstance(got, tuple)
+    assert got._fields == ("macd", "macdsignal", "macdhist")
+    for g, w in zip((macd, macdsignal, macdhist), expected("MACD", [WALK], [12, 26, 9]), strict=True):
+        assert_same_bits(g, w)
+    assert got.macdhist is macdhist
+
+
 def test_crate_default_sentinels() -> None:
     """The crate reads i32::MIN and -4e37 (C's TA_INTEGER_DEFAULT and TA_REAL_DEFAULT) as "use the default"."""
     assert_same_bits(fq.sma(WALK, -(2**31)), expected("SMA", [WALK], [30])[0])
@@ -332,10 +343,6 @@ def test_index_points_into_input() -> None:
         assert x[got[i]] == x[i - 4 : i + 1].max()
 
 
-def test_macd_typeddict() -> None:
-    keys = ["macd", "macdsignal", "macdhist"]
-    assert list(fq.macd(WALK)) == keys
-    assert list(fq.MACD.__annotations__) == keys
-    assert_same_bits(fq.macd(WALK)["macdhist"], expected("MACD", [WALK], [12, 26, 9])[2])
+def test_macd_unstable_moves() -> None:
     got = fq.macd(WALK, unstable={"EMA": 20})
-    assert not np.array_equal(got["macd"], fq.macd(WALK)["macd"], equal_nan=True)
+    assert not np.array_equal(got.macd, fq.macd(WALK).macd, equal_nan=True)

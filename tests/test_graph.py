@@ -31,7 +31,10 @@ def field_names(fn: dict[str, Any]) -> list[str]:
 
 
 def plain_arrays(out: Any) -> list[Any]:  # noqa: ANN401
-    return list(out.values()) if isinstance(out, dict) else [out]
+    """A plain call's (a NamedTuple) or a node's (a dict of fields) outputs in crate order."""
+    if isinstance(out, dict):
+        return list(out.values())
+    return list(out) if isinstance(out, tuple) else [out]
 
 
 def expected_parameters(fn: dict[str, Any]) -> list[tuple[str, object, object]]:
@@ -129,8 +132,8 @@ def test_usage_example() -> None:
     ema = fq.ema(WALK, unstable=unstable)
     assert_same_bits(run["ema"], ema)
     assert_same_bits(run["ema_50"], fq.ema(WALK, 50, unstable=unstable))
-    assert_same_bits(run["macd_macdhist"], fq.macd(WALK, unstable=unstable)["macdhist"])
-    assert_same_bits(run["fast.macd_macdhist"], fq.macd(WALK, 5, unstable=unstable)["macdhist"])
+    assert_same_bits(run["macd_macdhist"], fq.macd(WALK, unstable=unstable).macdhist)
+    assert_same_bits(run["fast.macd_macdhist"], fq.macd(WALK, 5, unstable=unstable).macdhist)
     assert_same_bits(run["of_ema.ema"], fq.ema(ema, unstable=unstable))
 
 

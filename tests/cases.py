@@ -359,8 +359,8 @@ def changed(fn: dict[str, Any], name: str | None = None) -> dict[str, Any]:
 
 
 def arrays(out: Any) -> list[Any]:  # noqa: ANN401
-    """A call's outputs in crate order: a several-output function returns a dict."""
-    return list(out.values()) if isinstance(out, dict) else [out]
+    """A call's outputs in crate order: a several-output function returns a NamedTuple."""
+    return list(out) if isinstance(out, tuple) else [out]
 
 
 def oracle_lookback(fn: dict[str, Any], params: list[int | float], settings: dict[str, Any]) -> int:
