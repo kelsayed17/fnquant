@@ -6,6 +6,7 @@
 from importlib.metadata import version
 
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
+from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
 from fnquant._functions import (
     ACCBANDS,
@@ -532,6 +533,7 @@ __all__ = [
     "stoch",
     "stochf",
     "stochrsi",
+    "stream",
     "sub",
     "sum",
     "supertrend",

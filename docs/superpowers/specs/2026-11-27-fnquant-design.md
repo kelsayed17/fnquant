@@ -184,7 +184,8 @@ fq.stream.cdldoji(o, h, l, c).update(o1, h1, l1, c1)
   `peek`, `value`, `out_range`, `advance` and `copy`, each forwarding to the crate. Price inputs are separate
   arguments to `update` and `peek`, in the function's input order.
 - Parameters and settings are taken at open and fixed for the stream's life, as in the crate.
-- Index outputs point into the full stream (history plus updates).
+- Index outputs point into the full stream (history plus updates), counting only the bars fed: as in the crate,
+  `advance` moves `out_range` but not the stream's bar position, so index outputs lag one bar per `advance`.
 - A stream is not shared between threads at once: concurrent use raises pyo3's borrow error. It does not pickle.
 - Errors are the batch layer's `TALibError`: the crate refuses NaN and ±inf into `update` and `peek`, and a history
   shorter than the lookback (`InsufficientHistory`).

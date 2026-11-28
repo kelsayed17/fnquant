@@ -59,6 +59,7 @@ def compare(fn: dict[str, Any], talib_fn: Callable[..., Any]) -> dict[str, Any] 
             with np.errstate(all="ignore"):
                 diff = np.where(np.isfinite(a) & np.isfinite(b), np.abs(a - b), np.inf)[bad]
                 rel = diff / np.maximum(np.abs(b[bad]), np.finfo(np.float64).tiny)
+            rel[np.isnan(rel)] = np.inf  # inf / inf, where b is infinite and a is not: `max` would skip the NaN
             worst_abs = max(worst_abs, float(diff.max()))
             worst_rel = max(worst_rel, float(rel.max()))
             bar = int(np.flatnonzero(bad)[0])

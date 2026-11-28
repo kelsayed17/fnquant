@@ -5,6 +5,8 @@
 //! take `&mut self`, so `PyO3`'s borrow flag (atomic on free-threaded builds) refuses a second thread with
 //! `RuntimeError("Already borrowed")` rather than letting two updates race.
 
+use std::fmt::Write as _;
+
 use pyo3::IntoPyObjectExt;
 use pyo3::prelude::*;
 use pyo3::sync::PyOnceLock;
@@ -45,6 +47,8 @@ pub fn open<S: Send>(
 /// A function's outputs, to turn the crate's values into Python's.
 pub struct Outputs {
     pub function: &'static str,
+    /// The stream class's name, for refusals.
+    pub class: &'static str,
     pub kinds: &'static [OutKind],
     /// The keys of the function's `TypedDict`, for several outputs.
     pub keys: &'static [&'static str],
@@ -52,30 +56,35 @@ pub struct Outputs {
 
 impl Outputs {
     /// The crate's value as Python's output (index outputs moved past the `begin` bars skipped at open), or its
-    /// refusal as `TALibError`.
+    /// refusal of `method` on `bar` (each input's name and number) as `TALibError`.
     pub fn output<T: Value>(
         &self,
         py: Python<'_>,
         begin: usize,
+        method: &str,
+        bar: &[(&str, f64)],
         result: Result<T, RetCode>,
     ) -> PyResult<Py<PyAny>> {
         result
-            .map_err(|code| self.refused(py, code))?
+            .map_err(|code| self.refused(py, method, code, bar))?
             .output(py, self, begin)
     }
 
     /// The crate's refusal of a call with no value, as `TALibError`.
-    pub fn done(&self, py: Python<'_>, result: Result<(), RetCode>) -> PyResult<()> {
-        result.map_err(|code| self.refused(py, code))
+    pub fn done(&self, py: Python<'_>, method: &str, result: Result<(), RetCode>) -> PyResult<()> {
+        result.map_err(|code| self.refused(py, method, code, &[]))
     }
 
-    fn refused(&self, py: Python<'_>, code: RetCode) -> PyErr {
-        talib_error(
-            py,
-            self.function,
-            code,
-            format!("{}: {code}", self.function),
-        )
+    /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not finite,
+    /// the crate's only reason for it on a bar.
+    fn refused(&self, py: Python<'_>, method: &str, code: RetCode, bar: &[(&str, f64)]) -> PyErr {
+        let mut text = format!("{}.{method}: {code}", self.class);
+        if code == RetCode::BadParam {
+            for (name, x) in bar.iter().filter(|(_, x)| !x.is_finite()) {
+                let _ = write!(text, "; refused {name}={x}, not finite");
+            }
+        }
+        talib_error(py, self.function, code, text)
     }
 }
 
@@ -110,18 +119,23 @@ impl<T: Scalar> Value for T {
     }
 }
 
-// shortcut: only the three-output tuple the slice has; Task 15 adds the other tuple sizes the crate returns.
-impl<A: Scalar, B: Scalar, C: Scalar> Value for (A, B, C) {
-    fn output(self, py: Python<'_>, outputs: &Outputs, begin: usize) -> PyResult<Py<PyAny>> {
-        let (a, b, c) = self;
-        let (keys, kinds) = (outputs.keys, outputs.kinds);
-        let dict = PyDict::new(py);
-        dict.set_item(keys[0], a.scalar(py, kinds[0], begin)?)?;
-        dict.set_item(keys[1], b.scalar(py, kinds[1], begin)?)?;
-        dict.set_item(keys[2], c.scalar(py, kinds[2], begin)?)?;
-        Ok(dict.into_any().unbind())
-    }
+/// Several outputs, `$v` the `$i`th of `$t`, as the function's `TypedDict`.
+macro_rules! tuple_value {
+    ($($t:ident $v:ident $i:tt),+) => {
+        impl<$($t: Scalar),+> Value for ($($t,)+) {
+            fn output(self, py: Python<'_>, outputs: &Outputs, begin: usize) -> PyResult<Py<PyAny>> {
+                let ($($v,)+) = self;
+                let dict = PyDict::new(py);
+                $(dict.set_item(outputs.keys[$i], $v.scalar(py, outputs.kinds[$i], begin)?)?;)+
+                Ok(dict.into_any().unbind())
+            }
+        }
+    };
 }
+
+tuple_value!(A a 0, B b 1);
+tuple_value!(A a 0, B b 1, C c 2);
+tuple_value!(A a 0, B b 1, C c 2, D d 3);
 
 /// `OutRange(begidx, nbelement)`, with `begidx` counted from the start of the history, skipped bars included.
 pub fn out_range(py: Python<'_>, range: OutRange, begin: usize) -> PyResult<Py<PyAny>> {

@@ -102,7 +102,7 @@ class CandleSettings:
 def replay_rs(fn: Spec) -> str:
     """One arm of the replay: the crate's stream type opened and driven by name, its parameters bound by position."""
     k = len(series(fn))
-    getters = [f"{TESTKIT_PARAM[p['kind']]}(params, {i})?" for i, p in enumerate(fn["params"])]
+    getters = [f"{TESTKIT_PARAM[p['kind']].format(f'params, {i}')}?" for i, p in enumerate(fn["params"])]
     history = ", ".join([f"h[{i}]" for i in range(k)] + getters)
     bar = ", ".join(f"b[{i}]" for i in range(k))
     return f"""
@@ -113,22 +113,23 @@ def replay_rs(fn: Spec) -> str:
             |s, b| s.peek({bar}),
             |s| s.value(),
             |s| s.out_range(),
+            |s| s.advance(),
         ),"""
 
 
 def testkit_rs(spec: Spec) -> str:
     """crates/native/src/generated_testkit.rs: the name lookups for the oracles."""
     funcs = "\n".join(f'        "{f["name"]}" => FuncId::{f["name"]},' for f in spec["functions"])
-    arms = "".join(replay_rs(fn) for fn in sliced(spec))
+    arms = "".join(replay_rs(fn) for fn in spec["functions"])
     return f"""// {HEADER}
 // Generated closures are kept uniform across functions, so they read as the spec does.
 #![allow(clippy::redundant_closure_for_method_calls)]
 
 use pyo3::prelude::*;
-use ta_lib::Core;
 use ta_lib::abstract_api::FuncId;
+use ta_lib::{{Core, MAType}};
 
-use crate::testkit::{{Param, Step, drive, int_param}};
+use crate::testkit::{{Param, Step, drive, int_param, real_param}};
 
 /// The crate's function for an upper-case TA-Lib name.
 pub fn func_id(name: &str) -> Option<FuncId> {{
@@ -150,21 +151,14 @@ pub fn replay(
 """
 
 
-# shortcut: the functions with streams so far; Task 15 widens streams to every function in the spec.
-SLICE = {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
 # A list parameter (every one is a `matype`) arrives as an i32 and is converted to the crate's `MAType` in the call.
 RUST_PARAM = {"int": "i32", "real": "f64", "int_list": "i32"}
-# shortcut: the slice has only integer parameters; a real one needs a `real_param` in testkit.rs.
-TESTKIT_PARAM = {"int": "int_param"}
-# Where the stream classes and constructors live: private until every function has a stream.
-STREAM_MODULE = "fnquant._stream"
+# How the replay takes each parameter kind from the oracle's list; a `matype` is converted as the binding does.
+TESTKIT_PARAM = {"int": "int_param({})", "real": "real_param({})", "int_list": "MAType::try_from(int_param({})?)"}
+# Where the stream classes and constructors live.
+STREAM_MODULE = "fnquant.stream"
 PY_PARAM = {"int": "int", "real": "float", "int_list": "int", "real_list": "float"}
 SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings", "MAType", "RangeType", "UnstableId"]
-
-
-def sliced(spec: Spec) -> list[Spec]:
-    """The functions with streams so far, in spec order."""
-    return [f for f in spec["functions"] if f["name"] in SLICE]
 
 
 def series(fn: Spec) -> list[str]:
@@ -215,16 +209,17 @@ def stream_rs(fn: Spec) -> str:
     outputs = f"{name}_OUTPUTS"
     bar_args = ", ".join(f"{s}: f64" for s in series(fn))
     bar = ", ".join(series(fn))
+    named = ", ".join(f'("{s}", {s})' for s in series(fn))
     kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in fn["outputs"])
     keys = ", ".join(f'"{o["name"]}"' for o in fn["outputs"]) if len(fn["outputs"]) > 1 else ""
     args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in fn["params"]]
-    values = [p["name"] for p in fn["params"]]
+    values = param_values_rs(fn)
     open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
     owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
     return f"""
 const {outputs}: stream::Outputs = stream::Outputs {{
-    function: "{name}", kinds: &[{kinds}], keys: &[{keys}],
+    function: "{name}", class: "{cls}", kinds: &[{kinds}], keys: &[{keys}],
 }};
 
 /// `{name}` as a stream: {fn["hint"]}.
@@ -238,18 +233,18 @@ struct {cls} {{
 impl {cls} {{
     /// Takes the bar; returns the new output.
     fn update(&mut self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
-        guarded(|| {outputs}.output(py, self.begin, self.inner.update({bar})))
+        guarded(|| {outputs}.output(py, self.begin, "update", &[{named}], self.inner.update({bar})))
     }}
 
     /// What the next bar would give; the stream is unchanged.
     fn peek(&self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
-        guarded(|| {outputs}.output(py, self.begin, self.inner.peek({bar})))
+        guarded(|| {outputs}.output(py, self.begin, "peek", &[{named}], self.inner.peek({bar})))
     }}
 
     /// The latest output.
     #[getter]
     fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {{
-        guarded(|| {outputs}.output(py, self.begin, Ok(self.inner.value())))
+        guarded(|| {outputs}.output(py, self.begin, "value", &[], Ok(self.inner.value())))
     }}
 
     /// The bars the stream has an output for, `begidx` counted from the start of the history.
@@ -258,9 +253,10 @@ impl {cls} {{
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
     }}
 
-    /// Counts a bar the stream was not fed; the value stays.
+    /// Counts a bar the stream was not fed; the value stays. As in the crate, only `out_range` moves: index outputs
+    /// after it lag one bar per `advance`.
     fn advance(&mut self, py: Python<'_>) -> PyResult<()> {{
-        guarded(|| {outputs}.done(py, self.inner.advance()))
+        guarded(|| {outputs}.done(py, "advance", self.inner.advance()))
     }}
 
     /// An independent stream in the same state.
@@ -346,11 +342,11 @@ def native_rs(spec: Spec) -> str:
     unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
     candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
     bindings = "".join(binding_rs(fn) for fn in spec["functions"])
-    bindings += "".join(stream_rs(fn) for fn in sliced(spec))
+    bindings += "".join(stream_rs(fn) for fn in spec["functions"])
     adds = "\n".join(f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;" for fn in spec["functions"])
     adds += "\n" + "\n".join(
         f"    m.add_class::<{stream_type(fn)}>()?;\n    m.add_function(wrap_pyfunction!({fn['py']}_stream, m)?)?;"
-        for fn in sliced(spec)
+        for fn in spec["functions"]
     )
     return f"""// {HEADER}
 // Generated literals and closures are kept uniform across functions, so they read as the spec does; names, hints and
@@ -539,7 +535,7 @@ def stream_value_py(fn: Spec) -> str:
 def stream_py(fn: Spec) -> str:
     """One stream constructor: inputs and settings converted as the plain function does, opened natively."""
     outputs = ", ".join(o["name"] for o in fn["outputs"])
-    doc = docstring_py(fn, f"a stream of {outputs} (`{stream_type(fn)}`), opened on the history (leading NaN skipped).")
+    doc = docstring_py(fn, f"`{stream_type(fn)}`, a stream of {outputs}, opened on the history.")
     return f"""
 
 def {fn["py"]}({", ".join(args_py(fn))}) -> {stream_type(fn)}:
@@ -550,12 +546,12 @@ def {fn["py"]}({", ".join(args_py(fn))}) -> {stream_type(fn)}:
 
 
 def streams_py(spec: Spec) -> str:
-    """python/fnquant/_stream.py: the stream constructors, the classes they return, and their output types."""
-    fns = sliced(spec)
+    """python/fnquant/stream.py: the stream constructors, the classes they return, and their output types."""
+    fns = spec["functions"]
     mapping, helpers, settings_import = settings_imports_py(fns)
     dicts = [fn for fn in fns if len(fn["outputs"]) > 1]
     typing = f"from typing import NamedTuple{', TypedDict' if dicts else ''}\n"
-    classes = ", ".join(sorted(stream_type(fn) for fn in fns))
+    classes = ", ".join(sorted((stream_type(fn) for fn in fns), key=str.lower))  # isort's order
     body = "".join(
         f'''
 
@@ -569,9 +565,10 @@ class {fn["name"]}(TypedDict):
     body += "".join(stream_py(fn) for fn in fns)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them, and the classes
-# are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's.
-# ruff: noqa: A002, TC001, TC002, TC003
-\"\"\"Streams: the crate's stream types, each opened on a history and fed one bar at a time.
+# are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's,
+# `max`, `min` and `sum` the crate's names, and `HT_SINE` and the like name the output TypedDicts as `fnquant` does.
+# ruff: noqa: A001, A002, N801, TC001, TC002, TC003
+\"\"\"Streams: the crate's stream types, each opened on a history (leading NaN skipped) and fed one bar at a time.
 
 Parameters and settings are fixed at open. A stream is not for two threads at once: a clash raises `RuntimeError`.
 \"\"\"
@@ -601,7 +598,16 @@ def init_py(spec: Spec) -> str:
     """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
     functions = sorted(fn["py"] for fn in spec["functions"])
     dicts = [fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1]
-    names = [*functions, *dicts, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
+    names = [
+        *functions,
+        *dicts,
+        *SETTINGS_TYPES,
+        "KernelPanic",
+        "TALibError",
+        "TA_LIB_VERSION",
+        "__version__",
+        "stream",
+    ]
     exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key))
     return f"""# {HEADER}
 # `max`, `min` and `sum` are the crate's names.
@@ -611,6 +617,7 @@ def init_py(spec: Spec) -> str:
 from importlib.metadata import version
 
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
+from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
 from fnquant._functions import {", ".join(sorted([*functions, *dicts], key=export_key))}
 from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
@@ -730,8 +737,8 @@ def {fn["py"]}_stream(
 
 def native_pyi(spec: Spec) -> str:
     """python/fnquant/_native.pyi: the native module's stubs."""
-    dicts = sorted(fn["name"] for fn in sliced(spec) if len(fn["outputs"]) > 1)
-    streams = "".join(stream_pyi(fn) for fn in sliced(spec))
+    dicts = sorted(fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1)
+    streams = "".join(stream_pyi(fn) for fn in spec["functions"])
     stubs = "\n".join(
         f"def {fn['py']}("
         + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
@@ -746,7 +753,7 @@ from typing import Self
 import numpy as np
 from numpy.typing import NDArray
 
-from fnquant._stream import {", ".join([*dicts, "OutRange"])}
+from fnquant.stream import {", ".join([*dicts, "OutRange"])}
 
 def _panic() -> None: ...
 def _bad_param() -> None: ...
@@ -810,7 +817,7 @@ FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
     ("python/fnquant/__init__.py", init_py, ruff_format),
     ("python/fnquant/_native.pyi", native_pyi, ruff_format),
     ("python/fnquant/ta.py", ta_py, ruff_format),
-    ("python/fnquant/_stream.py", streams_py, ruff_format),
+    ("python/fnquant/stream.py", streams_py, ruff_format),
 ]
 
 

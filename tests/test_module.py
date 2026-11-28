@@ -1,4 +1,5 @@
 import importlib.metadata
+import importlib.util
 import sys
 import sysconfig
 
@@ -34,8 +35,11 @@ def test_free_threading_declared() -> None:
     assert not sys._is_gil_enabled()
 
 
-def test_no_public_stream() -> None:
-    """Streams stay private (`fnquant._stream`) until every function has one."""
-    assert not hasattr(fnquant, "stream")
-    with pytest.raises(ModuleNotFoundError):
-        importlib.import_module("fnquant.stream")
+def test_public_stream() -> None:
+    """Every function has a stream, public as `fnquant.stream` and exported from `fnquant`."""
+    assert "stream" in fnquant.__all__
+    assert fnquant.stream is importlib.import_module("fnquant.stream")
+    assert not importlib.util.find_spec("fnquant._stream")
+    classes = [v for k, v in vars(fnquant.stream).items() if k.endswith("Stream")]
+    assert len(classes) == 237
+    assert all(c.__module__ == "fnquant.stream" for c in classes)
