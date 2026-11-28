@@ -371,7 +371,7 @@ def node_py(fn: Spec) -> str:
     args = [f"{s}: NDArray[np.float64]" for s in series(fn)]
     args += [f"{py}_{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
     args += [f"ta_unstable_{u.lower()}: int = 0" for u in reads["unstable"]]
-    values = [*series(fn), *(f"{py}_{p['name']}" for p in fn["params"])]
+    values = [*series(fn), *(f"{p['name']}={py}_{p['name']}" for p in fn["params"])]
     if reads["unstable"]:
         values.append(f"unstable={{{', '.join(f'"{u}": ta_unstable_{u.lower()}' for u in reads['unstable'])}}}")
     if reads["candles"]:

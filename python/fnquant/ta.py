@@ -45,7 +45,7 @@ def cdldoji(
 
 def ema(real: NDArray[np.float64], ema_timeperiod: int = 30, ta_unstable_ema: int = 0) -> NDArray[np.float64]:
     """Exponential Moving Average: `fnquant.ema` as a node."""
-    return fq.ema(real, ema_timeperiod, unstable={"EMA": ta_unstable_ema})
+    return fq.ema(real, timeperiod=ema_timeperiod, unstable={"EMA": ta_unstable_ema})
 
 
 class MACDFields(TypedDict):
@@ -65,13 +65,19 @@ def macd(
     ta_unstable_ema: int = 0,
 ) -> MACDFields:
     """Moving Average Convergence/Divergence: `fnquant.macd` as a node."""
-    out = fq.macd(real, macd_fastperiod, macd_slowperiod, macd_signalperiod, unstable={"EMA": ta_unstable_ema})
+    out = fq.macd(
+        real,
+        fastperiod=macd_fastperiod,
+        slowperiod=macd_slowperiod,
+        signalperiod=macd_signalperiod,
+        unstable={"EMA": ta_unstable_ema},
+    )
     return MACDFields(macd_macd=out["macd"], macd_macdsignal=out["macdsignal"], macd_macdhist=out["macdhist"])
 
 
 def maxindex(real: NDArray[np.float64], maxindex_timeperiod: int = 30) -> NDArray[np.int32]:
     """Index of highest value over a specified period: `fnquant.maxindex` as a node."""
-    return fq.maxindex(real, maxindex_timeperiod)
+    return fq.maxindex(real, timeperiod=maxindex_timeperiod)
 
 
 def sin(real: NDArray[np.float64]) -> NDArray[np.float64]:

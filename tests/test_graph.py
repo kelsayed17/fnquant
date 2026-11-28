@@ -10,15 +10,17 @@ from typing import Any
 
 import fnloom
 import fnquant as fq
+import numpy as np
 import pytest
 from cases import WALK, inputs_for
 from fnloom import source, value
 from fnquant import ta
 from support import FUNCS, assert_same_bits
 
-# Every function the graph module has.
-SLICE = [f for f in FUNCS.values() if hasattr(ta, f["py"])]
-CANDLES = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.2))
+# Every generated plain function, each of which must have a node.
+SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"])]
+# Factor 5.0 moves CDLDOJI on WALK's bars; at 0.2 the result is the default's, so dropping it would go unseen.
+CANDLES = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 5.0))
 
 
 def field_names(fn: dict[str, Any]) -> list[str]:
@@ -71,12 +73,23 @@ def settings_for(fn: dict[str, Any]) -> tuple[dict[str, object], dict[str, objec
     return node, plain
 
 
-@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
-@pytest.mark.parametrize("with_settings", [False, True])
+FORWARDING = [(fn, False) for fn in SLICE] + [
+    (fn, True) for fn in SLICE if fn["reads"]["unstable"] or fn["reads"]["candles"]
+]
+
+
+@pytest.mark.parametrize(
+    ("fn", "with_settings"),
+    FORWARDING,
+    ids=lambda case: case["name"] if isinstance(case, dict) else ("settings" if case else "defaults"),
+)
 def test_forwarding(fn: dict[str, Any], with_settings: bool) -> None:  # noqa: FBT001
     xs = inputs_for(fn, WALK)
     node_settings, plain_settings = settings_for(fn) if with_settings else ({}, {})
     want = plain_arrays(getattr(fq, fn["py"])(*xs, **plain_settings))
+    if with_settings:  # a setting that moves nothing would let a node drop it unseen
+        default = plain_arrays(getattr(fq, fn["py"])(*xs))
+        assert any(not np.array_equal(w, d, equal_nan=True) for w, d in zip(want, default, strict=True))
     got = getattr(ta, fn["py"])(*xs, **node_settings)
     for g, w in zip(plain_arrays(got), want, strict=True):
         assert_same_bits(g, w)
