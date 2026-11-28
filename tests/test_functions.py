@@ -11,14 +11,13 @@ import pytest
 from cases import WALK, datasets, inputs_for, ohlc, param_cases
 from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
-from support import FUNCS, assert_same_bits, expected
+from support import FUNCS, SPEC, assert_same_bits, expected
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 # Every generated function.
 SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"])]
-EMA_ID = fq.UnstableId.EMA.value
 
 
 def call(fn: dict[str, Any], inputs: list[Any], params: list[int | float], **settings: object) -> Any:  # noqa: ANN401
@@ -53,12 +52,24 @@ def test_matches_crate(fn: dict[str, Any]) -> None:
             assert (caught.value.function, caught.value.code) == (fn["name"], refused), (label, params)
 
 
+UNSTABLE_IDS = {u["name"]: u["id"] for u in SPEC["unstable_ids"]}
+
+
 @pytest.mark.parametrize("period", [20, fq.AUTO_PREC_4])
-def test_unstable(period: int) -> None:
-    got = fq.ema(WALK, 10, unstable={"EMA": period})
-    assert_same_bits(got, expected("EMA", [WALK], [10], unstable=[(EMA_ID, period)])[0])
-    assert_same_bits(fq.ema(WALK, 10, unstable={fq.UnstableId.EMA: period}), got)
-    assert not np.array_equal(got, fq.ema(WALK, 10), equal_nan=True)
+@pytest.mark.parametrize("fn", [f for f in SLICE if f["reads"]["unstable"]], ids=lambda f: f["name"])
+def test_unstable(fn: dict[str, Any], period: int) -> None:
+    params = [p["default"] for p in fn["params"]]
+    pairs = [(UNSTABLE_IDS[name], period) for name in fn["reads"]["unstable"]]
+    got = call(fn, [WALK], params, unstable=dict.fromkeys(fn["reads"]["unstable"], period))
+    for g, w in zip(arrays(got), expected(fn["name"], [WALK], params, unstable=pairs), strict=True):
+        assert_same_bits(g, w)
+    by_enum = call(fn, [WALK], params, unstable={fq.UnstableId[name]: period for name in fn["reads"]["unstable"]})
+    for g, w in zip(arrays(by_enum), arrays(got), strict=True):
+        assert_same_bits(g, w)
+    assert any(
+        not np.array_equal(g, d, equal_nan=True)
+        for g, d in zip(arrays(got), arrays(call(fn, [WALK], params)), strict=True)
+    )
 
 
 def test_refuses_unread_setting() -> None:
