@@ -99,16 +99,51 @@ class CandleSettings:
 '''
 
 
+def replay_rs(fn: Spec) -> str:
+    """One arm of the replay: the crate's stream type opened and driven by name, its parameters bound by position."""
+    k = len(series(fn))
+    getters = [f"{TESTKIT_PARAM[p['kind']]}(params, {i})?" for i, p in enumerate(fn["params"])]
+    history = ", ".join([f"h[{i}]" for i in range(k)] + getters)
+    bar = ", ".join(f"b[{i}]" for i in range(k))
+    return f"""
+        "{fn["name"]}" => drive(
+            py, name, {k}, history, bars,
+            |h| Ok(core.{fn["name"].lower()}_open({history})?.0),
+            |s, b| s.update({bar}),
+            |s, b| s.peek({bar}),
+            |s| s.value(),
+            |s| s.out_range(),
+        ),"""
+
+
 def testkit_rs(spec: Spec) -> str:
-    """crates/native/src/generated_testkit.rs: the name lookup for the oracle."""
+    """crates/native/src/generated_testkit.rs: the name lookups for the oracles."""
     funcs = "\n".join(f'        "{f["name"]}" => FuncId::{f["name"]},' for f in spec["functions"])
+    arms = "".join(replay_rs(fn) for fn in sliced(spec))
     return f"""// {HEADER}
+// Generated closures are kept uniform across functions, so they read as the spec does.
+#![allow(clippy::redundant_closure_for_method_calls)]
+
+use pyo3::prelude::*;
+use ta_lib::Core;
 use ta_lib::abstract_api::FuncId;
+
+use crate::testkit::{{Param, Step, drive, int_param}};
 
 /// The crate's function for an upper-case TA-Lib name.
 pub fn func_id(name: &str) -> Option<FuncId> {{
     Some(match name {{
 {funcs}
+        _ => return None,
+    }})
+}}
+
+/// The crate's stream of function `name` opened on `history` and driven over `bars`, raw; `None` when the
+/// function has no stream yet.
+pub fn replay(
+    py: Python<'_>, core: &Core, name: &str, history: &[&[f64]], params: &[Param], bars: &[Vec<f64>],
+) -> Option<PyResult<Vec<Step>>> {{
+    Some(match name {{{arms}
         _ => return None,
     }})
 }}
@@ -118,6 +153,10 @@ pub fn func_id(name: &str) -> Option<FuncId> {{
 # shortcut: the functions generated so far; Task 13 widens this to every function in the spec.
 SLICE = {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
 RUST_PARAM = {"int": "i32", "real": "f64"}
+# shortcut: the slice has only integer parameters; a real one needs a `real_param` in testkit.rs.
+TESTKIT_PARAM = {"int": "int_param"}
+# Where the stream classes and constructors live: private until every function has a stream.
+STREAM_MODULE = "fnquant._stream"
 PY_PARAM = {"int": "int", "real": "float", "int_list": "int", "real_list": "float"}
 SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings", "MAType", "RangeType", "UnstableId"]
 
@@ -139,17 +178,116 @@ def out_kind(output: Spec) -> str:
     return "Integer" if output["kind"] == "integer" else "Real"
 
 
+def param_descs_rs(fn: Spec) -> str:
+    """The parameters as the drivers get them, for the `BadParam` message."""
+    return ", ".join(
+        f'call::ParamDesc {{ name: "{p["name"]}", value: f64::from({p["name"]}), '
+        f"min: {float(p['min'])!r}, max: {float(p['max'])!r} }}"
+        for p in fn["params"]
+    )
+
+
+def stream_type(fn: Spec) -> str:
+    """The crate's stream type, also the class's name: `MACD` is `MacdStream`, `HT_DCPERIOD` `HtDcperiodStream`."""
+    return "".join(part.capitalize() for part in str(fn["name"]).split("_")) + "Stream"
+
+
+def stream_rs(fn: Spec) -> str:
+    """One stream class over the crate's stream type, and the `#[pyfunction]` that opens it through `stream::open`."""
+    name, cls, crate = fn["name"], stream_type(fn), fn["name"].lower()
+    outputs = f"{name}_OUTPUTS"
+    bar_args = ", ".join(f"{s}: f64" for s in series(fn))
+    bar = ", ".join(series(fn))
+    kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in fn["outputs"])
+    keys = ", ".join(f'"{o["name"]}"' for o in fn["outputs"]) if len(fn["outputs"]) > 1 else ""
+    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in fn["params"]]
+    values = [p["name"] for p in fn["params"]]
+    open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
+    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    return f"""
+const {outputs}: stream::Outputs = stream::Outputs {{
+    function: "{name}", kinds: &[{kinds}], keys: &[{keys}],
+}};
+
+/// `{name}` as a stream: {fn["hint"]}.
+#[pyclass(name = "{cls}", module = "{STREAM_MODULE}")]
+struct {cls} {{
+    inner: ta_lib::{cls},
+    begin: usize,
+}}
+
+#[pymethods]
+impl {cls} {{
+    /// Takes the bar; returns the new output.
+    fn update(&mut self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
+        guarded(|| {outputs}.output(py, self.begin, self.inner.update({bar})))
+    }}
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(&self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
+        guarded(|| {outputs}.output(py, self.begin, self.inner.peek({bar})))
+    }}
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {{
+        guarded(|| {outputs}.output(py, self.begin, Ok(self.inner.value())))
+    }}
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {{
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }}
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {{
+        guarded(|| {outputs}.done(py, self.inner.advance()))
+    }}
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {{
+        guarded(|| Ok(Self {{ inner: self.inner.clone(), begin: self.begin }}))
+    }}
+
+    fn __copy__(&self) -> PyResult<Self> {{
+        guarded(|| self.copy())
+    }}
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {{
+        guarded(|| self.copy())
+    }}
+}}
+
+/// Opens `{name}`'s stream on the history.
+#[pyfunction]
+fn {fn["py"]}_stream(
+    py: Python<'_>, {", ".join(args)}, unstable: Vec<(u32, u32)>, candles: Option<Vec<f64>>,
+) -> PyResult<{cls}> {{
+    guarded(|| {{
+        let (inner, begin) = stream::open(
+            py,
+            "{name}",
+            vec![{owned_inputs}],
+            Settings::new(unstable, candles)?,
+            &[{param_descs_rs(fn)}],
+            |core| core.{crate}_lookback({", ".join(values)}),
+            move |core, inputs| core.{crate}_open({", ".join(open_args)}).map(|(opened, _)| opened),
+        )?;
+        Ok({cls} {{ inner, begin }})
+    }})
+}}
+"""
+
+
 def binding_rs(fn: Spec) -> str:
     """One `#[pyfunction]`: its arguments bound into `call::run` with two closures, the lookback and the call."""
     name, params, outputs = fn["name"], fn["params"], fn["outputs"]
     crate = name.lower()
     args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in params]
-    descs = ", ".join(
-        f'call::ParamDesc {{ name: "{p["name"]}", value: f64::from({p["name"]}), '
-        f"min: {float(p['min'])!r}, max: {float(p['max'])!r} }}"
-        for p in params
-    )
+    descs = param_descs_rs(fn)
     values = [p["name"] for p in params]
     outs = [f"o{k}" for k in range(len(outputs))]
     call_args = ["0", "end"] + [f"inputs[{k}]" for k in range(len(series(fn)))] + values
@@ -190,8 +328,13 @@ def native_rs(spec: Spec) -> str:
     """crates/native/src/generated.rs: the settings lookups, one binding per function, and their registration."""
     unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
     candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
-    bindings = "".join(binding_rs(fn) for fn in sliced(spec))
-    adds = "\n".join(f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;" for fn in sliced(spec))
+    bindings = "".join(binding_rs(fn) + stream_rs(fn) for fn in sliced(spec))
+    adds = "\n".join(
+        f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;\n"
+        f"    m.add_class::<{stream_type(fn)}>()?;\n"
+        f"    m.add_function(wrap_pyfunction!({fn['py']}_stream, m)?)?;"
+        for fn in sliced(spec)
+    )
     return f"""// {HEADER}
 // Generated literals and closures are kept uniform across functions, so they read as the spec does.
 #![allow(clippy::unreadable_literal, clippy::redundant_closure_for_method_calls)]
@@ -204,6 +347,7 @@ use crate::call;
 use crate::convert::owned;
 use crate::guarded;
 use crate::settings::Settings;
+use crate::stream;
 
 /// The crate's unstable-period id for a spec id.
 pub fn unstable_id(id: u32) -> Option<FuncUnstId> {{
@@ -213,12 +357,15 @@ pub fn unstable_id(id: u32) -> Option<FuncUnstId> {{
     }})
 }}
 
+/// The module the stream classes and `OutRange` live in.
+pub const STREAM_MODULE: &str = "{STREAM_MODULE}";
+
 /// The candlestick settings in crate order.
 pub const CANDLE_TYPES: [CandleSettingType; {len(spec["candle_settings"])}] = [
 {candles}
 ];
 {bindings}
-/// Registers every binding on the native module.
+/// Registers every binding and stream on the native module.
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {{
 {adds}
     Ok(())
@@ -254,8 +401,8 @@ class {fn["name"]}(TypedDict):
 '''
 
 
-def docstring_py(fn: Spec) -> str:
-    """Hint, group, and each argument's display name, range and default."""
+def docstring_py(fn: Spec, returns: str) -> str:
+    """Hint, group, each argument's display name, range and default, and what it returns."""
     lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", "", "Args:"]
     lines += [f"    {s}: input series." for s in series(fn)]
     for p in fn["params"]:
@@ -268,12 +415,12 @@ def docstring_py(fn: Spec) -> str:
         lines.append(f"    unstable: unstable periods by id; reads {', '.join(fn['reads']['unstable'])}.")
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
-    lines += ["", "Returns:", f"    {', '.join(o['name'] for o in fn['outputs'])}, at the input's length.", ""]
+    lines += ["", "Returns:", f"    {returns}", ""]
     return "\n    ".join(lines)
 
 
-def function_py(fn: Spec) -> str:
-    """One plain function: inputs and settings converted in Python, computed by the native binding."""
+def args_py(fn: Spec) -> list[str]:
+    """A plain function's or stream constructor's arguments: series, parameters with defaults, settings it reads."""
     reads = fn["reads"]
     args = [f"{s}: ArrayLike" for s in series(fn)]
     args += [f"{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
@@ -284,12 +431,24 @@ def function_py(fn: Spec) -> str:
         keywords.append("candles: CandleSettings | None = None")
     if keywords:
         args += ["*", *keywords]
-    values = [f'doubles({s}, "{s}")' for s in series(fn)] + [p["name"] for p in fn["params"]]
+    return args
+
+
+def values_py(fn: Spec) -> str:
+    """The native binding's arguments: series as float64 arrays, the parameters, the settings in the crate's form."""
+    reads = fn["reads"]
+    values: list[str] = [f'doubles({s}, "{s}")' for s in series(fn)] + [p["name"] for p in fn["params"]]
     ids = ", ".join(f'"{u}"' for u in reads["unstable"])
     values.append(f'unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)' if reads["unstable"] else "[]")
     values.append("candle_tuple(candles)" if reads["candles"] else "None")
-    doc = docstring_py(fn)
-    call = f"_native.{fn['py']}({', '.join(values)})"
+    return ", ".join(values)
+
+
+def function_py(fn: Spec) -> str:
+    """One plain function: inputs and settings converted in Python, computed by the native binding."""
+    args = args_py(fn)
+    doc = docstring_py(fn, f"{', '.join(o['name'] for o in fn['outputs'])}, at the input's length.")
+    call = f"_native.{fn['py']}({values_py(fn)})"
     if len(fn["outputs"]) == 1:
         result = f"return {call}"
     else:
@@ -304,9 +463,8 @@ def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
 """
 
 
-def functions_py(spec: Spec) -> str:
-    """python/fnquant/_functions.py: the plain functions."""
-    fns = sliced(spec)
+def settings_imports_py(fns: list[Spec]) -> tuple[str, str, str]:
+    """The `Mapping` import, the `_inputs` helpers, and the `_settings` import that `fns`' signatures need."""
     helpers = ["doubles"]
     settings = []
     if any(fn["reads"]["candles"] for fn in fns):
@@ -317,6 +475,13 @@ def functions_py(spec: Spec) -> str:
         settings.append("UnstableId")
     mapping = "from collections.abc import Mapping\n" if "UnstableId" in settings else ""
     settings_import = f"from fnquant._settings import {', '.join(settings)}\n" if settings else ""
+    return mapping, ", ".join(helpers), settings_import
+
+
+def functions_py(spec: Spec) -> str:
+    """python/fnquant/_functions.py: the plain functions."""
+    fns = sliced(spec)
+    mapping, helpers, settings_import = settings_imports_py(fns)
     typing = "from typing import TypedDict\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
     body = "".join(typeddict_py(fn) for fn in fns if len(fn["outputs"]) > 1)
     body += "".join(function_py(fn) for fn in fns)
@@ -331,8 +496,74 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
 from fnquant import _native
-from fnquant._inputs import {", ".join(helpers)}
+from fnquant._inputs import {helpers}
 {settings_import}{body}"""
+
+
+def scalar_py(output: Spec) -> str:
+    """One stream output's Python type."""
+    return "float" if output["kind"] == "real" else "int"
+
+
+def stream_value_py(fn: Spec) -> str:
+    """A stream's output type: `float`, `int`, or the TypedDict named for the function in the stream module."""
+    return scalar_py(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
+
+
+def stream_py(fn: Spec) -> str:
+    """One stream constructor: inputs and settings converted as the plain function does, opened natively."""
+    outputs = ", ".join(o["name"] for o in fn["outputs"])
+    doc = docstring_py(fn, f"a stream of {outputs} (`{stream_type(fn)}`), opened on the history (leading NaN skipped).")
+    return f"""
+
+def {fn["py"]}({", ".join(args_py(fn))}) -> {stream_type(fn)}:
+    \"\"\"{doc}
+    \"\"\"
+    return _native.{fn["py"]}_stream({values_py(fn)})
+"""
+
+
+def streams_py(spec: Spec) -> str:
+    """python/fnquant/_stream.py: the stream constructors, the classes they return, and their output types."""
+    fns = sliced(spec)
+    mapping, helpers, settings_import = settings_imports_py(fns)
+    dicts = [fn for fn in fns if len(fn["outputs"]) > 1]
+    typing = f"from typing import NamedTuple{', TypedDict' if dicts else ''}\n"
+    classes = ", ".join(sorted(stream_type(fn) for fn in fns))
+    body = "".join(
+        f'''
+
+class {fn["name"]}(TypedDict):
+    """`{fn["py"]}`'s stream outputs, by name."""
+
+{"\n".join(f"    {o['name']}: {scalar_py(o)}" for o in fn["outputs"])}
+'''
+        for fn in dicts
+    )
+    body += "".join(stream_py(fn) for fn in fns)
+    return f"""# {HEADER}
+# The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them, and the classes
+# are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's.
+# ruff: noqa: A002, TC001, TC002, TC003
+\"\"\"Streams: the crate's stream types, each opened on a history and fed one bar at a time.
+
+Parameters and settings are fixed at open. A stream is not for two threads at once: a clash raises `RuntimeError`.
+\"\"\"
+
+{mapping}{typing}
+from numpy.typing import ArrayLike
+
+from fnquant import _native
+from fnquant._inputs import {helpers}
+from fnquant._native import {classes}
+{settings_import}
+
+class OutRange(NamedTuple):
+    \"\"\"The bars a stream has an output for: `nbelement` from `begidx`, counted from the history's start.\"\"\"
+
+    begidx: int
+    nbelement: int
+{body}"""
 
 
 def export_key(name: str) -> tuple[bool, bool, str]:
@@ -442,8 +673,36 @@ __all__ = [
 {"".join(node_py(fn) for fn in fns)}"""
 
 
+def stream_pyi(fn: Spec) -> str:
+    """A stream class's stub and its constructor's."""
+    cls, value = stream_type(fn), stream_value_py(fn)
+    bar = "".join(f"{s}: float, " for s in series(fn))
+    args = [f"{s}: NDArray[np.float64]" for s in series(fn)] + [
+        f"{p['name']}: {PY_PARAM[p['kind']]}" for p in fn["params"]
+    ]
+    return f"""
+class {cls}:
+    def update(self, {bar}/) -> {value}: ...
+    def peek(self, {bar}/) -> {value}: ...
+    @property
+    def value(self) -> {value}: ...
+    @property
+    def out_range(self) -> OutRange: ...
+    def advance(self) -> None: ...
+    def copy(self) -> Self: ...
+    def __copy__(self) -> Self: ...
+    def __deepcopy__(self, memo: object, /) -> Self: ...
+
+def {fn["py"]}_stream(
+    {"".join(f"{a}, " for a in args)}unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+) -> {cls}: ...
+"""
+
+
 def native_pyi(spec: Spec) -> str:
     """python/fnquant/_native.pyi: the native module's stubs."""
+    dicts = sorted(fn["name"] for fn in sliced(spec) if len(fn["outputs"]) > 1)
+    streams = "".join(stream_pyi(fn) for fn in sliced(spec))
     stubs = "\n".join(
         f"def {fn['py']}("
         + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
@@ -453,13 +712,17 @@ def native_pyi(spec: Spec) -> str:
     )
     return f"""# {HEADER}
 # ruff: noqa: A002
+from typing import Self
+
 import numpy as np
 from numpy.typing import NDArray
+
+from fnquant._stream import {", ".join([*dicts, "OutRange"])}
 
 def _panic() -> None: ...
 def _bad_param() -> None: ...
 {stubs}
-
+{streams}
 class _Testkit:
     def call(
         self,
@@ -476,6 +739,15 @@ class _Testkit:
         unstable: list[tuple[int, int]],
         candles: tuple[float, ...] | None,
     ) -> int: ...
+    def replay(
+        self,
+        name: str,
+        history: list[NDArray[np.float64]],
+        params: list[int | float],
+        unstable: list[tuple[int, int]],
+        candles: tuple[float, ...] | None,
+        bars: list[tuple[float, ...]],
+    ) -> list[tuple[object, object, object, tuple[int, int]]]: ...
 
 _testkit: _Testkit  # only in builds with the testkit feature
 """
@@ -509,6 +781,7 @@ FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
     ("python/fnquant/__init__.py", init_py, ruff_format),
     ("python/fnquant/_native.pyi", native_pyi, ruff_format),
     ("python/fnquant/ta.py", ta_py, ruff_format),
+    ("python/fnquant/_stream.py", streams_py, ruff_format),
 ]
 
 

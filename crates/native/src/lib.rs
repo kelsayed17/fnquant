@@ -17,6 +17,7 @@ mod generated;
 #[cfg(feature = "testkit")]
 mod generated_testkit;
 mod settings;
+mod stream;
 #[cfg(feature = "testkit")]
 mod testkit;
 

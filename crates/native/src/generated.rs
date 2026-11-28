@@ -10,6 +10,7 @@ use crate::call;
 use crate::convert::owned;
 use crate::guarded;
 use crate::settings::Settings;
+use crate::stream;
 
 /// The crate's unstable-period id for a spec id.
 pub fn unstable_id(id: u32) -> Option<FuncUnstId> {
@@ -50,6 +51,9 @@ pub fn unstable_id(id: u32) -> Option<FuncUnstId> {
         _ => return None,
     })
 }
+
+/// The module the stream classes and `OutRange` live in.
+pub const STREAM_MODULE: &str = "fnquant._stream";
 
 /// The candlestick settings in crate order.
 pub const CANDLE_TYPES: [CandleSettingType; 11] = [
@@ -95,6 +99,111 @@ fn cdldoji(
     })
 }
 
+const CDLDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
+    function: "CDLDOJI",
+    kinds: &[call::OutKind::Integer],
+    keys: &[],
+};
+
+/// `CDLDOJI` as a stream: Doji.
+#[pyclass(name = "CdldojiStream", module = "fnquant._stream")]
+struct CdldojiStream {
+    inner: ta_lib::CdldojiStream,
+    begin: usize,
+}
+
+#[pymethods]
+impl CdldojiStream {
+    /// Takes the bar; returns the new output.
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        open: f64,
+        high: f64,
+        low: f64,
+        close: f64,
+    ) -> PyResult<Py<PyAny>> {
+        guarded(|| {
+            CDLDOJI_OUTPUTS.output(py, self.begin, self.inner.update(open, high, low, close))
+        })
+    }
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(
+        &self,
+        py: Python<'_>,
+        open: f64,
+        high: f64,
+        low: f64,
+        close: f64,
+    ) -> PyResult<Py<PyAny>> {
+        guarded(|| CDLDOJI_OUTPUTS.output(py, self.begin, self.inner.peek(open, high, low, close)))
+    }
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| CDLDOJI_OUTPUTS.output(py, self.begin, Ok(self.inner.value())))
+    }
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
+        guarded(|| CDLDOJI_OUTPUTS.done(py, self.inner.advance()))
+    }
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {
+        guarded(|| {
+            Ok(Self {
+                inner: self.inner.clone(),
+                begin: self.begin,
+            })
+        })
+    }
+
+    fn __copy__(&self) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+}
+
+/// Opens `CDLDOJI`'s stream on the history.
+#[pyfunction]
+fn cdldoji_stream(
+    py: Python<'_>,
+    open: PyReadonlyArray1<'_, f64>,
+    high: PyReadonlyArray1<'_, f64>,
+    low: PyReadonlyArray1<'_, f64>,
+    close: PyReadonlyArray1<'_, f64>,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<CdldojiStream> {
+    guarded(|| {
+        let (inner, begin) = stream::open(
+            py,
+            "CDLDOJI",
+            vec![owned(open), owned(high), owned(low), owned(close)],
+            Settings::new(unstable, candles)?,
+            &[],
+            |core| core.cdldoji_lookback(),
+            move |core, inputs| {
+                core.cdldoji_open(inputs[0], inputs[1], inputs[2], inputs[3])
+                    .map(|(opened, _)| opened)
+            },
+        )?;
+        Ok(CdldojiStream { inner, begin })
+    })
+}
+
 /// `EMA`: Exponential Moving Average.
 #[pyfunction]
 fn ema(
@@ -124,6 +233,98 @@ fn ema(
             [call::OutKind::Real],
         )?;
         Ok(o0)
+    })
+}
+
+const EMA_OUTPUTS: stream::Outputs = stream::Outputs {
+    function: "EMA",
+    kinds: &[call::OutKind::Real],
+    keys: &[],
+};
+
+/// `EMA` as a stream: Exponential Moving Average.
+#[pyclass(name = "EmaStream", module = "fnquant._stream")]
+struct EmaStream {
+    inner: ta_lib::EmaStream,
+    begin: usize,
+}
+
+#[pymethods]
+impl EmaStream {
+    /// Takes the bar; returns the new output.
+    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| EMA_OUTPUTS.output(py, self.begin, self.inner.update(real)))
+    }
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| EMA_OUTPUTS.output(py, self.begin, self.inner.peek(real)))
+    }
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| EMA_OUTPUTS.output(py, self.begin, Ok(self.inner.value())))
+    }
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
+        guarded(|| EMA_OUTPUTS.done(py, self.inner.advance()))
+    }
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {
+        guarded(|| {
+            Ok(Self {
+                inner: self.inner.clone(),
+                begin: self.begin,
+            })
+        })
+    }
+
+    fn __copy__(&self) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+}
+
+/// Opens `EMA`'s stream on the history.
+#[pyfunction]
+fn ema_stream(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    timeperiod: i32,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<EmaStream> {
+    guarded(|| {
+        let (inner, begin) = stream::open(
+            py,
+            "EMA",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[call::ParamDesc {
+                name: "timeperiod",
+                value: f64::from(timeperiod),
+                min: 1.0,
+                max: 100000.0,
+            }],
+            |core| core.ema_lookback(timeperiod),
+            move |core, inputs| {
+                core.ema_open(inputs[0], timeperiod)
+                    .map(|(opened, _)| opened)
+            },
+        )?;
+        Ok(EmaStream { inner, begin })
     })
 }
 
@@ -189,6 +390,118 @@ fn macd(
     })
 }
 
+const MACD_OUTPUTS: stream::Outputs = stream::Outputs {
+    function: "MACD",
+    kinds: &[
+        call::OutKind::Real,
+        call::OutKind::Real,
+        call::OutKind::Real,
+    ],
+    keys: &["macd", "macdsignal", "macdhist"],
+};
+
+/// `MACD` as a stream: Moving Average Convergence/Divergence.
+#[pyclass(name = "MacdStream", module = "fnquant._stream")]
+struct MacdStream {
+    inner: ta_lib::MacdStream,
+    begin: usize,
+}
+
+#[pymethods]
+impl MacdStream {
+    /// Takes the bar; returns the new output.
+    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| MACD_OUTPUTS.output(py, self.begin, self.inner.update(real)))
+    }
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| MACD_OUTPUTS.output(py, self.begin, self.inner.peek(real)))
+    }
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| MACD_OUTPUTS.output(py, self.begin, Ok(self.inner.value())))
+    }
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
+        guarded(|| MACD_OUTPUTS.done(py, self.inner.advance()))
+    }
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {
+        guarded(|| {
+            Ok(Self {
+                inner: self.inner.clone(),
+                begin: self.begin,
+            })
+        })
+    }
+
+    fn __copy__(&self) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+}
+
+/// Opens `MACD`'s stream on the history.
+#[pyfunction]
+fn macd_stream(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    fastperiod: i32,
+    slowperiod: i32,
+    signalperiod: i32,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<MacdStream> {
+    guarded(|| {
+        let (inner, begin) = stream::open(
+            py,
+            "MACD",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[
+                call::ParamDesc {
+                    name: "fastperiod",
+                    value: f64::from(fastperiod),
+                    min: 2.0,
+                    max: 100000.0,
+                },
+                call::ParamDesc {
+                    name: "slowperiod",
+                    value: f64::from(slowperiod),
+                    min: 2.0,
+                    max: 100000.0,
+                },
+                call::ParamDesc {
+                    name: "signalperiod",
+                    value: f64::from(signalperiod),
+                    min: 1.0,
+                    max: 100000.0,
+                },
+            ],
+            |core| core.macd_lookback(fastperiod, slowperiod, signalperiod),
+            move |core, inputs| {
+                core.macd_open(inputs[0], fastperiod, slowperiod, signalperiod)
+                    .map(|(opened, _)| opened)
+            },
+        )?;
+        Ok(MacdStream { inner, begin })
+    })
+}
+
 /// `MAXINDEX`: Index of highest value over a specified period.
 #[pyfunction]
 fn maxindex(
@@ -221,6 +534,98 @@ fn maxindex(
     })
 }
 
+const MAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
+    function: "MAXINDEX",
+    kinds: &[call::OutKind::Index],
+    keys: &[],
+};
+
+/// `MAXINDEX` as a stream: Index of highest value over a specified period.
+#[pyclass(name = "MaxindexStream", module = "fnquant._stream")]
+struct MaxindexStream {
+    inner: ta_lib::MaxindexStream,
+    begin: usize,
+}
+
+#[pymethods]
+impl MaxindexStream {
+    /// Takes the bar; returns the new output.
+    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| MAXINDEX_OUTPUTS.output(py, self.begin, self.inner.update(real)))
+    }
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| MAXINDEX_OUTPUTS.output(py, self.begin, self.inner.peek(real)))
+    }
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| MAXINDEX_OUTPUTS.output(py, self.begin, Ok(self.inner.value())))
+    }
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
+        guarded(|| MAXINDEX_OUTPUTS.done(py, self.inner.advance()))
+    }
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {
+        guarded(|| {
+            Ok(Self {
+                inner: self.inner.clone(),
+                begin: self.begin,
+            })
+        })
+    }
+
+    fn __copy__(&self) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+}
+
+/// Opens `MAXINDEX`'s stream on the history.
+#[pyfunction]
+fn maxindex_stream(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    timeperiod: i32,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<MaxindexStream> {
+    guarded(|| {
+        let (inner, begin) = stream::open(
+            py,
+            "MAXINDEX",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[call::ParamDesc {
+                name: "timeperiod",
+                value: f64::from(timeperiod),
+                min: 2.0,
+                max: 100000.0,
+            }],
+            |core| core.maxindex_lookback(timeperiod),
+            move |core, inputs| {
+                core.maxindex_open(inputs[0], timeperiod)
+                    .map(|(opened, _)| opened)
+            },
+        )?;
+        Ok(MaxindexStream { inner, begin })
+    })
+}
+
 /// `SIN`: Vector Trigonometric Sin.
 #[pyfunction]
 fn sin(
@@ -247,12 +652,105 @@ fn sin(
     })
 }
 
-/// Registers every binding on the native module.
+const SIN_OUTPUTS: stream::Outputs = stream::Outputs {
+    function: "SIN",
+    kinds: &[call::OutKind::Real],
+    keys: &[],
+};
+
+/// `SIN` as a stream: Vector Trigonometric Sin.
+#[pyclass(name = "SinStream", module = "fnquant._stream")]
+struct SinStream {
+    inner: ta_lib::SinStream,
+    begin: usize,
+}
+
+#[pymethods]
+impl SinStream {
+    /// Takes the bar; returns the new output.
+    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| SIN_OUTPUTS.output(py, self.begin, self.inner.update(real)))
+    }
+
+    /// What the next bar would give; the stream is unchanged.
+    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+        guarded(|| SIN_OUTPUTS.output(py, self.begin, self.inner.peek(real)))
+    }
+
+    /// The latest output.
+    #[getter]
+    fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| SIN_OUTPUTS.output(py, self.begin, Ok(self.inner.value())))
+    }
+
+    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    #[getter]
+    fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {
+        guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
+    }
+
+    /// Counts a bar the stream was not fed; the value stays.
+    fn advance(&mut self, py: Python<'_>) -> PyResult<()> {
+        guarded(|| SIN_OUTPUTS.done(py, self.inner.advance()))
+    }
+
+    /// An independent stream in the same state.
+    fn copy(&self) -> PyResult<Self> {
+        guarded(|| {
+            Ok(Self {
+                inner: self.inner.clone(),
+                begin: self.begin,
+            })
+        })
+    }
+
+    fn __copy__(&self) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+
+    fn __deepcopy__(&self, _memo: &Bound<'_, PyAny>) -> PyResult<Self> {
+        guarded(|| self.copy())
+    }
+}
+
+/// Opens `SIN`'s stream on the history.
+#[pyfunction]
+fn sin_stream(
+    py: Python<'_>,
+    real: PyReadonlyArray1<'_, f64>,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<SinStream> {
+    guarded(|| {
+        let (inner, begin) = stream::open(
+            py,
+            "SIN",
+            vec![owned(real)],
+            Settings::new(unstable, candles)?,
+            &[],
+            |core| core.sin_lookback(),
+            move |core, inputs| core.sin_open(inputs[0]).map(|(opened, _)| opened),
+        )?;
+        Ok(SinStream { inner, begin })
+    })
+}
+
+/// Registers every binding and stream on the native module.
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(cdldoji, m)?)?;
+    m.add_class::<CdldojiStream>()?;
+    m.add_function(wrap_pyfunction!(cdldoji_stream, m)?)?;
     m.add_function(wrap_pyfunction!(ema, m)?)?;
+    m.add_class::<EmaStream>()?;
+    m.add_function(wrap_pyfunction!(ema_stream, m)?)?;
     m.add_function(wrap_pyfunction!(macd, m)?)?;
+    m.add_class::<MacdStream>()?;
+    m.add_function(wrap_pyfunction!(macd_stream, m)?)?;
     m.add_function(wrap_pyfunction!(maxindex, m)?)?;
+    m.add_class::<MaxindexStream>()?;
+    m.add_function(wrap_pyfunction!(maxindex_stream, m)?)?;
     m.add_function(wrap_pyfunction!(sin, m)?)?;
+    m.add_class::<SinStream>()?;
+    m.add_function(wrap_pyfunction!(sin_stream, m)?)?;
     Ok(())
 }

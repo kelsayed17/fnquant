@@ -1,21 +1,74 @@
-//! The test oracle: the crate's by-name `abstract_api` on exactly the inputs given, independent of the per-function
-//! bindings. Built only with the `testkit` feature, never into release wheels.
+//! The test oracles: the crate's by-name `abstract_api` on exactly the inputs given, independent of the per-function
+//! bindings, and the crate's stream types driven by name, independent of the stream classes. Built only with the
+//! `testkit` feature, never into release wheels.
 
 use numpy::{PyArray1, PyReadonlyArray1};
+use pyo3::IntoPyObjectExt;
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyInt;
 use ta_lib::abstract_api::{FuncId, InputType, OutputType, ParamHolder};
-use ta_lib::{CandleSetting, Core, RangeType, RetCode};
+use ta_lib::{CandleSetting, Core, OutRange, RangeType, RetCode};
 
 use crate::generated::{CANDLE_TYPES, unstable_id};
-use crate::generated_testkit::func_id;
+use crate::generated_testkit::{func_id, replay};
 use crate::settings::whole;
 use crate::{guarded, talib_error};
 
-enum Param {
+pub enum Param {
     Int(i32),
     Real(f64),
+}
+
+/// Parameter `index` as an integer; a missing or real one is `BadParam`.
+pub fn int_param(params: &[Param], index: usize) -> Result<i32, RetCode> {
+    match params.get(index) {
+        Some(Param::Int(value)) => Ok(*value),
+        _ => Err(RetCode::BadParam),
+    }
+}
+
+/// One replayed bar: the update (or its refusal's code name), the peek before it (likewise), then the value and
+/// `(beg_idx, count)` after it, all raw.
+pub type Step = (Py<PyAny>, Py<PyAny>, Py<PyAny>, (usize, usize));
+
+/// The stream `open` makes from `history` (`series` columns), driven over `bars` of `series` numbers each.
+pub fn drive<'py, S, T: IntoPyObject<'py>>(
+    py: Python<'py>,
+    name: &str,
+    series: usize,
+    history: &[&[f64]],
+    bars: &[Vec<f64>],
+    open: impl FnOnce(&[&[f64]]) -> Result<S, RetCode>,
+    update: impl Fn(&mut S, &[f64]) -> Result<T, RetCode>,
+    peek: impl Fn(&S, &[f64]) -> Result<T, RetCode>,
+    value: impl Fn(&S) -> T,
+    range: impl Fn(&S) -> OutRange,
+) -> PyResult<Vec<Step>> {
+    if history.len() != series || bars.iter().any(|bar| bar.len() != series) {
+        return Err(value_error(format!(
+            "{name} takes {series} series and {series} numbers a bar"
+        )));
+    }
+    let mut stream =
+        open(history).map_err(|code| talib_error(py, name, code, format!("{name}: {code}")))?;
+    let outcome = |result: Result<T, RetCode>| match result {
+        Ok(out) => out.into_py_any(py),
+        Err(code) => format!("{code:?}").into_py_any(py),
+    };
+    bars.iter()
+        .map(|bar| {
+            let peeked = outcome(peek(&stream, bar))?;
+            let updated = outcome(update(&mut stream, bar))?;
+            let OutRange { beg_idx, count } = range(&stream);
+            Ok((
+                updated,
+                peeked,
+                value(&stream).into_py_any(py)?,
+                (beg_idx, count),
+            ))
+        })
+        .collect()
 }
 
 enum Out {
@@ -191,10 +244,35 @@ fn lookback_hook(
     })
 }
 
+/// The crate's stream of function `name` opened on `history` and fed `bars` (one number per series each), raw: per
+/// bar, `(update, peek, value, (beg_idx, count))`, a refused update or peek as its code's name.
+#[pyfunction]
+#[pyo3(name = "replay")]
+fn replay_hook<'py>(
+    py: Python<'py>,
+    name: &str,
+    history: Vec<PyReadonlyArray1<'py, f64>>,
+    params: Vec<Bound<'py, PyAny>>,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+    bars: Vec<Vec<f64>>,
+) -> PyResult<Vec<Step>> {
+    guarded(|| {
+        let (_, core, params) = setup(py, name, &params, unstable, candles)?;
+        let series = history
+            .iter()
+            .map(|array| array.as_slice().map_err(|err| value_error(err.to_string())))
+            .collect::<PyResult<Vec<_>>>()?;
+        replay(py, &core, name, &series, &params, &bars)
+            .unwrap_or_else(|| Err(value_error(format!("{name} has no stream"))))
+    })
+}
+
 /// Registers `_testkit` on the native module.
 pub fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     let module = PyModule::new(parent.py(), "_testkit")?;
     module.add_function(wrap_pyfunction!(call_hook, &module)?)?;
     module.add_function(wrap_pyfunction!(lookback_hook, &module)?)?;
+    module.add_function(wrap_pyfunction!(replay_hook, &module)?)?;
     parent.add_submodule(&module)
 }

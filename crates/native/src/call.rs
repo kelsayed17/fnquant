@@ -71,13 +71,7 @@ pub fn run<const N: usize>(
     compute: impl FnOnce(&Core, usize, &[&[f64]], &mut [Out<'_>; N]) -> Result<OutRange, RetCode> + Send,
     kinds: [OutKind; N],
 ) -> PyResult<[Py<PyAny>; N]> {
-    let n = inputs.first().map_or(0, Vec::len);
-    if inputs.iter().any(|series| series.len() != n) {
-        let lengths: Vec<usize> = inputs.iter().map(Vec::len).collect();
-        return Err(PyValueError::new_err(format!(
-            "{function}: inputs must have equal lengths, got {lengths:?}"
-        )));
-    }
+    let n = equal_lengths(function, &inputs)?;
     let mut buffers = kinds.map(|kind| match kind {
         OutKind::Real => Buffer::Real(vec![f64::NAN; n]),
         OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
@@ -86,8 +80,7 @@ pub fn run<const N: usize>(
     let fail = |code| talib_error(py, function, code, message(function, code, params));
     let core = settings.core().map_err(fail)?;
     let lookback = lookback(&core).map_err(fail)?;
-    let begin = (0..n).find(|&i| inputs.iter().all(|series| !series[i].is_nan()));
-    if let Some(begin) = begin {
+    if let Some(begin) = first_clean(&inputs) {
         let len = n - begin;
         // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
         if lookback < len {
@@ -120,9 +113,27 @@ pub fn run<const N: usize>(
     }))
 }
 
+/// The inputs' common length, or a `ValueError` naming `function` when they differ.
+pub fn equal_lengths(function: &str, inputs: &[Vec<f64>]) -> PyResult<usize> {
+    let n = inputs.first().map_or(0, Vec::len);
+    if inputs.iter().any(|series| series.len() != n) {
+        let lengths: Vec<usize> = inputs.iter().map(Vec::len).collect();
+        return Err(PyValueError::new_err(format!(
+            "{function}: inputs must have equal lengths, got {lengths:?}"
+        )));
+    }
+    Ok(n)
+}
+
+/// The first bar where no input is NaN.
+pub fn first_clean(inputs: &[Vec<f64>]) -> Option<usize> {
+    let n = inputs.first().map_or(0, Vec::len);
+    (0..n).find(|&i| inputs.iter().all(|series| !series[i].is_nan()))
+}
+
 /// `EMA: BadParam`, with each parameter outside its range as `name=value (allowed min..=max)` when the code is
 /// `BadParam`.
-fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
+pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
     let mut text = format!("{function}: {code}");
     if code == RetCode::BadParam {
         for p in params

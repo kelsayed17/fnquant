@@ -1,14 +1,20 @@
-"""The independent reference for the plain functions: `_testkit.call`, the crate's abstract API, plus the placement."""
+"""The independent references: `_testkit.call` and the placement for the functions, `_testkit.replay` for streams.
 
+`call` is the crate's abstract API; `replay` drives the crate's stream types by name.
+"""
+
+import importlib
 import json
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import fnquant as fq
 import numpy as np
+import pytest
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
+    from types import ModuleType
 
     from numpy.typing import NDArray
 
@@ -50,3 +56,33 @@ def expected(
         first = begin + out_beg
         result[first : first + len(values)] = values + begin if o["index"] else values
     return results
+
+
+@pytest.fixture
+def stream() -> ModuleType:
+    """The stream module: `fnquant.stream` once it is public, `fnquant._stream` until then."""
+    try:
+        return importlib.import_module("fnquant.stream")
+    except ModuleNotFoundError:
+        return importlib.import_module("fnquant._stream")
+
+
+def replayed(
+    name: str,
+    history: list[NDArray[np.float64]],
+    params: list[int | float],
+    bars: Sequence[tuple[float, ...]],
+    unstable: Sequence[tuple[int, int]] = (),
+    candles: tuple[float, ...] | None = None,
+) -> list[tuple[Any, Any, Any, tuple[int, int]]]:
+    """The crate's stream opened on `history` (no leading NaN) and fed `bars`, per bar.
+
+    Each bar is `(update, peek, value, out_range)`, a refused update or peek as its code's name. As the stream
+    does: parameters and settings are refused first, whatever the data, then a history no longer than the
+    lookback is `InsufficientHistory` (the crate says `OutOfRangeStartIndex` for an empty one).
+    """
+    lookback = fq._native._testkit.lookback(name, params, list(unstable), candles)
+    if len(history[0]) <= lookback:
+        msg = f"{name}: InsufficientHistory"
+        raise fq.TALibError(msg, name, "InsufficientHistory")
+    return fq._native._testkit.replay(name, history, params, list(unstable), candles, list(bars))
