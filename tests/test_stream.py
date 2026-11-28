@@ -95,7 +95,7 @@ def settings_cases(fn: dict[str, Any]) -> list[tuple[dict[str, Any], list[tuple[
         unstable = dict.fromkeys(fn["reads"]["unstable"], 20)
         cases.append(({"unstable": unstable}, [(UNSTABLE_IDS[k], 20) for k in unstable], None))
     if fn["reads"]["candles"]:
-        cases.append(({"candles": CANDLES}, [], candle_tuple(CANDLES)))
+        cases.append(({"candles": CANDLES}, [], candle_tuple("CDLDOJI", CANDLES)))
     return cases
 
 

@@ -2,7 +2,10 @@
 # `max`, `min` and `sum` are the crate's names: imported as themselves, so type checkers see them as public, and left
 # out of `__all__`, so `from fnquant import *` leaves the builtins alone.
 # ruff: noqa: A004
-"""fnquant: TA-Lib's official Rust crate for Python."""
+"""fnquant: TA-Lib's official Rust crate for Python.
+
+`max`, `min` and `sum` are here too, outside `__all__`, so `from fnquant import *` leaves the builtins alone.
+"""
 
 from importlib.metadata import version as _version
 

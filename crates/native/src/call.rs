@@ -117,6 +117,9 @@ pub struct ParamDesc {
     pub value: f64,
     pub min: f64,
     pub max: f64,
+    /// An integer parameter (a list one included), whose "use the default" value is `i32::MIN`; a real one's is
+    /// `-4e37`.
+    pub integer: bool,
 }
 
 enum Buffer {
@@ -207,11 +210,17 @@ pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
     let mut text = format!("{function}: {code}");
     if code == RetCode::BadParam {
         let bare = text.len();
-        // The crate's "use the default" values are outside every range, and never the reason.
-        let default = |x: f64| x == f64::from(Core::INTEGER_DEFAULT) || x == Core::REAL_DEFAULT;
+        // A parameter's "use the default" value is outside its range, and never the reason.
+        let sentinel = |p: &ParamDesc| {
+            if p.integer {
+                f64::from(Core::INTEGER_DEFAULT)
+            } else {
+                Core::REAL_DEFAULT
+            }
+        };
         for p in params
             .iter()
-            .filter(|p| !(p.min..=p.max).contains(&p.value) && !default(p.value))
+            .filter(|p| !(p.min..=p.max).contains(&p.value) && p.value != sentinel(p))
         {
             let _ = write!(
                 text,

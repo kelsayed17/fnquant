@@ -12,24 +12,22 @@ def _bad_param() -> None: ...
 def ac(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def accbands(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def acos(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ad(
     high: NDArray[np.float64],
@@ -38,122 +36,112 @@ def ad(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def add(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adx(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adxr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def alma(
     real: NDArray[np.float64],
-    timeperiod: int,
-    sigma: float,
-    offset: float,
+    timeperiod: int | np.integer,
+    sigma: float | np.floating | np.integer,
+    offset: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ao(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def apo(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def aroon(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def aroonosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def asi(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def asin(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def atan(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def atr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def avgdev(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def avgprice(
     open: NDArray[np.float64],
@@ -162,35 +150,31 @@ def avgprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def bbands(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def bbw(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def beta(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def bop(
     open: NDArray[np.float64],
@@ -199,16 +183,14 @@ def bop(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cci(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cdl2crows(
     open: NDArray[np.float64],
@@ -217,7 +199,6 @@ def cdl2crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3blackcrows(
     open: NDArray[np.float64],
@@ -226,7 +207,6 @@ def cdl3blackcrows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3inside(
     open: NDArray[np.float64],
@@ -235,7 +215,6 @@ def cdl3inside(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3linestrike(
     open: NDArray[np.float64],
@@ -244,7 +223,6 @@ def cdl3linestrike(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3outside(
     open: NDArray[np.float64],
@@ -253,7 +231,6 @@ def cdl3outside(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3starsinsouth(
     open: NDArray[np.float64],
@@ -262,7 +239,6 @@ def cdl3starsinsouth(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3whitesoldiers(
     open: NDArray[np.float64],
@@ -271,17 +247,15 @@ def cdl3whitesoldiers(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlabandonedbaby(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdladvanceblock(
     open: NDArray[np.float64],
@@ -290,7 +264,6 @@ def cdladvanceblock(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlbelthold(
     open: NDArray[np.float64],
@@ -299,7 +272,6 @@ def cdlbelthold(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlbreakaway(
     open: NDArray[np.float64],
@@ -308,7 +280,6 @@ def cdlbreakaway(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlclosingmarubozu(
     open: NDArray[np.float64],
@@ -317,7 +288,6 @@ def cdlclosingmarubozu(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlconcealbabyswall(
     open: NDArray[np.float64],
@@ -326,7 +296,6 @@ def cdlconcealbabyswall(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlcounterattack(
     open: NDArray[np.float64],
@@ -335,17 +304,15 @@ def cdlcounterattack(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldarkcloudcover(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldoji(
     open: NDArray[np.float64],
@@ -354,7 +321,6 @@ def cdldoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldojistar(
     open: NDArray[np.float64],
@@ -363,7 +329,6 @@ def cdldojistar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldragonflydoji(
     open: NDArray[np.float64],
@@ -372,7 +337,6 @@ def cdldragonflydoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlengulfing(
     open: NDArray[np.float64],
@@ -381,27 +345,24 @@ def cdlengulfing(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdleveningdojistar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdleveningstar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlgapsidesidewhite(
     open: NDArray[np.float64],
@@ -410,7 +371,6 @@ def cdlgapsidesidewhite(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlgravestonedoji(
     open: NDArray[np.float64],
@@ -419,7 +379,6 @@ def cdlgravestonedoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhammer(
     open: NDArray[np.float64],
@@ -428,7 +387,6 @@ def cdlhammer(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhangingman(
     open: NDArray[np.float64],
@@ -437,7 +395,6 @@ def cdlhangingman(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlharami(
     open: NDArray[np.float64],
@@ -446,7 +403,6 @@ def cdlharami(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlharamicross(
     open: NDArray[np.float64],
@@ -455,7 +411,6 @@ def cdlharamicross(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhighwave(
     open: NDArray[np.float64],
@@ -464,7 +419,6 @@ def cdlhighwave(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhikkake(
     open: NDArray[np.float64],
@@ -473,7 +427,6 @@ def cdlhikkake(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhikkakemod(
     open: NDArray[np.float64],
@@ -482,7 +435,6 @@ def cdlhikkakemod(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhomingpigeon(
     open: NDArray[np.float64],
@@ -491,7 +443,6 @@ def cdlhomingpigeon(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlidentical3crows(
     open: NDArray[np.float64],
@@ -500,7 +451,6 @@ def cdlidentical3crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlinneck(
     open: NDArray[np.float64],
@@ -509,7 +459,6 @@ def cdlinneck(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlinvertedhammer(
     open: NDArray[np.float64],
@@ -518,7 +467,6 @@ def cdlinvertedhammer(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlkicking(
     open: NDArray[np.float64],
@@ -527,7 +475,6 @@ def cdlkicking(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlkickingbylength(
     open: NDArray[np.float64],
@@ -536,7 +483,6 @@ def cdlkickingbylength(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlladderbottom(
     open: NDArray[np.float64],
@@ -545,7 +491,6 @@ def cdlladderbottom(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdllongleggeddoji(
     open: NDArray[np.float64],
@@ -554,7 +499,6 @@ def cdllongleggeddoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdllongline(
     open: NDArray[np.float64],
@@ -563,7 +507,6 @@ def cdllongline(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmarubozu(
     open: NDArray[np.float64],
@@ -572,7 +515,6 @@ def cdlmarubozu(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmatchinglow(
     open: NDArray[np.float64],
@@ -581,37 +523,33 @@ def cdlmatchinglow(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmathold(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmorningdojistar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmorningstar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlonneck(
     open: NDArray[np.float64],
@@ -620,7 +558,6 @@ def cdlonneck(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlpiercing(
     open: NDArray[np.float64],
@@ -629,7 +566,6 @@ def cdlpiercing(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlrickshawman(
     open: NDArray[np.float64],
@@ -638,7 +574,6 @@ def cdlrickshawman(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlrisefall3methods(
     open: NDArray[np.float64],
@@ -647,7 +582,6 @@ def cdlrisefall3methods(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlseparatinglines(
     open: NDArray[np.float64],
@@ -656,7 +590,6 @@ def cdlseparatinglines(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlshootingstar(
     open: NDArray[np.float64],
@@ -665,7 +598,6 @@ def cdlshootingstar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlshortline(
     open: NDArray[np.float64],
@@ -674,7 +606,6 @@ def cdlshortline(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlspinningtop(
     open: NDArray[np.float64],
@@ -683,7 +614,6 @@ def cdlspinningtop(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlstalledpattern(
     open: NDArray[np.float64],
@@ -692,7 +622,6 @@ def cdlstalledpattern(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlsticksandwich(
     open: NDArray[np.float64],
@@ -701,7 +630,6 @@ def cdlsticksandwich(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltakuri(
     open: NDArray[np.float64],
@@ -710,7 +638,6 @@ def cdltakuri(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltasukigap(
     open: NDArray[np.float64],
@@ -719,7 +646,6 @@ def cdltasukigap(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlthrusting(
     open: NDArray[np.float64],
@@ -728,7 +654,6 @@ def cdlthrusting(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltristar(
     open: NDArray[np.float64],
@@ -737,7 +662,6 @@ def cdltristar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlunique3river(
     open: NDArray[np.float64],
@@ -746,7 +670,6 @@ def cdlunique3river(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlupsidegap2crows(
     open: NDArray[np.float64],
@@ -755,7 +678,6 @@ def cdlupsidegap2crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlxsidegap3methods(
     open: NDArray[np.float64],
@@ -764,212 +686,220 @@ def cdlxsidegap3methods(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def ceil(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cg(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def chop(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def choptr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cksp(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
-    stopperiod: int,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
+    stopperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def cmf(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cmo(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def cmou(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def coppock(
     real: NDArray[np.float64],
-    wmaperiod: int,
-    roc1period: int,
-    roc2period: int,
+    wmaperiod: int | np.integer,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def correl(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cos(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cosh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def crsi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    streakperiod: int,
-    rankperiod: int,
+    timeperiod: int | np.integer,
+    streakperiod: int | np.integer,
+    rankperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cti(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def cumsum(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cvi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    rocperiod: int,
+    timeperiod: int | np.integer,
+    rocperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def dema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def div(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def donchian(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def dosc(
     real: NDArray[np.float64],
-    timeperiod: int,
-    firstperiod: int,
-    secondperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def dpo(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def dx(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def efi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def emv(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
-    volumedivisor: float,
+    timeperiod: int | np.integer,
+    volumedivisor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def er(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def eri(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def exp(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def fisher(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def floor(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def fosc(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def fractal(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    leftbars: int,
-    rightbars: int,
+    leftbars: int | np.integer,
+    rightbars: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.int32], NDArray[np.int32]]: ...
 def frama(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ha(
     open: NDArray[np.float64],
@@ -978,28 +908,30 @@ def ha(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def hma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def ht_dcperiod(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_dcphase(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_phasor(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def ht_sine(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def ht_trendline(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_trendmode(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.int32]: ...
 def ibs(
     high: NDArray[np.float64],
@@ -1007,157 +939,166 @@ def ibs(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ichimoku(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    tenkanperiod: int,
-    kijunperiod: int,
-    senkoubperiod: int,
+    tenkanperiod: int | np.integer,
+    kijunperiod: int | np.integer,
+    senkoubperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def imi(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def kama(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def kc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    atrperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    atrperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def kdj(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def kst(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    sma1period: int,
-    sma2period: int,
-    sma3period: int,
-    sma4period: int,
-    signalperiod: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    sma1period: int | np.integer,
+    sma2period: int | np.integer,
+    sma3period: int | np.integer,
+    sma4period: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def kstext(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    ma1period: int,
-    ma2period: int,
-    ma3period: int,
-    ma4period: int,
-    signalperiod: int,
-    rocmatype: int,
-    signalmatype: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    ma1period: int | np.integer,
+    ma2period: int | np.integer,
+    ma3period: int | np.integer,
+    ma4period: int | np.integer,
+    signalperiod: int | np.integer,
+    rocmatype: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def kurtosis(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def kvo(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def linearreg(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_angle(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_intercept(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_slope(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def ln(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def log10(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ma(
     real: NDArray[np.float64],
-    timeperiod: int,
-    matype: int,
+    timeperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def macd(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def macdext(
     real: NDArray[np.float64],
-    fastperiod: int,
-    fastmatype: int,
-    slowperiod: int,
-    slowmatype: int,
-    signalperiod: int,
-    signalmatype: int,
+    fastperiod: int | np.integer,
+    fastmatype: int | np.integer,
+    slowperiod: int | np.integer,
+    slowmatype: int | np.integer,
+    signalperiod: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def macdfix(
-    real: NDArray[np.float64], signalperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    signalperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def mama(
     real: NDArray[np.float64],
-    fastlimit: float,
-    slowlimit: float,
+    fastlimit: float | np.floating | np.integer,
+    slowlimit: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def marketfi(
     high: NDArray[np.float64],
@@ -1165,445 +1106,481 @@ def marketfi(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def massi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mavp(
     real: NDArray[np.float64],
     periods: NDArray[np.float64],
-    minperiod: int,
-    maxperiod: int,
-    matype: int,
+    minperiod: int | np.integer,
+    maxperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def max(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def maxindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.int32]: ...
 def mcgd(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def median(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def medprice(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mfi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def midpoint(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def midprice(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def min(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def minindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.int32]: ...
 def minmax(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def minmaxindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.int32], NDArray[np.int32]]: ...
 def minus_di(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def minus_dm(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mom(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def mult(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def natr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def nvi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def obv(
     real: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentb(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentile(
     real: NDArray[np.float64],
-    timeperiod: int,
-    percentile: float,
+    timeperiod: int | np.integer,
+    percentile: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentrank(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def plus_di(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def plus_dm(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ppo(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pso(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    emaperiod: int,
+    fastk_period: int | np.integer,
+    emaperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvo(
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvt(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def qstick(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def roc(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocp(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocr(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocr100(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rogerssatchell(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    annualization: float,
+    timeperiod: int | np.integer,
+    annualization: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rsi(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rvi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rvir(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rvol(
-    volume: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    volume: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def sar(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    acceleration: float,
-    maximum: float,
+    acceleration: float | np.floating | np.integer,
+    maximum: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sarext(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    startvalue: float,
-    offsetonreverse: float,
-    accelerationinitlong: float,
-    accelerationlong: float,
-    accelerationmaxlong: float,
-    accelerationinitshort: float,
-    accelerationshort: float,
-    accelerationmaxshort: float,
+    startvalue: float | np.floating | np.integer,
+    offsetonreverse: float | np.floating | np.integer,
+    accelerationinitlong: float | np.floating | np.integer,
+    accelerationlong: float | np.floating | np.integer,
+    accelerationmaxlong: float | np.floating | np.integer,
+    accelerationinitshort: float | np.floating | np.integer,
+    accelerationshort: float | np.floating | np.integer,
+    accelerationmaxshort: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def si(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sin(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sinh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def smi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def sqrt(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sqzmom(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    bbperiod: int,
-    nbdev: float,
-    kcperiod: int,
-    factorwide: float,
-    factornormal: float,
-    factornarrow: float,
+    bbperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
+    kcperiod: int | np.integer,
+    factorwide: float | np.floating | np.integer,
+    factornormal: float | np.floating | np.integer,
+    factornarrow: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32]]: ...
 def stc(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    cycleperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    cycleperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def stddev(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def stoch(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def stochf(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def stochrsi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    timeperiod: int | np.integer,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def sub(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sum(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def supertrend(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32]]: ...
 def swak_2php(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_bp(
     real: NDArray[np.float64],
-    timeperiod: int,
-    delta: float,
+    timeperiod: int | np.integer,
+    delta: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def swak_butter(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_gauss(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_hp(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def t3(
     real: NDArray[np.float64],
-    timeperiod: int,
-    vfactor: float,
+    timeperiod: int | np.integer,
+    vfactor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def tan(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def tanh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def tema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def trange(
     high: NDArray[np.float64],
@@ -1611,24 +1588,31 @@ def trange(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def trima(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def trix(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def tsf(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def tsi(
     real: NDArray[np.float64],
-    firstperiod: int,
-    secondperiod: int,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def typprice(
     high: NDArray[np.float64],
@@ -1636,46 +1620,44 @@ def typprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ultosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod1: int,
-    timeperiod2: int,
-    timeperiod3: int,
+    timeperiod1: int | np.integer,
+    timeperiod2: int | np.integer,
+    timeperiod3: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def var(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vhf(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def vidya(
     real: NDArray[np.float64],
-    timeperiod: int,
-    cmoperiod: int,
+    timeperiod: int | np.integer,
+    cmoperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vortex(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def vwap(
     high: NDArray[np.float64],
@@ -1684,15 +1666,13 @@ def vwap(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vwma(
     real: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wad(
     high: NDArray[np.float64],
@@ -1700,18 +1680,16 @@ def wad(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wavetrend(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    channelperiod: int,
-    averageperiod: int,
-    signalperiod: int,
+    channelperiod: int | np.integer,
+    averageperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def wclprice(
     high: NDArray[np.float64],
@@ -1719,36 +1697,51 @@ def wclprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def willr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def zigzag(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    sensitivity: float,
-    mintrendlength: int,
+    sensitivity: float | np.floating | np.integer,
+    mintrendlength: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32], NDArray[np.int32]]: ...
 def zlema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 
 class CdldojiStream:
-    def update(self, open: float, high: float, low: float, close: float, /) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float, /) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -1765,12 +1758,11 @@ def cdldoji_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdldojiStream: ...
 
 class EmaStream:
-    def update(self, real: float, /) -> float: ...
-    def peek(self, real: float, /) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1781,12 +1773,15 @@ class EmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ema_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> EmaStream: ...
 
 class MacdStream:
-    def update(self, real: float, /) -> MACD: ...
-    def peek(self, real: float, /) -> MACD: ...
+    def update(self, real: float | np.floating | np.integer) -> MACD: ...
+    def peek(self, real: float | np.floating | np.integer) -> MACD: ...
     @property
     def value(self) -> MACD: ...
     @property
@@ -1798,17 +1793,16 @@ class MacdStream:
 
 def macd_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MacdStream: ...
 
 class MaxindexStream:
-    def update(self, real: float, /) -> int: ...
-    def peek(self, real: float, /) -> int: ...
+    def update(self, real: float | np.floating | np.integer) -> int: ...
+    def peek(self, real: float | np.floating | np.integer) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -1819,12 +1813,15 @@ class MaxindexStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def maxindex_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MaxindexStream: ...
 
 class SinStream:
-    def update(self, real: float, /) -> float: ...
-    def peek(self, real: float, /) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1835,7 +1832,7 @@ class SinStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sin_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> SinStream: ...
 
 class _Testkit:

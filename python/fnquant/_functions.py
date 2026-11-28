@@ -6,14 +6,13 @@
 """The plain functions: numpy in, numpy out, the crate's numbers."""
 
 from collections.abc import Mapping
-from typing import NamedTuple
+from typing import Any, NamedTuple
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from fnquant import _native
-from fnquant._inputs import candle_tuple, doubles, unstable_pairs
-from fnquant._settings import CandleSettings, UnstableId
+from fnquant import _inputs, _native
+from fnquant._settings import CandleSettings
 
 
 class ACCBANDS(NamedTuple):
@@ -254,7 +253,11 @@ class ZIGZAG(NamedTuple):
 
 
 def ac(
-    high: ArrayLike, low: ArrayLike, fastperiod: int = 5, slowperiod: int = 34, signalperiod: int = 5
+    high: ArrayLike,
+    low: ArrayLike,
+    fastperiod: int | np.integer = 5,
+    slowperiod: int | np.integer = 34,
+    signalperiod: int | np.integer = 5,
 ) -> NDArray[np.float64]:
     """Accelerator/Decelerator Oscillator.
 
@@ -272,11 +275,17 @@ def ac(
 
     """
     return _native.ac(
-        doubles(high, "AC", "high"), doubles(low, "AC", "low"), fastperiod, slowperiod, signalperiod, [], None
+        _inputs.doubles(high, "AC", "high"),
+        _inputs.doubles(low, "AC", "low"),
+        fastperiod,
+        slowperiod,
+        signalperiod,
+        [],
+        None,
     )
 
 
-def accbands(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 20) -> ACCBANDS:
+def accbands(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 20) -> ACCBANDS:
     """Acceleration Bands.
 
     Group: Overlap Studies.
@@ -293,9 +302,9 @@ def accbands(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int 
     """
     return ACCBANDS(
         *_native.accbands(
-            doubles(high, "ACCBANDS", "high"),
-            doubles(low, "ACCBANDS", "low"),
-            doubles(close, "ACCBANDS", "close"),
+            _inputs.doubles(high, "ACCBANDS", "high"),
+            _inputs.doubles(low, "ACCBANDS", "low"),
+            _inputs.doubles(close, "ACCBANDS", "close"),
             timeperiod,
             [],
             None,
@@ -315,7 +324,7 @@ def acos(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.acos(doubles(real, "ACOS", "real"), [], None)
+    return _native.acos(_inputs.doubles(real, "ACOS", "real"), [], None)
 
 
 def ad(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
@@ -334,10 +343,10 @@ def ad(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike) -> 
 
     """
     return _native.ad(
-        doubles(high, "AD", "high"),
-        doubles(low, "AD", "low"),
-        doubles(close, "AD", "close"),
-        doubles(volume, "AD", "volume"),
+        _inputs.doubles(high, "AD", "high"),
+        _inputs.doubles(low, "AD", "low"),
+        _inputs.doubles(close, "AD", "close"),
+        _inputs.doubles(volume, "AD", "volume"),
         [],
         None,
     )
@@ -356,7 +365,7 @@ def add(real0: ArrayLike, real1: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.add(doubles(real0, "ADD", "real0"), doubles(real1, "ADD", "real1"), [], None)
+    return _native.add(_inputs.doubles(real0, "ADD", "real0"), _inputs.doubles(real1, "ADD", "real1"), [], None)
 
 
 def adosc(
@@ -364,10 +373,10 @@ def adosc(
     low: ArrayLike,
     close: ArrayLike,
     volume: ArrayLike,
-    fastperiod: int = 3,
-    slowperiod: int = 10,
+    fastperiod: int | np.integer = 3,
+    slowperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Chaikin A/D Oscillator.
 
@@ -387,18 +396,18 @@ def adosc(
 
     """
     return _native.adosc(
-        doubles(high, "ADOSC", "high"),
-        doubles(low, "ADOSC", "low"),
-        doubles(close, "ADOSC", "close"),
-        doubles(volume, "ADOSC", "volume"),
+        _inputs.doubles(high, "ADOSC", "high"),
+        _inputs.doubles(low, "ADOSC", "low"),
+        _inputs.doubles(close, "ADOSC", "close"),
+        _inputs.doubles(volume, "ADOSC", "volume"),
         fastperiod,
         slowperiod,
-        unstable_pairs("ADOSC", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("ADOSC", frozenset({"EMA"}), unstable),
         None,
     )
 
 
-def adr(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def adr(high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Average Day Range.
 
     Group: Volatility Indicators.
@@ -412,16 +421,16 @@ def adr(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[np.flo
         real, at the input's length.
 
     """
-    return _native.adr(doubles(high, "ADR", "high"), doubles(low, "ADR", "low"), timeperiod, [], None)
+    return _native.adr(_inputs.doubles(high, "ADR", "high"), _inputs.doubles(low, "ADR", "low"), timeperiod, [], None)
 
 
 def adx(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Average Directional Movement Index.
 
@@ -439,11 +448,11 @@ def adx(
 
     """
     return _native.adx(
-        doubles(high, "ADX", "high"),
-        doubles(low, "ADX", "low"),
-        doubles(close, "ADX", "close"),
+        _inputs.doubles(high, "ADX", "high"),
+        _inputs.doubles(low, "ADX", "low"),
+        _inputs.doubles(close, "ADX", "close"),
         timeperiod,
-        unstable_pairs("ADX", frozenset({"ADX"}), unstable),
+        _inputs.unstable_pairs("ADX", frozenset({"ADX"}), unstable),
         None,
     )
 
@@ -452,9 +461,9 @@ def adxr(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Average Directional Movement Index Rating.
 
@@ -472,16 +481,21 @@ def adxr(
 
     """
     return _native.adxr(
-        doubles(high, "ADXR", "high"),
-        doubles(low, "ADXR", "low"),
-        doubles(close, "ADXR", "close"),
+        _inputs.doubles(high, "ADXR", "high"),
+        _inputs.doubles(low, "ADXR", "low"),
+        _inputs.doubles(close, "ADXR", "close"),
         timeperiod,
-        unstable_pairs("ADXR", frozenset({"ADX"}), unstable),
+        _inputs.unstable_pairs("ADXR", frozenset({"ADX"}), unstable),
         None,
     )
 
 
-def alma(real: ArrayLike, timeperiod: int = 9, sigma: float = 6.0, offset: float = 0.85) -> NDArray[np.float64]:
+def alma(
+    real: ArrayLike,
+    timeperiod: int | np.integer = 9,
+    sigma: float | np.floating | np.integer = 6.0,
+    offset: float | np.floating | np.integer = 0.85,
+) -> NDArray[np.float64]:
     """Arnaud Legoux Moving Average.
 
     Group: Overlap Studies.
@@ -496,10 +510,12 @@ def alma(real: ArrayLike, timeperiod: int = 9, sigma: float = 6.0, offset: float
         real, at the input's length.
 
     """
-    return _native.alma(doubles(real, "ALMA", "real"), timeperiod, sigma, offset, [], None)
+    return _native.alma(_inputs.doubles(real, "ALMA", "real"), timeperiod, sigma, offset, [], None)
 
 
-def ao(high: ArrayLike, low: ArrayLike, fastperiod: int = 5, slowperiod: int = 34) -> NDArray[np.float64]:
+def ao(
+    high: ArrayLike, low: ArrayLike, fastperiod: int | np.integer = 5, slowperiod: int | np.integer = 34
+) -> NDArray[np.float64]:
     """Awesome Oscillator.
 
     Group: Momentum Indicators.
@@ -514,16 +530,18 @@ def ao(high: ArrayLike, low: ArrayLike, fastperiod: int = 5, slowperiod: int = 3
         real, at the input's length.
 
     """
-    return _native.ao(doubles(high, "AO", "high"), doubles(low, "AO", "low"), fastperiod, slowperiod, [], None)
+    return _native.ao(
+        _inputs.doubles(high, "AO", "high"), _inputs.doubles(low, "AO", "low"), fastperiod, slowperiod, [], None
+    )
 
 
 def apo(
     real: ArrayLike,
-    fastperiod: int = 12,
-    slowperiod: int = 26,
-    matype: int = 1,
+    fastperiod: int | np.integer = 12,
+    slowperiod: int | np.integer = 26,
+    matype: int | np.integer = 1,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Absolute Price Oscillator.
 
@@ -541,16 +559,16 @@ def apo(
 
     """
     return _native.apo(
-        doubles(real, "APO", "real"),
+        _inputs.doubles(real, "APO", "real"),
         fastperiod,
         slowperiod,
         matype,
-        unstable_pairs("APO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("APO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
 
-def aroon(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> AROON:
+def aroon(high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14) -> AROON:
     """Aroon.
 
     Group: Momentum Indicators.
@@ -564,10 +582,14 @@ def aroon(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> AROON:
         aroondown, aroonup, at the input's length.
 
     """
-    return AROON(*_native.aroon(doubles(high, "AROON", "high"), doubles(low, "AROON", "low"), timeperiod, [], None))
+    return AROON(
+        *_native.aroon(
+            _inputs.doubles(high, "AROON", "high"), _inputs.doubles(low, "AROON", "low"), timeperiod, [], None
+        )
+    )
 
 
-def aroonosc(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def aroonosc(high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Aroon Oscillator.
 
     Group: Momentum Indicators.
@@ -581,11 +603,17 @@ def aroonosc(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[n
         real, at the input's length.
 
     """
-    return _native.aroonosc(doubles(high, "AROONOSC", "high"), doubles(low, "AROONOSC", "low"), timeperiod, [], None)
+    return _native.aroonosc(
+        _inputs.doubles(high, "AROONOSC", "high"), _inputs.doubles(low, "AROONOSC", "low"), timeperiod, [], None
+    )
 
 
 def asi(
-    open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, limitmove: float = 3.0
+    open: ArrayLike,
+    high: ArrayLike,
+    low: ArrayLike,
+    close: ArrayLike,
+    limitmove: float | np.floating | np.integer = 3.0,
 ) -> NDArray[np.float64]:
     """Wilder Accumulative Swing Index.
 
@@ -603,10 +631,10 @@ def asi(
 
     """
     return _native.asi(
-        doubles(open, "ASI", "open"),
-        doubles(high, "ASI", "high"),
-        doubles(low, "ASI", "low"),
-        doubles(close, "ASI", "close"),
+        _inputs.doubles(open, "ASI", "open"),
+        _inputs.doubles(high, "ASI", "high"),
+        _inputs.doubles(low, "ASI", "low"),
+        _inputs.doubles(close, "ASI", "close"),
         limitmove,
         [],
         None,
@@ -625,7 +653,7 @@ def asin(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.asin(doubles(real, "ASIN", "real"), [], None)
+    return _native.asin(_inputs.doubles(real, "ASIN", "real"), [], None)
 
 
 def atan(real: ArrayLike) -> NDArray[np.float64]:
@@ -640,16 +668,16 @@ def atan(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.atan(doubles(real, "ATAN", "real"), [], None)
+    return _native.atan(_inputs.doubles(real, "ATAN", "real"), [], None)
 
 
 def atr(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Average True Range.
 
@@ -667,16 +695,16 @@ def atr(
 
     """
     return _native.atr(
-        doubles(high, "ATR", "high"),
-        doubles(low, "ATR", "low"),
-        doubles(close, "ATR", "close"),
+        _inputs.doubles(high, "ATR", "high"),
+        _inputs.doubles(low, "ATR", "low"),
+        _inputs.doubles(close, "ATR", "close"),
         timeperiod,
-        unstable_pairs("ATR", frozenset({"ATR"}), unstable),
+        _inputs.unstable_pairs("ATR", frozenset({"ATR"}), unstable),
         None,
     )
 
 
-def avgdev(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def avgdev(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Average Deviation.
 
     Group: Price Transform.
@@ -689,7 +717,7 @@ def avgdev(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.avgdev(doubles(real, "AVGDEV", "real"), timeperiod, [], None)
+    return _native.avgdev(_inputs.doubles(real, "AVGDEV", "real"), timeperiod, [], None)
 
 
 def avgprice(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.float64]:
@@ -708,10 +736,10 @@ def avgprice(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike)
 
     """
     return _native.avgprice(
-        doubles(open, "AVGPRICE", "open"),
-        doubles(high, "AVGPRICE", "high"),
-        doubles(low, "AVGPRICE", "low"),
-        doubles(close, "AVGPRICE", "close"),
+        _inputs.doubles(open, "AVGPRICE", "open"),
+        _inputs.doubles(high, "AVGPRICE", "high"),
+        _inputs.doubles(low, "AVGPRICE", "low"),
+        _inputs.doubles(close, "AVGPRICE", "close"),
         [],
         None,
     )
@@ -719,12 +747,12 @@ def avgprice(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike)
 
 def bbands(
     real: ArrayLike,
-    timeperiod: int = 20,
-    nbdevup: float = 2.0,
-    nbdevdn: float = 2.0,
-    matype: int = 0,
+    timeperiod: int | np.integer = 20,
+    nbdevup: float | np.floating | np.integer = 2.0,
+    nbdevdn: float | np.floating | np.integer = 2.0,
+    matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> BBANDS:
     """Bollinger Bands.
 
@@ -744,12 +772,12 @@ def bbands(
     """
     return BBANDS(
         *_native.bbands(
-            doubles(real, "BBANDS", "real"),
+            _inputs.doubles(real, "BBANDS", "real"),
             timeperiod,
             nbdevup,
             nbdevdn,
             matype,
-            unstable_pairs("BBANDS", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("BBANDS", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
@@ -757,12 +785,12 @@ def bbands(
 
 def bbw(
     real: ArrayLike,
-    timeperiod: int = 20,
-    nbdevup: float = 2.0,
-    nbdevdn: float = 2.0,
-    matype: int = 0,
+    timeperiod: int | np.integer = 20,
+    nbdevup: float | np.floating | np.integer = 2.0,
+    nbdevdn: float | np.floating | np.integer = 2.0,
+    matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Bollinger BandWidth.
 
@@ -781,17 +809,17 @@ def bbw(
 
     """
     return _native.bbw(
-        doubles(real, "BBW", "real"),
+        _inputs.doubles(real, "BBW", "real"),
         timeperiod,
         nbdevup,
         nbdevdn,
         matype,
-        unstable_pairs("BBW", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("BBW", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
 
-def beta(real0: ArrayLike, real1: ArrayLike, timeperiod: int = 5) -> NDArray[np.float64]:
+def beta(real0: ArrayLike, real1: ArrayLike, timeperiod: int | np.integer = 5) -> NDArray[np.float64]:
     """Beta.
 
     Group: Statistic Functions.
@@ -805,7 +833,9 @@ def beta(real0: ArrayLike, real1: ArrayLike, timeperiod: int = 5) -> NDArray[np.
         real, at the input's length.
 
     """
-    return _native.beta(doubles(real0, "BETA", "real0"), doubles(real1, "BETA", "real1"), timeperiod, [], None)
+    return _native.beta(
+        _inputs.doubles(real0, "BETA", "real0"), _inputs.doubles(real1, "BETA", "real1"), timeperiod, [], None
+    )
 
 
 def bop(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.float64]:
@@ -824,16 +854,16 @@ def bop(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> N
 
     """
     return _native.bop(
-        doubles(open, "BOP", "open"),
-        doubles(high, "BOP", "high"),
-        doubles(low, "BOP", "low"),
-        doubles(close, "BOP", "close"),
+        _inputs.doubles(open, "BOP", "open"),
+        _inputs.doubles(high, "BOP", "high"),
+        _inputs.doubles(low, "BOP", "low"),
+        _inputs.doubles(close, "BOP", "close"),
         [],
         None,
     )
 
 
-def cci(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def cci(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Commodity Channel Index.
 
     Group: Momentum Indicators.
@@ -849,7 +879,12 @@ def cci(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14)
 
     """
     return _native.cci(
-        doubles(high, "CCI", "high"), doubles(low, "CCI", "low"), doubles(close, "CCI", "close"), timeperiod, [], None
+        _inputs.doubles(high, "CCI", "high"),
+        _inputs.doubles(low, "CCI", "low"),
+        _inputs.doubles(close, "CCI", "close"),
+        timeperiod,
+        [],
+        None,
     )
 
 
@@ -872,12 +907,12 @@ def cdl2crows(
 
     """
     return _native.cdl2crows(
-        doubles(open, "CDL2CROWS", "open"),
-        doubles(high, "CDL2CROWS", "high"),
-        doubles(low, "CDL2CROWS", "low"),
-        doubles(close, "CDL2CROWS", "close"),
+        _inputs.doubles(open, "CDL2CROWS", "open"),
+        _inputs.doubles(high, "CDL2CROWS", "high"),
+        _inputs.doubles(low, "CDL2CROWS", "low"),
+        _inputs.doubles(close, "CDL2CROWS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL2CROWS", candles),
     )
 
 
@@ -900,12 +935,12 @@ def cdl3blackcrows(
 
     """
     return _native.cdl3blackcrows(
-        doubles(open, "CDL3BLACKCROWS", "open"),
-        doubles(high, "CDL3BLACKCROWS", "high"),
-        doubles(low, "CDL3BLACKCROWS", "low"),
-        doubles(close, "CDL3BLACKCROWS", "close"),
+        _inputs.doubles(open, "CDL3BLACKCROWS", "open"),
+        _inputs.doubles(high, "CDL3BLACKCROWS", "high"),
+        _inputs.doubles(low, "CDL3BLACKCROWS", "low"),
+        _inputs.doubles(close, "CDL3BLACKCROWS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL3BLACKCROWS", candles),
     )
 
 
@@ -928,12 +963,12 @@ def cdl3inside(
 
     """
     return _native.cdl3inside(
-        doubles(open, "CDL3INSIDE", "open"),
-        doubles(high, "CDL3INSIDE", "high"),
-        doubles(low, "CDL3INSIDE", "low"),
-        doubles(close, "CDL3INSIDE", "close"),
+        _inputs.doubles(open, "CDL3INSIDE", "open"),
+        _inputs.doubles(high, "CDL3INSIDE", "high"),
+        _inputs.doubles(low, "CDL3INSIDE", "low"),
+        _inputs.doubles(close, "CDL3INSIDE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL3INSIDE", candles),
     )
 
 
@@ -956,12 +991,12 @@ def cdl3linestrike(
 
     """
     return _native.cdl3linestrike(
-        doubles(open, "CDL3LINESTRIKE", "open"),
-        doubles(high, "CDL3LINESTRIKE", "high"),
-        doubles(low, "CDL3LINESTRIKE", "low"),
-        doubles(close, "CDL3LINESTRIKE", "close"),
+        _inputs.doubles(open, "CDL3LINESTRIKE", "open"),
+        _inputs.doubles(high, "CDL3LINESTRIKE", "high"),
+        _inputs.doubles(low, "CDL3LINESTRIKE", "low"),
+        _inputs.doubles(close, "CDL3LINESTRIKE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL3LINESTRIKE", candles),
     )
 
 
@@ -981,10 +1016,10 @@ def cdl3outside(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLi
 
     """
     return _native.cdl3outside(
-        doubles(open, "CDL3OUTSIDE", "open"),
-        doubles(high, "CDL3OUTSIDE", "high"),
-        doubles(low, "CDL3OUTSIDE", "low"),
-        doubles(close, "CDL3OUTSIDE", "close"),
+        _inputs.doubles(open, "CDL3OUTSIDE", "open"),
+        _inputs.doubles(high, "CDL3OUTSIDE", "high"),
+        _inputs.doubles(low, "CDL3OUTSIDE", "low"),
+        _inputs.doubles(close, "CDL3OUTSIDE", "close"),
         [],
         None,
     )
@@ -1009,12 +1044,12 @@ def cdl3starsinsouth(
 
     """
     return _native.cdl3starsinsouth(
-        doubles(open, "CDL3STARSINSOUTH", "open"),
-        doubles(high, "CDL3STARSINSOUTH", "high"),
-        doubles(low, "CDL3STARSINSOUTH", "low"),
-        doubles(close, "CDL3STARSINSOUTH", "close"),
+        _inputs.doubles(open, "CDL3STARSINSOUTH", "open"),
+        _inputs.doubles(high, "CDL3STARSINSOUTH", "high"),
+        _inputs.doubles(low, "CDL3STARSINSOUTH", "low"),
+        _inputs.doubles(close, "CDL3STARSINSOUTH", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL3STARSINSOUTH", candles),
     )
 
 
@@ -1037,12 +1072,12 @@ def cdl3whitesoldiers(
 
     """
     return _native.cdl3whitesoldiers(
-        doubles(open, "CDL3WHITESOLDIERS", "open"),
-        doubles(high, "CDL3WHITESOLDIERS", "high"),
-        doubles(low, "CDL3WHITESOLDIERS", "low"),
-        doubles(close, "CDL3WHITESOLDIERS", "close"),
+        _inputs.doubles(open, "CDL3WHITESOLDIERS", "open"),
+        _inputs.doubles(high, "CDL3WHITESOLDIERS", "high"),
+        _inputs.doubles(low, "CDL3WHITESOLDIERS", "low"),
+        _inputs.doubles(close, "CDL3WHITESOLDIERS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDL3WHITESOLDIERS", candles),
     )
 
 
@@ -1051,7 +1086,7 @@ def cdlabandonedbaby(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.3,
+    penetration: float | np.floating | np.integer = 0.3,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -1072,13 +1107,13 @@ def cdlabandonedbaby(
 
     """
     return _native.cdlabandonedbaby(
-        doubles(open, "CDLABANDONEDBABY", "open"),
-        doubles(high, "CDLABANDONEDBABY", "high"),
-        doubles(low, "CDLABANDONEDBABY", "low"),
-        doubles(close, "CDLABANDONEDBABY", "close"),
+        _inputs.doubles(open, "CDLABANDONEDBABY", "open"),
+        _inputs.doubles(high, "CDLABANDONEDBABY", "high"),
+        _inputs.doubles(low, "CDLABANDONEDBABY", "low"),
+        _inputs.doubles(close, "CDLABANDONEDBABY", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLABANDONEDBABY", candles),
     )
 
 
@@ -1101,12 +1136,12 @@ def cdladvanceblock(
 
     """
     return _native.cdladvanceblock(
-        doubles(open, "CDLADVANCEBLOCK", "open"),
-        doubles(high, "CDLADVANCEBLOCK", "high"),
-        doubles(low, "CDLADVANCEBLOCK", "low"),
-        doubles(close, "CDLADVANCEBLOCK", "close"),
+        _inputs.doubles(open, "CDLADVANCEBLOCK", "open"),
+        _inputs.doubles(high, "CDLADVANCEBLOCK", "high"),
+        _inputs.doubles(low, "CDLADVANCEBLOCK", "low"),
+        _inputs.doubles(close, "CDLADVANCEBLOCK", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLADVANCEBLOCK", candles),
     )
 
 
@@ -1129,12 +1164,12 @@ def cdlbelthold(
 
     """
     return _native.cdlbelthold(
-        doubles(open, "CDLBELTHOLD", "open"),
-        doubles(high, "CDLBELTHOLD", "high"),
-        doubles(low, "CDLBELTHOLD", "low"),
-        doubles(close, "CDLBELTHOLD", "close"),
+        _inputs.doubles(open, "CDLBELTHOLD", "open"),
+        _inputs.doubles(high, "CDLBELTHOLD", "high"),
+        _inputs.doubles(low, "CDLBELTHOLD", "low"),
+        _inputs.doubles(close, "CDLBELTHOLD", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLBELTHOLD", candles),
     )
 
 
@@ -1157,12 +1192,12 @@ def cdlbreakaway(
 
     """
     return _native.cdlbreakaway(
-        doubles(open, "CDLBREAKAWAY", "open"),
-        doubles(high, "CDLBREAKAWAY", "high"),
-        doubles(low, "CDLBREAKAWAY", "low"),
-        doubles(close, "CDLBREAKAWAY", "close"),
+        _inputs.doubles(open, "CDLBREAKAWAY", "open"),
+        _inputs.doubles(high, "CDLBREAKAWAY", "high"),
+        _inputs.doubles(low, "CDLBREAKAWAY", "low"),
+        _inputs.doubles(close, "CDLBREAKAWAY", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLBREAKAWAY", candles),
     )
 
 
@@ -1185,12 +1220,12 @@ def cdlclosingmarubozu(
 
     """
     return _native.cdlclosingmarubozu(
-        doubles(open, "CDLCLOSINGMARUBOZU", "open"),
-        doubles(high, "CDLCLOSINGMARUBOZU", "high"),
-        doubles(low, "CDLCLOSINGMARUBOZU", "low"),
-        doubles(close, "CDLCLOSINGMARUBOZU", "close"),
+        _inputs.doubles(open, "CDLCLOSINGMARUBOZU", "open"),
+        _inputs.doubles(high, "CDLCLOSINGMARUBOZU", "high"),
+        _inputs.doubles(low, "CDLCLOSINGMARUBOZU", "low"),
+        _inputs.doubles(close, "CDLCLOSINGMARUBOZU", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLCLOSINGMARUBOZU", candles),
     )
 
 
@@ -1213,12 +1248,12 @@ def cdlconcealbabyswall(
 
     """
     return _native.cdlconcealbabyswall(
-        doubles(open, "CDLCONCEALBABYSWALL", "open"),
-        doubles(high, "CDLCONCEALBABYSWALL", "high"),
-        doubles(low, "CDLCONCEALBABYSWALL", "low"),
-        doubles(close, "CDLCONCEALBABYSWALL", "close"),
+        _inputs.doubles(open, "CDLCONCEALBABYSWALL", "open"),
+        _inputs.doubles(high, "CDLCONCEALBABYSWALL", "high"),
+        _inputs.doubles(low, "CDLCONCEALBABYSWALL", "low"),
+        _inputs.doubles(close, "CDLCONCEALBABYSWALL", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLCONCEALBABYSWALL", candles),
     )
 
 
@@ -1241,12 +1276,12 @@ def cdlcounterattack(
 
     """
     return _native.cdlcounterattack(
-        doubles(open, "CDLCOUNTERATTACK", "open"),
-        doubles(high, "CDLCOUNTERATTACK", "high"),
-        doubles(low, "CDLCOUNTERATTACK", "low"),
-        doubles(close, "CDLCOUNTERATTACK", "close"),
+        _inputs.doubles(open, "CDLCOUNTERATTACK", "open"),
+        _inputs.doubles(high, "CDLCOUNTERATTACK", "high"),
+        _inputs.doubles(low, "CDLCOUNTERATTACK", "low"),
+        _inputs.doubles(close, "CDLCOUNTERATTACK", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLCOUNTERATTACK", candles),
     )
 
 
@@ -1255,7 +1290,7 @@ def cdldarkcloudcover(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.5,
+    penetration: float | np.floating | np.integer = 0.5,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -1276,13 +1311,13 @@ def cdldarkcloudcover(
 
     """
     return _native.cdldarkcloudcover(
-        doubles(open, "CDLDARKCLOUDCOVER", "open"),
-        doubles(high, "CDLDARKCLOUDCOVER", "high"),
-        doubles(low, "CDLDARKCLOUDCOVER", "low"),
-        doubles(close, "CDLDARKCLOUDCOVER", "close"),
+        _inputs.doubles(open, "CDLDARKCLOUDCOVER", "open"),
+        _inputs.doubles(high, "CDLDARKCLOUDCOVER", "high"),
+        _inputs.doubles(low, "CDLDARKCLOUDCOVER", "low"),
+        _inputs.doubles(close, "CDLDARKCLOUDCOVER", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLDARKCLOUDCOVER", candles),
     )
 
 
@@ -1305,12 +1340,12 @@ def cdldoji(
 
     """
     return _native.cdldoji(
-        doubles(open, "CDLDOJI", "open"),
-        doubles(high, "CDLDOJI", "high"),
-        doubles(low, "CDLDOJI", "low"),
-        doubles(close, "CDLDOJI", "close"),
+        _inputs.doubles(open, "CDLDOJI", "open"),
+        _inputs.doubles(high, "CDLDOJI", "high"),
+        _inputs.doubles(low, "CDLDOJI", "low"),
+        _inputs.doubles(close, "CDLDOJI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLDOJI", candles),
     )
 
 
@@ -1333,12 +1368,12 @@ def cdldojistar(
 
     """
     return _native.cdldojistar(
-        doubles(open, "CDLDOJISTAR", "open"),
-        doubles(high, "CDLDOJISTAR", "high"),
-        doubles(low, "CDLDOJISTAR", "low"),
-        doubles(close, "CDLDOJISTAR", "close"),
+        _inputs.doubles(open, "CDLDOJISTAR", "open"),
+        _inputs.doubles(high, "CDLDOJISTAR", "high"),
+        _inputs.doubles(low, "CDLDOJISTAR", "low"),
+        _inputs.doubles(close, "CDLDOJISTAR", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLDOJISTAR", candles),
     )
 
 
@@ -1361,12 +1396,12 @@ def cdldragonflydoji(
 
     """
     return _native.cdldragonflydoji(
-        doubles(open, "CDLDRAGONFLYDOJI", "open"),
-        doubles(high, "CDLDRAGONFLYDOJI", "high"),
-        doubles(low, "CDLDRAGONFLYDOJI", "low"),
-        doubles(close, "CDLDRAGONFLYDOJI", "close"),
+        _inputs.doubles(open, "CDLDRAGONFLYDOJI", "open"),
+        _inputs.doubles(high, "CDLDRAGONFLYDOJI", "high"),
+        _inputs.doubles(low, "CDLDRAGONFLYDOJI", "low"),
+        _inputs.doubles(close, "CDLDRAGONFLYDOJI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLDRAGONFLYDOJI", candles),
     )
 
 
@@ -1386,10 +1421,10 @@ def cdlengulfing(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayL
 
     """
     return _native.cdlengulfing(
-        doubles(open, "CDLENGULFING", "open"),
-        doubles(high, "CDLENGULFING", "high"),
-        doubles(low, "CDLENGULFING", "low"),
-        doubles(close, "CDLENGULFING", "close"),
+        _inputs.doubles(open, "CDLENGULFING", "open"),
+        _inputs.doubles(high, "CDLENGULFING", "high"),
+        _inputs.doubles(low, "CDLENGULFING", "low"),
+        _inputs.doubles(close, "CDLENGULFING", "close"),
         [],
         None,
     )
@@ -1400,7 +1435,7 @@ def cdleveningdojistar(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.3,
+    penetration: float | np.floating | np.integer = 0.3,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -1421,13 +1456,13 @@ def cdleveningdojistar(
 
     """
     return _native.cdleveningdojistar(
-        doubles(open, "CDLEVENINGDOJISTAR", "open"),
-        doubles(high, "CDLEVENINGDOJISTAR", "high"),
-        doubles(low, "CDLEVENINGDOJISTAR", "low"),
-        doubles(close, "CDLEVENINGDOJISTAR", "close"),
+        _inputs.doubles(open, "CDLEVENINGDOJISTAR", "open"),
+        _inputs.doubles(high, "CDLEVENINGDOJISTAR", "high"),
+        _inputs.doubles(low, "CDLEVENINGDOJISTAR", "low"),
+        _inputs.doubles(close, "CDLEVENINGDOJISTAR", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLEVENINGDOJISTAR", candles),
     )
 
 
@@ -1436,7 +1471,7 @@ def cdleveningstar(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.3,
+    penetration: float | np.floating | np.integer = 0.3,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -1457,13 +1492,13 @@ def cdleveningstar(
 
     """
     return _native.cdleveningstar(
-        doubles(open, "CDLEVENINGSTAR", "open"),
-        doubles(high, "CDLEVENINGSTAR", "high"),
-        doubles(low, "CDLEVENINGSTAR", "low"),
-        doubles(close, "CDLEVENINGSTAR", "close"),
+        _inputs.doubles(open, "CDLEVENINGSTAR", "open"),
+        _inputs.doubles(high, "CDLEVENINGSTAR", "high"),
+        _inputs.doubles(low, "CDLEVENINGSTAR", "low"),
+        _inputs.doubles(close, "CDLEVENINGSTAR", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLEVENINGSTAR", candles),
     )
 
 
@@ -1486,12 +1521,12 @@ def cdlgapsidesidewhite(
 
     """
     return _native.cdlgapsidesidewhite(
-        doubles(open, "CDLGAPSIDESIDEWHITE", "open"),
-        doubles(high, "CDLGAPSIDESIDEWHITE", "high"),
-        doubles(low, "CDLGAPSIDESIDEWHITE", "low"),
-        doubles(close, "CDLGAPSIDESIDEWHITE", "close"),
+        _inputs.doubles(open, "CDLGAPSIDESIDEWHITE", "open"),
+        _inputs.doubles(high, "CDLGAPSIDESIDEWHITE", "high"),
+        _inputs.doubles(low, "CDLGAPSIDESIDEWHITE", "low"),
+        _inputs.doubles(close, "CDLGAPSIDESIDEWHITE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLGAPSIDESIDEWHITE", candles),
     )
 
 
@@ -1514,12 +1549,12 @@ def cdlgravestonedoji(
 
     """
     return _native.cdlgravestonedoji(
-        doubles(open, "CDLGRAVESTONEDOJI", "open"),
-        doubles(high, "CDLGRAVESTONEDOJI", "high"),
-        doubles(low, "CDLGRAVESTONEDOJI", "low"),
-        doubles(close, "CDLGRAVESTONEDOJI", "close"),
+        _inputs.doubles(open, "CDLGRAVESTONEDOJI", "open"),
+        _inputs.doubles(high, "CDLGRAVESTONEDOJI", "high"),
+        _inputs.doubles(low, "CDLGRAVESTONEDOJI", "low"),
+        _inputs.doubles(close, "CDLGRAVESTONEDOJI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLGRAVESTONEDOJI", candles),
     )
 
 
@@ -1542,12 +1577,12 @@ def cdlhammer(
 
     """
     return _native.cdlhammer(
-        doubles(open, "CDLHAMMER", "open"),
-        doubles(high, "CDLHAMMER", "high"),
-        doubles(low, "CDLHAMMER", "low"),
-        doubles(close, "CDLHAMMER", "close"),
+        _inputs.doubles(open, "CDLHAMMER", "open"),
+        _inputs.doubles(high, "CDLHAMMER", "high"),
+        _inputs.doubles(low, "CDLHAMMER", "low"),
+        _inputs.doubles(close, "CDLHAMMER", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHAMMER", candles),
     )
 
 
@@ -1570,12 +1605,12 @@ def cdlhangingman(
 
     """
     return _native.cdlhangingman(
-        doubles(open, "CDLHANGINGMAN", "open"),
-        doubles(high, "CDLHANGINGMAN", "high"),
-        doubles(low, "CDLHANGINGMAN", "low"),
-        doubles(close, "CDLHANGINGMAN", "close"),
+        _inputs.doubles(open, "CDLHANGINGMAN", "open"),
+        _inputs.doubles(high, "CDLHANGINGMAN", "high"),
+        _inputs.doubles(low, "CDLHANGINGMAN", "low"),
+        _inputs.doubles(close, "CDLHANGINGMAN", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHANGINGMAN", candles),
     )
 
 
@@ -1598,12 +1633,12 @@ def cdlharami(
 
     """
     return _native.cdlharami(
-        doubles(open, "CDLHARAMI", "open"),
-        doubles(high, "CDLHARAMI", "high"),
-        doubles(low, "CDLHARAMI", "low"),
-        doubles(close, "CDLHARAMI", "close"),
+        _inputs.doubles(open, "CDLHARAMI", "open"),
+        _inputs.doubles(high, "CDLHARAMI", "high"),
+        _inputs.doubles(low, "CDLHARAMI", "low"),
+        _inputs.doubles(close, "CDLHARAMI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHARAMI", candles),
     )
 
 
@@ -1626,12 +1661,12 @@ def cdlharamicross(
 
     """
     return _native.cdlharamicross(
-        doubles(open, "CDLHARAMICROSS", "open"),
-        doubles(high, "CDLHARAMICROSS", "high"),
-        doubles(low, "CDLHARAMICROSS", "low"),
-        doubles(close, "CDLHARAMICROSS", "close"),
+        _inputs.doubles(open, "CDLHARAMICROSS", "open"),
+        _inputs.doubles(high, "CDLHARAMICROSS", "high"),
+        _inputs.doubles(low, "CDLHARAMICROSS", "low"),
+        _inputs.doubles(close, "CDLHARAMICROSS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHARAMICROSS", candles),
     )
 
 
@@ -1654,12 +1689,12 @@ def cdlhighwave(
 
     """
     return _native.cdlhighwave(
-        doubles(open, "CDLHIGHWAVE", "open"),
-        doubles(high, "CDLHIGHWAVE", "high"),
-        doubles(low, "CDLHIGHWAVE", "low"),
-        doubles(close, "CDLHIGHWAVE", "close"),
+        _inputs.doubles(open, "CDLHIGHWAVE", "open"),
+        _inputs.doubles(high, "CDLHIGHWAVE", "high"),
+        _inputs.doubles(low, "CDLHIGHWAVE", "low"),
+        _inputs.doubles(close, "CDLHIGHWAVE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHIGHWAVE", candles),
     )
 
 
@@ -1679,10 +1714,10 @@ def cdlhikkake(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLik
 
     """
     return _native.cdlhikkake(
-        doubles(open, "CDLHIKKAKE", "open"),
-        doubles(high, "CDLHIKKAKE", "high"),
-        doubles(low, "CDLHIKKAKE", "low"),
-        doubles(close, "CDLHIKKAKE", "close"),
+        _inputs.doubles(open, "CDLHIKKAKE", "open"),
+        _inputs.doubles(high, "CDLHIKKAKE", "high"),
+        _inputs.doubles(low, "CDLHIKKAKE", "low"),
+        _inputs.doubles(close, "CDLHIKKAKE", "close"),
         [],
         None,
     )
@@ -1707,12 +1742,12 @@ def cdlhikkakemod(
 
     """
     return _native.cdlhikkakemod(
-        doubles(open, "CDLHIKKAKEMOD", "open"),
-        doubles(high, "CDLHIKKAKEMOD", "high"),
-        doubles(low, "CDLHIKKAKEMOD", "low"),
-        doubles(close, "CDLHIKKAKEMOD", "close"),
+        _inputs.doubles(open, "CDLHIKKAKEMOD", "open"),
+        _inputs.doubles(high, "CDLHIKKAKEMOD", "high"),
+        _inputs.doubles(low, "CDLHIKKAKEMOD", "low"),
+        _inputs.doubles(close, "CDLHIKKAKEMOD", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHIKKAKEMOD", candles),
     )
 
 
@@ -1735,12 +1770,12 @@ def cdlhomingpigeon(
 
     """
     return _native.cdlhomingpigeon(
-        doubles(open, "CDLHOMINGPIGEON", "open"),
-        doubles(high, "CDLHOMINGPIGEON", "high"),
-        doubles(low, "CDLHOMINGPIGEON", "low"),
-        doubles(close, "CDLHOMINGPIGEON", "close"),
+        _inputs.doubles(open, "CDLHOMINGPIGEON", "open"),
+        _inputs.doubles(high, "CDLHOMINGPIGEON", "high"),
+        _inputs.doubles(low, "CDLHOMINGPIGEON", "low"),
+        _inputs.doubles(close, "CDLHOMINGPIGEON", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLHOMINGPIGEON", candles),
     )
 
 
@@ -1763,12 +1798,12 @@ def cdlidentical3crows(
 
     """
     return _native.cdlidentical3crows(
-        doubles(open, "CDLIDENTICAL3CROWS", "open"),
-        doubles(high, "CDLIDENTICAL3CROWS", "high"),
-        doubles(low, "CDLIDENTICAL3CROWS", "low"),
-        doubles(close, "CDLIDENTICAL3CROWS", "close"),
+        _inputs.doubles(open, "CDLIDENTICAL3CROWS", "open"),
+        _inputs.doubles(high, "CDLIDENTICAL3CROWS", "high"),
+        _inputs.doubles(low, "CDLIDENTICAL3CROWS", "low"),
+        _inputs.doubles(close, "CDLIDENTICAL3CROWS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLIDENTICAL3CROWS", candles),
     )
 
 
@@ -1791,12 +1826,12 @@ def cdlinneck(
 
     """
     return _native.cdlinneck(
-        doubles(open, "CDLINNECK", "open"),
-        doubles(high, "CDLINNECK", "high"),
-        doubles(low, "CDLINNECK", "low"),
-        doubles(close, "CDLINNECK", "close"),
+        _inputs.doubles(open, "CDLINNECK", "open"),
+        _inputs.doubles(high, "CDLINNECK", "high"),
+        _inputs.doubles(low, "CDLINNECK", "low"),
+        _inputs.doubles(close, "CDLINNECK", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLINNECK", candles),
     )
 
 
@@ -1819,12 +1854,12 @@ def cdlinvertedhammer(
 
     """
     return _native.cdlinvertedhammer(
-        doubles(open, "CDLINVERTEDHAMMER", "open"),
-        doubles(high, "CDLINVERTEDHAMMER", "high"),
-        doubles(low, "CDLINVERTEDHAMMER", "low"),
-        doubles(close, "CDLINVERTEDHAMMER", "close"),
+        _inputs.doubles(open, "CDLINVERTEDHAMMER", "open"),
+        _inputs.doubles(high, "CDLINVERTEDHAMMER", "high"),
+        _inputs.doubles(low, "CDLINVERTEDHAMMER", "low"),
+        _inputs.doubles(close, "CDLINVERTEDHAMMER", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLINVERTEDHAMMER", candles),
     )
 
 
@@ -1847,12 +1882,12 @@ def cdlkicking(
 
     """
     return _native.cdlkicking(
-        doubles(open, "CDLKICKING", "open"),
-        doubles(high, "CDLKICKING", "high"),
-        doubles(low, "CDLKICKING", "low"),
-        doubles(close, "CDLKICKING", "close"),
+        _inputs.doubles(open, "CDLKICKING", "open"),
+        _inputs.doubles(high, "CDLKICKING", "high"),
+        _inputs.doubles(low, "CDLKICKING", "low"),
+        _inputs.doubles(close, "CDLKICKING", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLKICKING", candles),
     )
 
 
@@ -1875,12 +1910,12 @@ def cdlkickingbylength(
 
     """
     return _native.cdlkickingbylength(
-        doubles(open, "CDLKICKINGBYLENGTH", "open"),
-        doubles(high, "CDLKICKINGBYLENGTH", "high"),
-        doubles(low, "CDLKICKINGBYLENGTH", "low"),
-        doubles(close, "CDLKICKINGBYLENGTH", "close"),
+        _inputs.doubles(open, "CDLKICKINGBYLENGTH", "open"),
+        _inputs.doubles(high, "CDLKICKINGBYLENGTH", "high"),
+        _inputs.doubles(low, "CDLKICKINGBYLENGTH", "low"),
+        _inputs.doubles(close, "CDLKICKINGBYLENGTH", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLKICKINGBYLENGTH", candles),
     )
 
 
@@ -1903,12 +1938,12 @@ def cdlladderbottom(
 
     """
     return _native.cdlladderbottom(
-        doubles(open, "CDLLADDERBOTTOM", "open"),
-        doubles(high, "CDLLADDERBOTTOM", "high"),
-        doubles(low, "CDLLADDERBOTTOM", "low"),
-        doubles(close, "CDLLADDERBOTTOM", "close"),
+        _inputs.doubles(open, "CDLLADDERBOTTOM", "open"),
+        _inputs.doubles(high, "CDLLADDERBOTTOM", "high"),
+        _inputs.doubles(low, "CDLLADDERBOTTOM", "low"),
+        _inputs.doubles(close, "CDLLADDERBOTTOM", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLLADDERBOTTOM", candles),
     )
 
 
@@ -1931,12 +1966,12 @@ def cdllongleggeddoji(
 
     """
     return _native.cdllongleggeddoji(
-        doubles(open, "CDLLONGLEGGEDDOJI", "open"),
-        doubles(high, "CDLLONGLEGGEDDOJI", "high"),
-        doubles(low, "CDLLONGLEGGEDDOJI", "low"),
-        doubles(close, "CDLLONGLEGGEDDOJI", "close"),
+        _inputs.doubles(open, "CDLLONGLEGGEDDOJI", "open"),
+        _inputs.doubles(high, "CDLLONGLEGGEDDOJI", "high"),
+        _inputs.doubles(low, "CDLLONGLEGGEDDOJI", "low"),
+        _inputs.doubles(close, "CDLLONGLEGGEDDOJI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLLONGLEGGEDDOJI", candles),
     )
 
 
@@ -1959,12 +1994,12 @@ def cdllongline(
 
     """
     return _native.cdllongline(
-        doubles(open, "CDLLONGLINE", "open"),
-        doubles(high, "CDLLONGLINE", "high"),
-        doubles(low, "CDLLONGLINE", "low"),
-        doubles(close, "CDLLONGLINE", "close"),
+        _inputs.doubles(open, "CDLLONGLINE", "open"),
+        _inputs.doubles(high, "CDLLONGLINE", "high"),
+        _inputs.doubles(low, "CDLLONGLINE", "low"),
+        _inputs.doubles(close, "CDLLONGLINE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLLONGLINE", candles),
     )
 
 
@@ -1987,12 +2022,12 @@ def cdlmarubozu(
 
     """
     return _native.cdlmarubozu(
-        doubles(open, "CDLMARUBOZU", "open"),
-        doubles(high, "CDLMARUBOZU", "high"),
-        doubles(low, "CDLMARUBOZU", "low"),
-        doubles(close, "CDLMARUBOZU", "close"),
+        _inputs.doubles(open, "CDLMARUBOZU", "open"),
+        _inputs.doubles(high, "CDLMARUBOZU", "high"),
+        _inputs.doubles(low, "CDLMARUBOZU", "low"),
+        _inputs.doubles(close, "CDLMARUBOZU", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLMARUBOZU", candles),
     )
 
 
@@ -2015,12 +2050,12 @@ def cdlmatchinglow(
 
     """
     return _native.cdlmatchinglow(
-        doubles(open, "CDLMATCHINGLOW", "open"),
-        doubles(high, "CDLMATCHINGLOW", "high"),
-        doubles(low, "CDLMATCHINGLOW", "low"),
-        doubles(close, "CDLMATCHINGLOW", "close"),
+        _inputs.doubles(open, "CDLMATCHINGLOW", "open"),
+        _inputs.doubles(high, "CDLMATCHINGLOW", "high"),
+        _inputs.doubles(low, "CDLMATCHINGLOW", "low"),
+        _inputs.doubles(close, "CDLMATCHINGLOW", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLMATCHINGLOW", candles),
     )
 
 
@@ -2029,7 +2064,7 @@ def cdlmathold(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.5,
+    penetration: float | np.floating | np.integer = 0.5,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -2050,13 +2085,13 @@ def cdlmathold(
 
     """
     return _native.cdlmathold(
-        doubles(open, "CDLMATHOLD", "open"),
-        doubles(high, "CDLMATHOLD", "high"),
-        doubles(low, "CDLMATHOLD", "low"),
-        doubles(close, "CDLMATHOLD", "close"),
+        _inputs.doubles(open, "CDLMATHOLD", "open"),
+        _inputs.doubles(high, "CDLMATHOLD", "high"),
+        _inputs.doubles(low, "CDLMATHOLD", "low"),
+        _inputs.doubles(close, "CDLMATHOLD", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLMATHOLD", candles),
     )
 
 
@@ -2065,7 +2100,7 @@ def cdlmorningdojistar(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.3,
+    penetration: float | np.floating | np.integer = 0.3,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -2086,13 +2121,13 @@ def cdlmorningdojistar(
 
     """
     return _native.cdlmorningdojistar(
-        doubles(open, "CDLMORNINGDOJISTAR", "open"),
-        doubles(high, "CDLMORNINGDOJISTAR", "high"),
-        doubles(low, "CDLMORNINGDOJISTAR", "low"),
-        doubles(close, "CDLMORNINGDOJISTAR", "close"),
+        _inputs.doubles(open, "CDLMORNINGDOJISTAR", "open"),
+        _inputs.doubles(high, "CDLMORNINGDOJISTAR", "high"),
+        _inputs.doubles(low, "CDLMORNINGDOJISTAR", "low"),
+        _inputs.doubles(close, "CDLMORNINGDOJISTAR", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLMORNINGDOJISTAR", candles),
     )
 
 
@@ -2101,7 +2136,7 @@ def cdlmorningstar(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    penetration: float = 0.3,
+    penetration: float | np.floating | np.integer = 0.3,
     *,
     candles: CandleSettings | None = None,
 ) -> NDArray[np.int32]:
@@ -2122,13 +2157,13 @@ def cdlmorningstar(
 
     """
     return _native.cdlmorningstar(
-        doubles(open, "CDLMORNINGSTAR", "open"),
-        doubles(high, "CDLMORNINGSTAR", "high"),
-        doubles(low, "CDLMORNINGSTAR", "low"),
-        doubles(close, "CDLMORNINGSTAR", "close"),
+        _inputs.doubles(open, "CDLMORNINGSTAR", "open"),
+        _inputs.doubles(high, "CDLMORNINGSTAR", "high"),
+        _inputs.doubles(low, "CDLMORNINGSTAR", "low"),
+        _inputs.doubles(close, "CDLMORNINGSTAR", "close"),
         penetration,
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLMORNINGSTAR", candles),
     )
 
 
@@ -2151,12 +2186,12 @@ def cdlonneck(
 
     """
     return _native.cdlonneck(
-        doubles(open, "CDLONNECK", "open"),
-        doubles(high, "CDLONNECK", "high"),
-        doubles(low, "CDLONNECK", "low"),
-        doubles(close, "CDLONNECK", "close"),
+        _inputs.doubles(open, "CDLONNECK", "open"),
+        _inputs.doubles(high, "CDLONNECK", "high"),
+        _inputs.doubles(low, "CDLONNECK", "low"),
+        _inputs.doubles(close, "CDLONNECK", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLONNECK", candles),
     )
 
 
@@ -2179,12 +2214,12 @@ def cdlpiercing(
 
     """
     return _native.cdlpiercing(
-        doubles(open, "CDLPIERCING", "open"),
-        doubles(high, "CDLPIERCING", "high"),
-        doubles(low, "CDLPIERCING", "low"),
-        doubles(close, "CDLPIERCING", "close"),
+        _inputs.doubles(open, "CDLPIERCING", "open"),
+        _inputs.doubles(high, "CDLPIERCING", "high"),
+        _inputs.doubles(low, "CDLPIERCING", "low"),
+        _inputs.doubles(close, "CDLPIERCING", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLPIERCING", candles),
     )
 
 
@@ -2207,12 +2242,12 @@ def cdlrickshawman(
 
     """
     return _native.cdlrickshawman(
-        doubles(open, "CDLRICKSHAWMAN", "open"),
-        doubles(high, "CDLRICKSHAWMAN", "high"),
-        doubles(low, "CDLRICKSHAWMAN", "low"),
-        doubles(close, "CDLRICKSHAWMAN", "close"),
+        _inputs.doubles(open, "CDLRICKSHAWMAN", "open"),
+        _inputs.doubles(high, "CDLRICKSHAWMAN", "high"),
+        _inputs.doubles(low, "CDLRICKSHAWMAN", "low"),
+        _inputs.doubles(close, "CDLRICKSHAWMAN", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLRICKSHAWMAN", candles),
     )
 
 
@@ -2235,12 +2270,12 @@ def cdlrisefall3methods(
 
     """
     return _native.cdlrisefall3methods(
-        doubles(open, "CDLRISEFALL3METHODS", "open"),
-        doubles(high, "CDLRISEFALL3METHODS", "high"),
-        doubles(low, "CDLRISEFALL3METHODS", "low"),
-        doubles(close, "CDLRISEFALL3METHODS", "close"),
+        _inputs.doubles(open, "CDLRISEFALL3METHODS", "open"),
+        _inputs.doubles(high, "CDLRISEFALL3METHODS", "high"),
+        _inputs.doubles(low, "CDLRISEFALL3METHODS", "low"),
+        _inputs.doubles(close, "CDLRISEFALL3METHODS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLRISEFALL3METHODS", candles),
     )
 
 
@@ -2263,12 +2298,12 @@ def cdlseparatinglines(
 
     """
     return _native.cdlseparatinglines(
-        doubles(open, "CDLSEPARATINGLINES", "open"),
-        doubles(high, "CDLSEPARATINGLINES", "high"),
-        doubles(low, "CDLSEPARATINGLINES", "low"),
-        doubles(close, "CDLSEPARATINGLINES", "close"),
+        _inputs.doubles(open, "CDLSEPARATINGLINES", "open"),
+        _inputs.doubles(high, "CDLSEPARATINGLINES", "high"),
+        _inputs.doubles(low, "CDLSEPARATINGLINES", "low"),
+        _inputs.doubles(close, "CDLSEPARATINGLINES", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSEPARATINGLINES", candles),
     )
 
 
@@ -2291,12 +2326,12 @@ def cdlshootingstar(
 
     """
     return _native.cdlshootingstar(
-        doubles(open, "CDLSHOOTINGSTAR", "open"),
-        doubles(high, "CDLSHOOTINGSTAR", "high"),
-        doubles(low, "CDLSHOOTINGSTAR", "low"),
-        doubles(close, "CDLSHOOTINGSTAR", "close"),
+        _inputs.doubles(open, "CDLSHOOTINGSTAR", "open"),
+        _inputs.doubles(high, "CDLSHOOTINGSTAR", "high"),
+        _inputs.doubles(low, "CDLSHOOTINGSTAR", "low"),
+        _inputs.doubles(close, "CDLSHOOTINGSTAR", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSHOOTINGSTAR", candles),
     )
 
 
@@ -2319,12 +2354,12 @@ def cdlshortline(
 
     """
     return _native.cdlshortline(
-        doubles(open, "CDLSHORTLINE", "open"),
-        doubles(high, "CDLSHORTLINE", "high"),
-        doubles(low, "CDLSHORTLINE", "low"),
-        doubles(close, "CDLSHORTLINE", "close"),
+        _inputs.doubles(open, "CDLSHORTLINE", "open"),
+        _inputs.doubles(high, "CDLSHORTLINE", "high"),
+        _inputs.doubles(low, "CDLSHORTLINE", "low"),
+        _inputs.doubles(close, "CDLSHORTLINE", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSHORTLINE", candles),
     )
 
 
@@ -2347,12 +2382,12 @@ def cdlspinningtop(
 
     """
     return _native.cdlspinningtop(
-        doubles(open, "CDLSPINNINGTOP", "open"),
-        doubles(high, "CDLSPINNINGTOP", "high"),
-        doubles(low, "CDLSPINNINGTOP", "low"),
-        doubles(close, "CDLSPINNINGTOP", "close"),
+        _inputs.doubles(open, "CDLSPINNINGTOP", "open"),
+        _inputs.doubles(high, "CDLSPINNINGTOP", "high"),
+        _inputs.doubles(low, "CDLSPINNINGTOP", "low"),
+        _inputs.doubles(close, "CDLSPINNINGTOP", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSPINNINGTOP", candles),
     )
 
 
@@ -2375,12 +2410,12 @@ def cdlstalledpattern(
 
     """
     return _native.cdlstalledpattern(
-        doubles(open, "CDLSTALLEDPATTERN", "open"),
-        doubles(high, "CDLSTALLEDPATTERN", "high"),
-        doubles(low, "CDLSTALLEDPATTERN", "low"),
-        doubles(close, "CDLSTALLEDPATTERN", "close"),
+        _inputs.doubles(open, "CDLSTALLEDPATTERN", "open"),
+        _inputs.doubles(high, "CDLSTALLEDPATTERN", "high"),
+        _inputs.doubles(low, "CDLSTALLEDPATTERN", "low"),
+        _inputs.doubles(close, "CDLSTALLEDPATTERN", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSTALLEDPATTERN", candles),
     )
 
 
@@ -2403,12 +2438,12 @@ def cdlsticksandwich(
 
     """
     return _native.cdlsticksandwich(
-        doubles(open, "CDLSTICKSANDWICH", "open"),
-        doubles(high, "CDLSTICKSANDWICH", "high"),
-        doubles(low, "CDLSTICKSANDWICH", "low"),
-        doubles(close, "CDLSTICKSANDWICH", "close"),
+        _inputs.doubles(open, "CDLSTICKSANDWICH", "open"),
+        _inputs.doubles(high, "CDLSTICKSANDWICH", "high"),
+        _inputs.doubles(low, "CDLSTICKSANDWICH", "low"),
+        _inputs.doubles(close, "CDLSTICKSANDWICH", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLSTICKSANDWICH", candles),
     )
 
 
@@ -2431,12 +2466,12 @@ def cdltakuri(
 
     """
     return _native.cdltakuri(
-        doubles(open, "CDLTAKURI", "open"),
-        doubles(high, "CDLTAKURI", "high"),
-        doubles(low, "CDLTAKURI", "low"),
-        doubles(close, "CDLTAKURI", "close"),
+        _inputs.doubles(open, "CDLTAKURI", "open"),
+        _inputs.doubles(high, "CDLTAKURI", "high"),
+        _inputs.doubles(low, "CDLTAKURI", "low"),
+        _inputs.doubles(close, "CDLTAKURI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLTAKURI", candles),
     )
 
 
@@ -2459,12 +2494,12 @@ def cdltasukigap(
 
     """
     return _native.cdltasukigap(
-        doubles(open, "CDLTASUKIGAP", "open"),
-        doubles(high, "CDLTASUKIGAP", "high"),
-        doubles(low, "CDLTASUKIGAP", "low"),
-        doubles(close, "CDLTASUKIGAP", "close"),
+        _inputs.doubles(open, "CDLTASUKIGAP", "open"),
+        _inputs.doubles(high, "CDLTASUKIGAP", "high"),
+        _inputs.doubles(low, "CDLTASUKIGAP", "low"),
+        _inputs.doubles(close, "CDLTASUKIGAP", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLTASUKIGAP", candles),
     )
 
 
@@ -2487,12 +2522,12 @@ def cdlthrusting(
 
     """
     return _native.cdlthrusting(
-        doubles(open, "CDLTHRUSTING", "open"),
-        doubles(high, "CDLTHRUSTING", "high"),
-        doubles(low, "CDLTHRUSTING", "low"),
-        doubles(close, "CDLTHRUSTING", "close"),
+        _inputs.doubles(open, "CDLTHRUSTING", "open"),
+        _inputs.doubles(high, "CDLTHRUSTING", "high"),
+        _inputs.doubles(low, "CDLTHRUSTING", "low"),
+        _inputs.doubles(close, "CDLTHRUSTING", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLTHRUSTING", candles),
     )
 
 
@@ -2515,12 +2550,12 @@ def cdltristar(
 
     """
     return _native.cdltristar(
-        doubles(open, "CDLTRISTAR", "open"),
-        doubles(high, "CDLTRISTAR", "high"),
-        doubles(low, "CDLTRISTAR", "low"),
-        doubles(close, "CDLTRISTAR", "close"),
+        _inputs.doubles(open, "CDLTRISTAR", "open"),
+        _inputs.doubles(high, "CDLTRISTAR", "high"),
+        _inputs.doubles(low, "CDLTRISTAR", "low"),
+        _inputs.doubles(close, "CDLTRISTAR", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLTRISTAR", candles),
     )
 
 
@@ -2543,12 +2578,12 @@ def cdlunique3river(
 
     """
     return _native.cdlunique3river(
-        doubles(open, "CDLUNIQUE3RIVER", "open"),
-        doubles(high, "CDLUNIQUE3RIVER", "high"),
-        doubles(low, "CDLUNIQUE3RIVER", "low"),
-        doubles(close, "CDLUNIQUE3RIVER", "close"),
+        _inputs.doubles(open, "CDLUNIQUE3RIVER", "open"),
+        _inputs.doubles(high, "CDLUNIQUE3RIVER", "high"),
+        _inputs.doubles(low, "CDLUNIQUE3RIVER", "low"),
+        _inputs.doubles(close, "CDLUNIQUE3RIVER", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLUNIQUE3RIVER", candles),
     )
 
 
@@ -2571,12 +2606,12 @@ def cdlupsidegap2crows(
 
     """
     return _native.cdlupsidegap2crows(
-        doubles(open, "CDLUPSIDEGAP2CROWS", "open"),
-        doubles(high, "CDLUPSIDEGAP2CROWS", "high"),
-        doubles(low, "CDLUPSIDEGAP2CROWS", "low"),
-        doubles(close, "CDLUPSIDEGAP2CROWS", "close"),
+        _inputs.doubles(open, "CDLUPSIDEGAP2CROWS", "open"),
+        _inputs.doubles(high, "CDLUPSIDEGAP2CROWS", "high"),
+        _inputs.doubles(low, "CDLUPSIDEGAP2CROWS", "low"),
+        _inputs.doubles(close, "CDLUPSIDEGAP2CROWS", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLUPSIDEGAP2CROWS", candles),
     )
 
 
@@ -2596,10 +2631,10 @@ def cdlxsidegap3methods(open: ArrayLike, high: ArrayLike, low: ArrayLike, close:
 
     """
     return _native.cdlxsidegap3methods(
-        doubles(open, "CDLXSIDEGAP3METHODS", "open"),
-        doubles(high, "CDLXSIDEGAP3METHODS", "high"),
-        doubles(low, "CDLXSIDEGAP3METHODS", "low"),
-        doubles(close, "CDLXSIDEGAP3METHODS", "close"),
+        _inputs.doubles(open, "CDLXSIDEGAP3METHODS", "open"),
+        _inputs.doubles(high, "CDLXSIDEGAP3METHODS", "high"),
+        _inputs.doubles(low, "CDLXSIDEGAP3METHODS", "low"),
+        _inputs.doubles(close, "CDLXSIDEGAP3METHODS", "close"),
         [],
         None,
     )
@@ -2617,10 +2652,10 @@ def ceil(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.ceil(doubles(real, "CEIL", "real"), [], None)
+    return _native.ceil(_inputs.doubles(real, "CEIL", "real"), [], None)
 
 
-def cg(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def cg(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Center of Gravity Oscillator.
 
     Group: Momentum Indicators.
@@ -2633,10 +2668,10 @@ def cg(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cg(doubles(real, "CG", "real"), timeperiod, [], None)
+    return _native.cg(_inputs.doubles(real, "CG", "real"), timeperiod, [], None)
 
 
-def chop(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def chop(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Choppiness Index.
 
     Group: Momentum Indicators.
@@ -2652,16 +2687,16 @@ def chop(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14
 
     """
     return _native.chop(
-        doubles(high, "CHOP", "high"),
-        doubles(low, "CHOP", "low"),
-        doubles(close, "CHOP", "close"),
+        _inputs.doubles(high, "CHOP", "high"),
+        _inputs.doubles(low, "CHOP", "low"),
+        _inputs.doubles(close, "CHOP", "close"),
         timeperiod,
         [],
         None,
     )
 
 
-def choptr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def choptr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Choppiness Index (True Range Box).
 
     Group: Momentum Indicators.
@@ -2677,9 +2712,9 @@ def choptr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 
 
     """
     return _native.choptr(
-        doubles(high, "CHOPTR", "high"),
-        doubles(low, "CHOPTR", "low"),
-        doubles(close, "CHOPTR", "close"),
+        _inputs.doubles(high, "CHOPTR", "high"),
+        _inputs.doubles(low, "CHOPTR", "low"),
+        _inputs.doubles(close, "CHOPTR", "close"),
         timeperiod,
         [],
         None,
@@ -2690,11 +2725,11 @@ def cksp(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 10,
-    multiplier: float = 1.0,
-    stopperiod: int = 9,
+    timeperiod: int | np.integer = 10,
+    multiplier: float | np.floating | np.integer = 1.0,
+    stopperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> CKSP:
     """Chande Kroll Stop.
 
@@ -2715,20 +2750,20 @@ def cksp(
     """
     return CKSP(
         *_native.cksp(
-            doubles(high, "CKSP", "high"),
-            doubles(low, "CKSP", "low"),
-            doubles(close, "CKSP", "close"),
+            _inputs.doubles(high, "CKSP", "high"),
+            _inputs.doubles(low, "CKSP", "low"),
+            _inputs.doubles(close, "CKSP", "close"),
             timeperiod,
             multiplier,
             stopperiod,
-            unstable_pairs("CKSP", frozenset({"ATR"}), unstable),
+            _inputs.unstable_pairs("CKSP", frozenset({"ATR"}), unstable),
             None,
         )
     )
 
 
 def cmf(
-    high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int = 20
+    high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 20
 ) -> NDArray[np.float64]:
     """Chaikin Money Flow.
 
@@ -2746,10 +2781,10 @@ def cmf(
 
     """
     return _native.cmf(
-        doubles(high, "CMF", "high"),
-        doubles(low, "CMF", "low"),
-        doubles(close, "CMF", "close"),
-        doubles(volume, "CMF", "volume"),
+        _inputs.doubles(high, "CMF", "high"),
+        _inputs.doubles(low, "CMF", "low"),
+        _inputs.doubles(close, "CMF", "close"),
+        _inputs.doubles(volume, "CMF", "volume"),
         timeperiod,
         [],
         None,
@@ -2757,10 +2792,7 @@ def cmf(
 
 
 def cmo(
-    real: ArrayLike,
-    timeperiod: int = 14,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Chande Momentum Oscillator.
 
@@ -2776,11 +2808,14 @@ def cmo(
 
     """
     return _native.cmo(
-        doubles(real, "CMO", "real"), timeperiod, unstable_pairs("CMO", frozenset({"CMO"}), unstable), None
+        _inputs.doubles(real, "CMO", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("CMO", frozenset({"CMO"}), unstable),
+        None,
     )
 
 
-def cmou(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def cmou(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Chande Momentum Oscillator (Unsmoothed).
 
     Group: Momentum Indicators.
@@ -2793,10 +2828,15 @@ def cmou(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cmou(doubles(real, "CMOU", "real"), timeperiod, [], None)
+    return _native.cmou(_inputs.doubles(real, "CMOU", "real"), timeperiod, [], None)
 
 
-def coppock(real: ArrayLike, wmaperiod: int = 10, roc1period: int = 11, roc2period: int = 14) -> NDArray[np.float64]:
+def coppock(
+    real: ArrayLike,
+    wmaperiod: int | np.integer = 10,
+    roc1period: int | np.integer = 11,
+    roc2period: int | np.integer = 14,
+) -> NDArray[np.float64]:
     """Coppock Curve.
 
     Group: Momentum Indicators.
@@ -2811,10 +2851,10 @@ def coppock(real: ArrayLike, wmaperiod: int = 10, roc1period: int = 11, roc2peri
         real, at the input's length.
 
     """
-    return _native.coppock(doubles(real, "COPPOCK", "real"), wmaperiod, roc1period, roc2period, [], None)
+    return _native.coppock(_inputs.doubles(real, "COPPOCK", "real"), wmaperiod, roc1period, roc2period, [], None)
 
 
-def correl(real0: ArrayLike, real1: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def correl(real0: ArrayLike, real1: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Pearson's Correlation Coefficient (r).
 
     Group: Statistic Functions.
@@ -2828,7 +2868,9 @@ def correl(real0: ArrayLike, real1: ArrayLike, timeperiod: int = 30) -> NDArray[
         real, at the input's length.
 
     """
-    return _native.correl(doubles(real0, "CORREL", "real0"), doubles(real1, "CORREL", "real1"), timeperiod, [], None)
+    return _native.correl(
+        _inputs.doubles(real0, "CORREL", "real0"), _inputs.doubles(real1, "CORREL", "real1"), timeperiod, [], None
+    )
 
 
 def cos(real: ArrayLike) -> NDArray[np.float64]:
@@ -2843,7 +2885,7 @@ def cos(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cos(doubles(real, "COS", "real"), [], None)
+    return _native.cos(_inputs.doubles(real, "COS", "real"), [], None)
 
 
 def cosh(real: ArrayLike) -> NDArray[np.float64]:
@@ -2858,16 +2900,16 @@ def cosh(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cosh(doubles(real, "COSH", "real"), [], None)
+    return _native.cosh(_inputs.doubles(real, "COSH", "real"), [], None)
 
 
 def crsi(
     real: ArrayLike,
-    timeperiod: int = 3,
-    streakperiod: int = 2,
-    rankperiod: int = 100,
+    timeperiod: int | np.integer = 3,
+    streakperiod: int | np.integer = 2,
+    rankperiod: int | np.integer = 100,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Connors Relative Strength Index.
 
@@ -2885,16 +2927,16 @@ def crsi(
 
     """
     return _native.crsi(
-        doubles(real, "CRSI", "real"),
+        _inputs.doubles(real, "CRSI", "real"),
         timeperiod,
         streakperiod,
         rankperiod,
-        unstable_pairs("CRSI", frozenset({"RSI"}), unstable),
+        _inputs.unstable_pairs("CRSI", frozenset({"RSI"}), unstable),
         None,
     )
 
 
-def cti(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
+def cti(real: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float64]:
     """Correlation Trend Indicator.
 
     Group: Momentum Indicators.
@@ -2907,7 +2949,7 @@ def cti(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cti(doubles(real, "CTI", "real"), timeperiod, [], None)
+    return _native.cti(_inputs.doubles(real, "CTI", "real"), timeperiod, [], None)
 
 
 def cumsum(real: ArrayLike) -> NDArray[np.float64]:
@@ -2922,16 +2964,16 @@ def cumsum(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.cumsum(doubles(real, "CUMSUM", "real"), [], None)
+    return _native.cumsum(_inputs.doubles(real, "CUMSUM", "real"), [], None)
 
 
 def cvi(
     high: ArrayLike,
     low: ArrayLike,
-    timeperiod: int = 10,
-    rocperiod: int = 10,
+    timeperiod: int | np.integer = 10,
+    rocperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Chaikin's Volatility.
 
@@ -2949,20 +2991,17 @@ def cvi(
 
     """
     return _native.cvi(
-        doubles(high, "CVI", "high"),
-        doubles(low, "CVI", "low"),
+        _inputs.doubles(high, "CVI", "high"),
+        _inputs.doubles(low, "CVI", "low"),
         timeperiod,
         rocperiod,
-        unstable_pairs("CVI", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("CVI", frozenset({"EMA"}), unstable),
         None,
     )
 
 
 def dema(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Double Exponential Moving Average.
 
@@ -2978,7 +3017,10 @@ def dema(
 
     """
     return _native.dema(
-        doubles(real, "DEMA", "real"), timeperiod, unstable_pairs("DEMA", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "DEMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("DEMA", frozenset({"EMA"}), unstable),
+        None,
     )
 
 
@@ -2995,10 +3037,10 @@ def div(real0: ArrayLike, real1: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.div(doubles(real0, "DIV", "real0"), doubles(real1, "DIV", "real1"), [], None)
+    return _native.div(_inputs.doubles(real0, "DIV", "real0"), _inputs.doubles(real1, "DIV", "real1"), [], None)
 
 
-def donchian(high: ArrayLike, low: ArrayLike, timeperiod: int = 20) -> DONCHIAN:
+def donchian(high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 20) -> DONCHIAN:
     """Donchian Channels.
 
     Group: Overlap Studies.
@@ -3013,18 +3055,20 @@ def donchian(high: ArrayLike, low: ArrayLike, timeperiod: int = 20) -> DONCHIAN:
 
     """
     return DONCHIAN(
-        *_native.donchian(doubles(high, "DONCHIAN", "high"), doubles(low, "DONCHIAN", "low"), timeperiod, [], None)
+        *_native.donchian(
+            _inputs.doubles(high, "DONCHIAN", "high"), _inputs.doubles(low, "DONCHIAN", "low"), timeperiod, [], None
+        )
     )
 
 
 def dosc(
     real: ArrayLike,
-    timeperiod: int = 14,
-    firstperiod: int = 5,
-    secondperiod: int = 3,
-    signalperiod: int = 9,
+    timeperiod: int | np.integer = 14,
+    firstperiod: int | np.integer = 5,
+    secondperiod: int | np.integer = 3,
+    signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Derivative Oscillator.
 
@@ -3043,17 +3087,17 @@ def dosc(
 
     """
     return _native.dosc(
-        doubles(real, "DOSC", "real"),
+        _inputs.doubles(real, "DOSC", "real"),
         timeperiod,
         firstperiod,
         secondperiod,
         signalperiod,
-        unstable_pairs("DOSC", frozenset({"EMA", "RSI"}), unstable),
+        _inputs.unstable_pairs("DOSC", frozenset({"EMA", "RSI"}), unstable),
         None,
     )
 
 
-def dpo(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
+def dpo(real: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float64]:
     """Detrended Price Oscillator.
 
     Group: Momentum Indicators.
@@ -3066,16 +3110,16 @@ def dpo(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.dpo(doubles(real, "DPO", "real"), timeperiod, [], None)
+    return _native.dpo(_inputs.doubles(real, "DPO", "real"), timeperiod, [], None)
 
 
 def dx(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Directional Movement Index.
 
@@ -3093,21 +3137,17 @@ def dx(
 
     """
     return _native.dx(
-        doubles(high, "DX", "high"),
-        doubles(low, "DX", "low"),
-        doubles(close, "DX", "close"),
+        _inputs.doubles(high, "DX", "high"),
+        _inputs.doubles(low, "DX", "low"),
+        _inputs.doubles(close, "DX", "close"),
         timeperiod,
-        unstable_pairs("DX", frozenset({"DX"}), unstable),
+        _inputs.unstable_pairs("DX", frozenset({"DX"}), unstable),
         None,
     )
 
 
 def efi(
-    close: ArrayLike,
-    volume: ArrayLike,
-    timeperiod: int = 13,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    close: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 13, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Elder's Force Index.
 
@@ -3124,19 +3164,16 @@ def efi(
 
     """
     return _native.efi(
-        doubles(close, "EFI", "close"),
-        doubles(volume, "EFI", "volume"),
+        _inputs.doubles(close, "EFI", "close"),
+        _inputs.doubles(volume, "EFI", "volume"),
         timeperiod,
-        unstable_pairs("EFI", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("EFI", frozenset({"EMA"}), unstable),
         None,
     )
 
 
 def ema(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Exponential Moving Average.
 
@@ -3152,12 +3189,19 @@ def ema(
 
     """
     return _native.ema(
-        doubles(real, "EMA", "real"), timeperiod, unstable_pairs("EMA", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "EMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("EMA", frozenset({"EMA"}), unstable),
+        None,
     )
 
 
 def emv(
-    high: ArrayLike, low: ArrayLike, volume: ArrayLike, timeperiod: int = 14, volumedivisor: float = 10000.0
+    high: ArrayLike,
+    low: ArrayLike,
+    volume: ArrayLike,
+    timeperiod: int | np.integer = 14,
+    volumedivisor: float | np.floating | np.integer = 10000.0,
 ) -> NDArray[np.float64]:
     """Arms Ease of Movement.
 
@@ -3175,9 +3219,9 @@ def emv(
 
     """
     return _native.emv(
-        doubles(high, "EMV", "high"),
-        doubles(low, "EMV", "low"),
-        doubles(volume, "EMV", "volume"),
+        _inputs.doubles(high, "EMV", "high"),
+        _inputs.doubles(low, "EMV", "low"),
+        _inputs.doubles(volume, "EMV", "volume"),
         timeperiod,
         volumedivisor,
         [],
@@ -3185,7 +3229,7 @@ def emv(
     )
 
 
-def er(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def er(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Kaufman Efficiency Ratio.
 
     Group: Momentum Indicators.
@@ -3198,16 +3242,16 @@ def er(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.er(doubles(real, "ER", "real"), timeperiod, [], None)
+    return _native.er(_inputs.doubles(real, "ER", "real"), timeperiod, [], None)
 
 
 def eri(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 13,
+    timeperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> ERI:
     """Elder Ray Index (Bull Power / Bear Power).
 
@@ -3226,11 +3270,11 @@ def eri(
     """
     return ERI(
         *_native.eri(
-            doubles(high, "ERI", "high"),
-            doubles(low, "ERI", "low"),
-            doubles(close, "ERI", "close"),
+            _inputs.doubles(high, "ERI", "high"),
+            _inputs.doubles(low, "ERI", "low"),
+            _inputs.doubles(close, "ERI", "close"),
             timeperiod,
-            unstable_pairs("ERI", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("ERI", frozenset({"EMA"}), unstable),
             None,
         )
     )
@@ -3248,15 +3292,11 @@ def exp(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.exp(doubles(real, "EXP", "real"), [], None)
+    return _native.exp(_inputs.doubles(real, "EXP", "real"), [], None)
 
 
 def fisher(
-    high: ArrayLike,
-    low: ArrayLike,
-    timeperiod: int = 10,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 10, *, unstable: Mapping[Any, int] | None = None
 ) -> FISHER:
     """Fisher Transform.
 
@@ -3274,10 +3314,10 @@ def fisher(
     """
     return FISHER(
         *_native.fisher(
-            doubles(high, "FISHER", "high"),
-            doubles(low, "FISHER", "low"),
+            _inputs.doubles(high, "FISHER", "high"),
+            _inputs.doubles(low, "FISHER", "low"),
             timeperiod,
-            unstable_pairs("FISHER", frozenset({"FISHER"}), unstable),
+            _inputs.unstable_pairs("FISHER", frozenset({"FISHER"}), unstable),
             None,
         )
     )
@@ -3295,10 +3335,10 @@ def floor(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.floor(doubles(real, "FLOOR", "real"), [], None)
+    return _native.floor(_inputs.doubles(real, "FLOOR", "real"), [], None)
 
 
-def fosc(real: ArrayLike, timeperiod: int = 5) -> NDArray[np.float64]:
+def fosc(real: ArrayLike, timeperiod: int | np.integer = 5) -> NDArray[np.float64]:
     """Forecast Oscillator.
 
     Group: Momentum Indicators.
@@ -3311,10 +3351,12 @@ def fosc(real: ArrayLike, timeperiod: int = 5) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.fosc(doubles(real, "FOSC", "real"), timeperiod, [], None)
+    return _native.fosc(_inputs.doubles(real, "FOSC", "real"), timeperiod, [], None)
 
 
-def fractal(high: ArrayLike, low: ArrayLike, leftbars: int = 2, rightbars: int = 2) -> FRACTAL:
+def fractal(
+    high: ArrayLike, low: ArrayLike, leftbars: int | np.integer = 2, rightbars: int | np.integer = 2
+) -> FRACTAL:
     """Williams Fractal.
 
     Group: Momentum Indicators.
@@ -3331,17 +3373,18 @@ def fractal(high: ArrayLike, low: ArrayLike, leftbars: int = 2, rightbars: int =
     """
     return FRACTAL(
         *_native.fractal(
-            doubles(high, "FRACTAL", "high"), doubles(low, "FRACTAL", "low"), leftbars, rightbars, [], None
+            _inputs.doubles(high, "FRACTAL", "high"),
+            _inputs.doubles(low, "FRACTAL", "low"),
+            leftbars,
+            rightbars,
+            [],
+            None,
         )
     )
 
 
 def frama(
-    high: ArrayLike,
-    low: ArrayLike,
-    timeperiod: int = 16,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 16, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Fractal Adaptive Moving Average.
 
@@ -3360,21 +3403,16 @@ def frama(
 
     """
     return _native.frama(
-        doubles(high, "FRAMA", "high"),
-        doubles(low, "FRAMA", "low"),
+        _inputs.doubles(high, "FRAMA", "high"),
+        _inputs.doubles(low, "FRAMA", "low"),
         timeperiod,
-        unstable_pairs("FRAMA", frozenset({"FRAMA"}), unstable),
+        _inputs.unstable_pairs("FRAMA", frozenset({"FRAMA"}), unstable),
         None,
     )
 
 
 def ha(
-    open: ArrayLike,
-    high: ArrayLike,
-    low: ArrayLike,
-    close: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, unstable: Mapping[Any, int] | None = None
 ) -> HA:
     """Heikin-Ashi Candles.
 
@@ -3393,17 +3431,17 @@ def ha(
     """
     return HA(
         *_native.ha(
-            doubles(open, "HA", "open"),
-            doubles(high, "HA", "high"),
-            doubles(low, "HA", "low"),
-            doubles(close, "HA", "close"),
-            unstable_pairs("HA", frozenset({"HA"}), unstable),
+            _inputs.doubles(open, "HA", "open"),
+            _inputs.doubles(high, "HA", "high"),
+            _inputs.doubles(low, "HA", "low"),
+            _inputs.doubles(close, "HA", "close"),
+            _inputs.unstable_pairs("HA", frozenset({"HA"}), unstable),
             None,
         )
     )
 
 
-def hma(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
+def hma(real: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float64]:
     """Hull Moving Average.
 
     Group: Overlap Studies.
@@ -3416,14 +3454,10 @@ def hma(real: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.hma(doubles(real, "HMA", "real"), timeperiod, [], None)
+    return _native.hma(_inputs.doubles(real, "HMA", "real"), timeperiod, [], None)
 
 
-def ht_dcperiod(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> NDArray[np.float64]:
+def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Dominant Cycle Period.
 
     Group: Cycle Indicators.
@@ -3437,15 +3471,13 @@ def ht_dcperiod(
 
     """
     return _native.ht_dcperiod(
-        doubles(real, "HT_DCPERIOD", "real"), unstable_pairs("HT_DCPERIOD", frozenset({"HT_DCPERIOD"}), unstable), None
+        _inputs.doubles(real, "HT_DCPERIOD", "real"),
+        _inputs.unstable_pairs("HT_DCPERIOD", frozenset({"HT_DCPERIOD"}), unstable),
+        None,
     )
 
 
-def ht_dcphase(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> NDArray[np.float64]:
+def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Dominant Cycle Phase.
 
     Group: Cycle Indicators.
@@ -3459,15 +3491,13 @@ def ht_dcphase(
 
     """
     return _native.ht_dcphase(
-        doubles(real, "HT_DCPHASE", "real"), unstable_pairs("HT_DCPHASE", frozenset({"HT_DCPHASE"}), unstable), None
+        _inputs.doubles(real, "HT_DCPHASE", "real"),
+        _inputs.unstable_pairs("HT_DCPHASE", frozenset({"HT_DCPHASE"}), unstable),
+        None,
     )
 
 
-def ht_phasor(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> HT_PHASOR:
+def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HT_PHASOR:
     """Hilbert Transform - Phasor Components.
 
     Group: Cycle Indicators.
@@ -3482,16 +3512,14 @@ def ht_phasor(
     """
     return HT_PHASOR(
         *_native.ht_phasor(
-            doubles(real, "HT_PHASOR", "real"), unstable_pairs("HT_PHASOR", frozenset({"HT_PHASOR"}), unstable), None
+            _inputs.doubles(real, "HT_PHASOR", "real"),
+            _inputs.unstable_pairs("HT_PHASOR", frozenset({"HT_PHASOR"}), unstable),
+            None,
         )
     )
 
 
-def ht_sine(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> HT_SINE:
+def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HT_SINE:
     """Hilbert Transform - SineWave.
 
     Group: Cycle Indicators.
@@ -3506,16 +3534,14 @@ def ht_sine(
     """
     return HT_SINE(
         *_native.ht_sine(
-            doubles(real, "HT_SINE", "real"), unstable_pairs("HT_SINE", frozenset({"HT_SINE"}), unstable), None
+            _inputs.doubles(real, "HT_SINE", "real"),
+            _inputs.unstable_pairs("HT_SINE", frozenset({"HT_SINE"}), unstable),
+            None,
         )
     )
 
 
-def ht_trendline(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> NDArray[np.float64]:
+def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Instantaneous Trendline.
 
     Group: Overlap Studies.
@@ -3529,17 +3555,13 @@ def ht_trendline(
 
     """
     return _native.ht_trendline(
-        doubles(real, "HT_TRENDLINE", "real"),
-        unstable_pairs("HT_TRENDLINE", frozenset({"HT_TRENDLINE"}), unstable),
+        _inputs.doubles(real, "HT_TRENDLINE", "real"),
+        _inputs.unstable_pairs("HT_TRENDLINE", frozenset({"HT_TRENDLINE"}), unstable),
         None,
     )
 
 
-def ht_trendmode(
-    real: ArrayLike,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> NDArray[np.int32]:
+def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.int32]:
     """Hilbert Transform - Trend vs Cycle Mode.
 
     Group: Cycle Indicators.
@@ -3553,8 +3575,8 @@ def ht_trendmode(
 
     """
     return _native.ht_trendmode(
-        doubles(real, "HT_TRENDMODE", "real"),
-        unstable_pairs("HT_TRENDMODE", frozenset({"HT_TRENDMODE"}), unstable),
+        _inputs.doubles(real, "HT_TRENDMODE", "real"),
+        _inputs.unstable_pairs("HT_TRENDMODE", frozenset({"HT_TRENDMODE"}), unstable),
         None,
     )
 
@@ -3574,12 +3596,20 @@ def ibs(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.float64
 
     """
     return _native.ibs(
-        doubles(high, "IBS", "high"), doubles(low, "IBS", "low"), doubles(close, "IBS", "close"), [], None
+        _inputs.doubles(high, "IBS", "high"),
+        _inputs.doubles(low, "IBS", "low"),
+        _inputs.doubles(close, "IBS", "close"),
+        [],
+        None,
     )
 
 
 def ichimoku(
-    high: ArrayLike, low: ArrayLike, tenkanperiod: int = 9, kijunperiod: int = 26, senkoubperiod: int = 52
+    high: ArrayLike,
+    low: ArrayLike,
+    tenkanperiod: int | np.integer = 9,
+    kijunperiod: int | np.integer = 26,
+    senkoubperiod: int | np.integer = 52,
 ) -> ICHIMOKU:
     """Ichimoku Kinko Hyo.
 
@@ -3598,8 +3628,8 @@ def ichimoku(
     """
     return ICHIMOKU(
         *_native.ichimoku(
-            doubles(high, "ICHIMOKU", "high"),
-            doubles(low, "ICHIMOKU", "low"),
+            _inputs.doubles(high, "ICHIMOKU", "high"),
+            _inputs.doubles(low, "ICHIMOKU", "low"),
             tenkanperiod,
             kijunperiod,
             senkoubperiod,
@@ -3609,7 +3639,7 @@ def ichimoku(
     )
 
 
-def imi(open: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def imi(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Intraday Momentum Index.
 
     Group: Momentum Indicators.
@@ -3623,14 +3653,13 @@ def imi(open: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.f
         real, at the input's length.
 
     """
-    return _native.imi(doubles(open, "IMI", "open"), doubles(close, "IMI", "close"), timeperiod, [], None)
+    return _native.imi(
+        _inputs.doubles(open, "IMI", "open"), _inputs.doubles(close, "IMI", "close"), timeperiod, [], None
+    )
 
 
 def kama(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Kaufman Adaptive Moving Average.
 
@@ -3646,7 +3675,10 @@ def kama(
 
     """
     return _native.kama(
-        doubles(real, "KAMA", "real"), timeperiod, unstable_pairs("KAMA", frozenset({"KAMA"}), unstable), None
+        _inputs.doubles(real, "KAMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("KAMA", frozenset({"KAMA"}), unstable),
+        None,
     )
 
 
@@ -3654,11 +3686,11 @@ def kc(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 20,
-    atrperiod: int = 10,
-    nbdev: float = 2.0,
+    timeperiod: int | np.integer = 20,
+    atrperiod: int | np.integer = 10,
+    nbdev: float | np.floating | np.integer = 2.0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> KC:
     """Keltner Channels.
 
@@ -3679,13 +3711,13 @@ def kc(
     """
     return KC(
         *_native.kc(
-            doubles(high, "KC", "high"),
-            doubles(low, "KC", "low"),
-            doubles(close, "KC", "close"),
+            _inputs.doubles(high, "KC", "high"),
+            _inputs.doubles(low, "KC", "low"),
+            _inputs.doubles(close, "KC", "close"),
             timeperiod,
             atrperiod,
             nbdev,
-            unstable_pairs("KC", frozenset({"ATR", "EMA"}), unstable),
+            _inputs.unstable_pairs("KC", frozenset({"ATR", "EMA"}), unstable),
             None,
         )
     )
@@ -3695,13 +3727,13 @@ def kdj(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    fastk_period: int = 9,
-    slowk_period: int = 3,
-    slowk_matype: int = 13,
-    slowd_period: int = 3,
-    slowd_matype: int = 13,
+    fastk_period: int | np.integer = 9,
+    slowk_period: int | np.integer = 3,
+    slowk_matype: int | np.integer = 13,
+    slowd_period: int | np.integer = 3,
+    slowd_matype: int | np.integer = 13,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> KDJ:
     """KDJ Stochastic.
 
@@ -3724,15 +3756,15 @@ def kdj(
     """
     return KDJ(
         *_native.kdj(
-            doubles(high, "KDJ", "high"),
-            doubles(low, "KDJ", "low"),
-            doubles(close, "KDJ", "close"),
+            _inputs.doubles(high, "KDJ", "high"),
+            _inputs.doubles(low, "KDJ", "low"),
+            _inputs.doubles(close, "KDJ", "close"),
             fastk_period,
             slowk_period,
             slowk_matype,
             slowd_period,
             slowd_matype,
-            unstable_pairs("KDJ", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("KDJ", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
@@ -3740,15 +3772,15 @@ def kdj(
 
 def kst(
     real: ArrayLike,
-    roc1period: int = 10,
-    roc2period: int = 15,
-    roc3period: int = 20,
-    roc4period: int = 30,
-    sma1period: int = 10,
-    sma2period: int = 10,
-    sma3period: int = 10,
-    sma4period: int = 15,
-    signalperiod: int = 9,
+    roc1period: int | np.integer = 10,
+    roc2period: int | np.integer = 15,
+    roc3period: int | np.integer = 20,
+    roc4period: int | np.integer = 30,
+    sma1period: int | np.integer = 10,
+    sma2period: int | np.integer = 10,
+    sma3period: int | np.integer = 10,
+    sma4period: int | np.integer = 15,
+    signalperiod: int | np.integer = 9,
 ) -> KST:
     """Know Sure Thing (Pring).
 
@@ -3772,7 +3804,7 @@ def kst(
     """
     return KST(
         *_native.kst(
-            doubles(real, "KST", "real"),
+            _inputs.doubles(real, "KST", "real"),
             roc1period,
             roc2period,
             roc3period,
@@ -3790,19 +3822,19 @@ def kst(
 
 def kstext(
     real: ArrayLike,
-    roc1period: int = 10,
-    roc2period: int = 15,
-    roc3period: int = 20,
-    roc4period: int = 30,
-    ma1period: int = 10,
-    ma2period: int = 10,
-    ma3period: int = 10,
-    ma4period: int = 15,
-    signalperiod: int = 9,
-    rocmatype: int = 0,
-    signalmatype: int = 0,
+    roc1period: int | np.integer = 10,
+    roc2period: int | np.integer = 15,
+    roc3period: int | np.integer = 20,
+    roc4period: int | np.integer = 30,
+    ma1period: int | np.integer = 10,
+    ma2period: int | np.integer = 10,
+    ma3period: int | np.integer = 10,
+    ma4period: int | np.integer = 15,
+    signalperiod: int | np.integer = 9,
+    rocmatype: int | np.integer = 0,
+    signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> KSTEXT:
     """Know Sure Thing with controllable MA type.
 
@@ -3829,7 +3861,7 @@ def kstext(
     """
     return KSTEXT(
         *_native.kstext(
-            doubles(real, "KSTEXT", "real"),
+            _inputs.doubles(real, "KSTEXT", "real"),
             roc1period,
             roc2period,
             roc3period,
@@ -3841,13 +3873,13 @@ def kstext(
             signalperiod,
             rocmatype,
             signalmatype,
-            unstable_pairs("KSTEXT", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("KSTEXT", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
 
 
-def kurtosis(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def kurtosis(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Rolling Excess Kurtosis.
 
     Group: Statistic Functions.
@@ -3860,7 +3892,7 @@ def kurtosis(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.kurtosis(doubles(real, "KURTOSIS", "real"), timeperiod, [], None)
+    return _native.kurtosis(_inputs.doubles(real, "KURTOSIS", "real"), timeperiod, [], None)
 
 
 def kvo(
@@ -3868,11 +3900,11 @@ def kvo(
     low: ArrayLike,
     close: ArrayLike,
     volume: ArrayLike,
-    fastperiod: int = 34,
-    slowperiod: int = 55,
-    signalperiod: int = 13,
+    fastperiod: int | np.integer = 34,
+    slowperiod: int | np.integer = 55,
+    signalperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> KVO:
     """Klinger Volume Oscillator.
 
@@ -3894,20 +3926,20 @@ def kvo(
     """
     return KVO(
         *_native.kvo(
-            doubles(high, "KVO", "high"),
-            doubles(low, "KVO", "low"),
-            doubles(close, "KVO", "close"),
-            doubles(volume, "KVO", "volume"),
+            _inputs.doubles(high, "KVO", "high"),
+            _inputs.doubles(low, "KVO", "low"),
+            _inputs.doubles(close, "KVO", "close"),
+            _inputs.doubles(volume, "KVO", "volume"),
             fastperiod,
             slowperiod,
             signalperiod,
-            unstable_pairs("KVO", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("KVO", frozenset({"EMA"}), unstable),
             None,
         )
     )
 
 
-def linearreg(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def linearreg(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Linear Regression.
 
     Group: Statistic Functions.
@@ -3920,10 +3952,10 @@ def linearreg(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.linearreg(doubles(real, "LINEARREG", "real"), timeperiod, [], None)
+    return _native.linearreg(_inputs.doubles(real, "LINEARREG", "real"), timeperiod, [], None)
 
 
-def linearreg_angle(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def linearreg_angle(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Linear Regression Angle.
 
     Group: Statistic Functions.
@@ -3936,10 +3968,10 @@ def linearreg_angle(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64
         real, at the input's length.
 
     """
-    return _native.linearreg_angle(doubles(real, "LINEARREG_ANGLE", "real"), timeperiod, [], None)
+    return _native.linearreg_angle(_inputs.doubles(real, "LINEARREG_ANGLE", "real"), timeperiod, [], None)
 
 
-def linearreg_intercept(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def linearreg_intercept(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Linear Regression Intercept.
 
     Group: Statistic Functions.
@@ -3952,10 +3984,10 @@ def linearreg_intercept(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.flo
         real, at the input's length.
 
     """
-    return _native.linearreg_intercept(doubles(real, "LINEARREG_INTERCEPT", "real"), timeperiod, [], None)
+    return _native.linearreg_intercept(_inputs.doubles(real, "LINEARREG_INTERCEPT", "real"), timeperiod, [], None)
 
 
-def linearreg_slope(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def linearreg_slope(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Linear Regression Slope.
 
     Group: Statistic Functions.
@@ -3968,7 +4000,7 @@ def linearreg_slope(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64
         real, at the input's length.
 
     """
-    return _native.linearreg_slope(doubles(real, "LINEARREG_SLOPE", "real"), timeperiod, [], None)
+    return _native.linearreg_slope(_inputs.doubles(real, "LINEARREG_SLOPE", "real"), timeperiod, [], None)
 
 
 def ln(real: ArrayLike) -> NDArray[np.float64]:
@@ -3983,7 +4015,7 @@ def ln(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.ln(doubles(real, "LN", "real"), [], None)
+    return _native.ln(_inputs.doubles(real, "LN", "real"), [], None)
 
 
 def log10(real: ArrayLike) -> NDArray[np.float64]:
@@ -3998,15 +4030,15 @@ def log10(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.log10(doubles(real, "LOG10", "real"), [], None)
+    return _native.log10(_inputs.doubles(real, "LOG10", "real"), [], None)
 
 
 def ma(
     real: ArrayLike,
-    timeperiod: int = 30,
-    matype: int = 0,
+    timeperiod: int | np.integer = 30,
+    matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Moving average.
 
@@ -4023,21 +4055,21 @@ def ma(
 
     """
     return _native.ma(
-        doubles(real, "MA", "real"),
+        _inputs.doubles(real, "MA", "real"),
         timeperiod,
         matype,
-        unstable_pairs("MA", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("MA", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
 
 def macd(
     real: ArrayLike,
-    fastperiod: int = 12,
-    slowperiod: int = 26,
-    signalperiod: int = 9,
+    fastperiod: int | np.integer = 12,
+    slowperiod: int | np.integer = 26,
+    signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> MACD:
     """Moving Average Convergence/Divergence.
 
@@ -4056,11 +4088,11 @@ def macd(
     """
     return MACD(
         *_native.macd(
-            doubles(real, "MACD", "real"),
+            _inputs.doubles(real, "MACD", "real"),
             fastperiod,
             slowperiod,
             signalperiod,
-            unstable_pairs("MACD", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("MACD", frozenset({"EMA"}), unstable),
             None,
         )
     )
@@ -4068,14 +4100,14 @@ def macd(
 
 def macdext(
     real: ArrayLike,
-    fastperiod: int = 12,
-    fastmatype: int = 0,
-    slowperiod: int = 26,
-    slowmatype: int = 0,
-    signalperiod: int = 9,
-    signalmatype: int = 0,
+    fastperiod: int | np.integer = 12,
+    fastmatype: int | np.integer = 0,
+    slowperiod: int | np.integer = 26,
+    slowmatype: int | np.integer = 0,
+    signalperiod: int | np.integer = 9,
+    signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> MACDEXT:
     """MACD with controllable MA type.
 
@@ -4097,24 +4129,21 @@ def macdext(
     """
     return MACDEXT(
         *_native.macdext(
-            doubles(real, "MACDEXT", "real"),
+            _inputs.doubles(real, "MACDEXT", "real"),
             fastperiod,
             fastmatype,
             slowperiod,
             slowmatype,
             signalperiod,
             signalmatype,
-            unstable_pairs("MACDEXT", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("MACDEXT", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
 
 
 def macdfix(
-    real: ArrayLike,
-    signalperiod: int = 9,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, signalperiod: int | np.integer = 9, *, unstable: Mapping[Any, int] | None = None
 ) -> MACDFIX:
     """Moving Average Convergence/Divergence Fix 12/26.
 
@@ -4131,9 +4160,9 @@ def macdfix(
     """
     return MACDFIX(
         *_native.macdfix(
-            doubles(real, "MACDFIX", "real"),
+            _inputs.doubles(real, "MACDFIX", "real"),
             signalperiod,
-            unstable_pairs("MACDFIX", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("MACDFIX", frozenset({"EMA"}), unstable),
             None,
         )
     )
@@ -4141,10 +4170,10 @@ def macdfix(
 
 def mama(
     real: ArrayLike,
-    fastlimit: float = 0.5,
-    slowlimit: float = 0.05,
+    fastlimit: float | np.floating | np.integer = 0.5,
+    slowlimit: float | np.floating | np.integer = 0.05,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> MAMA:
     """MESA Adaptive Moving Average.
 
@@ -4162,10 +4191,10 @@ def mama(
     """
     return MAMA(
         *_native.mama(
-            doubles(real, "MAMA", "real"),
+            _inputs.doubles(real, "MAMA", "real"),
             fastlimit,
             slowlimit,
-            unstable_pairs("MAMA", frozenset({"MAMA"}), unstable),
+            _inputs.unstable_pairs("MAMA", frozenset({"MAMA"}), unstable),
             None,
         )
     )
@@ -4186,9 +4215,9 @@ def marketfi(high: ArrayLike, low: ArrayLike, volume: ArrayLike) -> NDArray[np.f
 
     """
     return _native.marketfi(
-        doubles(high, "MARKETFI", "high"),
-        doubles(low, "MARKETFI", "low"),
-        doubles(volume, "MARKETFI", "volume"),
+        _inputs.doubles(high, "MARKETFI", "high"),
+        _inputs.doubles(low, "MARKETFI", "low"),
+        _inputs.doubles(volume, "MARKETFI", "volume"),
         [],
         None,
     )
@@ -4197,10 +4226,10 @@ def marketfi(high: ArrayLike, low: ArrayLike, volume: ArrayLike) -> NDArray[np.f
 def massi(
     high: ArrayLike,
     low: ArrayLike,
-    fastperiod: int = 9,
-    slowperiod: int = 25,
+    fastperiod: int | np.integer = 9,
+    slowperiod: int | np.integer = 25,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Mass Index.
 
@@ -4218,11 +4247,11 @@ def massi(
 
     """
     return _native.massi(
-        doubles(high, "MASSI", "high"),
-        doubles(low, "MASSI", "low"),
+        _inputs.doubles(high, "MASSI", "high"),
+        _inputs.doubles(low, "MASSI", "low"),
         fastperiod,
         slowperiod,
-        unstable_pairs("MASSI", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("MASSI", frozenset({"EMA"}), unstable),
         None,
     )
 
@@ -4230,11 +4259,11 @@ def massi(
 def mavp(
     real: ArrayLike,
     periods: ArrayLike,
-    minperiod: int = 2,
-    maxperiod: int = 30,
-    matype: int = 0,
+    minperiod: int | np.integer = 2,
+    maxperiod: int | np.integer = 30,
+    matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Moving average with variable period.
 
@@ -4255,17 +4284,17 @@ def mavp(
 
     """
     return _native.mavp(
-        doubles(real, "MAVP", "real"),
-        doubles(periods, "MAVP", "periods"),
+        _inputs.doubles(real, "MAVP", "real"),
+        _inputs.doubles(periods, "MAVP", "periods"),
         minperiod,
         maxperiod,
         matype,
-        unstable_pairs("MAVP", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("MAVP", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
 
-def max(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def max(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Highest value over a specified period.
 
     Group: Math Operators.
@@ -4278,10 +4307,10 @@ def max(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.max(doubles(real, "MAX", "real"), timeperiod, [], None)
+    return _native.max(_inputs.doubles(real, "MAX", "real"), timeperiod, [], None)
 
 
-def maxindex(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.int32]:
+def maxindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.int32]:
     """Index of highest value over a specified period.
 
     Group: Math Operators.
@@ -4294,14 +4323,11 @@ def maxindex(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.int32]:
         integer, at the input's length.
 
     """
-    return _native.maxindex(doubles(real, "MAXINDEX", "real"), timeperiod, [], None)
+    return _native.maxindex(_inputs.doubles(real, "MAXINDEX", "real"), timeperiod, [], None)
 
 
 def mcgd(
-    real: ArrayLike,
-    timeperiod: int = 14,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """McGinley Dynamic.
 
@@ -4317,11 +4343,14 @@ def mcgd(
 
     """
     return _native.mcgd(
-        doubles(real, "MCGD", "real"), timeperiod, unstable_pairs("MCGD", frozenset({"MCGD"}), unstable), None
+        _inputs.doubles(real, "MCGD", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("MCGD", frozenset({"MCGD"}), unstable),
+        None,
     )
 
 
-def median(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def median(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Rolling Median.
 
     Group: Statistic Functions.
@@ -4334,7 +4363,7 @@ def median(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.median(doubles(real, "MEDIAN", "real"), timeperiod, [], None)
+    return _native.median(_inputs.doubles(real, "MEDIAN", "real"), timeperiod, [], None)
 
 
 def medprice(high: ArrayLike, low: ArrayLike) -> NDArray[np.float64]:
@@ -4350,11 +4379,13 @@ def medprice(high: ArrayLike, low: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.medprice(doubles(high, "MEDPRICE", "high"), doubles(low, "MEDPRICE", "low"), [], None)
+    return _native.medprice(
+        _inputs.doubles(high, "MEDPRICE", "high"), _inputs.doubles(low, "MEDPRICE", "low"), [], None
+    )
 
 
 def mfi(
-    high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int = 14
+    high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 14
 ) -> NDArray[np.float64]:
     """Money Flow Index.
 
@@ -4372,17 +4403,17 @@ def mfi(
 
     """
     return _native.mfi(
-        doubles(high, "MFI", "high"),
-        doubles(low, "MFI", "low"),
-        doubles(close, "MFI", "close"),
-        doubles(volume, "MFI", "volume"),
+        _inputs.doubles(high, "MFI", "high"),
+        _inputs.doubles(low, "MFI", "low"),
+        _inputs.doubles(close, "MFI", "close"),
+        _inputs.doubles(volume, "MFI", "volume"),
         timeperiod,
         [],
         None,
     )
 
 
-def midpoint(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def midpoint(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """MidPoint over period.
 
     Group: Overlap Studies.
@@ -4395,10 +4426,10 @@ def midpoint(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.midpoint(doubles(real, "MIDPOINT", "real"), timeperiod, [], None)
+    return _native.midpoint(_inputs.doubles(real, "MIDPOINT", "real"), timeperiod, [], None)
 
 
-def midprice(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def midprice(high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Midpoint Price over period.
 
     Group: Overlap Studies.
@@ -4412,10 +4443,12 @@ def midprice(high: ArrayLike, low: ArrayLike, timeperiod: int = 14) -> NDArray[n
         real, at the input's length.
 
     """
-    return _native.midprice(doubles(high, "MIDPRICE", "high"), doubles(low, "MIDPRICE", "low"), timeperiod, [], None)
+    return _native.midprice(
+        _inputs.doubles(high, "MIDPRICE", "high"), _inputs.doubles(low, "MIDPRICE", "low"), timeperiod, [], None
+    )
 
 
-def min(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def min(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Lowest value over a specified period.
 
     Group: Math Operators.
@@ -4428,10 +4461,10 @@ def min(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.min(doubles(real, "MIN", "real"), timeperiod, [], None)
+    return _native.min(_inputs.doubles(real, "MIN", "real"), timeperiod, [], None)
 
 
-def minindex(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.int32]:
+def minindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.int32]:
     """Index of lowest value over a specified period.
 
     Group: Math Operators.
@@ -4444,10 +4477,10 @@ def minindex(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.int32]:
         integer, at the input's length.
 
     """
-    return _native.minindex(doubles(real, "MININDEX", "real"), timeperiod, [], None)
+    return _native.minindex(_inputs.doubles(real, "MININDEX", "real"), timeperiod, [], None)
 
 
-def minmax(real: ArrayLike, timeperiod: int = 30) -> MINMAX:
+def minmax(real: ArrayLike, timeperiod: int | np.integer = 30) -> MINMAX:
     """Lowest and highest values over a specified period.
 
     Group: Math Operators.
@@ -4460,10 +4493,10 @@ def minmax(real: ArrayLike, timeperiod: int = 30) -> MINMAX:
         min, max, at the input's length.
 
     """
-    return MINMAX(*_native.minmax(doubles(real, "MINMAX", "real"), timeperiod, [], None))
+    return MINMAX(*_native.minmax(_inputs.doubles(real, "MINMAX", "real"), timeperiod, [], None))
 
 
-def minmaxindex(real: ArrayLike, timeperiod: int = 30) -> MINMAXINDEX:
+def minmaxindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> MINMAXINDEX:
     """Indexes of lowest and highest values over a specified period.
 
     Group: Math Operators.
@@ -4476,16 +4509,16 @@ def minmaxindex(real: ArrayLike, timeperiod: int = 30) -> MINMAXINDEX:
         minidx, maxidx, at the input's length.
 
     """
-    return MINMAXINDEX(*_native.minmaxindex(doubles(real, "MINMAXINDEX", "real"), timeperiod, [], None))
+    return MINMAXINDEX(*_native.minmaxindex(_inputs.doubles(real, "MINMAXINDEX", "real"), timeperiod, [], None))
 
 
 def minus_di(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Minus Directional Indicator.
 
@@ -4503,21 +4536,17 @@ def minus_di(
 
     """
     return _native.minus_di(
-        doubles(high, "MINUS_DI", "high"),
-        doubles(low, "MINUS_DI", "low"),
-        doubles(close, "MINUS_DI", "close"),
+        _inputs.doubles(high, "MINUS_DI", "high"),
+        _inputs.doubles(low, "MINUS_DI", "low"),
+        _inputs.doubles(close, "MINUS_DI", "close"),
         timeperiod,
-        unstable_pairs("MINUS_DI", frozenset({"MINUS_DI"}), unstable),
+        _inputs.unstable_pairs("MINUS_DI", frozenset({"MINUS_DI"}), unstable),
         None,
     )
 
 
 def minus_dm(
-    high: ArrayLike,
-    low: ArrayLike,
-    timeperiod: int = 14,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Minus Directional Movement.
 
@@ -4534,15 +4563,15 @@ def minus_dm(
 
     """
     return _native.minus_dm(
-        doubles(high, "MINUS_DM", "high"),
-        doubles(low, "MINUS_DM", "low"),
+        _inputs.doubles(high, "MINUS_DM", "high"),
+        _inputs.doubles(low, "MINUS_DM", "low"),
         timeperiod,
-        unstable_pairs("MINUS_DM", frozenset({"MINUS_DM"}), unstable),
+        _inputs.unstable_pairs("MINUS_DM", frozenset({"MINUS_DM"}), unstable),
         None,
     )
 
 
-def mom(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def mom(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Momentum.
 
     Group: Momentum Indicators.
@@ -4555,7 +4584,7 @@ def mom(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.mom(doubles(real, "MOM", "real"), timeperiod, [], None)
+    return _native.mom(_inputs.doubles(real, "MOM", "real"), timeperiod, [], None)
 
 
 def mult(real0: ArrayLike, real1: ArrayLike) -> NDArray[np.float64]:
@@ -4571,16 +4600,16 @@ def mult(real0: ArrayLike, real1: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.mult(doubles(real0, "MULT", "real0"), doubles(real1, "MULT", "real1"), [], None)
+    return _native.mult(_inputs.doubles(real0, "MULT", "real0"), _inputs.doubles(real1, "MULT", "real1"), [], None)
 
 
 def natr(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Normalized Average True Range.
 
@@ -4598,11 +4627,11 @@ def natr(
 
     """
     return _native.natr(
-        doubles(high, "NATR", "high"),
-        doubles(low, "NATR", "low"),
-        doubles(close, "NATR", "close"),
+        _inputs.doubles(high, "NATR", "high"),
+        _inputs.doubles(low, "NATR", "low"),
+        _inputs.doubles(close, "NATR", "close"),
         timeperiod,
-        unstable_pairs("NATR", frozenset({"NATR"}), unstable),
+        _inputs.unstable_pairs("NATR", frozenset({"NATR"}), unstable),
         None,
     )
 
@@ -4620,7 +4649,7 @@ def nvi(close: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.nvi(doubles(close, "NVI", "close"), doubles(volume, "NVI", "volume"), [], None)
+    return _native.nvi(_inputs.doubles(close, "NVI", "close"), _inputs.doubles(volume, "NVI", "volume"), [], None)
 
 
 def obv(real: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
@@ -4636,17 +4665,17 @@ def obv(real: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.obv(doubles(real, "OBV", "real"), doubles(volume, "OBV", "volume"), [], None)
+    return _native.obv(_inputs.doubles(real, "OBV", "real"), _inputs.doubles(volume, "OBV", "volume"), [], None)
 
 
 def percentb(
     real: ArrayLike,
-    timeperiod: int = 20,
-    nbdevup: float = 2.0,
-    nbdevdn: float = 2.0,
-    matype: int = 0,
+    timeperiod: int | np.integer = 20,
+    nbdevup: float | np.floating | np.integer = 2.0,
+    nbdevdn: float | np.floating | np.integer = 2.0,
+    matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Bollinger Bands %B.
 
@@ -4665,17 +4694,19 @@ def percentb(
 
     """
     return _native.percentb(
-        doubles(real, "PERCENTB", "real"),
+        _inputs.doubles(real, "PERCENTB", "real"),
         timeperiod,
         nbdevup,
         nbdevdn,
         matype,
-        unstable_pairs("PERCENTB", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("PERCENTB", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
 
-def percentile(real: ArrayLike, timeperiod: int = 100, percentile: float = 50.0) -> NDArray[np.float64]:
+def percentile(
+    real: ArrayLike, timeperiod: int | np.integer = 100, percentile: float | np.floating | np.integer = 50.0
+) -> NDArray[np.float64]:
     """Percentile (nearest rank).
 
     Group: Statistic Functions.
@@ -4689,10 +4720,10 @@ def percentile(real: ArrayLike, timeperiod: int = 100, percentile: float = 50.0)
         real, at the input's length.
 
     """
-    return _native.percentile(doubles(real, "PERCENTILE", "real"), timeperiod, percentile, [], None)
+    return _native.percentile(_inputs.doubles(real, "PERCENTILE", "real"), timeperiod, percentile, [], None)
 
 
-def percentrank(real: ArrayLike, timeperiod: int = 100) -> NDArray[np.float64]:
+def percentrank(real: ArrayLike, timeperiod: int | np.integer = 100) -> NDArray[np.float64]:
     """Percent Rank.
 
     Group: Statistic Functions.
@@ -4705,16 +4736,16 @@ def percentrank(real: ArrayLike, timeperiod: int = 100) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.percentrank(doubles(real, "PERCENTRANK", "real"), timeperiod, [], None)
+    return _native.percentrank(_inputs.doubles(real, "PERCENTRANK", "real"), timeperiod, [], None)
 
 
 def plus_di(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 14,
+    timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Plus Directional Indicator.
 
@@ -4732,21 +4763,17 @@ def plus_di(
 
     """
     return _native.plus_di(
-        doubles(high, "PLUS_DI", "high"),
-        doubles(low, "PLUS_DI", "low"),
-        doubles(close, "PLUS_DI", "close"),
+        _inputs.doubles(high, "PLUS_DI", "high"),
+        _inputs.doubles(low, "PLUS_DI", "low"),
+        _inputs.doubles(close, "PLUS_DI", "close"),
         timeperiod,
-        unstable_pairs("PLUS_DI", frozenset({"PLUS_DI"}), unstable),
+        _inputs.unstable_pairs("PLUS_DI", frozenset({"PLUS_DI"}), unstable),
         None,
     )
 
 
 def plus_dm(
-    high: ArrayLike,
-    low: ArrayLike,
-    timeperiod: int = 14,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Plus Directional Movement.
 
@@ -4763,21 +4790,21 @@ def plus_dm(
 
     """
     return _native.plus_dm(
-        doubles(high, "PLUS_DM", "high"),
-        doubles(low, "PLUS_DM", "low"),
+        _inputs.doubles(high, "PLUS_DM", "high"),
+        _inputs.doubles(low, "PLUS_DM", "low"),
         timeperiod,
-        unstable_pairs("PLUS_DM", frozenset({"PLUS_DM"}), unstable),
+        _inputs.unstable_pairs("PLUS_DM", frozenset({"PLUS_DM"}), unstable),
         None,
     )
 
 
 def ppo(
     real: ArrayLike,
-    fastperiod: int = 12,
-    slowperiod: int = 26,
-    matype: int = 1,
+    fastperiod: int | np.integer = 12,
+    slowperiod: int | np.integer = 26,
+    matype: int | np.integer = 1,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Percentage Price Oscillator.
 
@@ -4795,11 +4822,11 @@ def ppo(
 
     """
     return _native.ppo(
-        doubles(real, "PPO", "real"),
+        _inputs.doubles(real, "PPO", "real"),
         fastperiod,
         slowperiod,
         matype,
-        unstable_pairs("PPO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("PPO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
@@ -4808,10 +4835,10 @@ def pso(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    fastk_period: int = 8,
-    emaperiod: int = 5,
+    fastk_period: int | np.integer = 8,
+    emaperiod: int | np.integer = 5,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Premier Stochastic Oscillator.
 
@@ -4830,12 +4857,12 @@ def pso(
 
     """
     return _native.pso(
-        doubles(high, "PSO", "high"),
-        doubles(low, "PSO", "low"),
-        doubles(close, "PSO", "close"),
+        _inputs.doubles(high, "PSO", "high"),
+        _inputs.doubles(low, "PSO", "low"),
+        _inputs.doubles(close, "PSO", "close"),
         fastk_period,
         emaperiod,
-        unstable_pairs("PSO", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("PSO", frozenset({"EMA"}), unstable),
         None,
     )
 
@@ -4853,16 +4880,16 @@ def pvi(close: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.pvi(doubles(close, "PVI", "close"), doubles(volume, "PVI", "volume"), [], None)
+    return _native.pvi(_inputs.doubles(close, "PVI", "close"), _inputs.doubles(volume, "PVI", "volume"), [], None)
 
 
 def pvo(
     volume: ArrayLike,
-    fastperiod: int = 12,
-    slowperiod: int = 26,
-    matype: int = 1,
+    fastperiod: int | np.integer = 12,
+    slowperiod: int | np.integer = 26,
+    matype: int | np.integer = 1,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Percentage Volume Oscillator.
 
@@ -4880,11 +4907,11 @@ def pvo(
 
     """
     return _native.pvo(
-        doubles(volume, "PVO", "volume"),
+        _inputs.doubles(volume, "PVO", "volume"),
         fastperiod,
         slowperiod,
         matype,
-        unstable_pairs("PVO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+        _inputs.unstable_pairs("PVO", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
         None,
     )
 
@@ -4902,10 +4929,10 @@ def pvt(close: ArrayLike, volume: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.pvt(doubles(close, "PVT", "close"), doubles(volume, "PVT", "volume"), [], None)
+    return _native.pvt(_inputs.doubles(close, "PVT", "close"), _inputs.doubles(volume, "PVT", "volume"), [], None)
 
 
-def qstick(open: ArrayLike, close: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def qstick(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Qstick.
 
     Group: Momentum Indicators.
@@ -4919,14 +4946,13 @@ def qstick(open: ArrayLike, close: ArrayLike, timeperiod: int = 10) -> NDArray[n
         real, at the input's length.
 
     """
-    return _native.qstick(doubles(open, "QSTICK", "open"), doubles(close, "QSTICK", "close"), timeperiod, [], None)
+    return _native.qstick(
+        _inputs.doubles(open, "QSTICK", "open"), _inputs.doubles(close, "QSTICK", "close"), timeperiod, [], None
+    )
 
 
 def rma(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Wilder's Smoothed Moving Average.
 
@@ -4942,11 +4968,14 @@ def rma(
 
     """
     return _native.rma(
-        doubles(real, "RMA", "real"), timeperiod, unstable_pairs("RMA", frozenset({"RMA"}), unstable), None
+        _inputs.doubles(real, "RMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("RMA", frozenset({"RMA"}), unstable),
+        None,
     )
 
 
-def roc(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def roc(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Rate of change : ((price/prevPrice)-1)*100.
 
     Group: Momentum Indicators.
@@ -4959,10 +4988,10 @@ def roc(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.roc(doubles(real, "ROC", "real"), timeperiod, [], None)
+    return _native.roc(_inputs.doubles(real, "ROC", "real"), timeperiod, [], None)
 
 
-def rocp(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def rocp(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Rate of change Percentage: (price-prevPrice)/prevPrice.
 
     Group: Momentum Indicators.
@@ -4975,10 +5004,10 @@ def rocp(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.rocp(doubles(real, "ROCP", "real"), timeperiod, [], None)
+    return _native.rocp(_inputs.doubles(real, "ROCP", "real"), timeperiod, [], None)
 
 
-def rocr(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def rocr(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Rate of change ratio: (price/prevPrice).
 
     Group: Momentum Indicators.
@@ -4991,10 +5020,10 @@ def rocr(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.rocr(doubles(real, "ROCR", "real"), timeperiod, [], None)
+    return _native.rocr(_inputs.doubles(real, "ROCR", "real"), timeperiod, [], None)
 
 
-def rocr100(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
+def rocr100(real: ArrayLike, timeperiod: int | np.integer = 10) -> NDArray[np.float64]:
     """Rate of change ratio 100 scale: (price/prevPrice)*100.
 
     Group: Momentum Indicators.
@@ -5007,7 +5036,7 @@ def rocr100(real: ArrayLike, timeperiod: int = 10) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.rocr100(doubles(real, "ROCR100", "real"), timeperiod, [], None)
+    return _native.rocr100(_inputs.doubles(real, "ROCR100", "real"), timeperiod, [], None)
 
 
 def rogerssatchell(
@@ -5015,8 +5044,8 @@ def rogerssatchell(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 10,
-    annualization: float = 252.0,
+    timeperiod: int | np.integer = 10,
+    annualization: float | np.floating | np.integer = 252.0,
 ) -> NDArray[np.float64]:
     """Rogers-Satchell Volatility.
 
@@ -5035,10 +5064,10 @@ def rogerssatchell(
 
     """
     return _native.rogerssatchell(
-        doubles(open, "ROGERSSATCHELL", "open"),
-        doubles(high, "ROGERSSATCHELL", "high"),
-        doubles(low, "ROGERSSATCHELL", "low"),
-        doubles(close, "ROGERSSATCHELL", "close"),
+        _inputs.doubles(open, "ROGERSSATCHELL", "open"),
+        _inputs.doubles(high, "ROGERSSATCHELL", "high"),
+        _inputs.doubles(low, "ROGERSSATCHELL", "low"),
+        _inputs.doubles(close, "ROGERSSATCHELL", "close"),
         timeperiod,
         annualization,
         [],
@@ -5047,10 +5076,7 @@ def rogerssatchell(
 
 
 def rsi(
-    real: ArrayLike,
-    timeperiod: int = 14,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Relative Strength Index.
 
@@ -5066,16 +5092,19 @@ def rsi(
 
     """
     return _native.rsi(
-        doubles(real, "RSI", "real"), timeperiod, unstable_pairs("RSI", frozenset({"RSI"}), unstable), None
+        _inputs.doubles(real, "RSI", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("RSI", frozenset({"RSI"}), unstable),
+        None,
     )
 
 
 def rvi(
     real: ArrayLike,
-    timeperiod: int = 14,
-    stddevperiod: int = 10,
+    timeperiod: int | np.integer = 14,
+    stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Relative Volatility Index.
 
@@ -5092,10 +5121,10 @@ def rvi(
 
     """
     return _native.rvi(
-        doubles(real, "RVI", "real"),
+        _inputs.doubles(real, "RVI", "real"),
         timeperiod,
         stddevperiod,
-        unstable_pairs("RVI", frozenset({"RVI"}), unstable),
+        _inputs.unstable_pairs("RVI", frozenset({"RVI"}), unstable),
         None,
     )
 
@@ -5103,10 +5132,10 @@ def rvi(
 def rvir(
     high: ArrayLike,
     low: ArrayLike,
-    timeperiod: int = 14,
-    stddevperiod: int = 10,
+    timeperiod: int | np.integer = 14,
+    stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Relative Volatility Index, refined high/low form.
 
@@ -5124,16 +5153,16 @@ def rvir(
 
     """
     return _native.rvir(
-        doubles(high, "RVIR", "high"),
-        doubles(low, "RVIR", "low"),
+        _inputs.doubles(high, "RVIR", "high"),
+        _inputs.doubles(low, "RVIR", "low"),
         timeperiod,
         stddevperiod,
-        unstable_pairs("RVIR", frozenset({"RVI"}), unstable),
+        _inputs.unstable_pairs("RVIR", frozenset({"RVI"}), unstable),
         None,
     )
 
 
-def rvol(volume: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
+def rvol(volume: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float64]:
     """Relative Volume.
 
     Group: Volume Indicators.
@@ -5146,10 +5175,15 @@ def rvol(volume: ArrayLike, timeperiod: int = 20) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.rvol(doubles(volume, "RVOL", "volume"), timeperiod, [], None)
+    return _native.rvol(_inputs.doubles(volume, "RVOL", "volume"), timeperiod, [], None)
 
 
-def sar(high: ArrayLike, low: ArrayLike, acceleration: float = 0.02, maximum: float = 0.2) -> NDArray[np.float64]:
+def sar(
+    high: ArrayLike,
+    low: ArrayLike,
+    acceleration: float | np.floating | np.integer = 0.02,
+    maximum: float | np.floating | np.integer = 0.2,
+) -> NDArray[np.float64]:
     """Parabolic SAR.
 
     Group: Overlap Studies.
@@ -5164,20 +5198,22 @@ def sar(high: ArrayLike, low: ArrayLike, acceleration: float = 0.02, maximum: fl
         real, at the input's length.
 
     """
-    return _native.sar(doubles(high, "SAR", "high"), doubles(low, "SAR", "low"), acceleration, maximum, [], None)
+    return _native.sar(
+        _inputs.doubles(high, "SAR", "high"), _inputs.doubles(low, "SAR", "low"), acceleration, maximum, [], None
+    )
 
 
 def sarext(
     high: ArrayLike,
     low: ArrayLike,
-    startvalue: float = 0.0,
-    offsetonreverse: float = 0.0,
-    accelerationinitlong: float = 0.02,
-    accelerationlong: float = 0.02,
-    accelerationmaxlong: float = 0.2,
-    accelerationinitshort: float = 0.02,
-    accelerationshort: float = 0.02,
-    accelerationmaxshort: float = 0.2,
+    startvalue: float | np.floating | np.integer = 0.0,
+    offsetonreverse: float | np.floating | np.integer = 0.0,
+    accelerationinitlong: float | np.floating | np.integer = 0.02,
+    accelerationlong: float | np.floating | np.integer = 0.02,
+    accelerationmaxlong: float | np.floating | np.integer = 0.2,
+    accelerationinitshort: float | np.floating | np.integer = 0.02,
+    accelerationshort: float | np.floating | np.integer = 0.02,
+    accelerationmaxshort: float | np.floating | np.integer = 0.2,
 ) -> NDArray[np.float64]:
     """Parabolic SAR - Extended.
 
@@ -5200,8 +5236,8 @@ def sarext(
 
     """
     return _native.sarext(
-        doubles(high, "SAREXT", "high"),
-        doubles(low, "SAREXT", "low"),
+        _inputs.doubles(high, "SAREXT", "high"),
+        _inputs.doubles(low, "SAREXT", "low"),
         startvalue,
         offsetonreverse,
         accelerationinitlong,
@@ -5216,7 +5252,11 @@ def sarext(
 
 
 def si(
-    open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, limitmove: float = 3.0
+    open: ArrayLike,
+    high: ArrayLike,
+    low: ArrayLike,
+    close: ArrayLike,
+    limitmove: float | np.floating | np.integer = 3.0,
 ) -> NDArray[np.float64]:
     """Wilder Swing Index.
 
@@ -5234,10 +5274,10 @@ def si(
 
     """
     return _native.si(
-        doubles(open, "SI", "open"),
-        doubles(high, "SI", "high"),
-        doubles(low, "SI", "low"),
-        doubles(close, "SI", "close"),
+        _inputs.doubles(open, "SI", "open"),
+        _inputs.doubles(high, "SI", "high"),
+        _inputs.doubles(low, "SI", "low"),
+        _inputs.doubles(close, "SI", "close"),
         limitmove,
         [],
         None,
@@ -5256,7 +5296,7 @@ def sin(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sin(doubles(real, "SIN", "real"), [], None)
+    return _native.sin(_inputs.doubles(real, "SIN", "real"), [], None)
 
 
 def sinh(real: ArrayLike) -> NDArray[np.float64]:
@@ -5271,10 +5311,10 @@ def sinh(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sinh(doubles(real, "SINH", "real"), [], None)
+    return _native.sinh(_inputs.doubles(real, "SINH", "real"), [], None)
 
 
-def sma(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def sma(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Simple Moving Average.
 
     Group: Overlap Studies.
@@ -5287,19 +5327,19 @@ def sma(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sma(doubles(real, "SMA", "real"), timeperiod, [], None)
+    return _native.sma(_inputs.doubles(real, "SMA", "real"), timeperiod, [], None)
 
 
 def smi(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 13,
-    fastperiod: int = 2,
-    slowperiod: int = 25,
-    signalperiod: int = 9,
+    timeperiod: int | np.integer = 13,
+    fastperiod: int | np.integer = 2,
+    slowperiod: int | np.integer = 25,
+    signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> SMI:
     """Stochastic Momentum Index.
 
@@ -5321,14 +5361,14 @@ def smi(
     """
     return SMI(
         *_native.smi(
-            doubles(high, "SMI", "high"),
-            doubles(low, "SMI", "low"),
-            doubles(close, "SMI", "close"),
+            _inputs.doubles(high, "SMI", "high"),
+            _inputs.doubles(low, "SMI", "low"),
+            _inputs.doubles(close, "SMI", "close"),
             timeperiod,
             fastperiod,
             slowperiod,
             signalperiod,
-            unstable_pairs("SMI", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("SMI", frozenset({"EMA"}), unstable),
             None,
         )
     )
@@ -5346,19 +5386,19 @@ def sqrt(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sqrt(doubles(real, "SQRT", "real"), [], None)
+    return _native.sqrt(_inputs.doubles(real, "SQRT", "real"), [], None)
 
 
 def sqzmom(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    bbperiod: int = 20,
-    nbdev: float = 2.0,
-    kcperiod: int = 20,
-    factorwide: float = 2.0,
-    factornormal: float = 1.5,
-    factornarrow: float = 1.0,
+    bbperiod: int | np.integer = 20,
+    nbdev: float | np.floating | np.integer = 2.0,
+    kcperiod: int | np.integer = 20,
+    factorwide: float | np.floating | np.integer = 2.0,
+    factornormal: float | np.floating | np.integer = 1.5,
+    factornarrow: float | np.floating | np.integer = 1.0,
 ) -> SQZMOM:
     """Squeeze Momentum and Level.
 
@@ -5383,9 +5423,9 @@ def sqzmom(
     """
     return SQZMOM(
         *_native.sqzmom(
-            doubles(high, "SQZMOM", "high"),
-            doubles(low, "SQZMOM", "low"),
-            doubles(close, "SQZMOM", "close"),
+            _inputs.doubles(high, "SQZMOM", "high"),
+            _inputs.doubles(low, "SQZMOM", "low"),
+            _inputs.doubles(close, "SQZMOM", "close"),
             bbperiod,
             nbdev,
             kcperiod,
@@ -5400,11 +5440,11 @@ def sqzmom(
 
 def stc(
     real: ArrayLike,
-    fastperiod: int = 23,
-    slowperiod: int = 50,
-    cycleperiod: int = 10,
+    fastperiod: int | np.integer = 23,
+    slowperiod: int | np.integer = 50,
+    cycleperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Schaff Trend Cycle.
 
@@ -5422,16 +5462,18 @@ def stc(
 
     """
     return _native.stc(
-        doubles(real, "STC", "real"),
+        _inputs.doubles(real, "STC", "real"),
         fastperiod,
         slowperiod,
         cycleperiod,
-        unstable_pairs("STC", frozenset({"EMA", "STC"}), unstable),
+        _inputs.unstable_pairs("STC", frozenset({"EMA", "STC"}), unstable),
         None,
     )
 
 
-def stddev(real: ArrayLike, timeperiod: int = 5, nbdev: float = 1.0) -> NDArray[np.float64]:
+def stddev(
+    real: ArrayLike, timeperiod: int | np.integer = 5, nbdev: float | np.floating | np.integer = 1.0
+) -> NDArray[np.float64]:
     """Standard Deviation.
 
     Group: Statistic Functions.
@@ -5445,20 +5487,20 @@ def stddev(real: ArrayLike, timeperiod: int = 5, nbdev: float = 1.0) -> NDArray[
         real, at the input's length.
 
     """
-    return _native.stddev(doubles(real, "STDDEV", "real"), timeperiod, nbdev, [], None)
+    return _native.stddev(_inputs.doubles(real, "STDDEV", "real"), timeperiod, nbdev, [], None)
 
 
 def stoch(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    fastk_period: int = 5,
-    slowk_period: int = 3,
-    slowk_matype: int = 0,
-    slowd_period: int = 3,
-    slowd_matype: int = 0,
+    fastk_period: int | np.integer = 5,
+    slowk_period: int | np.integer = 3,
+    slowk_matype: int | np.integer = 0,
+    slowd_period: int | np.integer = 3,
+    slowd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> STOCH:
     """Stochastic.
 
@@ -5481,15 +5523,15 @@ def stoch(
     """
     return STOCH(
         *_native.stoch(
-            doubles(high, "STOCH", "high"),
-            doubles(low, "STOCH", "low"),
-            doubles(close, "STOCH", "close"),
+            _inputs.doubles(high, "STOCH", "high"),
+            _inputs.doubles(low, "STOCH", "low"),
+            _inputs.doubles(close, "STOCH", "close"),
             fastk_period,
             slowk_period,
             slowk_matype,
             slowd_period,
             slowd_matype,
-            unstable_pairs("STOCH", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("STOCH", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
@@ -5499,11 +5541,11 @@ def stochf(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    fastk_period: int = 5,
-    fastd_period: int = 3,
-    fastd_matype: int = 0,
+    fastk_period: int | np.integer = 5,
+    fastd_period: int | np.integer = 3,
+    fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> STOCHF:
     """Stochastic Fast.
 
@@ -5524,13 +5566,13 @@ def stochf(
     """
     return STOCHF(
         *_native.stochf(
-            doubles(high, "STOCHF", "high"),
-            doubles(low, "STOCHF", "low"),
-            doubles(close, "STOCHF", "close"),
+            _inputs.doubles(high, "STOCHF", "high"),
+            _inputs.doubles(low, "STOCHF", "low"),
+            _inputs.doubles(close, "STOCHF", "close"),
             fastk_period,
             fastd_period,
             fastd_matype,
-            unstable_pairs("STOCHF", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs("STOCHF", frozenset({"EMA", "KAMA", "MAMA", "RMA", "T3", "VIDYA"}), unstable),
             None,
         )
     )
@@ -5538,12 +5580,12 @@ def stochf(
 
 def stochrsi(
     real: ArrayLike,
-    timeperiod: int = 14,
-    fastk_period: int = 5,
-    fastd_period: int = 3,
-    fastd_matype: int = 0,
+    timeperiod: int | np.integer = 14,
+    fastk_period: int | np.integer = 5,
+    fastd_period: int | np.integer = 3,
+    fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> STOCHRSI:
     """Stochastic Relative Strength Index.
 
@@ -5563,12 +5605,14 @@ def stochrsi(
     """
     return STOCHRSI(
         *_native.stochrsi(
-            doubles(real, "STOCHRSI", "real"),
+            _inputs.doubles(real, "STOCHRSI", "real"),
             timeperiod,
             fastk_period,
             fastd_period,
             fastd_matype,
-            unstable_pairs("STOCHRSI", frozenset({"EMA", "KAMA", "MAMA", "RMA", "RSI", "T3", "VIDYA"}), unstable),
+            _inputs.unstable_pairs(
+                "STOCHRSI", frozenset({"EMA", "KAMA", "MAMA", "RMA", "RSI", "T3", "VIDYA"}), unstable
+            ),
             None,
         )
     )
@@ -5587,10 +5631,10 @@ def sub(real0: ArrayLike, real1: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sub(doubles(real0, "SUB", "real0"), doubles(real1, "SUB", "real1"), [], None)
+    return _native.sub(_inputs.doubles(real0, "SUB", "real0"), _inputs.doubles(real1, "SUB", "real1"), [], None)
 
 
-def sum(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def sum(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Summation.
 
     Group: Math Operators.
@@ -5603,17 +5647,17 @@ def sum(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.sum(doubles(real, "SUM", "real"), timeperiod, [], None)
+    return _native.sum(_inputs.doubles(real, "SUM", "real"), timeperiod, [], None)
 
 
 def supertrend(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod: int = 10,
-    multiplier: float = 3.0,
+    timeperiod: int | np.integer = 10,
+    multiplier: float | np.floating | np.integer = 3.0,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> SUPERTREND:
     """SuperTrend.
 
@@ -5633,22 +5677,19 @@ def supertrend(
     """
     return SUPERTREND(
         *_native.supertrend(
-            doubles(high, "SUPERTREND", "high"),
-            doubles(low, "SUPERTREND", "low"),
-            doubles(close, "SUPERTREND", "close"),
+            _inputs.doubles(high, "SUPERTREND", "high"),
+            _inputs.doubles(low, "SUPERTREND", "low"),
+            _inputs.doubles(close, "SUPERTREND", "close"),
             timeperiod,
             multiplier,
-            unstable_pairs("SUPERTREND", frozenset({"ATR"}), unstable),
+            _inputs.unstable_pairs("SUPERTREND", frozenset({"ATR"}), unstable),
             None,
         )
     )
 
 
 def swak_2php(
-    real: ArrayLike,
-    timeperiod: int = 20,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Two-Pole High-Pass Filter.
 
@@ -5664,19 +5705,19 @@ def swak_2php(
 
     """
     return _native.swak_2php(
-        doubles(real, "SWAK_2PHP", "real"),
+        _inputs.doubles(real, "SWAK_2PHP", "real"),
         timeperiod,
-        unstable_pairs("SWAK_2PHP", frozenset({"SWAK_2PHP"}), unstable),
+        _inputs.unstable_pairs("SWAK_2PHP", frozenset({"SWAK_2PHP"}), unstable),
         None,
     )
 
 
 def swak_bp(
     real: ArrayLike,
-    timeperiod: int = 20,
-    delta: float = 0.1,
+    timeperiod: int | np.integer = 20,
+    delta: float | np.floating | np.integer = 0.1,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Band-Pass Filter.
 
@@ -5693,19 +5734,16 @@ def swak_bp(
 
     """
     return _native.swak_bp(
-        doubles(real, "SWAK_BP", "real"),
+        _inputs.doubles(real, "SWAK_BP", "real"),
         timeperiod,
         delta,
-        unstable_pairs("SWAK_BP", frozenset({"SWAK_BP"}), unstable),
+        _inputs.unstable_pairs("SWAK_BP", frozenset({"SWAK_BP"}), unstable),
         None,
     )
 
 
 def swak_butter(
-    real: ArrayLike,
-    timeperiod: int = 20,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Butterworth Filter.
 
@@ -5721,18 +5759,15 @@ def swak_butter(
 
     """
     return _native.swak_butter(
-        doubles(real, "SWAK_BUTTER", "real"),
+        _inputs.doubles(real, "SWAK_BUTTER", "real"),
         timeperiod,
-        unstable_pairs("SWAK_BUTTER", frozenset({"SWAK_BUTTER"}), unstable),
+        _inputs.unstable_pairs("SWAK_BUTTER", frozenset({"SWAK_BUTTER"}), unstable),
         None,
     )
 
 
 def swak_gauss(
-    real: ArrayLike,
-    timeperiod: int = 20,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Gaussian Filter.
 
@@ -5748,18 +5783,15 @@ def swak_gauss(
 
     """
     return _native.swak_gauss(
-        doubles(real, "SWAK_GAUSS", "real"),
+        _inputs.doubles(real, "SWAK_GAUSS", "real"),
         timeperiod,
-        unstable_pairs("SWAK_GAUSS", frozenset({"SWAK_GAUSS"}), unstable),
+        _inputs.unstable_pairs("SWAK_GAUSS", frozenset({"SWAK_GAUSS"}), unstable),
         None,
     )
 
 
 def swak_hp(
-    real: ArrayLike,
-    timeperiod: int = 20,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - High-Pass Filter.
 
@@ -5775,16 +5807,19 @@ def swak_hp(
 
     """
     return _native.swak_hp(
-        doubles(real, "SWAK_HP", "real"), timeperiod, unstable_pairs("SWAK_HP", frozenset({"SWAK_HP"}), unstable), None
+        _inputs.doubles(real, "SWAK_HP", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("SWAK_HP", frozenset({"SWAK_HP"}), unstable),
+        None,
     )
 
 
 def t3(
     real: ArrayLike,
-    timeperiod: int = 5,
-    vfactor: float = 0.7,
+    timeperiod: int | np.integer = 5,
+    vfactor: float | np.floating | np.integer = 0.7,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Triple Exponential Moving Average (T3).
 
@@ -5801,7 +5836,11 @@ def t3(
 
     """
     return _native.t3(
-        doubles(real, "T3", "real"), timeperiod, vfactor, unstable_pairs("T3", frozenset({"T3"}), unstable), None
+        _inputs.doubles(real, "T3", "real"),
+        timeperiod,
+        vfactor,
+        _inputs.unstable_pairs("T3", frozenset({"T3"}), unstable),
+        None,
     )
 
 
@@ -5817,7 +5856,7 @@ def tan(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.tan(doubles(real, "TAN", "real"), [], None)
+    return _native.tan(_inputs.doubles(real, "TAN", "real"), [], None)
 
 
 def tanh(real: ArrayLike) -> NDArray[np.float64]:
@@ -5832,14 +5871,11 @@ def tanh(real: ArrayLike) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.tanh(doubles(real, "TANH", "real"), [], None)
+    return _native.tanh(_inputs.doubles(real, "TANH", "real"), [], None)
 
 
 def tema(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Triple Exponential Moving Average.
 
@@ -5855,7 +5891,10 @@ def tema(
 
     """
     return _native.tema(
-        doubles(real, "TEMA", "real"), timeperiod, unstable_pairs("TEMA", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "TEMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("TEMA", frozenset({"EMA"}), unstable),
+        None,
     )
 
 
@@ -5874,11 +5913,15 @@ def trange(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.floa
 
     """
     return _native.trange(
-        doubles(high, "TRANGE", "high"), doubles(low, "TRANGE", "low"), doubles(close, "TRANGE", "close"), [], None
+        _inputs.doubles(high, "TRANGE", "high"),
+        _inputs.doubles(low, "TRANGE", "low"),
+        _inputs.doubles(close, "TRANGE", "close"),
+        [],
+        None,
     )
 
 
-def trima(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def trima(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Triangular Moving Average.
 
     Group: Overlap Studies.
@@ -5891,14 +5934,11 @@ def trima(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.trima(doubles(real, "TRIMA", "real"), timeperiod, [], None)
+    return _native.trima(_inputs.doubles(real, "TRIMA", "real"), timeperiod, [], None)
 
 
 def trix(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
 
@@ -5914,11 +5954,14 @@ def trix(
 
     """
     return _native.trix(
-        doubles(real, "TRIX", "real"), timeperiod, unstable_pairs("TRIX", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "TRIX", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("TRIX", frozenset({"EMA"}), unstable),
+        None,
     )
 
 
-def tsf(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def tsf(real: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Time Series Forecast.
 
     Group: Statistic Functions.
@@ -5931,15 +5974,15 @@ def tsf(real: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.tsf(doubles(real, "TSF", "real"), timeperiod, [], None)
+    return _native.tsf(_inputs.doubles(real, "TSF", "real"), timeperiod, [], None)
 
 
 def tsi(
     real: ArrayLike,
-    firstperiod: int = 25,
-    secondperiod: int = 13,
+    firstperiod: int | np.integer = 25,
+    secondperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """True Strength Index.
 
@@ -5956,10 +5999,10 @@ def tsi(
 
     """
     return _native.tsi(
-        doubles(real, "TSI", "real"),
+        _inputs.doubles(real, "TSI", "real"),
         firstperiod,
         secondperiod,
-        unstable_pairs("TSI", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("TSI", frozenset({"EMA"}), unstable),
         None,
     )
 
@@ -5979,9 +6022,9 @@ def typprice(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.fl
 
     """
     return _native.typprice(
-        doubles(high, "TYPPRICE", "high"),
-        doubles(low, "TYPPRICE", "low"),
-        doubles(close, "TYPPRICE", "close"),
+        _inputs.doubles(high, "TYPPRICE", "high"),
+        _inputs.doubles(low, "TYPPRICE", "low"),
+        _inputs.doubles(close, "TYPPRICE", "close"),
         [],
         None,
     )
@@ -5991,9 +6034,9 @@ def ultosc(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    timeperiod1: int = 7,
-    timeperiod2: int = 14,
-    timeperiod3: int = 28,
+    timeperiod1: int | np.integer = 7,
+    timeperiod2: int | np.integer = 14,
+    timeperiod3: int | np.integer = 28,
 ) -> NDArray[np.float64]:
     """Ultimate Oscillator.
 
@@ -6012,9 +6055,9 @@ def ultosc(
 
     """
     return _native.ultosc(
-        doubles(high, "ULTOSC", "high"),
-        doubles(low, "ULTOSC", "low"),
-        doubles(close, "ULTOSC", "close"),
+        _inputs.doubles(high, "ULTOSC", "high"),
+        _inputs.doubles(low, "ULTOSC", "low"),
+        _inputs.doubles(close, "ULTOSC", "close"),
         timeperiod1,
         timeperiod2,
         timeperiod3,
@@ -6023,7 +6066,9 @@ def ultosc(
     )
 
 
-def var(real: ArrayLike, timeperiod: int = 5, nbdev: float = 1.0) -> NDArray[np.float64]:
+def var(
+    real: ArrayLike, timeperiod: int | np.integer = 5, nbdev: float | np.floating | np.integer = 1.0
+) -> NDArray[np.float64]:
     """Variance.
 
     Group: Statistic Functions.
@@ -6037,10 +6082,10 @@ def var(real: ArrayLike, timeperiod: int = 5, nbdev: float = 1.0) -> NDArray[np.
         real, at the input's length.
 
     """
-    return _native.var(doubles(real, "VAR", "real"), timeperiod, nbdev, [], None)
+    return _native.var(_inputs.doubles(real, "VAR", "real"), timeperiod, nbdev, [], None)
 
 
-def vhf(real: ArrayLike, timeperiod: int = 28) -> NDArray[np.float64]:
+def vhf(real: ArrayLike, timeperiod: int | np.integer = 28) -> NDArray[np.float64]:
     """Vertical Horizontal Filter.
 
     Group: Momentum Indicators.
@@ -6053,15 +6098,15 @@ def vhf(real: ArrayLike, timeperiod: int = 28) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.vhf(doubles(real, "VHF", "real"), timeperiod, [], None)
+    return _native.vhf(_inputs.doubles(real, "VHF", "real"), timeperiod, [], None)
 
 
 def vidya(
     real: ArrayLike,
-    timeperiod: int = 12,
-    cmoperiod: int = 9,
+    timeperiod: int | np.integer = 12,
+    cmoperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> NDArray[np.float64]:
     """Variable Index Dynamic Average.
 
@@ -6078,15 +6123,15 @@ def vidya(
 
     """
     return _native.vidya(
-        doubles(real, "VIDYA", "real"),
+        _inputs.doubles(real, "VIDYA", "real"),
         timeperiod,
         cmoperiod,
-        unstable_pairs("VIDYA", frozenset({"VIDYA"}), unstable),
+        _inputs.unstable_pairs("VIDYA", frozenset({"VIDYA"}), unstable),
         None,
     )
 
 
-def vortex(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> VORTEX:
+def vortex(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> VORTEX:
     """Vortex Indicator.
 
     Group: Momentum Indicators.
@@ -6103,9 +6148,9 @@ def vortex(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 
     """
     return VORTEX(
         *_native.vortex(
-            doubles(high, "VORTEX", "high"),
-            doubles(low, "VORTEX", "low"),
-            doubles(close, "VORTEX", "close"),
+            _inputs.doubles(high, "VORTEX", "high"),
+            _inputs.doubles(low, "VORTEX", "low"),
+            _inputs.doubles(close, "VORTEX", "close"),
             timeperiod,
             [],
             None,
@@ -6129,16 +6174,16 @@ def vwap(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike) -
 
     """
     return _native.vwap(
-        doubles(high, "VWAP", "high"),
-        doubles(low, "VWAP", "low"),
-        doubles(close, "VWAP", "close"),
-        doubles(volume, "VWAP", "volume"),
+        _inputs.doubles(high, "VWAP", "high"),
+        _inputs.doubles(low, "VWAP", "low"),
+        _inputs.doubles(close, "VWAP", "close"),
+        _inputs.doubles(volume, "VWAP", "volume"),
         [],
         None,
     )
 
 
-def vwma(real: ArrayLike, volume: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def vwma(real: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Volume Weighted Moving Average.
 
     Group: Overlap Studies.
@@ -6152,7 +6197,9 @@ def vwma(real: ArrayLike, volume: ArrayLike, timeperiod: int = 30) -> NDArray[np
         real, at the input's length.
 
     """
-    return _native.vwma(doubles(real, "VWMA", "real"), doubles(volume, "VWMA", "volume"), timeperiod, [], None)
+    return _native.vwma(
+        _inputs.doubles(real, "VWMA", "real"), _inputs.doubles(volume, "VWMA", "volume"), timeperiod, [], None
+    )
 
 
 def wad(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.float64]:
@@ -6170,7 +6217,11 @@ def wad(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.float64
 
     """
     return _native.wad(
-        doubles(high, "WAD", "high"), doubles(low, "WAD", "low"), doubles(close, "WAD", "close"), [], None
+        _inputs.doubles(high, "WAD", "high"),
+        _inputs.doubles(low, "WAD", "low"),
+        _inputs.doubles(close, "WAD", "close"),
+        [],
+        None,
     )
 
 
@@ -6178,11 +6229,11 @@ def wavetrend(
     high: ArrayLike,
     low: ArrayLike,
     close: ArrayLike,
-    channelperiod: int = 10,
-    averageperiod: int = 21,
-    signalperiod: int = 4,
+    channelperiod: int | np.integer = 10,
+    averageperiod: int | np.integer = 21,
+    signalperiod: int | np.integer = 4,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> WAVETREND:
     """WaveTrend Oscillator.
 
@@ -6203,13 +6254,13 @@ def wavetrend(
     """
     return WAVETREND(
         *_native.wavetrend(
-            doubles(high, "WAVETREND", "high"),
-            doubles(low, "WAVETREND", "low"),
-            doubles(close, "WAVETREND", "close"),
+            _inputs.doubles(high, "WAVETREND", "high"),
+            _inputs.doubles(low, "WAVETREND", "low"),
+            _inputs.doubles(close, "WAVETREND", "close"),
             channelperiod,
             averageperiod,
             signalperiod,
-            unstable_pairs("WAVETREND", frozenset({"EMA"}), unstable),
+            _inputs.unstable_pairs("WAVETREND", frozenset({"EMA"}), unstable),
             None,
         )
     )
@@ -6230,15 +6281,15 @@ def wclprice(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> NDArray[np.fl
 
     """
     return _native.wclprice(
-        doubles(high, "WCLPRICE", "high"),
-        doubles(low, "WCLPRICE", "low"),
-        doubles(close, "WCLPRICE", "close"),
+        _inputs.doubles(high, "WCLPRICE", "high"),
+        _inputs.doubles(low, "WCLPRICE", "low"),
+        _inputs.doubles(close, "WCLPRICE", "close"),
         [],
         None,
     )
 
 
-def willr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 14) -> NDArray[np.float64]:
+def willr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) -> NDArray[np.float64]:
     """Williams' %R.
 
     Group: Momentum Indicators.
@@ -6254,16 +6305,16 @@ def willr(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 1
 
     """
     return _native.willr(
-        doubles(high, "WILLR", "high"),
-        doubles(low, "WILLR", "low"),
-        doubles(close, "WILLR", "close"),
+        _inputs.doubles(high, "WILLR", "high"),
+        _inputs.doubles(low, "WILLR", "low"),
+        _inputs.doubles(close, "WILLR", "close"),
         timeperiod,
         [],
         None,
     )
 
 
-def wma(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
+def wma(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.float64]:
     """Weighted Moving Average.
 
     Group: Overlap Studies.
@@ -6276,10 +6327,15 @@ def wma(real: ArrayLike, timeperiod: int = 30) -> NDArray[np.float64]:
         real, at the input's length.
 
     """
-    return _native.wma(doubles(real, "WMA", "real"), timeperiod, [], None)
+    return _native.wma(_inputs.doubles(real, "WMA", "real"), timeperiod, [], None)
 
 
-def zigzag(high: ArrayLike, low: ArrayLike, sensitivity: float = 5.0, mintrendlength: int = 1) -> ZIGZAG:
+def zigzag(
+    high: ArrayLike,
+    low: ArrayLike,
+    sensitivity: float | np.floating | np.integer = 5.0,
+    mintrendlength: int | np.integer = 1,
+) -> ZIGZAG:
     """Zig Zag.
 
     Group: Overlap Studies.
@@ -6296,16 +6352,18 @@ def zigzag(high: ArrayLike, low: ArrayLike, sensitivity: float = 5.0, mintrendle
     """
     return ZIGZAG(
         *_native.zigzag(
-            doubles(high, "ZIGZAG", "high"), doubles(low, "ZIGZAG", "low"), sensitivity, mintrendlength, [], None
+            _inputs.doubles(high, "ZIGZAG", "high"),
+            _inputs.doubles(low, "ZIGZAG", "low"),
+            sensitivity,
+            mintrendlength,
+            [],
+            None,
         )
     )
 
 
 def zlema(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
 ) -> NDArray[np.float64]:
     """Zero-Lag Exponential Moving Average.
 
@@ -6321,5 +6379,8 @@ def zlema(
 
     """
     return _native.zlema(
-        doubles(real, "ZLEMA", "real"), timeperiod, unstable_pairs("ZLEMA", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "ZLEMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("ZLEMA", frozenset({"EMA"}), unstable),
+        None,
     )

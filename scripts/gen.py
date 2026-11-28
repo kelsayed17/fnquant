@@ -39,7 +39,7 @@ import numbers
 import operator
 from dataclasses import dataclass, fields
 from enum import IntEnum
-from typing import NamedTuple
+from typing import NamedTuple, override
 
 INDEX_MAX = {spec["index_max"]}
 AUTO_PREC_4 = {spec["auto_prec"]["AUTO_PREC_4"]}
@@ -75,11 +75,20 @@ class CandleSetting(NamedTuple):
 {consts}
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, repr=False)
 class CandleSettings:
-    """The eleven candlestick settings every CDL function reads; the defaults are TA-Lib's."""
+    """The eleven candlestick settings, with TA-Lib's defaults.
+
+    Each CDL function reads some of them, and its docstring says which.
+    """
 
 {fields}
+
+    @override
+    def __repr__(self) -> str:
+        """The settings that differ from the defaults, so the defaults read `CandleSettings()`."""
+        changed = [(f.name, getattr(self, f.name)) for f in fields(self) if getattr(self, f.name) != f.default]
+        return f"CandleSettings({{', '.join(f'{{name}}={{setting!r}}' for name, setting in changed)}})"
 
     def __post_init__(self) -> None:
         """Check each setting, and store it as a `CandleSetting` of a `RangeType`, an int and a float.
@@ -214,7 +223,7 @@ def param_descs_rs(fn: Spec) -> str:
     value = {"int": "{}.given", "real": "{}.0", "int_list": "{}.given"}
     return ", ".join(
         f'call::ParamDesc {{ name: "{p["name"]}", value: {value[p["kind"]].format(p["name"])}, '
-        f"min: {bounds(p)[0]!r}, max: {bounds(p)[1]!r} }}"
+        f"min: {bounds(p)[0]!r}, max: {bounds(p)[1]!r}, integer: {str(p['kind'] != 'real').lower()} }}"
         for p in fn["params"]
     )
 
@@ -487,15 +496,20 @@ def docstring_py(fn: Spec, returns: str) -> str:
     return "\n    ".join(lines)
 
 
-# `Mapping` is invariant in its key, so one `Mapping[str | UnstableId, int]` would refuse a `dict[str, int]`.
-UNSTABLE_TYPE = "Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int]"
+# `Mapping` is invariant in its key, so no union of key types takes a dict of names, one of ids and a mixed literal
+# under both mypy and ty; `Any` does, and the runtime checks each key.
+UNSTABLE_TYPE = "Mapping[Any, int]"
+# A parameter's type, for the plain functions, the stream constructors and their stubs: Python's numbers and numpy's,
+# as the runtime takes them, so a numpy integer type-checks (`SupportsIndex` would too, but `inspect.signature` shows
+# it as `<class 'SupportsIndex'>`). Graph nodes keep `int` and `float`, which fnloom checks at run time.
+ARG_PARAM = {"int": "int | np.integer", "real": "float | np.floating | np.integer", "int_list": "int | np.integer"}
 
 
 def args_py(fn: Spec) -> list[str]:
     """A plain function's or stream constructor's arguments: series, parameters with defaults, settings it reads."""
     reads = fn["reads"]
     args = [f"{s}: ArrayLike" for s in series(fn)]
-    args += [f"{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
+    args += [f"{p['name']}: {ARG_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
     keywords = []
     if reads["unstable"]:
         keywords.append(f"unstable: {UNSTABLE_TYPE} | None = None")
@@ -509,11 +523,12 @@ def args_py(fn: Spec) -> list[str]:
 def values_py(fn: Spec) -> str:
     """The native binding's arguments: series as float64 arrays, the parameters, the settings in the crate's form."""
     reads = fn["reads"]
-    values: list[str] = [f'doubles({s}, "{fn["name"]}", "{s}")' for s in series(fn)]
+    values: list[str] = [f'_inputs.doubles({s}, "{fn["name"]}", "{s}")' for s in series(fn)]
     values += [p["name"] for p in fn["params"]]
     ids = ", ".join(f'"{u}"' for u in reads["unstable"])
-    values.append(f'unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)' if reads["unstable"] else "[]")
-    values.append("candle_tuple(candles)" if reads["candles"] else "None")
+    unstable = f'_inputs.unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)'
+    values.append(unstable if reads["unstable"] else "[]")
+    values.append(f'_inputs.candle_tuple("{fn["name"]}", candles)' if reads["candles"] else "None")
     return ", ".join(values)
 
 
@@ -532,26 +547,23 @@ def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
 """
 
 
-def settings_imports_py(fns: list[Spec]) -> tuple[str, str, str]:
-    """The `Mapping` import, the `_inputs` helpers, and the `_settings` import that `fns`' signatures need."""
-    helpers = ["doubles"]
-    settings = []
-    if any(fn["reads"]["candles"] for fn in fns):
-        helpers.insert(0, "candle_tuple")
-        settings.append("CandleSettings")
-    if any(fn["reads"]["unstable"] for fn in fns):
-        helpers.append("unstable_pairs")
-        settings.append("UnstableId")
-    mapping = "from collections.abc import Mapping\n" if "UnstableId" in settings else ""
-    settings_import = f"from fnquant._settings import {', '.join(settings)}\n" if settings else ""
-    return mapping, ", ".join(helpers), settings_import
+def settings_imports_py(fns: list[Spec]) -> tuple[str, set[str], str]:
+    """The `Mapping` import, the `typing` names and the `_settings` import that `fns`' signatures need."""
+    unstable = any(fn["reads"]["unstable"] for fn in fns)
+    typing: set[str] = {"Any"} if unstable else set()
+    mapping = "from collections.abc import Mapping\n" if unstable else ""
+    candles = any(fn["reads"]["candles"] for fn in fns)
+    settings_import = "from fnquant._settings import CandleSettings\n" if candles else ""
+    return mapping, typing, settings_import
 
 
 def functions_py(spec: Spec) -> str:
     """python/fnquant/_functions.py: the plain functions."""
     fns = spec["functions"]
-    mapping, helpers, settings_import = settings_imports_py(fns)
-    typing = "from typing import NamedTuple\n" if any(len(fn["outputs"]) > 1 for fn in fns) else ""
+    mapping, typing_names, settings_import = settings_imports_py(fns)
+    if any(len(fn["outputs"]) > 1 for fn in fns):
+        typing_names.add("NamedTuple")
+    typing = f"from typing import {', '.join(sorted(typing_names))}\n" if typing_names else ""
     body = "".join(namedtuple_py(fn) for fn in fns if len(fn["outputs"]) > 1)
     body += "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
@@ -565,8 +577,7 @@ def functions_py(spec: Spec) -> str:
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from fnquant import _native
-from fnquant._inputs import {helpers}
+from fnquant import _inputs, _native
 {settings_import}{body}"""
 
 
@@ -596,9 +607,10 @@ def {fn["py"]}({", ".join(args_py(fn))}) -> {stream_type(fn)}:
 def streams_py(spec: Spec) -> str:
     """python/fnquant/_stream.py: the stream constructors, the classes they return, and their output types."""
     fns = sliced(spec)
-    mapping, helpers, settings_import = settings_imports_py(fns)
+    mapping, typing_names, settings_import = settings_imports_py(fns)
     dicts = [fn for fn in fns if len(fn["outputs"]) > 1]
-    typing = f"from typing import NamedTuple{', TypedDict' if dicts else ''}\n"
+    typing_names |= {"NamedTuple", "TypedDict"} if dicts else {"NamedTuple"}
+    typing = f"from typing import {', '.join(sorted(typing_names))}\n"
     classes = ", ".join(sorted(stream_type(fn) for fn in fns))
     body = "".join(
         f'''
@@ -621,10 +633,10 @@ Parameters and settings are fixed at open. A stream is not for two threads at on
 \"\"\"
 
 {mapping}{typing}
+import numpy as np
 from numpy.typing import ArrayLike
 
-from fnquant import _native
-from fnquant._inputs import {helpers}
+from fnquant import _inputs, _native
 from fnquant._native import {classes}
 {settings_import}
 
@@ -657,7 +669,10 @@ def init_py(spec: Spec) -> str:
 # `max`, `min` and `sum` are the crate's names: imported as themselves, so type checkers see them as public, and left
 # out of `__all__`, so `from fnquant import *` leaves the builtins alone.
 # ruff: noqa: A004
-\"\"\"fnquant: TA-Lib's official Rust crate for Python.\"\"\"
+\"\"\"fnquant: TA-Lib's official Rust crate for Python.
+
+`max`, `min` and `sum` are here too, outside `__all__`, so `from fnquant import *` leaves the builtins alone.
+\"\"\"
 
 from importlib.metadata import version as _version
 
@@ -694,8 +709,8 @@ def node_py(fn: Spec) -> str:
     if reads["unstable"]:
         values.append(f"unstable={{{', '.join(f'"{u}": ta_unstable_{u.lower()}' for u in reads['unstable'])}}}")
     if reads["candles"]:
-        args.append("ta_candle_settings: fq.CandleSettings = fq.CandleSettings()")
-        values.append("candles=ta_candle_settings")
+        args.append("ta_candles: fq.CandleSettings = fq.CandleSettings()")
+        values.append("candles=ta_candles")
     call = f"fq.{py}({', '.join(values)})"
     doc = f'"""{fn["hint"].rstrip(".")}: `fnquant.{py}` as a node."""'
     if len(fn["outputs"]) == 1:
@@ -740,7 +755,7 @@ def ta_py(spec: Spec) -> str:
 \"\"\"The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
-`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candle_settings`). Several outputs
+`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candles`). Several outputs
 make one field node each, `<function>_<output>`.
 \"\"\"
 
@@ -766,14 +781,14 @@ __all__ = [
 def stream_pyi(fn: Spec) -> str:
     """A stream class's stub and its constructor's."""
     cls, value = stream_type(fn), stream_value_py(fn)
-    bar = "".join(f"{s}: float, " for s in series(fn))
+    bar = ", ".join(f"{s}: {ARG_PARAM['real']}" for s in series(fn))
     args = [f"{s}: NDArray[np.float64]" for s in series(fn)] + [
-        f"{p['name']}: {PY_PARAM[p['kind']]}" for p in fn["params"]
+        f"{p['name']}: {ARG_PARAM[p['kind']]}" for p in fn["params"]
     ]
     return f"""
 class {cls}:
-    def update(self, {bar}/) -> {value}: ...
-    def peek(self, {bar}/) -> {value}: ...
+    def update(self, {bar}) -> {value}: ...
+    def peek(self, {bar}) -> {value}: ...
     @property
     def value(self) -> {value}: ...
     @property
@@ -784,7 +799,7 @@ class {cls}:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def {fn["py"]}_stream(
-    {"".join(f"{a}, " for a in args)}unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    {"".join(f"{a}, " for a in args)}unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> {cls}: ...
 """
 
@@ -796,8 +811,8 @@ def native_pyi(spec: Spec) -> str:
     stubs = "\n".join(
         f"def {fn['py']}("
         + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
-        + "".join(f"{p['name']}: {PY_PARAM[p['kind']]}, " for p in fn["params"])
-        + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /) -> {native_returns_py(fn)}: ..."
+        + "".join(f"{p['name']}: {ARG_PARAM[p['kind']]}, " for p in fn["params"])
+        + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None) -> {native_returns_py(fn)}: ..."
         for fn in spec["functions"]
     )
     return f"""# {HEADER}

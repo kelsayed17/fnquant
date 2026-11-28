@@ -21,7 +21,7 @@ def doubles(x: object, function: str, name: str) -> NDArray[np.float64]:
         raise TypeError(msg)
     try:
         a = np.asarray(x, dtype=np.float64)
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, OverflowError) as error:  # OverflowError: an integer too big for a float
         msg = f"{function}: {name} must be a 1-D array of numbers: {error}"
         raise (TypeError if isinstance(error, TypeError) else ValueError)(msg) from error
     if a.ndim != 1:
@@ -47,7 +47,7 @@ def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> li
     for key, period in unstable.items():
         name = key.name if isinstance(key, UnstableId) else key
         if name not in UnstableId.__members__:
-            msg = f"unknown unstable id {name!r}"
+            msg = f"{function}: unknown unstable id {name!r}; an id is an UnstableId or its name, such as 'EMA'"
             raise ValueError(msg)
         if name not in reads:
             msg = f"{function} does not read the unstable period {name}; it reads {sorted(reads) or 'none'}"
@@ -67,12 +67,12 @@ def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> li
     return [(UnstableId[name].value, period) for name, period in pairs.items()]
 
 
-def candle_tuple(candles: CandleSettings | None) -> tuple[float, ...] | None:
+def candle_tuple(function: str, candles: CandleSettings | None) -> tuple[float, ...] | None:
     """The 33 numbers (range type, average period, factor per setting) in crate order, or None for the defaults."""
     if candles is None:
         return None
     if not isinstance(candles, CandleSettings):
-        msg = f"candles must be a CandleSettings, got {type(candles).__name__}"
+        msg = f"{function}: candles must be a CandleSettings, got {type(candles).__name__}"
         raise TypeError(msg)
     numbers: list[float] = []
     for range_type, avg_period, factor in astuple(candles):  # in field order, which is the crate's

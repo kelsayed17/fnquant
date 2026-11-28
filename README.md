@@ -76,14 +76,15 @@ assert len(dojis) == len(close)
 
 ## The graph
 
-`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring. Series are `open`, `high`, `low`,
+`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring (build `fnquant.ta`, not the package
+`fnquant`, which is no graph module). Series are `open`, `high`, `low`,
 `close`, `volume`, the generic `real`, `real0` and `real1` (the functions of two series) and `periods` (`mavp`);
 parameters are `<function>_<parameter>`; a multi-output function has one node per output (`macd_macdhist`); settings
-are inputs (`ta_unstable_<id>`, `ta_candle_settings`).
+are inputs (`ta_unstable_<id>`, `ta_candles`).
 
 fnloom checks every input against its node's annotation, so the graph takes less than the plain functions do: series
 are numpy arrays (not lists or pandas Series), real parameters floats (`2.0`, not `2`), integer parameters Python ints
-(not numpy integers), and `ta_candle_settings` a `CandleSettings`.
+(not numpy integers), and `ta_candles` a `CandleSettings`; anything else is fnloom's `ValueError`.
 
 ```python
 import fnloom
@@ -117,7 +118,7 @@ from fnloom import extract_fields, parameterize
 
 
 @parameterize(sma_20={"timeperiod": value(20)}, sma_50={"timeperiod": value(50)})
-def sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
+def close_sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
     """SMA of the close over {timeperiod} bars."""
     return fq.sma(close, timeperiod)
 
@@ -139,9 +140,8 @@ vForce, whose last bits differ. One is not: on a series with a NaN inside it (no
 ## Known limits
 
 - In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
-  `ta_candle_settings` run uncached. Installed wheels cache normally.
-- Streams are not public yet. One note for 0.2.0: as in the crate, a stream's index outputs lag by one bar per
-  `advance`.
+  `ta_candles` run uncached. Installed wheels cache normally.
+- Streams are not public yet: they arrive in 0.2.0.
 
 ## Upgrading TA-Lib
 

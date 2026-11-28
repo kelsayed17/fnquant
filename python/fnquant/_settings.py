@@ -6,7 +6,7 @@ import numbers
 import operator
 from dataclasses import dataclass, fields
 from enum import IntEnum
-from typing import NamedTuple
+from typing import NamedTuple, override
 
 INDEX_MAX = 100000000
 AUTO_PREC_4 = 100000004
@@ -101,9 +101,12 @@ _FAR = CandleSetting(RangeType.HIGH_LOW, 5, 0.6)
 _EQUAL = CandleSetting(RangeType.HIGH_LOW, 5, 0.05)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, repr=False)
 class CandleSettings:
-    """The eleven candlestick settings every CDL function reads; the defaults are TA-Lib's."""
+    """The eleven candlestick settings, with TA-Lib's defaults.
+
+    Each CDL function reads some of them, and its docstring says which.
+    """
 
     body_long: CandleSetting = _BODY_LONG
     body_very_long: CandleSetting = _BODY_VERY_LONG
@@ -116,6 +119,12 @@ class CandleSettings:
     near: CandleSetting = _NEAR
     far: CandleSetting = _FAR
     equal: CandleSetting = _EQUAL
+
+    @override
+    def __repr__(self) -> str:
+        """The settings that differ from the defaults, so the defaults read `CandleSettings()`."""
+        changed = [(f.name, getattr(self, f.name)) for f in fields(self) if getattr(self, f.name) != f.default]
+        return f"CandleSettings({', '.join(f'{name}={setting!r}' for name, setting in changed)})"
 
     def __post_init__(self) -> None:
         """Check each setting, and store it as a `CandleSetting` of a `RangeType`, an int and a float.

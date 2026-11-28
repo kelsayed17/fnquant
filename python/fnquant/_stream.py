@@ -8,14 +8,14 @@ Parameters and settings are fixed at open. A stream is not for two threads at on
 """
 
 from collections.abc import Mapping
-from typing import NamedTuple, TypedDict
+from typing import Any, NamedTuple, TypedDict
 
+import numpy as np
 from numpy.typing import ArrayLike
 
-from fnquant import _native
-from fnquant._inputs import candle_tuple, doubles, unstable_pairs
+from fnquant import _inputs, _native
 from fnquant._native import CdldojiStream, EmaStream, MacdStream, MaxindexStream, SinStream
-from fnquant._settings import CandleSettings, UnstableId
+from fnquant._settings import CandleSettings
 
 
 class OutRange(NamedTuple):
@@ -52,21 +52,16 @@ def cdldoji(
 
     """
     return _native.cdldoji_stream(
-        doubles(open, "CDLDOJI", "open"),
-        doubles(high, "CDLDOJI", "high"),
-        doubles(low, "CDLDOJI", "low"),
-        doubles(close, "CDLDOJI", "close"),
+        _inputs.doubles(open, "CDLDOJI", "open"),
+        _inputs.doubles(high, "CDLDOJI", "high"),
+        _inputs.doubles(low, "CDLDOJI", "low"),
+        _inputs.doubles(close, "CDLDOJI", "close"),
         [],
-        candle_tuple(candles),
+        _inputs.candle_tuple("CDLDOJI", candles),
     )
 
 
-def ema(
-    real: ArrayLike,
-    timeperiod: int = 30,
-    *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
-) -> EmaStream:
+def ema(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None) -> EmaStream:
     """Exponential Moving Average.
 
     Group: Overlap Studies.
@@ -81,17 +76,20 @@ def ema(
 
     """
     return _native.ema_stream(
-        doubles(real, "EMA", "real"), timeperiod, unstable_pairs("EMA", frozenset({"EMA"}), unstable), None
+        _inputs.doubles(real, "EMA", "real"),
+        timeperiod,
+        _inputs.unstable_pairs("EMA", frozenset({"EMA"}), unstable),
+        None,
     )
 
 
 def macd(
     real: ArrayLike,
-    fastperiod: int = 12,
-    slowperiod: int = 26,
-    signalperiod: int = 9,
+    fastperiod: int | np.integer = 12,
+    slowperiod: int | np.integer = 26,
+    signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[str, int] | Mapping[UnstableId, int] | Mapping[str | UnstableId, int] | None = None,
+    unstable: Mapping[Any, int] | None = None,
 ) -> MacdStream:
     """Moving Average Convergence/Divergence.
 
@@ -109,16 +107,16 @@ def macd(
 
     """
     return _native.macd_stream(
-        doubles(real, "MACD", "real"),
+        _inputs.doubles(real, "MACD", "real"),
         fastperiod,
         slowperiod,
         signalperiod,
-        unstable_pairs("MACD", frozenset({"EMA"}), unstable),
+        _inputs.unstable_pairs("MACD", frozenset({"EMA"}), unstable),
         None,
     )
 
 
-def maxindex(real: ArrayLike, timeperiod: int = 30) -> MaxindexStream:
+def maxindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> MaxindexStream:
     """Index of highest value over a specified period.
 
     Group: Math Operators.
@@ -131,7 +129,7 @@ def maxindex(real: ArrayLike, timeperiod: int = 30) -> MaxindexStream:
         a stream of integer (`MaxindexStream`), opened on the history (leading NaN skipped).
 
     """
-    return _native.maxindex_stream(doubles(real, "MAXINDEX", "real"), timeperiod, [], None)
+    return _native.maxindex_stream(_inputs.doubles(real, "MAXINDEX", "real"), timeperiod, [], None)
 
 
 def sin(real: ArrayLike) -> SinStream:
@@ -146,4 +144,4 @@ def sin(real: ArrayLike) -> SinStream:
         a stream of real (`SinStream`), opened on the history (leading NaN skipped).
 
     """
-    return _native.sin_stream(doubles(real, "SIN", "real"), [], None)
+    return _native.sin_stream(_inputs.doubles(real, "SIN", "real"), [], None)
