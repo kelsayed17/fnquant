@@ -1,5 +1,142 @@
 # fnquant
 
-TA-Lib's official Rust crate (`ta-lib` 0.8.3) for Python: plain functions, streams and an fnloom graph.
+TA-Lib's official Rust crate ([`ta-lib` 0.8.3](https://crates.io/crates/ta-lib)) for Python. All 237 functions, in
+three forms:
 
-Work in progress. Apache-2.0; see `NOTICE` for the TA-Lib licence.
+- **Plain functions:** `fnquant.sma(close, 20)`, numpy in and numpy out.
+- **An [fnloom](https://github.com/kelsayed17/fnloom) graph:** `fnquant.ta`, a module where every function is a node.
+- **Streams:** one bar at a time. They arrive in 0.2.0 and are private until then.
+
+The crate is the reference: fnquant passes its numbers through unchanged.
+
+## Install
+
+```sh
+pip install fnquant              # plain functions
+pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
+```
+
+Python 3.14, including the free-threaded 3.14t build. Calls release the GIL and run in parallel.
+
+## Plain functions
+
+Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are numpy arrays
+of the input's length: NaN (integer outputs: 0) before the first value, and computation starts at the first bar where no
+input is NaN. A function with several outputs returns a dict.
+
+```python
+import numpy as np
+import fnquant as fq
+
+rng = np.random.default_rng(0)
+close = 100 + np.cumsum(rng.standard_normal(300))
+open_, high, low = close * 0.999, close * 1.004, close * 0.996
+
+sma = fq.sma(close, timeperiod=20)  # NDArray[float64]
+macd = fq.macd(close)  # fq.MACD, a TypedDict: macd, macdsignal, macdhist
+top = fq.maxindex(close, 30)  # NDArray[int32], indices into `close`
+assert len(sma) == len(close) and set(macd) == {"macd", "macdsignal", "macdhist"}
+assert close[top[-1]] == close[-30:].max()
+```
+
+Errors are `fnquant.TALibError`, a `ValueError` naming the function and the parameter's range.
+
+## Settings
+
+Every setting the crate has is reachable per call, as keyword-only arguments on the functions that can read them.
+Nothing is global.
+
+**Unstable periods.** `unstable=` maps an id (or its name) to a period. `AUTO_PREC_4` and `AUTO_PREC_8` are the crate's
+automatic stabilisation. An id the function can never read raises `ValueError`.
+
+```python
+fq.ema(close, 30, unstable={"EMA": 20})
+fq.ema(close, 30, unstable={fq.UnstableId.EMA: fq.AUTO_PREC_4})
+```
+
+**Candle settings.** `candles=` takes a whole `CandleSettings`, a frozen dataclass of eleven `CandleSetting(range_type,
+avg_period, factor)` with the crate's defaults.
+
+```python
+loose = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.2))
+dojis = fq.cdldoji(open_, high, low, close, candles=loose)  # NDArray[int32]
+assert len(dojis) == len(close)
+```
+
+## The graph
+
+`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring. Series are `open`, `high`, `low`,
+`close`, `volume`, or the generic `real`; parameters are `<function>_<parameter>`; a multi-output function has one node
+per output (`macd_macdhist`); settings are inputs (`ta_unstable_<id>`, `ta_candle_settings`).
+
+```python
+import fnloom
+from fnloom import source, value
+from fnquant import ta
+
+dag = (
+    fnloom.Builder()
+    .with_modules(ta)
+    .with_functions(fnloom.node(ta.sma, name="sma_50", bind={"sma_timeperiod": value(50)}))  # a second SMA
+    .with_modules(ta, namespace="fast", bind={"macd_fastperiod": value(5)})  # a second MACD
+    .with_modules(ta, namespace="of_sma", bind={"real": source("sma")})  # indicators of the SMA
+    .build()
+)
+out = dag.execute(["sma", "sma_50", "macd_macdhist", "fast.macd_macdhist", "of_sma.sma"], inputs={"real": close})
+assert len(out["sma_50"]) == len(close)
+```
+
+Rules for more instances:
+
+- An extra instance of a **single-output** node is `fnloom.node(ta.f, name=..., bind=...)`.
+- An extra instance of a **multi-output** node is a namespace, which copies its output nodes with it.
+- `@parameterize` goes in **your own module, over the plain functions**, never on `ta`'s functions: fnloom records the
+  rows on the function itself, so it would change `ta` for everything in the process.
+- Inputs are not namespaced, so a namespace shares settings inputs unless `bind=` gives it its own.
+
+Your own module, with your own edge names:
+
+```python
+from fnloom import extract_fields, parameterize
+
+
+@parameterize(sma_20={"timeperiod": value(20)}, sma_50={"timeperiod": value(50)})
+def sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
+    """SMA of the close over {timeperiod} bars."""
+    return fq.sma(close, timeperiod)
+
+
+@extract_fields()  # nodes macd, macdsignal, macdhist: fnloom names them by key,
+def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another name than `macd`
+    return fq.macd(close)
+```
+
+## Correctness
+
+Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
+and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
+Hypothesis run. The crate is the reference, so Python `ta-lib` is only compared against, not held to: a nightly job
+publishes the differences on every platform. They are tiny and mostly in the maths functions; on Apple Silicon `ta-lib`
+uses vForce, whose last bits differ.
+
+## Known limits
+
+- In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
+  `ta_candle_settings` run uncached. Installed wheels cache normally.
+- Streams are not public yet. One note for 0.2.0: as in the crate, a stream's index outputs lag by one bar per
+  `advance`.
+
+## Upgrading TA-Lib
+
+For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
+
+1. Bump the pin, the `ta_lib` version string in `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the
+   expectation in `tests/test_module.py`, and refresh `NOTICE` if the crate's notice changed.
+2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
+   against `FuncUnstId` in the new version.
+3. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
+4. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
+
+## Licence
+
+Apache-2.0. The crate is BSD-3-Clause and is linked into every wheel; its notice is in [`NOTICE`](NOTICE).
