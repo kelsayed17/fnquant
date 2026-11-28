@@ -16,7 +16,9 @@ pip install fnquant              # plain functions
 pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 ```
 
-Python 3.14, including the free-threaded 3.14t build. Calls release the GIL and run in parallel.
+Python 3.14, including the free-threaded 3.14t build. Plain functions, graph nodes and opening a stream release the GIL
+while the crate computes, so threads run them in parallel on long series; on the GIL build, threads slow short series
+down. A stream's `update`, `peek` and `value` keep the GIL, so on the GIL build streams in threads take turns.
 
 ## Plain functions
 
@@ -99,8 +101,11 @@ doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separat
 
 - Parameters and settings (`unstable=`, `candles=`) are taken at open and fixed for the stream's life.
 - A bar's numbers are Python's or numpy's. A NaN or infinite one (or an integer too big for a float) is refused with
-  `TALibError` (code `BadParam`, naming the input) and changes nothing. The history is taken as the plain function
-  takes it, gaps included, and one no longer than the lookback is `InsufficientHistory`.
+  `TALibError` (code `BadParam`, naming the input) and changes nothing. A history no longer than the lookback is
+  `InsufficientHistory`.
+- A gap in the history goes to the crate as it is, and a stream can then part from the plain function, as Python
+  ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or drop
+  gaps first.
 - A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph

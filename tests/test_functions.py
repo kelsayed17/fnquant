@@ -306,7 +306,7 @@ def test_signature_and_docstring() -> None:
     assert "Exponential Moving Average" in doc
     assert "Overlap Studies" in doc
     assert f"{p['min']}..={p['max']}" in doc
-    assert f"A period is 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8" in doc  # what an `unstable=` value may be
+    assert f"A period is 0..={INDEX_MAX}, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8" in doc  # an `unstable=` value
 
 
 def test_exports() -> None:

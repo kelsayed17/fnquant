@@ -1146,8 +1146,8 @@ def adosc(
         volume: input series.
         fastperiod: Fast Period, 2..=100000, default 3.
         slowperiod: Slow Period, 2..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `AdoscStream`, a stream of real, opened on the history.
@@ -1201,8 +1201,8 @@ def adx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ADX.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `AdxStream`, a stream of real, opened on the history.
@@ -1235,8 +1235,8 @@ def adxr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ADX.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `AdxrStream`, a stream of real, opened on the history.
@@ -1313,9 +1313,9 @@ def apo(
         real: input series.
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
-        matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default EMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `ApoStream`, a stream of real, opened on the history.
@@ -1449,8 +1449,8 @@ def atr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ATR.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `AtrStream`, a stream of real, opened on the history.
@@ -1525,9 +1525,9 @@ def bbands(
         timeperiod: Time Period, 2..=100000, default 20.
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
-        matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `BbandsStream`, a stream of upperband, middleband, lowerband, opened on the history.
@@ -1562,9 +1562,9 @@ def bbw(
         timeperiod: Time Period, 2..=100000, default 20.
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
-        matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `BbwStream`, a stream of real, opened on the history.
@@ -3506,8 +3506,8 @@ def cksp(
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 1.0.
         stopperiod: Stop Period, 1..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ATR.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `CkspStream`, a stream of highstop, lowstop, opened on the history.
@@ -3564,8 +3564,8 @@ def cmo(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads CMO.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads CMO.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `CmoStream`, a stream of real, opened on the history.
@@ -3684,8 +3684,8 @@ def crsi(
         timeperiod: Time Period, 2..=100000, default 3.
         streakperiod: Streak Period, 2..=100000, default 2.
         rankperiod: Rank Period, 2..=10000, default 100.
-        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads RSI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `CrsiStream`, a stream of real, opened on the history.
@@ -3749,8 +3749,8 @@ def cvi(
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         rocperiod: ROC Period, 1..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `CviStream`, a stream of real, opened on the history.
@@ -3776,8 +3776,8 @@ def dema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `DemaStream`, a stream of real, opened on the history.
@@ -3845,8 +3845,8 @@ def dosc(
         firstperiod: First Smoothing Period, 2..=100000, default 5.
         secondperiod: Second Smoothing Period, 2..=100000, default 3.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, RSI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, RSI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `DoscStream`, a stream of real, opened on the history.
@@ -3896,8 +3896,8 @@ def dx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads DX.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads DX.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `DxStream`, a stream of real, opened on the history.
@@ -3928,8 +3928,8 @@ def efi(
         close: input series.
         volume: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `EfiStream`, a stream of real, opened on the history.
@@ -3954,8 +3954,8 @@ def ema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `EmaStream`, a stream of real, opened on the history.
@@ -4035,8 +4035,8 @@ def eri(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `EriStream`, a stream of bullpower, bearpower, opened on the history.
@@ -4082,8 +4082,8 @@ def fisher(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads FISHER.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads FISHER.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `FisherStream`, a stream of fisher, trigger, opened on the history.
@@ -4168,8 +4168,8 @@ def frama(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 16.
-        unstable: unstable periods, keyed by UnstableId or its name; reads FRAMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads FRAMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `FramaStream`, a stream of real, opened on the history.
@@ -4201,8 +4201,8 @@ def ha(
         high: input series.
         low: input series.
         close: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HaStream`, a stream of haopen, hahigh, halow, haclose, opened on the history.
@@ -4241,8 +4241,8 @@ def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | N
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPERIOD.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_DCPERIOD.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtDcperiodStream`, a stream of real, opened on the history.
@@ -4262,8 +4262,8 @@ def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | No
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPHASE.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_DCPHASE.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtDcphaseStream`, a stream of real, opened on the history.
@@ -4283,8 +4283,8 @@ def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | Non
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_PHASOR.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_PHASOR.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtPhasorStream`, a stream of inphase, quadrature, opened on the history.
@@ -4304,8 +4304,8 @@ def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None 
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_SINE.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_SINE.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtSineStream`, a stream of sine, leadsine, opened on the history.
@@ -4325,8 +4325,8 @@ def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | 
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDLINE.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_TRENDLINE.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtTrendlineStream`, a stream of real, opened on the history.
@@ -4346,8 +4346,8 @@ def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | 
 
     Args:
         real: input series.
-        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDMODE.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads HT_TRENDMODE.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `HtTrendmodeStream`, a stream of integer, opened on the history.
@@ -4445,8 +4445,8 @@ def kama(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads KAMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads KAMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `KamaStream`, a stream of real, opened on the history.
@@ -4481,8 +4481,8 @@ def kc(
         timeperiod: Time Period, 2..=100000, default 20.
         atrperiod: ATR Period, 1..=100000, default 10.
         nbdev: Deviations, -3e+37..=3e+37, default 2.0.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ATR, EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ATR, EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `KcStream`, a stream of upperband, middleband, lowerband, opened on the history.
@@ -4522,11 +4522,11 @@ def kdj(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 9.
         slowk_period: Slow-K Period, 1..=100000, default 3.
-        slowk_matype: Slow-K MA, an MAType 0..=15, default RMA.
+        slowk_matype: Slow-K MA, an fnquant.MAType 0..=15, default RMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
-        slowd_matype: Slow-D MA, an MAType 0..=15, default RMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        slowd_matype: Slow-D MA, an fnquant.MAType 0..=15, default RMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `KdjStream`, a stream of k, d, j, opened on the history.
@@ -4625,10 +4625,10 @@ def kstext(
         ma3period: MA-3 Period, 1..=100000, default 10.
         ma4period: MA-4 Period, 1..=100000, default 15.
         signalperiod: Signal Period, 1..=100000, default 9.
-        rocmatype: ROC MA, an MAType 0..=15, default SMA.
-        signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        rocmatype: ROC MA, an fnquant.MAType 0..=15, default SMA.
+        signalmatype: Signal MA, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `KstextStream`, a stream of kst, kstsignal, opened on the history.
@@ -4691,8 +4691,8 @@ def kvo(
         fastperiod: Fast Period, 2..=100000, default 34.
         slowperiod: Slow Period, 2..=100000, default 55.
         signalperiod: Signal Period, 2..=100000, default 13.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `KvoStream`, a stream of kvo, kvosignal, opened on the history.
@@ -4821,9 +4821,9 @@ def ma(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MaStream`, a stream of real, opened on the history.
@@ -4855,8 +4855,8 @@ def macd(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MacdStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4890,13 +4890,13 @@ def macdext(
     Args:
         real: input series.
         fastperiod: Fast Period, 2..=100000, default 12.
-        fastmatype: Fast MA, an MAType 0..=15, default SMA.
+        fastmatype: Fast MA, an fnquant.MAType 0..=15, default SMA.
         slowperiod: Slow Period, 2..=100000, default 26.
-        slowmatype: Slow MA, an MAType 0..=15, default SMA.
+        slowmatype: Slow MA, an fnquant.MAType 0..=15, default SMA.
         signalperiod: Signal Period, 1..=100000, default 9.
-        signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        signalmatype: Signal MA, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MacdextStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4925,8 +4925,8 @@ def macdfix(
     Args:
         real: input series.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MacdfixStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4955,8 +4955,8 @@ def mama(
         real: input series.
         fastlimit: Fast Limit, 0.01..=0.99, default 0.5.
         slowlimit: Slow Limit, 0.01..=0.99, default 0.05.
-        unstable: unstable periods, keyed by UnstableId or its name; reads MAMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads MAMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MamaStream`, a stream of mama, fama, opened on the history.
@@ -5011,8 +5011,8 @@ def massi(
         low: input series.
         fastperiod: Fast Period, 2..=100000, default 9.
         slowperiod: Slow Period, 2..=100000, default 25.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MassiStream`, a stream of real, opened on the history.
@@ -5048,9 +5048,9 @@ def mavp(
         periods: input series.
         minperiod: Minimum Period, 1..=10000, default 2.
         maxperiod: Maximum Period, 1..=10000, default 30.
-        matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MavpStream`, a stream of real, opened on the history.
@@ -5109,8 +5109,8 @@ def mcgd(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads MCGD.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads MCGD.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `McgdStream`, a stream of real, opened on the history.
@@ -5303,8 +5303,8 @@ def minus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads MINUS_DI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MinusDiStream`, a stream of real, opened on the history.
@@ -5335,8 +5335,8 @@ def minus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DM.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads MINUS_DM.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `MinusDmStream`, a stream of real, opened on the history.
@@ -5402,8 +5402,8 @@ def natr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads NATR.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads NATR.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `NatrStream`, a stream of real, opened on the history.
@@ -5471,9 +5471,9 @@ def percentb(
         timeperiod: Time Period, 2..=100000, default 20.
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
-        matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PercentbStream`, a stream of real, opened on the history.
@@ -5542,8 +5542,8 @@ def plus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads PLUS_DI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PlusDiStream`, a stream of real, opened on the history.
@@ -5574,8 +5574,8 @@ def plus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DM.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads PLUS_DM.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PlusDmStream`, a stream of real, opened on the history.
@@ -5606,9 +5606,9 @@ def ppo(
         real: input series.
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
-        matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default EMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PpoStream`, a stream of real, opened on the history.
@@ -5643,8 +5643,8 @@ def pso(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 8.
         emaperiod: EMA Period, 1..=100000, default 5.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PsoStream`, a stream of real, opened on the history.
@@ -5695,9 +5695,9 @@ def pvo(
         volume: input series.
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
-        matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        matype: MA Type, an fnquant.MAType 0..=15, default EMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `PvoStream`, a stream of real, opened on the history.
@@ -5760,8 +5760,8 @@ def rma(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads RMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads RMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `RmaStream`, a stream of real, opened on the history.
@@ -5885,8 +5885,8 @@ def rsi(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads RSI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `RsiStream`, a stream of real, opened on the history.
@@ -5915,8 +5915,8 @@ def rvi(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads RVI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `RviStream`, a stream of real, opened on the history.
@@ -5948,8 +5948,8 @@ def rvir(
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads RVI.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `RvirStream`, a stream of real, opened on the history.
@@ -6156,8 +6156,8 @@ def smi(
         fastperiod: Fast Period, 2..=100000, default 2.
         slowperiod: Slow Period, 2..=100000, default 25.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SmiStream`, a stream of smi, smisignal, opened on the history.
@@ -6255,8 +6255,8 @@ def stc(
         fastperiod: Fast Period, 2..=100000, default 23.
         slowperiod: Slow Period, 2..=100000, default 50.
         cycleperiod: Cycle Period, 2..=100000, default 10.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, STC.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, STC.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `StcStream`, a stream of real, opened on the history.
@@ -6313,11 +6313,11 @@ def stoch(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 5.
         slowk_period: Slow-K Period, 1..=100000, default 3.
-        slowk_matype: Slow-K MA, an MAType 0..=15, default SMA.
+        slowk_matype: Slow-K MA, an fnquant.MAType 0..=15, default SMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
-        slowd_matype: Slow-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        slowd_matype: Slow-D MA, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `StochStream`, a stream of slowk, slowd, opened on the history.
@@ -6357,9 +6357,9 @@ def stochf(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
-        fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        fastd_matype: Fast-D MA, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `StochfStream`, a stream of fastk, fastd, opened on the history.
@@ -6395,9 +6395,9 @@ def stochrsi(
         timeperiod: Time Period, 2..=100000, default 14.
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
-        fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        fastd_matype: Fast-D MA, an fnquant.MAType 0..=15, default SMA.
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `StochrsiStream`, a stream of fastk, fastd, opened on the history.
@@ -6465,8 +6465,8 @@ def supertrend(
         close: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 3.0.
-        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads ATR.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SupertrendStream`, a stream of supertrend, trend, opened on the history.
@@ -6493,8 +6493,8 @@ def swak_2php(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_2PHP.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads SWAK_2PHP.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `Swak2phpStream`, a stream of real, opened on the history.
@@ -6523,8 +6523,8 @@ def swak_bp(
         real: input series.
         timeperiod: Time Period, 5..=2000, default 20.
         delta: Delta, 0.05..=0.5, default 0.1.
-        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BP.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads SWAK_BP.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SwakBpStream`, a stream of real, opened on the history.
@@ -6549,8 +6549,8 @@ def swak_butter(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BUTTER.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads SWAK_BUTTER.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SwakButterStream`, a stream of real, opened on the history.
@@ -6574,8 +6574,8 @@ def swak_gauss(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_GAUSS.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads SWAK_GAUSS.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SwakGaussStream`, a stream of real, opened on the history.
@@ -6599,8 +6599,8 @@ def swak_hp(
     Args:
         real: input series.
         timeperiod: Time Period, 5..=100000, default 20.
-        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_HP.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads SWAK_HP.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `SwakHpStream`, a stream of real, opened on the history.
@@ -6629,8 +6629,8 @@ def t3(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 5.
         vfactor: Volume Factor, 0.0..=1.0, default 0.7.
-        unstable: unstable periods, keyed by UnstableId or its name; reads T3.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads T3.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `T3Stream`, a stream of real, opened on the history.
@@ -6685,8 +6685,8 @@ def tema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `TemaStream`, a stream of real, opened on the history.
@@ -6749,8 +6749,8 @@ def trix(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `TrixStream`, a stream of real, opened on the history.
@@ -6795,8 +6795,8 @@ def tsi(
         real: input series.
         firstperiod: First Smoothing Period, 2..=100000, default 25.
         secondperiod: Second Smoothing Period, 2..=100000, default 13.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `TsiStream`, a stream of real, opened on the history.
@@ -6918,8 +6918,8 @@ def vidya(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 12.
         cmoperiod: CMO Period, 2..=100000, default 9.
-        unstable: unstable periods, keyed by UnstableId or its name; reads VIDYA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads VIDYA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `VidyaStream`, a stream of real, opened on the history.
@@ -7047,8 +7047,8 @@ def wavetrend(
         channelperiod: Channel Period, 2..=100000, default 10.
         averageperiod: Average Period, 1..=100000, default 21.
         signalperiod: Signal Period, 1..=100000, default 4.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `WavetrendStream`, a stream of wt1, wt2, opened on the history.
@@ -7170,8 +7170,8 @@ def zlema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
-            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
+        unstable: unstable periods, keyed by fnquant.UnstableId or its name; reads EMA.
+            A period is 0..=100000000, fnquant.AUTO_PREC_4 or fnquant.AUTO_PREC_8 (automatic stabilisation).
 
     Returns:
         `ZlemaStream`, a stream of real, opened on the history.

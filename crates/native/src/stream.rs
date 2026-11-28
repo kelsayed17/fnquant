@@ -58,6 +58,9 @@ pub struct Outputs {
     pub kinds: &'static [OutKind],
 }
 
+/// A `BadParam` on a bar whose every input is finite: the crate refused a value computed inside the stream.
+const INSIDE: &str = "; every input is finite, but a value inside the stream is not (a NaN in its history, or an overflow)";
+
 impl Outputs {
     /// The crate's value as Python's output (index outputs moved past the `begin` bars skipped at open), or its
     /// refusal of `method` on `bar` (each input's name and number) as `TALibError`.
@@ -74,11 +77,15 @@ impl Outputs {
             .output(py, self, begin)
     }
 
-    /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not finite,
-    /// the crate's only reason for it on a bar.
+    /// `EmaStream.update: bad parameter; refused real=NaN, not finite`: a `BadParam` names each input that is not finite.
+    /// With every input finite, the crate refused a value computed inside the stream (a NaN its history left in its
+    /// state, or an overflow), and the message says so.
     fn refused(&self, py: Python<'_>, method: &str, code: RetCode, bar: &[(&str, f64)]) -> PyErr {
         let mut text = format!("{}.{method}: {code}", self.class);
         if code == RetCode::BadParam {
+            if bar.iter().all(|(_, x)| x.is_finite()) {
+                text.push_str(INSIDE);
+            }
             for (name, x) in bar.iter().filter(|(_, x)| !x.is_finite()) {
                 let _ = write!(text, "; refused {name}={x}, not finite");
             }

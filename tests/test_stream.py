@@ -206,6 +206,27 @@ def test_refusal_names_the_input(stream: ModuleType, fn: dict[str, Any]) -> None
                 assert str(caught.value).endswith(f"; refused {name}={RUST_FLOAT[repr(x)]}, not finite")
 
 
+@pytest.mark.parametrize("name", ["STOCH", "MACDEXT"])  # the README names them
+def test_gap_in_the_history(stream: ModuleType, name: str) -> None:
+    """A NaN inside the history stays in these streams' state.
+
+    The crate refuses every later bar, finite as it is, and the message says why.
+    """
+    fn = FUNCS[name]
+    history = [np.array(column) for column in inputs_for(fn, WALK[:300])]
+    history[-1][150] = np.nan
+    s = open_stream(stream, fn, history, defaults(fn))
+    for bar in bars_for(fn)[:3]:
+        for method in ("update", "peek"):
+            with pytest.raises(fq.TALibError) as caught:
+                getattr(s, method)(*bar)
+            assert caught.value.code == "BadParam"
+            assert str(caught.value) == (
+                f"{type(s).__name__}.{method}: bad parameter; every input is finite, but a value inside the stream is"
+                " not (a NaN in its history, or an overflow)"
+            )
+
+
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_peek_does_not_move(stream: ModuleType, fn: dict[str, Any]) -> None:
     history, bar = inputs_for(fn, WALK[:300]), bars_for(fn)[0]
