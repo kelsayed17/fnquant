@@ -164,9 +164,10 @@ pub fn replay(
 
 # shortcut: the functions with streams so far; Task 15 widens streams to every function in the spec.
 SLICE = {"EMA", "SIN", "CDLDOJI", "MAXINDEX", "MACD"}
-# An integer arrives as a `call::Int` (an i32 for the crate, and what Python gave, for the message); a list parameter
-# (every one is a `matype`) is one too, converted to the crate's `MAType` in the call.
-RUST_PARAM = {"int": "call::Int", "real": "f64", "int_list": "call::Int"}
+# An integer arrives as a `call::Int` (an i32 for the crate, and what Python gave, for the message), a real as a
+# `call::Real` (an infinity when too big for a float); a list parameter (every one is a `matype`) is a `call::Int`
+# too, converted to the crate's `MAType` in the call.
+RUST_PARAM = {"int": "call::Int", "real": "call::Real", "int_list": "call::Int"}
 # shortcut: the slice has only integer parameters; a real one needs a `real_param` in testkit.rs.
 TESTKIT_PARAM = {"int": "int_param"}
 # Where the stream classes and constructors live: private until every function has a stream.
@@ -204,7 +205,7 @@ def bounds(p: Spec) -> tuple[float, float]:
 
 def param_descs_rs(fn: Spec) -> str:
     """The parameters as the drivers get them, for the `BadParam` message."""
-    value = {"int": "{}.given", "real": "{}", "int_list": "{}.given"}
+    value = {"int": "{}.given", "real": "{}.0", "int_list": "{}.given"}
     return ", ".join(
         f'call::ParamDesc {{ name: "{p["name"]}", value: {value[p["kind"]].format(p["name"])}, '
         f"min: {bounds(p)[0]!r}, max: {bounds(p)[1]!r} }}"
@@ -214,7 +215,7 @@ def param_descs_rs(fn: Spec) -> str:
 
 def param_values_rs(fn: Spec) -> list[str]:
     """The parameters as the crate takes them: a `matype` converted, a refusal returned as `BadParam`."""
-    value = {"int": "{}.value", "real": "{}", "int_list": "MAType::try_from({}.value)?"}
+    value = {"int": "{}.value", "real": "{}.0", "int_list": "MAType::try_from({}.value)?"}
     return [value[p["kind"]].format(p["name"]) for p in fn["params"]]
 
 

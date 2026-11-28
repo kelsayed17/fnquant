@@ -207,6 +207,15 @@ def test_int_param_out_of_i32_is_bad_param(stream: ModuleType, value: int) -> No
     assert f"timeperiod=2147483648 (allowed {p['min']}..={p['max']})" in str(caught.value)
 
 
+@pytest.mark.parametrize("value", [10**400, -(10**400)])
+def test_real_param_past_f64_is_bad_param(value: int) -> None:
+    """An integer too big for a float is the crate's `BadParam`, a `ValueError`, not an `OverflowError`."""
+    with pytest.raises(fq.TALibError) as caught:
+        fq.bbands(WALK, nbdevup=value)
+    assert caught.value.code == "BadParam"
+    assert "nbdevup=" in str(caught.value)
+
+
 def test_crate_default_sentinels() -> None:
     """The crate reads i32::MIN and -4e37 (C's TA_INTEGER_DEFAULT and TA_REAL_DEFAULT) as "use the default"."""
     assert_same_bits(fq.sma(WALK, -(2**31)), expected("SMA", [WALK], [30])[0])

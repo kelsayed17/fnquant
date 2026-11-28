@@ -81,6 +81,29 @@ impl FromPyObject<'_, '_> for Int {
     }
 }
 
+/// A real parameter. Any Python float or integer is taken; an integer too big for a float reaches the crate as an
+/// infinity, which every range refuses, so it is `BadParam` rather than an `OverflowError`.
+#[derive(Clone, Copy)]
+pub struct Real(pub f64);
+
+impl FromPyObject<'_, '_> for Real {
+    type Error = PyErr;
+
+    fn extract(obj: Borrowed<'_, '_, PyAny>) -> PyResult<Self> {
+        match obj.extract::<f64>() {
+            Ok(value) => Ok(Self(value)),
+            Err(err) if err.is_instance_of::<PyOverflowError>(obj.py()) => {
+                Ok(Self(if obj.lt(0)? {
+                    f64::NEG_INFINITY
+                } else {
+                    f64::INFINITY
+                }))
+            }
+            Err(err) => Err(err),
+        }
+    }
+}
+
 /// The i32 an integer past i32 reaches the crate as: outside every parameter's range, and never `i32::MIN`, which the
 /// crate reads as "use the default".
 fn outside(negative: bool) -> i32 {

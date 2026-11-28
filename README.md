@@ -40,10 +40,10 @@ assert close[top[-1]] == close[-30:].max()
 ```
 
 Errors are `fnquant.TALibError`, a `ValueError` naming the function and the parameter's range, for any value out of
-range (an integer past i32 included). A parameter of the wrong type, such as a float for an integer, raises `TypeError`;
-bool and numpy integers are integers. As in the crate, an integer parameter of `-2**31` and a real one of `-4e37` (C's
-`TA_INTEGER_DEFAULT` and `TA_REAL_DEFAULT`) mean "use the default": `fq.sma(x, -2**31)` is `fq.sma(x)`, and
-`fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range.
+range (an integer past i32, or too big for a float, included). A parameter of the wrong type, such as a float for an
+integer, raises `TypeError`; bool and numpy integers are integers. As in the crate, an integer parameter of `-2**31` and
+a real one of `-4e37` (C's `TA_INTEGER_DEFAULT` and `TA_REAL_DEFAULT`) mean "use the default": `fq.sma(x, -2**31)` is
+`fq.sma(x)`, and `fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range.
 
 ## Settings
 
