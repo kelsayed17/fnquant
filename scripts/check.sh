@@ -10,9 +10,9 @@ git diff --exit-code scripts/spec.json
 first=1
 for py in ${PYTHONS:-3.14 3.14t}; do
     export UV_PROJECT_ENVIRONMENT=".venv-$py"
-    uv sync --python "$py"
+    uv sync --python "$py" --no-install-project
     # The dev environments build the extension with the test oracle; release wheels do not. Only fnquant takes the
-    # feature, so it is rebuilt apart from the dependencies (fnloom builds from source and has no such feature).
+    # feature, so it is built apart from the dependencies (fnloom builds from source and has no such feature).
     MATURIN_PEP517_ARGS="--features testkit" uv sync --python "$py" --reinstall-package fnquant
     if [ "$first" = 1 ]; then
         uv run --no-sync python scripts/gen.py --check
