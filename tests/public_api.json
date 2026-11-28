@@ -247,7 +247,7 @@
   "stoch": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int = 5, slowk_period: int = 3, slowk_matype: int = 0, slowd_period: int = 3, slowd_matype: int = 0, *, unstable: collections.abc.Mapping[str | fnquant._settings.UnstableId, int] | None = None) -> fnquant._functions.STOCH",
   "stochf": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int = 5, fastd_period: int = 3, fastd_matype: int = 0, *, unstable: collections.abc.Mapping[str | fnquant._settings.UnstableId, int] | None = None) -> fnquant._functions.STOCHF",
   "stochrsi": "(real: ArrayLike, timeperiod: int = 14, fastk_period: int = 5, fastd_period: int = 3, fastd_matype: int = 0, *, unstable: collections.abc.Mapping[str | fnquant._settings.UnstableId, int] | None = None) -> fnquant._functions.STOCHRSI",
-  "stream": "<module 'fnquant.stream' from '/Users/kelsayed/GitHub/fnquant/python/fnquant/stream.py'>",
+  "stream": "module fnquant.stream",
   "sub": "(real0: ArrayLike, real1: ArrayLike) -> NDArray[numpy.float64]",
   "sum": "(real: ArrayLike, timeperiod: int = 30) -> NDArray[numpy.float64]",
   "supertrend": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int = 10, multiplier: float = 3.0, *, unstable: collections.abc.Mapping[str | fnquant._settings.UnstableId, int] | None = None) -> fnquant._functions.SUPERTREND",

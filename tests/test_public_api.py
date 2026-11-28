@@ -25,9 +25,11 @@ MODULES = [fq, fnquant.stream, fnquant.ta]
 def shape(obj: object) -> str:
     """A public name's shape: what a change to it would change.
 
-    A callable's signature, a NamedTuple's fields, an enum's members, a class's signature and own public members, a
-    constant's value.
+    A module's name, a callable's signature, a NamedTuple's fields, an enum's members, a class's signature and own
+    public members, a constant's value.
     """
+    if inspect.ismodule(obj):  # its repr holds the install path
+        return f"module {obj.__name__}"
     if isinstance(obj, type) and issubclass(obj, enum.Enum):
         return f"enum {[m.name for m in obj]}"
     if isinstance(obj, type) and issubclass(obj, tuple) and (fields := vars(obj).get("_fields")):
