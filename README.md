@@ -65,8 +65,8 @@ fq.ema(close, 30, unstable={fq.UnstableId.EMA: fq.AUTO_PREC_4})
 ```
 
 **Candle settings.** `candles=` takes a whole `CandleSettings`, a frozen dataclass of eleven `CandleSetting(range_type,
-avg_period, factor)` with the crate's defaults; a plain 3-tuple is taken as a `CandleSetting` at run time (type
-checkers want the `CandleSetting`), and either is stored with a `RangeType`, an int and a float. A wrong type (an
+avg_period, factor)` with the crate's defaults; a plain 3-tuple, or numpy numbers, are taken at run time (type checkers
+want a `CandleSetting` of a `RangeType`, an `int` and a `float`), and either is stored as that. A wrong type (an
 `avg_period` that is not an integer, a `factor` that is not a number) raises `TypeError`, a value the crate refuses
 `ValueError`.
 

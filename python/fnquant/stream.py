@@ -1133,7 +1133,7 @@ def adosc(
     fastperiod: int | np.integer = 3,
     slowperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> AdoscStream:
     """Chaikin A/D Oscillator.
 
@@ -1146,7 +1146,7 @@ def adosc(
         volume: input series.
         fastperiod: Fast Period, 2..=100000, default 3.
         slowperiod: Slow Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `AdoscStream`, a stream of real, opened on the history.
@@ -1189,7 +1189,7 @@ def adx(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> AdxStream:
     """Average Directional Movement Index.
 
@@ -1200,7 +1200,7 @@ def adx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads ADX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
 
     Returns:
         `AdxStream`, a stream of real, opened on the history.
@@ -1222,7 +1222,7 @@ def adxr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> AdxrStream:
     """Average Directional Movement Index Rating.
 
@@ -1233,7 +1233,7 @@ def adxr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads ADX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
 
     Returns:
         `AdxrStream`, a stream of real, opened on the history.
@@ -1300,7 +1300,7 @@ def apo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> ApoStream:
     """Absolute Price Oscillator.
 
@@ -1311,7 +1311,7 @@ def apo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `ApoStream`, a stream of real, opened on the history.
@@ -1434,7 +1434,7 @@ def atr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> AtrStream:
     """Average True Range.
 
@@ -1445,7 +1445,7 @@ def atr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         `AtrStream`, a stream of real, opened on the history.
@@ -1509,7 +1509,7 @@ def bbands(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> BbandsStream:
     """Bollinger Bands.
 
@@ -1521,7 +1521,7 @@ def bbands(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `BbandsStream`, a stream of upperband, middleband, lowerband, opened on the history.
@@ -1545,7 +1545,7 @@ def bbw(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> BbwStream:
     """Bollinger BandWidth.
 
@@ -1557,7 +1557,7 @@ def bbw(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `BbwStream`, a stream of real, opened on the history.
@@ -3486,7 +3486,7 @@ def cksp(
     multiplier: float | np.floating | np.integer = 1.0,
     stopperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> CkspStream:
     """Chande Kroll Stop.
 
@@ -3499,7 +3499,7 @@ def cksp(
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 1.0.
         stopperiod: Stop Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         `CkspStream`, a stream of highstop, lowstop, opened on the history.
@@ -3546,7 +3546,9 @@ def cmf(
     )
 
 
-def cmo(real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None) -> CmoStream:
+def cmo(
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
+) -> CmoStream:
     """Chande Momentum Oscillator.
 
     Group: Momentum Indicators.
@@ -3554,7 +3556,7 @@ def cmo(real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads CMO.
+        unstable: unstable periods, keyed by UnstableId or its name; reads CMO.
 
     Returns:
         `CmoStream`, a stream of real, opened on the history.
@@ -3662,7 +3664,7 @@ def crsi(
     streakperiod: int | np.integer = 2,
     rankperiod: int | np.integer = 100,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> CrsiStream:
     """Connors Relative Strength Index.
 
@@ -3673,7 +3675,7 @@ def crsi(
         timeperiod: Time Period, 2..=100000, default 3.
         streakperiod: Streak Period, 2..=100000, default 2.
         rankperiod: Rank Period, 2..=10000, default 100.
-        unstable: unstable periods by id; reads RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
 
     Returns:
         `CrsiStream`, a stream of real, opened on the history.
@@ -3726,7 +3728,7 @@ def cvi(
     timeperiod: int | np.integer = 10,
     rocperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> CviStream:
     """Chaikin's Volatility.
 
@@ -3737,7 +3739,7 @@ def cvi(
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         rocperiod: ROC Period, 1..=100000, default 10.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `CviStream`, a stream of real, opened on the history.
@@ -3754,7 +3756,7 @@ def cvi(
 
 
 def dema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> DemaStream:
     """Double Exponential Moving Average.
 
@@ -3763,7 +3765,7 @@ def dema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `DemaStream`, a stream of real, opened on the history.
@@ -3819,7 +3821,7 @@ def dosc(
     secondperiod: int | np.integer = 3,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> DoscStream:
     """Derivative Oscillator.
 
@@ -3831,7 +3833,7 @@ def dosc(
         firstperiod: First Smoothing Period, 2..=100000, default 5.
         secondperiod: Second Smoothing Period, 2..=100000, default 3.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads EMA, RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, RSI.
 
     Returns:
         `DoscStream`, a stream of real, opened on the history.
@@ -3870,7 +3872,7 @@ def dx(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> DxStream:
     """Directional Movement Index.
 
@@ -3881,7 +3883,7 @@ def dx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads DX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads DX.
 
     Returns:
         `DxStream`, a stream of real, opened on the history.
@@ -3898,7 +3900,11 @@ def dx(
 
 
 def efi(
-    close: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 13, *, unstable: Mapping[Any, int] | None = None
+    close: ArrayLike,
+    volume: ArrayLike,
+    timeperiod: int | np.integer = 13,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> EfiStream:
     """Elder's Force Index.
 
@@ -3908,7 +3914,7 @@ def efi(
         close: input series.
         volume: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `EfiStream`, a stream of real, opened on the history.
@@ -3923,7 +3929,9 @@ def efi(
     )
 
 
-def ema(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None) -> EmaStream:
+def ema(
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
+) -> EmaStream:
     """Exponential Moving Average.
 
     Group: Overlap Studies.
@@ -3931,7 +3939,7 @@ def ema(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `EmaStream`, a stream of real, opened on the history.
@@ -4000,7 +4008,7 @@ def eri(
     close: ArrayLike,
     timeperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> EriStream:
     """Elder Ray Index (Bull Power / Bear Power).
 
@@ -4011,7 +4019,7 @@ def eri(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `EriStream`, a stream of bullpower, bearpower, opened on the history.
@@ -4043,7 +4051,11 @@ def exp(real: ArrayLike) -> ExpStream:
 
 
 def fisher(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 10, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 10,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> FisherStream:
     """Fisher Transform.
 
@@ -4053,7 +4065,7 @@ def fisher(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads FISHER.
+        unstable: unstable periods, keyed by UnstableId or its name; reads FISHER.
 
     Returns:
         `FisherStream`, a stream of fisher, trigger, opened on the history.
@@ -4122,7 +4134,11 @@ def fractal(
 
 
 def frama(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 16, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 16,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> FramaStream:
     """Fractal Adaptive Moving Average.
 
@@ -4134,7 +4150,7 @@ def frama(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 16.
-        unstable: unstable periods by id; reads FRAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads FRAMA.
 
     Returns:
         `FramaStream`, a stream of real, opened on the history.
@@ -4150,7 +4166,12 @@ def frama(
 
 
 def ha(
-    open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, unstable: Mapping[Any, int] | None = None
+    open: ArrayLike,
+    high: ArrayLike,
+    low: ArrayLike,
+    close: ArrayLike,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> HaStream:
     """Heikin-Ashi Candles.
 
@@ -4161,7 +4182,7 @@ def ha(
         high: input series.
         low: input series.
         close: input series.
-        unstable: unstable periods by id; reads HA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HA.
 
     Returns:
         `HaStream`, a stream of haopen, hahigh, halow, haclose, opened on the history.
@@ -4193,14 +4214,14 @@ def hma(real: ArrayLike, timeperiod: int | np.integer = 20) -> HmaStream:
     return _native.hma_stream(_inputs.doubles(real, "HMA", "real"), timeperiod, [], None)
 
 
-def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtDcperiodStream:
+def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtDcperiodStream:
     """Hilbert Transform - Dominant Cycle Period.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_DCPERIOD.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPERIOD.
 
     Returns:
         `HtDcperiodStream`, a stream of real, opened on the history.
@@ -4213,14 +4234,14 @@ def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -
     )
 
 
-def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtDcphaseStream:
+def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtDcphaseStream:
     """Hilbert Transform - Dominant Cycle Phase.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_DCPHASE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPHASE.
 
     Returns:
         `HtDcphaseStream`, a stream of real, opened on the history.
@@ -4233,14 +4254,14 @@ def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) ->
     )
 
 
-def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtPhasorStream:
+def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtPhasorStream:
     """Hilbert Transform - Phasor Components.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_PHASOR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_PHASOR.
 
     Returns:
         `HtPhasorStream`, a stream of inphase, quadrature, opened on the history.
@@ -4253,14 +4274,14 @@ def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> 
     )
 
 
-def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtSineStream:
+def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtSineStream:
     """Hilbert Transform - SineWave.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_SINE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_SINE.
 
     Returns:
         `HtSineStream`, a stream of sine, leadsine, opened on the history.
@@ -4273,14 +4294,14 @@ def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> Ht
     )
 
 
-def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtTrendlineStream:
+def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtTrendlineStream:
     """Hilbert Transform - Instantaneous Trendline.
 
     Group: Overlap Studies.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_TRENDLINE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDLINE.
 
     Returns:
         `HtTrendlineStream`, a stream of real, opened on the history.
@@ -4293,14 +4314,14 @@ def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) 
     )
 
 
-def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HtTrendmodeStream:
+def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HtTrendmodeStream:
     """Hilbert Transform - Trend vs Cycle Mode.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_TRENDMODE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDMODE.
 
     Returns:
         `HtTrendmodeStream`, a stream of integer, opened on the history.
@@ -4389,7 +4410,7 @@ def imi(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) ->
 
 
 def kama(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> KamaStream:
     """Kaufman Adaptive Moving Average.
 
@@ -4398,7 +4419,7 @@ def kama(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads KAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads KAMA.
 
     Returns:
         `KamaStream`, a stream of real, opened on the history.
@@ -4420,7 +4441,7 @@ def kc(
     atrperiod: int | np.integer = 10,
     nbdev: float | np.floating | np.integer = 2.0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KcStream:
     """Keltner Channels.
 
@@ -4433,7 +4454,7 @@ def kc(
         timeperiod: Time Period, 2..=100000, default 20.
         atrperiod: ATR Period, 1..=100000, default 10.
         nbdev: Deviations, -3e+37..=3e+37, default 2.0.
-        unstable: unstable periods by id; reads ATR, EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR, EMA.
 
     Returns:
         `KcStream`, a stream of upperband, middleband, lowerband, opened on the history.
@@ -4461,7 +4482,7 @@ def kdj(
     slowd_period: int | np.integer = 3,
     slowd_matype: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KdjStream:
     """KDJ Stochastic.
 
@@ -4476,7 +4497,7 @@ def kdj(
         slowk_matype: Slow-K MA, an MAType 0..=15, default RMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
         slowd_matype: Slow-D MA, an MAType 0..=15, default RMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `KdjStream`, a stream of k, d, j, opened on the history.
@@ -4558,7 +4579,7 @@ def kstext(
     rocmatype: int | np.integer = 0,
     signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KstextStream:
     """Know Sure Thing with controllable MA type.
 
@@ -4577,7 +4598,7 @@ def kstext(
         signalperiod: Signal Period, 1..=100000, default 9.
         rocmatype: ROC MA, an MAType 0..=15, default SMA.
         signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `KstextStream`, a stream of kst, kstsignal, opened on the history.
@@ -4626,7 +4647,7 @@ def kvo(
     slowperiod: int | np.integer = 55,
     signalperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KvoStream:
     """Klinger Volume Oscillator.
 
@@ -4640,7 +4661,7 @@ def kvo(
         fastperiod: Fast Period, 2..=100000, default 34.
         slowperiod: Slow Period, 2..=100000, default 55.
         signalperiod: Signal Period, 2..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `KvoStream`, a stream of kvo, kvosignal, opened on the history.
@@ -4760,7 +4781,7 @@ def ma(
     timeperiod: int | np.integer = 30,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MaStream:
     """Moving average.
 
@@ -4770,7 +4791,7 @@ def ma(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `MaStream`, a stream of real, opened on the history.
@@ -4791,7 +4812,7 @@ def macd(
     slowperiod: int | np.integer = 26,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MacdStream:
     """Moving Average Convergence/Divergence.
 
@@ -4802,7 +4823,7 @@ def macd(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `MacdStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4827,7 +4848,7 @@ def macdext(
     signalperiod: int | np.integer = 9,
     signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MacdextStream:
     """MACD with controllable MA type.
 
@@ -4841,7 +4862,7 @@ def macdext(
         slowmatype: Slow MA, an MAType 0..=15, default SMA.
         signalperiod: Signal Period, 1..=100000, default 9.
         signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `MacdextStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4861,7 +4882,7 @@ def macdext(
 
 
 def macdfix(
-    real: ArrayLike, signalperiod: int | np.integer = 9, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, signalperiod: int | np.integer = 9, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> MacdfixStream:
     """Moving Average Convergence/Divergence Fix 12/26.
 
@@ -4870,7 +4891,7 @@ def macdfix(
     Args:
         real: input series.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `MacdfixStream`, a stream of macd, macdsignal, macdhist, opened on the history.
@@ -4889,7 +4910,7 @@ def mama(
     fastlimit: float | np.floating | np.integer = 0.5,
     slowlimit: float | np.floating | np.integer = 0.05,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MamaStream:
     """MESA Adaptive Moving Average.
 
@@ -4899,7 +4920,7 @@ def mama(
         real: input series.
         fastlimit: Fast Limit, 0.01..=0.99, default 0.5.
         slowlimit: Slow Limit, 0.01..=0.99, default 0.05.
-        unstable: unstable periods by id; reads MAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MAMA.
 
     Returns:
         `MamaStream`, a stream of mama, fama, opened on the history.
@@ -4943,7 +4964,7 @@ def massi(
     fastperiod: int | np.integer = 9,
     slowperiod: int | np.integer = 25,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MassiStream:
     """Mass Index.
 
@@ -4954,7 +4975,7 @@ def massi(
         low: input series.
         fastperiod: Fast Period, 2..=100000, default 9.
         slowperiod: Slow Period, 2..=100000, default 25.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `MassiStream`, a stream of real, opened on the history.
@@ -4977,7 +4998,7 @@ def mavp(
     maxperiod: int | np.integer = 30,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MavpStream:
     """Moving average with variable period.
 
@@ -4991,7 +5012,7 @@ def mavp(
         minperiod: Minimum Period, 1..=10000, default 2.
         maxperiod: Maximum Period, 1..=10000, default 30.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `MavpStream`, a stream of real, opened on the history.
@@ -5041,7 +5062,7 @@ def maxindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> MaxindexStre
 
 
 def mcgd(
-    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> McgdStream:
     """McGinley Dynamic.
 
@@ -5050,7 +5071,7 @@ def mcgd(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads MCGD.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MCGD.
 
     Returns:
         `McgdStream`, a stream of real, opened on the history.
@@ -5232,7 +5253,7 @@ def minus_di(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MinusDiStream:
     """Minus Directional Indicator.
 
@@ -5243,7 +5264,7 @@ def minus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads MINUS_DI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DI.
 
     Returns:
         `MinusDiStream`, a stream of real, opened on the history.
@@ -5260,7 +5281,11 @@ def minus_di(
 
 
 def minus_dm(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 14,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MinusDmStream:
     """Minus Directional Movement.
 
@@ -5270,7 +5295,7 @@ def minus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads MINUS_DM.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DM.
 
     Returns:
         `MinusDmStream`, a stream of real, opened on the history.
@@ -5325,7 +5350,7 @@ def natr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NatrStream:
     """Normalized Average True Range.
 
@@ -5336,7 +5361,7 @@ def natr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads NATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads NATR.
 
     Returns:
         `NatrStream`, a stream of real, opened on the history.
@@ -5393,7 +5418,7 @@ def percentb(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PercentbStream:
     """Bollinger Bands %B.
 
@@ -5405,7 +5430,7 @@ def percentb(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `PercentbStream`, a stream of real, opened on the history.
@@ -5463,7 +5488,7 @@ def plus_di(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PlusDiStream:
     """Plus Directional Indicator.
 
@@ -5474,7 +5499,7 @@ def plus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads PLUS_DI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DI.
 
     Returns:
         `PlusDiStream`, a stream of real, opened on the history.
@@ -5491,7 +5516,11 @@ def plus_di(
 
 
 def plus_dm(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 14,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PlusDmStream:
     """Plus Directional Movement.
 
@@ -5501,7 +5530,7 @@ def plus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads PLUS_DM.
+        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DM.
 
     Returns:
         `PlusDmStream`, a stream of real, opened on the history.
@@ -5522,7 +5551,7 @@ def ppo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PpoStream:
     """Percentage Price Oscillator.
 
@@ -5533,7 +5562,7 @@ def ppo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `PpoStream`, a stream of real, opened on the history.
@@ -5556,7 +5585,7 @@ def pso(
     fastk_period: int | np.integer = 8,
     emaperiod: int | np.integer = 5,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PsoStream:
     """Premier Stochastic Oscillator.
 
@@ -5568,7 +5597,7 @@ def pso(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 8.
         emaperiod: EMA Period, 1..=100000, default 5.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `PsoStream`, a stream of real, opened on the history.
@@ -5609,7 +5638,7 @@ def pvo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> PvoStream:
     """Percentage Volume Oscillator.
 
@@ -5620,7 +5649,7 @@ def pvo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `PvoStream`, a stream of real, opened on the history.
@@ -5673,7 +5702,9 @@ def qstick(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 10)
     )
 
 
-def rma(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None) -> RmaStream:
+def rma(
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
+) -> RmaStream:
     """Wilder's Smoothed Moving Average.
 
     Group: Overlap Studies.
@@ -5681,7 +5712,7 @@ def rma(real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads RMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RMA.
 
     Returns:
         `RmaStream`, a stream of real, opened on the history.
@@ -5795,7 +5826,9 @@ def rogerssatchell(
     )
 
 
-def rsi(real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None) -> RsiStream:
+def rsi(
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
+) -> RsiStream:
     """Relative Strength Index.
 
     Group: Momentum Indicators.
@@ -5803,7 +5836,7 @@ def rsi(real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
 
     Returns:
         `RsiStream`, a stream of real, opened on the history.
@@ -5822,7 +5855,7 @@ def rvi(
     timeperiod: int | np.integer = 14,
     stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> RviStream:
     """Relative Volatility Index.
 
@@ -5832,7 +5865,7 @@ def rvi(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads RVI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
 
     Returns:
         `RviStream`, a stream of real, opened on the history.
@@ -5853,7 +5886,7 @@ def rvir(
     timeperiod: int | np.integer = 14,
     stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> RvirStream:
     """Relative Volatility Index, refined high/low form.
 
@@ -5864,7 +5897,7 @@ def rvir(
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads RVI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
 
     Returns:
         `RvirStream`, a stream of real, opened on the history.
@@ -6057,7 +6090,7 @@ def smi(
     slowperiod: int | np.integer = 25,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> SmiStream:
     """Stochastic Momentum Index.
 
@@ -6071,7 +6104,7 @@ def smi(
         fastperiod: Fast Period, 2..=100000, default 2.
         slowperiod: Slow Period, 2..=100000, default 25.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `SmiStream`, a stream of smi, smisignal, opened on the history.
@@ -6158,7 +6191,7 @@ def stc(
     slowperiod: int | np.integer = 50,
     cycleperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> StcStream:
     """Schaff Trend Cycle.
 
@@ -6169,7 +6202,7 @@ def stc(
         fastperiod: Fast Period, 2..=100000, default 23.
         slowperiod: Slow Period, 2..=100000, default 50.
         cycleperiod: Cycle Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads EMA, STC.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, STC.
 
     Returns:
         `StcStream`, a stream of real, opened on the history.
@@ -6214,7 +6247,7 @@ def stoch(
     slowd_period: int | np.integer = 3,
     slowd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> StochStream:
     """Stochastic.
 
@@ -6229,7 +6262,7 @@ def stoch(
         slowk_matype: Slow-K MA, an MAType 0..=15, default SMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
         slowd_matype: Slow-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `StochStream`, a stream of slowk, slowd, opened on the history.
@@ -6257,7 +6290,7 @@ def stochf(
     fastd_period: int | np.integer = 3,
     fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> StochfStream:
     """Stochastic Fast.
 
@@ -6270,7 +6303,7 @@ def stochf(
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
         fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         `StochfStream`, a stream of fastk, fastd, opened on the history.
@@ -6295,7 +6328,7 @@ def stochrsi(
     fastd_period: int | np.integer = 3,
     fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> StochrsiStream:
     """Stochastic Relative Strength Index.
 
@@ -6307,7 +6340,7 @@ def stochrsi(
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
         fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
 
     Returns:
         `StochrsiStream`, a stream of fastk, fastd, opened on the history.
@@ -6363,7 +6396,7 @@ def supertrend(
     timeperiod: int | np.integer = 10,
     multiplier: float | np.floating | np.integer = 3.0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> SupertrendStream:
     """SuperTrend.
 
@@ -6375,7 +6408,7 @@ def supertrend(
         close: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 3.0.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         `SupertrendStream`, a stream of supertrend, trend, opened on the history.
@@ -6393,7 +6426,7 @@ def supertrend(
 
 
 def swak_2php(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> Swak2phpStream:
     """Swiss Army Knife - Two-Pole High-Pass Filter.
 
@@ -6402,7 +6435,7 @@ def swak_2php(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_2PHP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_2PHP.
 
     Returns:
         `Swak2phpStream`, a stream of real, opened on the history.
@@ -6421,7 +6454,7 @@ def swak_bp(
     timeperiod: int | np.integer = 20,
     delta: float | np.floating | np.integer = 0.1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> SwakBpStream:
     """Swiss Army Knife - Band-Pass Filter.
 
@@ -6431,7 +6464,7 @@ def swak_bp(
         real: input series.
         timeperiod: Time Period, 5..=2000, default 20.
         delta: Delta, 0.05..=0.5, default 0.1.
-        unstable: unstable periods by id; reads SWAK_BP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BP.
 
     Returns:
         `SwakBpStream`, a stream of real, opened on the history.
@@ -6447,7 +6480,7 @@ def swak_bp(
 
 
 def swak_butter(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> SwakButterStream:
     """Swiss Army Knife - Butterworth Filter.
 
@@ -6456,7 +6489,7 @@ def swak_butter(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_BUTTER.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BUTTER.
 
     Returns:
         `SwakButterStream`, a stream of real, opened on the history.
@@ -6471,7 +6504,7 @@ def swak_butter(
 
 
 def swak_gauss(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> SwakGaussStream:
     """Swiss Army Knife - Gaussian Filter.
 
@@ -6480,7 +6513,7 @@ def swak_gauss(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_GAUSS.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_GAUSS.
 
     Returns:
         `SwakGaussStream`, a stream of real, opened on the history.
@@ -6495,7 +6528,7 @@ def swak_gauss(
 
 
 def swak_hp(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> SwakHpStream:
     """Swiss Army Knife - High-Pass Filter.
 
@@ -6504,7 +6537,7 @@ def swak_hp(
     Args:
         real: input series.
         timeperiod: Time Period, 5..=100000, default 20.
-        unstable: unstable periods by id; reads SWAK_HP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_HP.
 
     Returns:
         `SwakHpStream`, a stream of real, opened on the history.
@@ -6523,7 +6556,7 @@ def t3(
     timeperiod: int | np.integer = 5,
     vfactor: float | np.floating | np.integer = 0.7,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> T3Stream:
     """Triple Exponential Moving Average (T3).
 
@@ -6533,7 +6566,7 @@ def t3(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 5.
         vfactor: Volume Factor, 0.0..=1.0, default 0.7.
-        unstable: unstable periods by id; reads T3.
+        unstable: unstable periods, keyed by UnstableId or its name; reads T3.
 
     Returns:
         `T3Stream`, a stream of real, opened on the history.
@@ -6579,7 +6612,7 @@ def tanh(real: ArrayLike) -> TanhStream:
 
 
 def tema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> TemaStream:
     """Triple Exponential Moving Average.
 
@@ -6588,7 +6621,7 @@ def tema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `TemaStream`, a stream of real, opened on the history.
@@ -6642,7 +6675,7 @@ def trima(real: ArrayLike, timeperiod: int | np.integer = 30) -> TrimaStream:
 
 
 def trix(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> TrixStream:
     """1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
 
@@ -6651,7 +6684,7 @@ def trix(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `TrixStream`, a stream of real, opened on the history.
@@ -6686,7 +6719,7 @@ def tsi(
     firstperiod: int | np.integer = 25,
     secondperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> TsiStream:
     """True Strength Index.
 
@@ -6696,7 +6729,7 @@ def tsi(
         real: input series.
         firstperiod: First Smoothing Period, 2..=100000, default 25.
         secondperiod: Second Smoothing Period, 2..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `TsiStream`, a stream of real, opened on the history.
@@ -6808,7 +6841,7 @@ def vidya(
     timeperiod: int | np.integer = 12,
     cmoperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> VidyaStream:
     """Variable Index Dynamic Average.
 
@@ -6818,7 +6851,7 @@ def vidya(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 12.
         cmoperiod: CMO Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads VIDYA.
 
     Returns:
         `VidyaStream`, a stream of real, opened on the history.
@@ -6933,7 +6966,7 @@ def wavetrend(
     averageperiod: int | np.integer = 21,
     signalperiod: int | np.integer = 4,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> WavetrendStream:
     """WaveTrend Oscillator.
 
@@ -6946,7 +6979,7 @@ def wavetrend(
         channelperiod: Channel Period, 2..=100000, default 10.
         averageperiod: Average Period, 1..=100000, default 21.
         signalperiod: Signal Period, 1..=100000, default 4.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `WavetrendStream`, a stream of wt1, wt2, opened on the history.
@@ -7059,7 +7092,7 @@ def zigzag(
 
 
 def zlema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> ZlemaStream:
     """Zero-Lag Exponential Moving Average.
 
@@ -7068,7 +7101,7 @@ def zlema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         `ZlemaStream`, a stream of real, opened on the history.

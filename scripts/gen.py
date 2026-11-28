@@ -232,6 +232,20 @@ def stream_type(fn: Spec) -> str:
     return "".join(part.capitalize() for part in str(fn["name"]).split("_")) + "Stream"
 
 
+# What a stream class and its members are, for the native class's doc comments and the stub's docstrings alike.
+STREAM_DOCS = {
+    "update": "Takes the bar; returns the new output.",
+    "peek": "What the next bar would give; the stream is unchanged.",
+    "value": "The latest output.",
+    "out_range": "The bars the stream has an output for, `begidx` counted from the start of the history.",
+}
+
+
+def stream_doc(fn: Spec) -> str:
+    """A stream class's docstring."""
+    return f"`{fn['name']}` as a stream: {fn['hint']}."
+
+
 def stream_rs(fn: Spec) -> str:
     """One stream class over the crate's stream type, and the `#[pyfunction]` that opens it through `stream::open`."""
     name, cls, crate = fn["name"], stream_type(fn), fn["name"].lower()
@@ -251,7 +265,7 @@ const {outputs}: stream::Outputs = stream::Outputs {{
     function: "{name}", class: "{cls}", kinds: &[{kinds}],
 }};
 
-/// `{name}` as a stream: {fn["hint"]}.
+/// {stream_doc(fn)}
 #[pyclass(name = "{cls}", module = "{STREAM_MODULE}")]
 struct {cls} {{
     inner: ta_lib::{cls},
@@ -260,23 +274,23 @@ struct {cls} {{
 
 #[pymethods]
 impl {cls} {{
-    /// Takes the bar; returns the new output.
+    /// {STREAM_DOCS["update"]}
     fn update(&mut self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
         guarded(|| {outputs}.output(py, self.begin, "update", &[{named}], self.inner.update({bar})))
     }}
 
-    /// What the next bar would give; the stream is unchanged.
+    /// {STREAM_DOCS["peek"]}
     fn peek(&self, py: Python<'_>, {bar_args}) -> PyResult<Py<PyAny>> {{
         guarded(|| {outputs}.output(py, self.begin, "peek", &[{named}], self.inner.peek({bar})))
     }}
 
-    /// The latest output.
+    /// {STREAM_DOCS["value"]}
     #[getter]
     fn value(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {{
         guarded(|| {outputs}.output(py, self.begin, "value", &[], Ok(self.inner.value())))
     }}
 
-    /// The bars the stream has an output for, `begidx` counted from the start of the history.
+    /// {STREAM_DOCS["out_range"]}
     #[getter]
     fn out_range(&self, py: Python<'_>) -> PyResult<Py<PyAny>> {{
         guarded(|| stream::out_range(py, self.inner.out_range(), self.begin))
@@ -475,7 +489,8 @@ def docstring_py(fn: Spec, returns: str) -> str:
             default = next(v["name"] for v in p["values"] if v["value"] == p["default"])
             lines.append(f"    {p['name']}: {p['display']}, an MAType {low}..={high}, default {default}.")
     if fn["reads"]["unstable"]:
-        lines.append(f"    unstable: unstable periods by id; reads {', '.join(fn['reads']['unstable'])}.")
+        reads = ", ".join(fn["reads"]["unstable"])
+        lines.append(f"    unstable: unstable periods, keyed by UnstableId or its name; reads {reads}.")
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
     lines += ["", "Returns:", f"    {returns}", ""]
@@ -484,7 +499,7 @@ def docstring_py(fn: Spec, returns: str) -> str:
 
 # `Mapping` is invariant in its key, so no union of key types takes a dict of names, one of ids and a mixed literal
 # under both mypy and ty; `Any` does, and the runtime checks each key.
-UNSTABLE_TYPE = "Mapping[Any, int]"
+UNSTABLE_TYPE = "Mapping[Any, int | np.integer]"
 # A parameter's type, for the plain functions, the stream constructors and their stubs: Python's numbers and numpy's,
 # as the runtime takes them, so a numpy integer type-checks (`SupportsIndex` would too, but `inspect.signature` shows
 # it as `<class 'SupportsIndex'>`). Graph nodes keep `int` and `float`, which fnloom checks at run time.
@@ -772,9 +787,9 @@ import fnquant as fq
 
 try:
     import fnloom
-except ImportError as error:
-    msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
-    raise ImportError(msg) from error
+except ImportError as _error:
+    _msg = "fnquant.ta needs fnloom: pip install 'fnquant[graph]'"
+    raise ImportError(_msg) from _error
 
 # Field nodes are made by their producer, so only functions are listed: a star-import needs every name to exist.
 # `max`, `min` and `sum` are listed too, since fnloom builds only a module's listed functions.
@@ -794,12 +809,18 @@ def stream_pyi(fn: Spec) -> str:
     return f"""
 @final
 class {cls}:
-    def update(self, {bar}) -> {value}: ...
-    def peek(self, {bar}) -> {value}: ...
+    \"\"\"{stream_doc(fn)}\"\"\"
+
+    def update(self, {bar}) -> {value}:
+        \"\"\"{STREAM_DOCS["update"]}\"\"\"
+    def peek(self, {bar}) -> {value}:
+        \"\"\"{STREAM_DOCS["peek"]}\"\"\"
     @property
-    def value(self) -> {value}: ...
+    def value(self) -> {value}:
+        \"\"\"{STREAM_DOCS["value"]}\"\"\"
     @property
-    def out_range(self) -> OutRange: ...
+    def out_range(self) -> OutRange:
+        \"\"\"{STREAM_DOCS["out_range"]}\"\"\"
     def __copy__(self) -> Self: ...
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
@@ -821,7 +842,8 @@ def native_pyi(spec: Spec) -> str:
         for fn in spec["functions"]
     )
     return f"""# {HEADER}
-# ruff: noqa: A001, A002
+# Editors read a compiled module's documentation from its stub, so the stream classes keep their docstrings here.
+# ruff: noqa: A001, A002, PYI021
 from typing import Self, final
 
 import numpy as np

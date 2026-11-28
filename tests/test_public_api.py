@@ -84,7 +84,7 @@ def test_no_helper_under_a_public_name() -> None:
     for module in MODULES:
         for name in dir(module):
             obj = getattr(module, name)
-            if name.startswith("_") or name in module.__all__ or name in UNLISTED or not inspect.isfunction(obj):
+            if name.startswith("_") or name in module.__all__ or name in UNLISTED or not inspect.isroutine(obj):
                 continue
             assert not obj.__module__.startswith("fnquant"), (module.__name__, name)
 

@@ -376,7 +376,7 @@ def adosc(
     fastperiod: int | np.integer = 3,
     slowperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Chaikin A/D Oscillator.
 
@@ -389,7 +389,7 @@ def adosc(
         volume: input series.
         fastperiod: Fast Period, 2..=100000, default 3.
         slowperiod: Slow Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -430,7 +430,7 @@ def adx(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Average Directional Movement Index.
 
@@ -441,7 +441,7 @@ def adx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads ADX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
 
     Returns:
         real, at the input's length.
@@ -463,7 +463,7 @@ def adxr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Average Directional Movement Index Rating.
 
@@ -474,7 +474,7 @@ def adxr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads ADX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ADX.
 
     Returns:
         real, at the input's length.
@@ -541,7 +541,7 @@ def apo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Absolute Price Oscillator.
 
@@ -552,7 +552,7 @@ def apo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -677,7 +677,7 @@ def atr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Average True Range.
 
@@ -688,7 +688,7 @@ def atr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         real, at the input's length.
@@ -752,7 +752,7 @@ def bbands(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> BBANDS:
     """Bollinger Bands.
 
@@ -764,7 +764,7 @@ def bbands(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         upperband, middleband, lowerband, at the input's length.
@@ -790,7 +790,7 @@ def bbw(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Bollinger BandWidth.
 
@@ -802,7 +802,7 @@ def bbw(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -2729,7 +2729,7 @@ def cksp(
     multiplier: float | np.floating | np.integer = 1.0,
     stopperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> CKSP:
     """Chande Kroll Stop.
 
@@ -2742,7 +2742,7 @@ def cksp(
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 1.0.
         stopperiod: Stop Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         highstop, lowstop, at the input's length.
@@ -2792,7 +2792,7 @@ def cmf(
 
 
 def cmo(
-    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Chande Momentum Oscillator.
 
@@ -2801,7 +2801,7 @@ def cmo(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads CMO.
+        unstable: unstable periods, keyed by UnstableId or its name; reads CMO.
 
     Returns:
         real, at the input's length.
@@ -2909,7 +2909,7 @@ def crsi(
     streakperiod: int | np.integer = 2,
     rankperiod: int | np.integer = 100,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Connors Relative Strength Index.
 
@@ -2920,7 +2920,7 @@ def crsi(
         timeperiod: Time Period, 2..=100000, default 3.
         streakperiod: Streak Period, 2..=100000, default 2.
         rankperiod: Rank Period, 2..=10000, default 100.
-        unstable: unstable periods by id; reads RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
 
     Returns:
         real, at the input's length.
@@ -2973,7 +2973,7 @@ def cvi(
     timeperiod: int | np.integer = 10,
     rocperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Chaikin's Volatility.
 
@@ -2984,7 +2984,7 @@ def cvi(
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         rocperiod: ROC Period, 1..=100000, default 10.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -3001,7 +3001,7 @@ def cvi(
 
 
 def dema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Double Exponential Moving Average.
 
@@ -3010,7 +3010,7 @@ def dema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -3068,7 +3068,7 @@ def dosc(
     secondperiod: int | np.integer = 3,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Derivative Oscillator.
 
@@ -3080,7 +3080,7 @@ def dosc(
         firstperiod: First Smoothing Period, 2..=100000, default 5.
         secondperiod: Second Smoothing Period, 2..=100000, default 3.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads EMA, RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, RSI.
 
     Returns:
         real, at the input's length.
@@ -3119,7 +3119,7 @@ def dx(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Directional Movement Index.
 
@@ -3130,7 +3130,7 @@ def dx(
         low: input series.
         close: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads DX.
+        unstable: unstable periods, keyed by UnstableId or its name; reads DX.
 
     Returns:
         real, at the input's length.
@@ -3147,7 +3147,11 @@ def dx(
 
 
 def efi(
-    close: ArrayLike, volume: ArrayLike, timeperiod: int | np.integer = 13, *, unstable: Mapping[Any, int] | None = None
+    close: ArrayLike,
+    volume: ArrayLike,
+    timeperiod: int | np.integer = 13,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Elder's Force Index.
 
@@ -3157,7 +3161,7 @@ def efi(
         close: input series.
         volume: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -3173,7 +3177,7 @@ def efi(
 
 
 def ema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Exponential Moving Average.
 
@@ -3182,7 +3186,7 @@ def ema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -3251,7 +3255,7 @@ def eri(
     close: ArrayLike,
     timeperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> ERI:
     """Elder Ray Index (Bull Power / Bear Power).
 
@@ -3262,7 +3266,7 @@ def eri(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         bullpower, bearpower, at the input's length.
@@ -3296,7 +3300,11 @@ def exp(real: ArrayLike) -> NDArray[np.float64]:
 
 
 def fisher(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 10, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 10,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> FISHER:
     """Fisher Transform.
 
@@ -3306,7 +3314,7 @@ def fisher(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads FISHER.
+        unstable: unstable periods, keyed by UnstableId or its name; reads FISHER.
 
     Returns:
         fisher, trigger, at the input's length.
@@ -3384,7 +3392,11 @@ def fractal(
 
 
 def frama(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 16, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 16,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Fractal Adaptive Moving Average.
 
@@ -3396,7 +3408,7 @@ def frama(
         high: input series.
         low: input series.
         timeperiod: Time Period, 2..=100000, default 16.
-        unstable: unstable periods by id; reads FRAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads FRAMA.
 
     Returns:
         real, at the input's length.
@@ -3412,7 +3424,12 @@ def frama(
 
 
 def ha(
-    open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, unstable: Mapping[Any, int] | None = None
+    open: ArrayLike,
+    high: ArrayLike,
+    low: ArrayLike,
+    close: ArrayLike,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> HA:
     """Heikin-Ashi Candles.
 
@@ -3423,7 +3440,7 @@ def ha(
         high: input series.
         low: input series.
         close: input series.
-        unstable: unstable periods by id; reads HA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HA.
 
     Returns:
         haopen, hahigh, halow, haclose, at the input's length.
@@ -3457,14 +3474,14 @@ def hma(real: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float6
     return _native.hma(_inputs.doubles(real, "HMA", "real"), timeperiod, [], None)
 
 
-def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
+def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Dominant Cycle Period.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_DCPERIOD.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPERIOD.
 
     Returns:
         real, at the input's length.
@@ -3477,14 +3494,14 @@ def ht_dcperiod(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -
     )
 
 
-def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
+def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Dominant Cycle Phase.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_DCPHASE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_DCPHASE.
 
     Returns:
         real, at the input's length.
@@ -3497,14 +3514,14 @@ def ht_dcphase(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) ->
     )
 
 
-def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HT_PHASOR:
+def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HT_PHASOR:
     """Hilbert Transform - Phasor Components.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_PHASOR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_PHASOR.
 
     Returns:
         inphase, quadrature, at the input's length.
@@ -3519,14 +3536,14 @@ def ht_phasor(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> 
     )
 
 
-def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HT_SINE:
+def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> HT_SINE:
     """Hilbert Transform - SineWave.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_SINE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_SINE.
 
     Returns:
         sine, leadsine, at the input's length.
@@ -3541,14 +3558,14 @@ def ht_sine(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> HT
     )
 
 
-def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.float64]:
+def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> NDArray[np.float64]:
     """Hilbert Transform - Instantaneous Trendline.
 
     Group: Overlap Studies.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_TRENDLINE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDLINE.
 
     Returns:
         real, at the input's length.
@@ -3561,14 +3578,14 @@ def ht_trendline(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) 
     )
 
 
-def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int] | None = None) -> NDArray[np.int32]:
+def ht_trendmode(real: ArrayLike, *, unstable: Mapping[Any, int | np.integer] | None = None) -> NDArray[np.int32]:
     """Hilbert Transform - Trend vs Cycle Mode.
 
     Group: Cycle Indicators.
 
     Args:
         real: input series.
-        unstable: unstable periods by id; reads HT_TRENDMODE.
+        unstable: unstable periods, keyed by UnstableId or its name; reads HT_TRENDMODE.
 
     Returns:
         integer, at the input's length.
@@ -3659,7 +3676,7 @@ def imi(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 14) ->
 
 
 def kama(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Kaufman Adaptive Moving Average.
 
@@ -3668,7 +3685,7 @@ def kama(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads KAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads KAMA.
 
     Returns:
         real, at the input's length.
@@ -3690,7 +3707,7 @@ def kc(
     atrperiod: int | np.integer = 10,
     nbdev: float | np.floating | np.integer = 2.0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KC:
     """Keltner Channels.
 
@@ -3703,7 +3720,7 @@ def kc(
         timeperiod: Time Period, 2..=100000, default 20.
         atrperiod: ATR Period, 1..=100000, default 10.
         nbdev: Deviations, -3e+37..=3e+37, default 2.0.
-        unstable: unstable periods by id; reads ATR, EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR, EMA.
 
     Returns:
         upperband, middleband, lowerband, at the input's length.
@@ -3733,7 +3750,7 @@ def kdj(
     slowd_period: int | np.integer = 3,
     slowd_matype: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KDJ:
     """KDJ Stochastic.
 
@@ -3748,7 +3765,7 @@ def kdj(
         slowk_matype: Slow-K MA, an MAType 0..=15, default RMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
         slowd_matype: Slow-D MA, an MAType 0..=15, default RMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         k, d, j, at the input's length.
@@ -3834,7 +3851,7 @@ def kstext(
     rocmatype: int | np.integer = 0,
     signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KSTEXT:
     """Know Sure Thing with controllable MA type.
 
@@ -3853,7 +3870,7 @@ def kstext(
         signalperiod: Signal Period, 1..=100000, default 9.
         rocmatype: ROC MA, an MAType 0..=15, default SMA.
         signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         kst, kstsignal, at the input's length.
@@ -3904,7 +3921,7 @@ def kvo(
     slowperiod: int | np.integer = 55,
     signalperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> KVO:
     """Klinger Volume Oscillator.
 
@@ -3918,7 +3935,7 @@ def kvo(
         fastperiod: Fast Period, 2..=100000, default 34.
         slowperiod: Slow Period, 2..=100000, default 55.
         signalperiod: Signal Period, 2..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         kvo, kvosignal, at the input's length.
@@ -4038,7 +4055,7 @@ def ma(
     timeperiod: int | np.integer = 30,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Moving average.
 
@@ -4048,7 +4065,7 @@ def ma(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -4069,7 +4086,7 @@ def macd(
     slowperiod: int | np.integer = 26,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MACD:
     """Moving Average Convergence/Divergence.
 
@@ -4080,7 +4097,7 @@ def macd(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         macd, macdsignal, macdhist, at the input's length.
@@ -4107,7 +4124,7 @@ def macdext(
     signalperiod: int | np.integer = 9,
     signalmatype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MACDEXT:
     """MACD with controllable MA type.
 
@@ -4121,7 +4138,7 @@ def macdext(
         slowmatype: Slow MA, an MAType 0..=15, default SMA.
         signalperiod: Signal Period, 1..=100000, default 9.
         signalmatype: Signal MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         macd, macdsignal, macdhist, at the input's length.
@@ -4143,7 +4160,7 @@ def macdext(
 
 
 def macdfix(
-    real: ArrayLike, signalperiod: int | np.integer = 9, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, signalperiod: int | np.integer = 9, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> MACDFIX:
     """Moving Average Convergence/Divergence Fix 12/26.
 
@@ -4152,7 +4169,7 @@ def macdfix(
     Args:
         real: input series.
         signalperiod: Signal Period, 1..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         macd, macdsignal, macdhist, at the input's length.
@@ -4173,7 +4190,7 @@ def mama(
     fastlimit: float | np.floating | np.integer = 0.5,
     slowlimit: float | np.floating | np.integer = 0.05,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> MAMA:
     """MESA Adaptive Moving Average.
 
@@ -4183,7 +4200,7 @@ def mama(
         real: input series.
         fastlimit: Fast Limit, 0.01..=0.99, default 0.5.
         slowlimit: Slow Limit, 0.01..=0.99, default 0.05.
-        unstable: unstable periods by id; reads MAMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MAMA.
 
     Returns:
         mama, fama, at the input's length.
@@ -4229,7 +4246,7 @@ def massi(
     fastperiod: int | np.integer = 9,
     slowperiod: int | np.integer = 25,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Mass Index.
 
@@ -4240,7 +4257,7 @@ def massi(
         low: input series.
         fastperiod: Fast Period, 2..=100000, default 9.
         slowperiod: Slow Period, 2..=100000, default 25.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -4263,7 +4280,7 @@ def mavp(
     maxperiod: int | np.integer = 30,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Moving average with variable period.
 
@@ -4277,7 +4294,7 @@ def mavp(
         minperiod: Minimum Period, 1..=10000, default 2.
         maxperiod: Maximum Period, 1..=10000, default 30.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -4327,7 +4344,7 @@ def maxindex(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.i
 
 
 def mcgd(
-    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """McGinley Dynamic.
 
@@ -4336,7 +4353,7 @@ def mcgd(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads MCGD.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MCGD.
 
     Returns:
         real, at the input's length.
@@ -4518,7 +4535,7 @@ def minus_di(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Minus Directional Indicator.
 
@@ -4529,7 +4546,7 @@ def minus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads MINUS_DI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DI.
 
     Returns:
         real, at the input's length.
@@ -4546,7 +4563,11 @@ def minus_di(
 
 
 def minus_dm(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 14,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Minus Directional Movement.
 
@@ -4556,7 +4577,7 @@ def minus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads MINUS_DM.
+        unstable: unstable periods, keyed by UnstableId or its name; reads MINUS_DM.
 
     Returns:
         real, at the input's length.
@@ -4609,7 +4630,7 @@ def natr(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Normalized Average True Range.
 
@@ -4620,7 +4641,7 @@ def natr(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads NATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads NATR.
 
     Returns:
         real, at the input's length.
@@ -4675,7 +4696,7 @@ def percentb(
     nbdevdn: float | np.floating | np.integer = 2.0,
     matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Bollinger Bands %B.
 
@@ -4687,7 +4708,7 @@ def percentb(
         nbdevup: Deviations up, -3e+37..=3e+37, default 2.0.
         nbdevdn: Deviations down, -3e+37..=3e+37, default 2.0.
         matype: MA Type, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -4745,7 +4766,7 @@ def plus_di(
     close: ArrayLike,
     timeperiod: int | np.integer = 14,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Plus Directional Indicator.
 
@@ -4756,7 +4777,7 @@ def plus_di(
         low: input series.
         close: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads PLUS_DI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DI.
 
     Returns:
         real, at the input's length.
@@ -4773,7 +4794,11 @@ def plus_di(
 
 
 def plus_dm(
-    high: ArrayLike, low: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    high: ArrayLike,
+    low: ArrayLike,
+    timeperiod: int | np.integer = 14,
+    *,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Plus Directional Movement.
 
@@ -4783,7 +4808,7 @@ def plus_dm(
         high: input series.
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
-        unstable: unstable periods by id; reads PLUS_DM.
+        unstable: unstable periods, keyed by UnstableId or its name; reads PLUS_DM.
 
     Returns:
         real, at the input's length.
@@ -4804,7 +4829,7 @@ def ppo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Percentage Price Oscillator.
 
@@ -4815,7 +4840,7 @@ def ppo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -4838,7 +4863,7 @@ def pso(
     fastk_period: int | np.integer = 8,
     emaperiod: int | np.integer = 5,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Premier Stochastic Oscillator.
 
@@ -4850,7 +4875,7 @@ def pso(
         close: input series.
         fastk_period: Fast-K Period, 1..=100000, default 8.
         emaperiod: EMA Period, 1..=100000, default 5.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -4889,7 +4914,7 @@ def pvo(
     slowperiod: int | np.integer = 26,
     matype: int | np.integer = 1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Percentage Volume Oscillator.
 
@@ -4900,7 +4925,7 @@ def pvo(
         fastperiod: Fast Period, 2..=100000, default 12.
         slowperiod: Slow Period, 2..=100000, default 26.
         matype: MA Type, an MAType 0..=15, default EMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         real, at the input's length.
@@ -4952,7 +4977,7 @@ def qstick(open: ArrayLike, close: ArrayLike, timeperiod: int | np.integer = 10)
 
 
 def rma(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Wilder's Smoothed Moving Average.
 
@@ -4961,7 +4986,7 @@ def rma(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads RMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RMA.
 
     Returns:
         real, at the input's length.
@@ -5076,7 +5101,7 @@ def rogerssatchell(
 
 
 def rsi(
-    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 14, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Relative Strength Index.
 
@@ -5085,7 +5110,7 @@ def rsi(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 14.
-        unstable: unstable periods by id; reads RSI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RSI.
 
     Returns:
         real, at the input's length.
@@ -5104,7 +5129,7 @@ def rvi(
     timeperiod: int | np.integer = 14,
     stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Relative Volatility Index.
 
@@ -5114,7 +5139,7 @@ def rvi(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads RVI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
 
     Returns:
         real, at the input's length.
@@ -5135,7 +5160,7 @@ def rvir(
     timeperiod: int | np.integer = 14,
     stddevperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Relative Volatility Index, refined high/low form.
 
@@ -5146,7 +5171,7 @@ def rvir(
         low: input series.
         timeperiod: Time Period, 1..=100000, default 14.
         stddevperiod: StdDev Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads RVI.
+        unstable: unstable periods, keyed by UnstableId or its name; reads RVI.
 
     Returns:
         real, at the input's length.
@@ -5339,7 +5364,7 @@ def smi(
     slowperiod: int | np.integer = 25,
     signalperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> SMI:
     """Stochastic Momentum Index.
 
@@ -5353,7 +5378,7 @@ def smi(
         fastperiod: Fast Period, 2..=100000, default 2.
         slowperiod: Slow Period, 2..=100000, default 25.
         signalperiod: Signal Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         smi, smisignal, at the input's length.
@@ -5444,7 +5469,7 @@ def stc(
     slowperiod: int | np.integer = 50,
     cycleperiod: int | np.integer = 10,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Schaff Trend Cycle.
 
@@ -5455,7 +5480,7 @@ def stc(
         fastperiod: Fast Period, 2..=100000, default 23.
         slowperiod: Slow Period, 2..=100000, default 50.
         cycleperiod: Cycle Period, 2..=100000, default 10.
-        unstable: unstable periods by id; reads EMA, STC.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, STC.
 
     Returns:
         real, at the input's length.
@@ -5500,7 +5525,7 @@ def stoch(
     slowd_period: int | np.integer = 3,
     slowd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> STOCH:
     """Stochastic.
 
@@ -5515,7 +5540,7 @@ def stoch(
         slowk_matype: Slow-K MA, an MAType 0..=15, default SMA.
         slowd_period: Slow-D Period, 1..=100000, default 3.
         slowd_matype: Slow-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         slowk, slowd, at the input's length.
@@ -5545,7 +5570,7 @@ def stochf(
     fastd_period: int | np.integer = 3,
     fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> STOCHF:
     """Stochastic Fast.
 
@@ -5558,7 +5583,7 @@ def stochf(
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
         fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, T3, VIDYA.
 
     Returns:
         fastk, fastd, at the input's length.
@@ -5585,7 +5610,7 @@ def stochrsi(
     fastd_period: int | np.integer = 3,
     fastd_matype: int | np.integer = 0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> STOCHRSI:
     """Stochastic Relative Strength Index.
 
@@ -5597,7 +5622,7 @@ def stochrsi(
         fastk_period: Fast-K Period, 1..=100000, default 5.
         fastd_period: Fast-D Period, 1..=100000, default 3.
         fastd_matype: Fast-D MA, an MAType 0..=15, default SMA.
-        unstable: unstable periods by id; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA, KAMA, MAMA, RMA, RSI, T3, VIDYA.
 
     Returns:
         fastk, fastd, at the input's length.
@@ -5657,7 +5682,7 @@ def supertrend(
     timeperiod: int | np.integer = 10,
     multiplier: float | np.floating | np.integer = 3.0,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> SUPERTREND:
     """SuperTrend.
 
@@ -5669,7 +5694,7 @@ def supertrend(
         close: input series.
         timeperiod: Time Period, 2..=100000, default 10.
         multiplier: Multiplier, 0.0..=3e+37, default 3.0.
-        unstable: unstable periods by id; reads ATR.
+        unstable: unstable periods, keyed by UnstableId or its name; reads ATR.
 
     Returns:
         supertrend, trend, at the input's length.
@@ -5689,7 +5714,7 @@ def supertrend(
 
 
 def swak_2php(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Two-Pole High-Pass Filter.
 
@@ -5698,7 +5723,7 @@ def swak_2php(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_2PHP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_2PHP.
 
     Returns:
         real, at the input's length.
@@ -5717,7 +5742,7 @@ def swak_bp(
     timeperiod: int | np.integer = 20,
     delta: float | np.floating | np.integer = 0.1,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Band-Pass Filter.
 
@@ -5727,7 +5752,7 @@ def swak_bp(
         real: input series.
         timeperiod: Time Period, 5..=2000, default 20.
         delta: Delta, 0.05..=0.5, default 0.1.
-        unstable: unstable periods by id; reads SWAK_BP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BP.
 
     Returns:
         real, at the input's length.
@@ -5743,7 +5768,7 @@ def swak_bp(
 
 
 def swak_butter(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Butterworth Filter.
 
@@ -5752,7 +5777,7 @@ def swak_butter(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_BUTTER.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_BUTTER.
 
     Returns:
         real, at the input's length.
@@ -5767,7 +5792,7 @@ def swak_butter(
 
 
 def swak_gauss(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - Gaussian Filter.
 
@@ -5776,7 +5801,7 @@ def swak_gauss(
     Args:
         real: input series.
         timeperiod: Time Period, 2..=10000, default 20.
-        unstable: unstable periods by id; reads SWAK_GAUSS.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_GAUSS.
 
     Returns:
         real, at the input's length.
@@ -5791,7 +5816,7 @@ def swak_gauss(
 
 
 def swak_hp(
-    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 20, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Swiss Army Knife - High-Pass Filter.
 
@@ -5800,7 +5825,7 @@ def swak_hp(
     Args:
         real: input series.
         timeperiod: Time Period, 5..=100000, default 20.
-        unstable: unstable periods by id; reads SWAK_HP.
+        unstable: unstable periods, keyed by UnstableId or its name; reads SWAK_HP.
 
     Returns:
         real, at the input's length.
@@ -5819,7 +5844,7 @@ def t3(
     timeperiod: int | np.integer = 5,
     vfactor: float | np.floating | np.integer = 0.7,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Triple Exponential Moving Average (T3).
 
@@ -5829,7 +5854,7 @@ def t3(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 5.
         vfactor: Volume Factor, 0.0..=1.0, default 0.7.
-        unstable: unstable periods by id; reads T3.
+        unstable: unstable periods, keyed by UnstableId or its name; reads T3.
 
     Returns:
         real, at the input's length.
@@ -5875,7 +5900,7 @@ def tanh(real: ArrayLike) -> NDArray[np.float64]:
 
 
 def tema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Triple Exponential Moving Average.
 
@@ -5884,7 +5909,7 @@ def tema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -5938,7 +5963,7 @@ def trima(real: ArrayLike, timeperiod: int | np.integer = 30) -> NDArray[np.floa
 
 
 def trix(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
 
@@ -5947,7 +5972,7 @@ def trix(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -5982,7 +6007,7 @@ def tsi(
     firstperiod: int | np.integer = 25,
     secondperiod: int | np.integer = 13,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """True Strength Index.
 
@@ -5992,7 +6017,7 @@ def tsi(
         real: input series.
         firstperiod: First Smoothing Period, 2..=100000, default 25.
         secondperiod: Second Smoothing Period, 2..=100000, default 13.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
@@ -6106,7 +6131,7 @@ def vidya(
     timeperiod: int | np.integer = 12,
     cmoperiod: int | np.integer = 9,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> NDArray[np.float64]:
     """Variable Index Dynamic Average.
 
@@ -6116,7 +6141,7 @@ def vidya(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 12.
         cmoperiod: CMO Period, 2..=100000, default 9.
-        unstable: unstable periods by id; reads VIDYA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads VIDYA.
 
     Returns:
         real, at the input's length.
@@ -6233,7 +6258,7 @@ def wavetrend(
     averageperiod: int | np.integer = 21,
     signalperiod: int | np.integer = 4,
     *,
-    unstable: Mapping[Any, int] | None = None,
+    unstable: Mapping[Any, int | np.integer] | None = None,
 ) -> WAVETREND:
     """WaveTrend Oscillator.
 
@@ -6246,7 +6271,7 @@ def wavetrend(
         channelperiod: Channel Period, 2..=100000, default 10.
         averageperiod: Average Period, 1..=100000, default 21.
         signalperiod: Signal Period, 1..=100000, default 4.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         wt1, wt2, at the input's length.
@@ -6363,7 +6388,7 @@ def zigzag(
 
 
 def zlema(
-    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int] | None = None
+    real: ArrayLike, timeperiod: int | np.integer = 30, *, unstable: Mapping[Any, int | np.integer] | None = None
 ) -> NDArray[np.float64]:
     """Zero-Lag Exponential Moving Average.
 
@@ -6372,7 +6397,7 @@ def zlema(
     Args:
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
-        unstable: unstable periods by id; reads EMA.
+        unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
 
     Returns:
         real, at the input's length.
