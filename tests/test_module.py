@@ -1,7 +1,9 @@
 import copy
 import importlib.metadata
 import importlib.util
+import inspect
 import pickle
+import re
 import sys
 import sysconfig
 import typing
@@ -68,20 +70,31 @@ def test_public_stream() -> None:
     assert all(c.__module__ == "fnquant.stream" for c in classes)
 
 
-def test_public_names_report_the_package() -> None:
-    """Pickles, tracebacks and `help` name `fnquant.X`, never the private module that defines X."""
+def test_public_functions_report_the_package() -> None:
+    """A public function names `fnquant` as its module, so pickles and `help` never show the private one."""
     public = [getattr(fnquant, name) for name in [*fnquant.__all__, "max", "min", "sum"]]
-    for obj in public:
-        if callable(obj):
-            assert obj.__module__ == "fnquant", obj
-            if isinstance(obj, type):
-                typing.get_type_hints(obj)  # annotations still resolve
-    things = [fnquant.macd(np.arange(40.0)), fnquant.CandleSettings(), fnquant.MAType.EMA, fnquant.sma]
-    blob = pickle.dumps(things)
-    assert b"fnquant._" not in blob
-    back = pickle.loads(blob)  # noqa: S301  # our own bytes
-    assert back[1:] == things[1:]
-    assert type(back[0]) is fnquant.MACD
+    functions = [obj for obj in public if callable(obj) and not isinstance(obj, type)]
+    assert len(functions) == 237
+    assert {f.__module__ for f in functions} == {"fnquant"}
+    assert b"fnquant._" not in pickle.dumps(functions)
+    assert inspect.getsource(fnquant.sma).startswith("def sma(")
+
+
+def test_public_classes_keep_their_source() -> None:
+    """A class keeps its defining module, through which `inspect.getsource` finds its file; its pickles work."""
+    classes = [obj for name in fnquant.__all__ if isinstance(obj := getattr(fnquant, name), type)]
+    for cls in classes:
+        assert re.search(rf"^class {cls.__name__}\b", inspect.getsource(cls), re.MULTILINE), cls
+        typing.get_type_hints(cls)
+    things = [
+        fnquant.macd(np.arange(40.0)),
+        fnquant.CandleSettings(),
+        fnquant.MAType.EMA,
+        fnquant.TALibError("x", "SMA", "BadParam"),
+    ]
+    back = pickle.loads(pickle.dumps(things))  # noqa: S301  # our own bytes
+    assert back[1:3] == things[1:3]
+    assert (type(back[0]), type(back[3])) == (fnquant.MACD, fnquant.TALibError)
 
 
 def test_star_import_leaves_the_builtins() -> None:
