@@ -4,6 +4,7 @@ import importlib.util
 import pickle
 import sys
 import sysconfig
+import typing
 from concurrent.futures import ProcessPoolExecutor
 
 import fnquant
@@ -65,3 +66,28 @@ def test_public_stream() -> None:
     classes = [v for k, v in vars(fnquant.stream).items() if k.endswith("Stream")]
     assert len(classes) == 237
     assert all(c.__module__ == "fnquant.stream" for c in classes)
+
+
+def test_public_names_report_the_package() -> None:
+    """Pickles, tracebacks and `help` name `fnquant.X`, never the private module that defines X."""
+    public = [getattr(fnquant, name) for name in [*fnquant.__all__, "max", "min", "sum"]]
+    for obj in public:
+        if callable(obj):
+            assert obj.__module__ == "fnquant", obj
+            if isinstance(obj, type):
+                typing.get_type_hints(obj)  # annotations still resolve
+    things = [fnquant.macd(np.arange(40.0)), fnquant.CandleSettings(), fnquant.MAType.EMA, fnquant.sma]
+    blob = pickle.dumps(things)
+    assert b"fnquant._" not in blob
+    back = pickle.loads(blob)  # noqa: S301  # our own bytes
+    assert back[1:] == things[1:]
+    assert type(back[0]) is fnquant.MACD
+
+
+def test_star_import_leaves_the_builtins() -> None:
+    namespace: dict[str, object] = {}
+    exec("from fnquant import *", namespace)  # noqa: S102  # a fixed string
+    assert "sma" in namespace
+    assert not {"max", "min", "sum"} & namespace.keys()
+    functions = fnquant._functions
+    assert (fnquant.max, fnquant.min, fnquant.sum) == (functions.max, functions.min, functions.sum)

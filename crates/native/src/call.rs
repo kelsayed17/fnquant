@@ -8,6 +8,7 @@ use pyo3::exceptions::{PyOverflowError, PyValueError};
 use pyo3::prelude::*;
 use ta_lib::{Core, OutRange, RetCode};
 
+use crate::generated;
 use crate::settings::Settings;
 use crate::talib_error;
 
@@ -201,13 +202,16 @@ pub fn first_clean(inputs: &[Vec<f64>]) -> Option<usize> {
 }
 
 /// `EMA: BadParam`, with each parameter outside its range as `name=value (allowed min..=max)` when the code is
-/// `BadParam`.
+/// `BadParam`. With none outside, the crate refused a combination: the message says the function's rule.
 pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
     let mut text = format!("{function}: {code}");
     if code == RetCode::BadParam {
+        let bare = text.len();
+        // The crate's "use the default" values are outside every range, and never the reason.
+        let default = |x: f64| x == f64::from(Core::INTEGER_DEFAULT) || x == Core::REAL_DEFAULT;
         for p in params
             .iter()
-            .filter(|p| !(p.min..=p.max).contains(&p.value))
+            .filter(|p| !(p.min..=p.max).contains(&p.value) && !default(p.value))
         {
             let _ = write!(
                 text,
@@ -217,6 +221,11 @@ pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
                 number(p.min),
                 number(p.max)
             );
+        }
+        if text.len() == bare {
+            let rule = generated::rule(function)
+                .unwrap_or("each parameter is in its range, but the crate refuses them together");
+            let _ = write!(text, "; {rule}");
         }
     }
     text

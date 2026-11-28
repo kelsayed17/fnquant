@@ -277,8 +277,8 @@ def test_concurrent_use_raises(stream: ModuleType, fn: dict[str, Any]) -> None:
     """Two threads updating one stream: a clash is pyo3's borrow error, never corrupt state.
 
     Every update feeds the same bar, so whatever order the successful ones ran in, they are a single-thread replay
-    of that many copies of the bar. With the GIL (3.14) the updates cannot overlap, so a clash is only required
-    on 3.14t.
+    of that many copies of the bar. With the GIL (3.14) a clash needs a thread switch inside an update, which a
+    several-output update allows while it builds its NamedTuple, so a clash is only required on 3.14t.
     """
     history, bar = inputs_for(fn, WALK[:300]), bars_for(fn)[0]
     s = open_stream(stream, fn, history, defaults(fn))
@@ -368,8 +368,20 @@ def test_star_import_takes_only_the_streams(stream: ModuleType) -> None:
     """`from fnquant.stream import *` gives the constructors, their classes, their output types and `OutRange`."""
     dicts = [fn["name"] for fn in ALL if len(fn["outputs"]) > 1]
     classes = [type(open_stream(stream, fn, inputs_for(fn, WALK), defaults(fn))).__name__ for fn in ALL]
-    want = {*(fn["py"] for fn in ALL), *classes, *dicts, "OutRange"}
+    want = {*(fn["py"] for fn in ALL), *classes, *dicts, "OutRange"} - {"max", "min", "sum"}  # the builtins stay
     namespace: dict[str, object] = {}
     exec(f"from {stream.__name__} import *", namespace)  # noqa: S102
     assert set(namespace) - {"__builtins__"} == want
     assert stream.__all__ == sorted(want, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
+
+
+def test_bars_take_keywords(stream: ModuleType) -> None:
+    """A bar's numbers may be named, in any order, as the plain functions' series may."""
+    fn = FUNCS["CDLDOJI"]
+    history = inputs_for(fn, WALK[:300])
+    bar = dict(zip(columns(fn), bars_for(fn)[0], strict=True))
+    by_name, by_position = open_stream(stream, fn, history, []), open_stream(stream, fn, history, [])
+    reordered = dict(reversed(bar.items()))
+    assert by_name.peek(**reordered) == by_position.peek(*bar.values())
+    assert by_name.update(**reordered) == by_position.update(*bar.values())
+    assert by_name.value == by_position.value

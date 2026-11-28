@@ -1,6 +1,7 @@
 """Input and settings helpers shared by every generated function."""
 
 import operator
+from collections.abc import Mapping
 from dataclasses import astuple
 from typing import TYPE_CHECKING
 
@@ -10,31 +11,40 @@ from fnquant._errors import TALibError
 from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, INDEX_MAX, CandleSettings, UnstableId
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
-
     from numpy.typing import NDArray
 
 
-def doubles(x: object, name: str) -> NDArray[np.float64]:
-    """`x` as a 1-D float64 array."""
-    a = np.asarray(x, dtype=np.float64)
+def doubles(x: object, function: str, name: str) -> NDArray[np.float64]:
+    """`x` as a 1-D float64 array; numpy's refusal of it, or a shape that is not 1-D, names `function` and `name`."""
+    if x is None:
+        msg = f"{function}: {name} must be a 1-D array of numbers, got None"
+        raise TypeError(msg)
+    try:
+        a = np.asarray(x, dtype=np.float64)
+    except (TypeError, ValueError) as error:
+        msg = f"{function}: {name} must be a 1-D array of numbers: {error}"
+        raise (TypeError if isinstance(error, TypeError) else ValueError)(msg) from error
     if a.ndim != 1:
-        msg = f"{name} must be 1-D, got {a.ndim}-D"
+        msg = f"{function}: {name} must be 1-D, got {a.ndim}-D"
         raise ValueError(msg)
     return a
 
 
-def unstable_pairs(
-    function: str, reads: frozenset[str], unstable: Mapping[str | UnstableId, int] | None
-) -> list[tuple[int, int]]:
+def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> list[tuple[int, int]]:
     """The `(crate id, period)` pairs of an `unstable` mapping, checked as the integer parameters are.
 
-    A key the function does not read, or an id given twice (by name and by `UnstableId`), is a `ValueError`; a
-    period that is not an integer (bool is one) a `TypeError`; one outside 0..=INDEX_MAX that is not AUTO_PREC_4 or
-    AUTO_PREC_8 a `TALibError` (`BadParam`), as the crate would refuse it.
+    `None` is no settings, and anything but a mapping a `TypeError`. A key the function does not read, or an id given
+    twice (by name and by `UnstableId`), is a `ValueError`; a period that is not an integer (bool is one) a
+    `TypeError`; one outside 0..=INDEX_MAX that is not AUTO_PREC_4 or AUTO_PREC_8 a `TALibError` (`BadParam`), as the
+    crate would refuse it.
     """
+    if unstable is None:
+        return []
+    if not isinstance(unstable, Mapping):
+        msg = f"{function}: unstable must map unstable ids or their names to periods, got {type(unstable).__name__}"
+        raise TypeError(msg)
     pairs: dict[str, int] = {}
-    for key, period in (unstable or {}).items():
+    for key, period in unstable.items():
         name = key.name if isinstance(key, UnstableId) else key
         if name not in UnstableId.__members__:
             msg = f"unknown unstable id {name!r}"
@@ -61,6 +71,9 @@ def candle_tuple(candles: CandleSettings | None) -> tuple[float, ...] | None:
     """The 33 numbers (range type, average period, factor per setting) in crate order, or None for the defaults."""
     if candles is None:
         return None
+    if not isinstance(candles, CandleSettings):
+        msg = f"candles must be a CandleSettings, got {type(candles).__name__}"
+        raise TypeError(msg)
     numbers: list[float] = []
     for range_type, avg_period, factor in astuple(candles):  # in field order, which is the crate's
         numbers += (int(range_type), avg_period, factor)
