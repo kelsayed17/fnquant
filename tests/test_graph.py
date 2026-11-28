@@ -47,7 +47,7 @@ def expected_parameters(fn: dict[str, Any]) -> list[tuple[str, object, object]]:
     params += [(f"{fn['py']}_{p['name']}", p["default"], PY_TYPES[p["kind"]]) for p in fn["params"]]
     params += [(f"ta_unstable_{u.lower()}", 0, int) for u in fn["reads"]["unstable"]]
     if fn["reads"]["candles"]:
-        params.append(("ta_candle_settings", fq.CandleSettings(), fq.CandleSettings))
+        params.append(("ta_candles", fq.CandleSettings(), fq.CandleSettings))
     return params
 
 
@@ -72,7 +72,7 @@ def settings_for(fn: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
     plain = changed(fn)
     node: dict[str, Any] = {f"ta_unstable_{u.lower()}": v for u, v in plain.get("unstable", {}).items()}
     if "candles" in plain:
-        node["ta_candle_settings"] = plain["candles"]
+        node["ta_candles"] = plain["candles"]
     return node, plain
 
 
@@ -185,7 +185,7 @@ def test_candle_settings_default_fingerprints(tmp_path: Path) -> None:
         assert fnquant.__file__.startswith({str(site)!r})
         dag = fnloom.Builder().with_modules(ta).with_cache(fnloom.MemoryCache()).build()
         inputs = {{column: np.array([1.0, 2.0, 3.0]) for column in ["open", "high", "low", "close"]}}
-        for settings in ({{}}, {{"ta_candle_settings": fnquant.CandleSettings()}}):
+        for settings in ({{}}, {{"ta_candles": fnquant.CandleSettings()}}):
             dag.execute(["cdldoji"], inputs=inputs | settings)
             assert dag.explain_cache(["cdldoji"], inputs=inputs | settings)["cdldoji"].status == "hit"
         print("ok")

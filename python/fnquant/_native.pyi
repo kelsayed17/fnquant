@@ -46,24 +46,22 @@ def _bad_param() -> None: ...
 def ac(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def accbands(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def acos(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ad(
     high: NDArray[np.float64],
@@ -72,122 +70,112 @@ def ad(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def add(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adx(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def adxr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def alma(
     real: NDArray[np.float64],
-    timeperiod: int,
-    sigma: float,
-    offset: float,
+    timeperiod: int | np.integer,
+    sigma: float | np.floating | np.integer,
+    offset: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ao(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def apo(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def aroon(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def aroonosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def asi(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def asin(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def atan(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def atr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def avgdev(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def avgprice(
     open: NDArray[np.float64],
@@ -196,35 +184,31 @@ def avgprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def bbands(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def bbw(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def beta(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def bop(
     open: NDArray[np.float64],
@@ -233,16 +217,14 @@ def bop(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cci(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cdl2crows(
     open: NDArray[np.float64],
@@ -251,7 +233,6 @@ def cdl2crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3blackcrows(
     open: NDArray[np.float64],
@@ -260,7 +241,6 @@ def cdl3blackcrows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3inside(
     open: NDArray[np.float64],
@@ -269,7 +249,6 @@ def cdl3inside(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3linestrike(
     open: NDArray[np.float64],
@@ -278,7 +257,6 @@ def cdl3linestrike(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3outside(
     open: NDArray[np.float64],
@@ -287,7 +265,6 @@ def cdl3outside(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3starsinsouth(
     open: NDArray[np.float64],
@@ -296,7 +273,6 @@ def cdl3starsinsouth(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdl3whitesoldiers(
     open: NDArray[np.float64],
@@ -305,17 +281,15 @@ def cdl3whitesoldiers(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlabandonedbaby(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdladvanceblock(
     open: NDArray[np.float64],
@@ -324,7 +298,6 @@ def cdladvanceblock(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlbelthold(
     open: NDArray[np.float64],
@@ -333,7 +306,6 @@ def cdlbelthold(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlbreakaway(
     open: NDArray[np.float64],
@@ -342,7 +314,6 @@ def cdlbreakaway(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlclosingmarubozu(
     open: NDArray[np.float64],
@@ -351,7 +322,6 @@ def cdlclosingmarubozu(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlconcealbabyswall(
     open: NDArray[np.float64],
@@ -360,7 +330,6 @@ def cdlconcealbabyswall(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlcounterattack(
     open: NDArray[np.float64],
@@ -369,17 +338,15 @@ def cdlcounterattack(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldarkcloudcover(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldoji(
     open: NDArray[np.float64],
@@ -388,7 +355,6 @@ def cdldoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldojistar(
     open: NDArray[np.float64],
@@ -397,7 +363,6 @@ def cdldojistar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdldragonflydoji(
     open: NDArray[np.float64],
@@ -406,7 +371,6 @@ def cdldragonflydoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlengulfing(
     open: NDArray[np.float64],
@@ -415,27 +379,24 @@ def cdlengulfing(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdleveningdojistar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdleveningstar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlgapsidesidewhite(
     open: NDArray[np.float64],
@@ -444,7 +405,6 @@ def cdlgapsidesidewhite(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlgravestonedoji(
     open: NDArray[np.float64],
@@ -453,7 +413,6 @@ def cdlgravestonedoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhammer(
     open: NDArray[np.float64],
@@ -462,7 +421,6 @@ def cdlhammer(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhangingman(
     open: NDArray[np.float64],
@@ -471,7 +429,6 @@ def cdlhangingman(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlharami(
     open: NDArray[np.float64],
@@ -480,7 +437,6 @@ def cdlharami(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlharamicross(
     open: NDArray[np.float64],
@@ -489,7 +445,6 @@ def cdlharamicross(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhighwave(
     open: NDArray[np.float64],
@@ -498,7 +453,6 @@ def cdlhighwave(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhikkake(
     open: NDArray[np.float64],
@@ -507,7 +461,6 @@ def cdlhikkake(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhikkakemod(
     open: NDArray[np.float64],
@@ -516,7 +469,6 @@ def cdlhikkakemod(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlhomingpigeon(
     open: NDArray[np.float64],
@@ -525,7 +477,6 @@ def cdlhomingpigeon(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlidentical3crows(
     open: NDArray[np.float64],
@@ -534,7 +485,6 @@ def cdlidentical3crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlinneck(
     open: NDArray[np.float64],
@@ -543,7 +493,6 @@ def cdlinneck(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlinvertedhammer(
     open: NDArray[np.float64],
@@ -552,7 +501,6 @@ def cdlinvertedhammer(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlkicking(
     open: NDArray[np.float64],
@@ -561,7 +509,6 @@ def cdlkicking(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlkickingbylength(
     open: NDArray[np.float64],
@@ -570,7 +517,6 @@ def cdlkickingbylength(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlladderbottom(
     open: NDArray[np.float64],
@@ -579,7 +525,6 @@ def cdlladderbottom(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdllongleggeddoji(
     open: NDArray[np.float64],
@@ -588,7 +533,6 @@ def cdllongleggeddoji(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdllongline(
     open: NDArray[np.float64],
@@ -597,7 +541,6 @@ def cdllongline(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmarubozu(
     open: NDArray[np.float64],
@@ -606,7 +549,6 @@ def cdlmarubozu(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmatchinglow(
     open: NDArray[np.float64],
@@ -615,37 +557,33 @@ def cdlmatchinglow(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmathold(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmorningdojistar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlmorningstar(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlonneck(
     open: NDArray[np.float64],
@@ -654,7 +592,6 @@ def cdlonneck(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlpiercing(
     open: NDArray[np.float64],
@@ -663,7 +600,6 @@ def cdlpiercing(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlrickshawman(
     open: NDArray[np.float64],
@@ -672,7 +608,6 @@ def cdlrickshawman(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlrisefall3methods(
     open: NDArray[np.float64],
@@ -681,7 +616,6 @@ def cdlrisefall3methods(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlseparatinglines(
     open: NDArray[np.float64],
@@ -690,7 +624,6 @@ def cdlseparatinglines(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlshootingstar(
     open: NDArray[np.float64],
@@ -699,7 +632,6 @@ def cdlshootingstar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlshortline(
     open: NDArray[np.float64],
@@ -708,7 +640,6 @@ def cdlshortline(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlspinningtop(
     open: NDArray[np.float64],
@@ -717,7 +648,6 @@ def cdlspinningtop(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlstalledpattern(
     open: NDArray[np.float64],
@@ -726,7 +656,6 @@ def cdlstalledpattern(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlsticksandwich(
     open: NDArray[np.float64],
@@ -735,7 +664,6 @@ def cdlsticksandwich(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltakuri(
     open: NDArray[np.float64],
@@ -744,7 +672,6 @@ def cdltakuri(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltasukigap(
     open: NDArray[np.float64],
@@ -753,7 +680,6 @@ def cdltasukigap(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlthrusting(
     open: NDArray[np.float64],
@@ -762,7 +688,6 @@ def cdlthrusting(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdltristar(
     open: NDArray[np.float64],
@@ -771,7 +696,6 @@ def cdltristar(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlunique3river(
     open: NDArray[np.float64],
@@ -780,7 +704,6 @@ def cdlunique3river(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlupsidegap2crows(
     open: NDArray[np.float64],
@@ -789,7 +712,6 @@ def cdlupsidegap2crows(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def cdlxsidegap3methods(
     open: NDArray[np.float64],
@@ -798,212 +720,220 @@ def cdlxsidegap3methods(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.int32]: ...
 def ceil(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cg(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def chop(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def choptr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cksp(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
-    stopperiod: int,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
+    stopperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def cmf(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cmo(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def cmou(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def coppock(
     real: NDArray[np.float64],
-    wmaperiod: int,
-    roc1period: int,
-    roc2period: int,
+    wmaperiod: int | np.integer,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def correl(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cos(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cosh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def crsi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    streakperiod: int,
-    rankperiod: int,
+    timeperiod: int | np.integer,
+    streakperiod: int | np.integer,
+    rankperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def cti(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def cumsum(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def cvi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    rocperiod: int,
+    timeperiod: int | np.integer,
+    rocperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def dema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def div(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def donchian(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def dosc(
     real: NDArray[np.float64],
-    timeperiod: int,
-    firstperiod: int,
-    secondperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def dpo(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def dx(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def efi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def emv(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
-    volumedivisor: float,
+    timeperiod: int | np.integer,
+    volumedivisor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def er(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def eri(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def exp(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def fisher(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def floor(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def fosc(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def fractal(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    leftbars: int,
-    rightbars: int,
+    leftbars: int | np.integer,
+    rightbars: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.int32], NDArray[np.int32]]: ...
 def frama(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ha(
     open: NDArray[np.float64],
@@ -1012,28 +942,30 @@ def ha(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def hma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def ht_dcperiod(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_dcphase(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_phasor(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def ht_sine(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def ht_trendline(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ht_trendmode(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.int32]: ...
 def ibs(
     high: NDArray[np.float64],
@@ -1041,157 +973,166 @@ def ibs(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ichimoku(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    tenkanperiod: int,
-    kijunperiod: int,
-    senkoubperiod: int,
+    tenkanperiod: int | np.integer,
+    kijunperiod: int | np.integer,
+    senkoubperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def imi(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def kama(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def kc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    atrperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    atrperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def kdj(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def kst(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    sma1period: int,
-    sma2period: int,
-    sma3period: int,
-    sma4period: int,
-    signalperiod: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    sma1period: int | np.integer,
+    sma2period: int | np.integer,
+    sma3period: int | np.integer,
+    sma4period: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def kstext(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    ma1period: int,
-    ma2period: int,
-    ma3period: int,
-    ma4period: int,
-    signalperiod: int,
-    rocmatype: int,
-    signalmatype: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    ma1period: int | np.integer,
+    ma2period: int | np.integer,
+    ma3period: int | np.integer,
+    ma4period: int | np.integer,
+    signalperiod: int | np.integer,
+    rocmatype: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def kurtosis(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def kvo(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def linearreg(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_angle(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_intercept(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def linearreg_slope(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def ln(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def log10(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def ma(
     real: NDArray[np.float64],
-    timeperiod: int,
-    matype: int,
+    timeperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def macd(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def macdext(
     real: NDArray[np.float64],
-    fastperiod: int,
-    fastmatype: int,
-    slowperiod: int,
-    slowmatype: int,
-    signalperiod: int,
-    signalmatype: int,
+    fastperiod: int | np.integer,
+    fastmatype: int | np.integer,
+    slowperiod: int | np.integer,
+    slowmatype: int | np.integer,
+    signalperiod: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def macdfix(
-    real: NDArray[np.float64], signalperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    signalperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], NDArray[np.float64]]: ...
 def mama(
     real: NDArray[np.float64],
-    fastlimit: float,
-    slowlimit: float,
+    fastlimit: float | np.floating | np.integer,
+    slowlimit: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def marketfi(
     high: NDArray[np.float64],
@@ -1199,445 +1140,481 @@ def marketfi(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def massi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mavp(
     real: NDArray[np.float64],
     periods: NDArray[np.float64],
-    minperiod: int,
-    maxperiod: int,
-    matype: int,
+    minperiod: int | np.integer,
+    maxperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def max(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def maxindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.int32]: ...
 def mcgd(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def median(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def medprice(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mfi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def midpoint(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def midprice(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def min(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def minindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.int32]: ...
 def minmax(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def minmaxindex(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> tuple[NDArray[np.int32], NDArray[np.int32]]: ...
 def minus_di(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def minus_dm(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def mom(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def mult(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def natr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def nvi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def obv(
     real: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentb(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentile(
     real: NDArray[np.float64],
-    timeperiod: int,
-    percentile: float,
+    timeperiod: int | np.integer,
+    percentile: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def percentrank(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def plus_di(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def plus_dm(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ppo(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pso(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    emaperiod: int,
+    fastk_period: int | np.integer,
+    emaperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvi(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvo(
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def pvt(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def qstick(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def roc(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocp(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocr(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rocr100(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rogerssatchell(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    annualization: float,
+    timeperiod: int | np.integer,
+    annualization: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rsi(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def rvi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rvir(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def rvol(
-    volume: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    volume: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def sar(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    acceleration: float,
-    maximum: float,
+    acceleration: float | np.floating | np.integer,
+    maximum: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sarext(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    startvalue: float,
-    offsetonreverse: float,
-    accelerationinitlong: float,
-    accelerationlong: float,
-    accelerationmaxlong: float,
-    accelerationinitshort: float,
-    accelerationshort: float,
-    accelerationmaxshort: float,
+    startvalue: float | np.floating | np.integer,
+    offsetonreverse: float | np.floating | np.integer,
+    accelerationinitlong: float | np.floating | np.integer,
+    accelerationlong: float | np.floating | np.integer,
+    accelerationmaxlong: float | np.floating | np.integer,
+    accelerationinitshort: float | np.floating | np.integer,
+    accelerationshort: float | np.floating | np.integer,
+    accelerationmaxshort: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def si(
     open: NDArray[np.float64],
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sin(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sinh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def smi(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def sqrt(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def sqzmom(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    bbperiod: int,
-    nbdev: float,
-    kcperiod: int,
-    factorwide: float,
-    factornormal: float,
-    factornarrow: float,
+    bbperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
+    kcperiod: int | np.integer,
+    factorwide: float | np.floating | np.integer,
+    factornormal: float | np.floating | np.integer,
+    factornarrow: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32]]: ...
 def stc(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    cycleperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    cycleperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def stddev(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def stoch(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def stochf(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def stochrsi(
     real: NDArray[np.float64],
-    timeperiod: int,
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    timeperiod: int | np.integer,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def sub(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def sum(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def supertrend(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32]]: ...
 def swak_2php(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_bp(
     real: NDArray[np.float64],
-    timeperiod: int,
-    delta: float,
+    timeperiod: int | np.integer,
+    delta: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def swak_butter(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_gauss(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def swak_hp(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def t3(
     real: NDArray[np.float64],
-    timeperiod: int,
-    vfactor: float,
+    timeperiod: int | np.integer,
+    vfactor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def tan(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def tanh(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> NDArray[np.float64]: ...
 def tema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def trange(
     high: NDArray[np.float64],
@@ -1645,24 +1622,31 @@ def trange(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def trima(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def trix(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def tsf(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def tsi(
     real: NDArray[np.float64],
-    firstperiod: int,
-    secondperiod: int,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def typprice(
     high: NDArray[np.float64],
@@ -1670,46 +1654,44 @@ def typprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def ultosc(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod1: int,
-    timeperiod2: int,
-    timeperiod3: int,
+    timeperiod1: int | np.integer,
+    timeperiod2: int | np.integer,
+    timeperiod3: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def var(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vhf(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def vidya(
     real: NDArray[np.float64],
-    timeperiod: int,
-    cmoperiod: int,
+    timeperiod: int | np.integer,
+    cmoperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vortex(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def vwap(
     high: NDArray[np.float64],
@@ -1718,15 +1700,13 @@ def vwap(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def vwma(
     real: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wad(
     high: NDArray[np.float64],
@@ -1734,18 +1714,16 @@ def wad(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wavetrend(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    channelperiod: int,
-    averageperiod: int,
-    signalperiod: int,
+    channelperiod: int | np.integer,
+    averageperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64]]: ...
 def wclprice(
     high: NDArray[np.float64],
@@ -1753,37 +1731,40 @@ def wclprice(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def willr(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NDArray[np.float64]: ...
 def wma(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 def zigzag(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    sensitivity: float,
-    mintrendlength: int,
+    sensitivity: float | np.floating | np.integer,
+    mintrendlength: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> tuple[NDArray[np.float64], NDArray[np.int32], NDArray[np.int32]]: ...
 def zlema(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> NDArray[np.float64]: ...
 
 @final
 class AcStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1794,18 +1775,27 @@ class AcStream:
 def ac_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AcStream: ...
 
 @final
 class AccbandsStream:
-    def update(self, high: float, low: float, close: float) -> ACCBANDS: ...
-    def peek(self, high: float, low: float, close: float) -> ACCBANDS: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> ACCBANDS: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> ACCBANDS: ...
     @property
     def value(self) -> ACCBANDS: ...
     @property
@@ -1817,16 +1807,15 @@ def accbands_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AccbandsStream: ...
 
 @final
 class AcosStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1835,13 +1824,25 @@ class AcosStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def acos_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> AcosStream: ...
 
 @final
 class AdStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1856,13 +1857,12 @@ def ad_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AdStream: ...
 
 @final
 class AddStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1875,13 +1875,24 @@ def add_stream(
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AddStream: ...
 
 @final
 class AdoscStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1894,17 +1905,16 @@ def adosc_stream(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AdoscStream: ...
 
 @final
 class AdrStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1915,16 +1925,25 @@ class AdrStream:
 def adr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AdrStream: ...
 
 @final
 class AdxStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1936,16 +1955,25 @@ def adx_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AdxStream: ...
 
 @final
 class AdxrStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1957,16 +1985,15 @@ def adxr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AdxrStream: ...
 
 @final
 class AlmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1976,18 +2003,17 @@ class AlmaStream:
 
 def alma_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    sigma: float,
-    offset: float,
+    timeperiod: int | np.integer,
+    sigma: float | np.floating | np.integer,
+    offset: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AlmaStream: ...
 
 @final
 class AoStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -1998,17 +2024,16 @@ class AoStream:
 def ao_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AoStream: ...
 
 @final
 class ApoStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2018,18 +2043,17 @@ class ApoStream:
 
 def apo_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ApoStream: ...
 
 @final
 class AroonStream:
-    def update(self, high: float, low: float) -> AROON: ...
-    def peek(self, high: float, low: float) -> AROON: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AROON: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AROON: ...
     @property
     def value(self) -> AROON: ...
     @property
@@ -2040,16 +2064,15 @@ class AroonStream:
 def aroon_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AroonStream: ...
 
 @final
 class AroonoscStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2060,16 +2083,27 @@ class AroonoscStream:
 def aroonosc_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AroonoscStream: ...
 
 @final
 class AsiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> float: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2082,16 +2116,15 @@ def asi_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AsiStream: ...
 
 @final
 class AsinStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2100,13 +2133,13 @@ class AsinStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def asin_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> AsinStream: ...
 
 @final
 class AtanStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2115,13 +2148,23 @@ class AtanStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def atan_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> AtanStream: ...
 
 @final
 class AtrStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2133,16 +2176,15 @@ def atr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AtrStream: ...
 
 @final
 class AvgdevStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2151,13 +2193,28 @@ class AvgdevStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def avgdev_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> AvgdevStream: ...
 
 @final
 class AvgpriceStream:
-    def update(self, open: float, high: float, low: float, close: float) -> float: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2172,13 +2229,12 @@ def avgprice_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> AvgpriceStream: ...
 
 @final
 class BbandsStream:
-    def update(self, real: float) -> BBANDS: ...
-    def peek(self, real: float) -> BBANDS: ...
+    def update(self, real: float | np.floating | np.integer) -> BBANDS: ...
+    def peek(self, real: float | np.floating | np.integer) -> BBANDS: ...
     @property
     def value(self) -> BBANDS: ...
     @property
@@ -2188,19 +2244,18 @@ class BbandsStream:
 
 def bbands_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> BbandsStream: ...
 
 @final
 class BbwStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2210,19 +2265,18 @@ class BbwStream:
 
 def bbw_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> BbwStream: ...
 
 @final
 class BetaStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2233,16 +2287,27 @@ class BetaStream:
 def beta_stream(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> BetaStream: ...
 
 @final
 class BopStream:
-    def update(self, open: float, high: float, low: float, close: float) -> float: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2257,13 +2322,22 @@ def bop_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> BopStream: ...
 
 @final
 class CciStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -2275,16 +2349,27 @@ def cci_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CciStream: ...
 
 @final
 class Cdl2crowsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2299,13 +2384,24 @@ def cdl2crows_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl2crowsStream: ...
 
 @final
 class Cdl3blackcrowsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2320,13 +2416,24 @@ def cdl3blackcrows_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3blackcrowsStream: ...
 
 @final
 class Cdl3insideStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2341,13 +2448,24 @@ def cdl3inside_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3insideStream: ...
 
 @final
 class Cdl3linestrikeStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2362,13 +2480,24 @@ def cdl3linestrike_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3linestrikeStream: ...
 
 @final
 class Cdl3outsideStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2383,13 +2512,24 @@ def cdl3outside_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3outsideStream: ...
 
 @final
 class Cdl3starsinsouthStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2404,13 +2544,24 @@ def cdl3starsinsouth_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3starsinsouthStream: ...
 
 @final
 class Cdl3whitesoldiersStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2425,13 +2576,24 @@ def cdl3whitesoldiers_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdl3whitesoldiersStream: ...
 
 @final
 class CdlabandonedbabyStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2444,16 +2606,27 @@ def cdlabandonedbaby_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlabandonedbabyStream: ...
 
 @final
 class CdladvanceblockStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2468,13 +2641,24 @@ def cdladvanceblock_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdladvanceblockStream: ...
 
 @final
 class CdlbeltholdStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2489,13 +2673,24 @@ def cdlbelthold_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlbeltholdStream: ...
 
 @final
 class CdlbreakawayStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2510,13 +2705,24 @@ def cdlbreakaway_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlbreakawayStream: ...
 
 @final
 class CdlclosingmarubozuStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2531,13 +2737,24 @@ def cdlclosingmarubozu_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlclosingmarubozuStream: ...
 
 @final
 class CdlconcealbabyswallStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2552,13 +2769,24 @@ def cdlconcealbabyswall_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlconcealbabyswallStream: ...
 
 @final
 class CdlcounterattackStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2573,13 +2801,24 @@ def cdlcounterattack_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlcounterattackStream: ...
 
 @final
 class CdldarkcloudcoverStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2592,16 +2831,27 @@ def cdldarkcloudcover_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdldarkcloudcoverStream: ...
 
 @final
 class CdldojiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2616,13 +2866,24 @@ def cdldoji_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdldojiStream: ...
 
 @final
 class CdldojistarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2637,13 +2898,24 @@ def cdldojistar_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdldojistarStream: ...
 
 @final
 class CdldragonflydojiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2658,13 +2930,24 @@ def cdldragonflydoji_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdldragonflydojiStream: ...
 
 @final
 class CdlengulfingStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2679,13 +2962,24 @@ def cdlengulfing_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlengulfingStream: ...
 
 @final
 class CdleveningdojistarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2698,16 +2992,27 @@ def cdleveningdojistar_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdleveningdojistarStream: ...
 
 @final
 class CdleveningstarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2720,16 +3025,27 @@ def cdleveningstar_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdleveningstarStream: ...
 
 @final
 class CdlgapsidesidewhiteStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2744,13 +3060,24 @@ def cdlgapsidesidewhite_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlgapsidesidewhiteStream: ...
 
 @final
 class CdlgravestonedojiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2765,13 +3092,24 @@ def cdlgravestonedoji_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlgravestonedojiStream: ...
 
 @final
 class CdlhammerStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2786,13 +3124,24 @@ def cdlhammer_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhammerStream: ...
 
 @final
 class CdlhangingmanStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2807,13 +3156,24 @@ def cdlhangingman_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhangingmanStream: ...
 
 @final
 class CdlharamiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2828,13 +3188,24 @@ def cdlharami_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlharamiStream: ...
 
 @final
 class CdlharamicrossStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2849,13 +3220,24 @@ def cdlharamicross_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlharamicrossStream: ...
 
 @final
 class CdlhighwaveStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2870,13 +3252,24 @@ def cdlhighwave_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhighwaveStream: ...
 
 @final
 class CdlhikkakeStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2891,13 +3284,24 @@ def cdlhikkake_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhikkakeStream: ...
 
 @final
 class CdlhikkakemodStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2912,13 +3316,24 @@ def cdlhikkakemod_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhikkakemodStream: ...
 
 @final
 class CdlhomingpigeonStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2933,13 +3348,24 @@ def cdlhomingpigeon_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlhomingpigeonStream: ...
 
 @final
 class Cdlidentical3crowsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2954,13 +3380,24 @@ def cdlidentical3crows_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdlidentical3crowsStream: ...
 
 @final
 class CdlinneckStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2975,13 +3412,24 @@ def cdlinneck_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlinneckStream: ...
 
 @final
 class CdlinvertedhammerStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -2996,13 +3444,24 @@ def cdlinvertedhammer_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlinvertedhammerStream: ...
 
 @final
 class CdlkickingStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3017,13 +3476,24 @@ def cdlkicking_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlkickingStream: ...
 
 @final
 class CdlkickingbylengthStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3038,13 +3508,24 @@ def cdlkickingbylength_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlkickingbylengthStream: ...
 
 @final
 class CdlladderbottomStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3059,13 +3540,24 @@ def cdlladderbottom_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlladderbottomStream: ...
 
 @final
 class CdllongleggeddojiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3080,13 +3572,24 @@ def cdllongleggeddoji_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdllongleggeddojiStream: ...
 
 @final
 class CdllonglineStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3101,13 +3604,24 @@ def cdllongline_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdllonglineStream: ...
 
 @final
 class CdlmarubozuStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3122,13 +3636,24 @@ def cdlmarubozu_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlmarubozuStream: ...
 
 @final
 class CdlmatchinglowStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3143,13 +3668,24 @@ def cdlmatchinglow_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlmatchinglowStream: ...
 
 @final
 class CdlmatholdStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3162,16 +3698,27 @@ def cdlmathold_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlmatholdStream: ...
 
 @final
 class CdlmorningdojistarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3184,16 +3731,27 @@ def cdlmorningdojistar_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlmorningdojistarStream: ...
 
 @final
 class CdlmorningstarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3206,16 +3764,27 @@ def cdlmorningstar_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    penetration: float,
+    penetration: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlmorningstarStream: ...
 
 @final
 class CdlonneckStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3230,13 +3799,24 @@ def cdlonneck_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlonneckStream: ...
 
 @final
 class CdlpiercingStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3251,13 +3831,24 @@ def cdlpiercing_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlpiercingStream: ...
 
 @final
 class CdlrickshawmanStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3272,13 +3863,24 @@ def cdlrickshawman_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlrickshawmanStream: ...
 
 @final
 class Cdlrisefall3methodsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3293,13 +3895,24 @@ def cdlrisefall3methods_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdlrisefall3methodsStream: ...
 
 @final
 class CdlseparatinglinesStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3314,13 +3927,24 @@ def cdlseparatinglines_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlseparatinglinesStream: ...
 
 @final
 class CdlshootingstarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3335,13 +3959,24 @@ def cdlshootingstar_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlshootingstarStream: ...
 
 @final
 class CdlshortlineStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3356,13 +3991,24 @@ def cdlshortline_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlshortlineStream: ...
 
 @final
 class CdlspinningtopStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3377,13 +4023,24 @@ def cdlspinningtop_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlspinningtopStream: ...
 
 @final
 class CdlstalledpatternStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3398,13 +4055,24 @@ def cdlstalledpattern_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlstalledpatternStream: ...
 
 @final
 class CdlsticksandwichStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3419,13 +4087,24 @@ def cdlsticksandwich_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlsticksandwichStream: ...
 
 @final
 class CdltakuriStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3440,13 +4119,24 @@ def cdltakuri_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdltakuriStream: ...
 
 @final
 class CdltasukigapStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3461,13 +4151,24 @@ def cdltasukigap_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdltasukigapStream: ...
 
 @final
 class CdlthrustingStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3482,13 +4183,24 @@ def cdlthrusting_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdlthrustingStream: ...
 
 @final
 class CdltristarStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3503,13 +4215,24 @@ def cdltristar_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CdltristarStream: ...
 
 @final
 class Cdlunique3riverStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3524,13 +4247,24 @@ def cdlunique3river_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdlunique3riverStream: ...
 
 @final
 class Cdlupsidegap2crowsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3545,13 +4279,24 @@ def cdlupsidegap2crows_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdlupsidegap2crowsStream: ...
 
 @final
 class Cdlxsidegap3methodsStream:
-    def update(self, open: float, high: float, low: float, close: float) -> int: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> int: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -3566,13 +4311,12 @@ def cdlxsidegap3methods_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> Cdlxsidegap3methodsStream: ...
 
 @final
 class CeilStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3581,13 +4325,13 @@ class CeilStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ceil_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> CeilStream: ...
 
 @final
 class CgStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3596,13 +4340,26 @@ class CgStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cg_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> CgStream: ...
 
 @final
 class ChopStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3614,16 +4371,25 @@ def chop_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ChopStream: ...
 
 @final
 class ChoptrStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3635,16 +4401,25 @@ def choptr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ChoptrStream: ...
 
 @final
 class CkspStream:
-    def update(self, high: float, low: float, close: float) -> CKSP: ...
-    def peek(self, high: float, low: float, close: float) -> CKSP: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> CKSP: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> CKSP: ...
     @property
     def value(self) -> CKSP: ...
     @property
@@ -3656,18 +4431,29 @@ def cksp_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
-    stopperiod: int,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
+    stopperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CkspStream: ...
 
 @final
 class CmfStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3680,16 +4466,15 @@ def cmf_stream(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CmfStream: ...
 
 @final
 class CmoStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3698,13 +4483,16 @@ class CmoStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cmo_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> CmoStream: ...
 
 @final
 class CmouStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3713,13 +4501,16 @@ class CmouStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cmou_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> CmouStream: ...
 
 @final
 class CoppockStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3729,18 +4520,17 @@ class CoppockStream:
 
 def coppock_stream(
     real: NDArray[np.float64],
-    wmaperiod: int,
-    roc1period: int,
-    roc2period: int,
+    wmaperiod: int | np.integer,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CoppockStream: ...
 
 @final
 class CorrelStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3751,16 +4541,15 @@ class CorrelStream:
 def correl_stream(
     real0: NDArray[np.float64],
     real1: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CorrelStream: ...
 
 @final
 class CosStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3769,13 +4558,13 @@ class CosStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cos_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> CosStream: ...
 
 @final
 class CoshStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3784,13 +4573,13 @@ class CoshStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cosh_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> CoshStream: ...
 
 @final
 class CrsiStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3800,18 +4589,17 @@ class CrsiStream:
 
 def crsi_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    streakperiod: int,
-    rankperiod: int,
+    timeperiod: int | np.integer,
+    streakperiod: int | np.integer,
+    rankperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CrsiStream: ...
 
 @final
 class CtiStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3820,13 +4608,16 @@ class CtiStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cti_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> CtiStream: ...
 
 @final
 class CumsumStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3835,13 +4626,13 @@ class CumsumStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def cumsum_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> CumsumStream: ...
 
 @final
 class CviStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3852,17 +4643,16 @@ class CviStream:
 def cvi_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    rocperiod: int,
+    timeperiod: int | np.integer,
+    rocperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> CviStream: ...
 
 @final
 class DemaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3871,13 +4661,16 @@ class DemaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def dema_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> DemaStream: ...
 
 @final
 class DivStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3890,13 +4683,12 @@ def div_stream(
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> DivStream: ...
 
 @final
 class DonchianStream:
-    def update(self, high: float, low: float) -> DONCHIAN: ...
-    def peek(self, high: float, low: float) -> DONCHIAN: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DONCHIAN: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DONCHIAN: ...
     @property
     def value(self) -> DONCHIAN: ...
     @property
@@ -3907,16 +4699,15 @@ class DonchianStream:
 def donchian_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> DonchianStream: ...
 
 @final
 class DoscStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3926,19 +4717,18 @@ class DoscStream:
 
 def dosc_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    firstperiod: int,
-    secondperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> DoscStream: ...
 
 @final
 class DpoStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3947,13 +4737,26 @@ class DpoStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def dpo_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> DpoStream: ...
 
 @final
 class DxStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3965,16 +4768,15 @@ def dx_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> DxStream: ...
 
 @final
 class EfiStream:
-    def update(self, close: float, volume: float) -> float: ...
-    def peek(self, close: float, volume: float) -> float: ...
+    def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -3985,16 +4787,15 @@ class EfiStream:
 def efi_stream(
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> EfiStream: ...
 
 @final
 class EmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4003,13 +4804,26 @@ class EmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ema_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> EmaStream: ...
 
 @final
 class EmvStream:
-    def update(self, high: float, low: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4021,17 +4835,16 @@ def emv_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
-    volumedivisor: float,
+    timeperiod: int | np.integer,
+    volumedivisor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> EmvStream: ...
 
 @final
 class ErStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4040,13 +4853,26 @@ class ErStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def er_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> ErStream: ...
 
 @final
 class EriStream:
-    def update(self, high: float, low: float, close: float) -> ERI: ...
-    def peek(self, high: float, low: float, close: float) -> ERI: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> ERI: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> ERI: ...
     @property
     def value(self) -> ERI: ...
     @property
@@ -4058,16 +4884,15 @@ def eri_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> EriStream: ...
 
 @final
 class ExpStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4076,13 +4901,13 @@ class ExpStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def exp_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> ExpStream: ...
 
 @final
 class FisherStream:
-    def update(self, high: float, low: float) -> FISHER: ...
-    def peek(self, high: float, low: float) -> FISHER: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FISHER: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FISHER: ...
     @property
     def value(self) -> FISHER: ...
     @property
@@ -4093,16 +4918,15 @@ class FisherStream:
 def fisher_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> FisherStream: ...
 
 @final
 class FloorStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4111,13 +4935,13 @@ class FloorStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def floor_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> FloorStream: ...
 
 @final
 class FoscStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4126,13 +4950,16 @@ class FoscStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def fosc_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> FoscStream: ...
 
 @final
 class FractalStream:
-    def update(self, high: float, low: float) -> FRACTAL: ...
-    def peek(self, high: float, low: float) -> FRACTAL: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FRACTAL: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FRACTAL: ...
     @property
     def value(self) -> FRACTAL: ...
     @property
@@ -4143,17 +4970,16 @@ class FractalStream:
 def fractal_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    leftbars: int,
-    rightbars: int,
+    leftbars: int | np.integer,
+    rightbars: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> FractalStream: ...
 
 @final
 class FramaStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4164,16 +4990,27 @@ class FramaStream:
 def frama_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> FramaStream: ...
 
 @final
 class HaStream:
-    def update(self, open: float, high: float, low: float, close: float) -> HA: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> HA: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> HA: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> HA: ...
     @property
     def value(self) -> HA: ...
     @property
@@ -4188,13 +5025,12 @@ def ha_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> HaStream: ...
 
 @final
 class HmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4203,13 +5039,16 @@ class HmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def hma_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> HmaStream: ...
 
 @final
 class HtDcperiodStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4218,13 +5057,13 @@ class HtDcperiodStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_dcperiod_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtDcperiodStream: ...
 
 @final
 class HtDcphaseStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4233,13 +5072,13 @@ class HtDcphaseStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_dcphase_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtDcphaseStream: ...
 
 @final
 class HtPhasorStream:
-    def update(self, real: float) -> HT_PHASOR: ...
-    def peek(self, real: float) -> HT_PHASOR: ...
+    def update(self, real: float | np.floating | np.integer) -> HT_PHASOR: ...
+    def peek(self, real: float | np.floating | np.integer) -> HT_PHASOR: ...
     @property
     def value(self) -> HT_PHASOR: ...
     @property
@@ -4248,13 +5087,13 @@ class HtPhasorStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_phasor_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtPhasorStream: ...
 
 @final
 class HtSineStream:
-    def update(self, real: float) -> HT_SINE: ...
-    def peek(self, real: float) -> HT_SINE: ...
+    def update(self, real: float | np.floating | np.integer) -> HT_SINE: ...
+    def peek(self, real: float | np.floating | np.integer) -> HT_SINE: ...
     @property
     def value(self) -> HT_SINE: ...
     @property
@@ -4263,13 +5102,13 @@ class HtSineStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_sine_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtSineStream: ...
 
 @final
 class HtTrendlineStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4278,13 +5117,13 @@ class HtTrendlineStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_trendline_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtTrendlineStream: ...
 
 @final
 class HtTrendmodeStream:
-    def update(self, real: float) -> int: ...
-    def peek(self, real: float) -> int: ...
+    def update(self, real: float | np.floating | np.integer) -> int: ...
+    def peek(self, real: float | np.floating | np.integer) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -4293,13 +5132,23 @@ class HtTrendmodeStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ht_trendmode_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> HtTrendmodeStream: ...
 
 @final
 class IbsStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4313,13 +5162,12 @@ def ibs_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> IbsStream: ...
 
 @final
 class IchimokuStream:
-    def update(self, high: float, low: float) -> ICHIMOKU: ...
-    def peek(self, high: float, low: float) -> ICHIMOKU: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ICHIMOKU: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ICHIMOKU: ...
     @property
     def value(self) -> ICHIMOKU: ...
     @property
@@ -4330,18 +5178,17 @@ class IchimokuStream:
 def ichimoku_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    tenkanperiod: int,
-    kijunperiod: int,
-    senkoubperiod: int,
+    tenkanperiod: int | np.integer,
+    kijunperiod: int | np.integer,
+    senkoubperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> IchimokuStream: ...
 
 @final
 class ImiStream:
-    def update(self, open: float, close: float) -> float: ...
-    def peek(self, open: float, close: float) -> float: ...
+    def update(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float: ...
+    def peek(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4352,16 +5199,15 @@ class ImiStream:
 def imi_stream(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ImiStream: ...
 
 @final
 class KamaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4370,13 +5216,26 @@ class KamaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def kama_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> KamaStream: ...
 
 @final
 class KcStream:
-    def update(self, high: float, low: float, close: float) -> KC: ...
-    def peek(self, high: float, low: float, close: float) -> KC: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> KC: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> KC: ...
     @property
     def value(self) -> KC: ...
     @property
@@ -4388,18 +5247,27 @@ def kc_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    atrperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    atrperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> KcStream: ...
 
 @final
 class KdjStream:
-    def update(self, high: float, low: float, close: float) -> KDJ: ...
-    def peek(self, high: float, low: float, close: float) -> KDJ: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> KDJ: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> KDJ: ...
     @property
     def value(self) -> KDJ: ...
     @property
@@ -4411,20 +5279,19 @@ def kdj_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> KdjStream: ...
 
 @final
 class KstStream:
-    def update(self, real: float) -> KST: ...
-    def peek(self, real: float) -> KST: ...
+    def update(self, real: float | np.floating | np.integer) -> KST: ...
+    def peek(self, real: float | np.floating | np.integer) -> KST: ...
     @property
     def value(self) -> KST: ...
     @property
@@ -4434,24 +5301,23 @@ class KstStream:
 
 def kst_stream(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    sma1period: int,
-    sma2period: int,
-    sma3period: int,
-    sma4period: int,
-    signalperiod: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    sma1period: int | np.integer,
+    sma2period: int | np.integer,
+    sma3period: int | np.integer,
+    sma4period: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> KstStream: ...
 
 @final
 class KstextStream:
-    def update(self, real: float) -> KSTEXT: ...
-    def peek(self, real: float) -> KSTEXT: ...
+    def update(self, real: float | np.floating | np.integer) -> KSTEXT: ...
+    def peek(self, real: float | np.floating | np.integer) -> KSTEXT: ...
     @property
     def value(self) -> KSTEXT: ...
     @property
@@ -4461,26 +5327,25 @@ class KstextStream:
 
 def kstext_stream(
     real: NDArray[np.float64],
-    roc1period: int,
-    roc2period: int,
-    roc3period: int,
-    roc4period: int,
-    ma1period: int,
-    ma2period: int,
-    ma3period: int,
-    ma4period: int,
-    signalperiod: int,
-    rocmatype: int,
-    signalmatype: int,
+    roc1period: int | np.integer,
+    roc2period: int | np.integer,
+    roc3period: int | np.integer,
+    roc4period: int | np.integer,
+    ma1period: int | np.integer,
+    ma2period: int | np.integer,
+    ma3period: int | np.integer,
+    ma4period: int | np.integer,
+    signalperiod: int | np.integer,
+    rocmatype: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> KstextStream: ...
 
 @final
 class KurtosisStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4489,13 +5354,28 @@ class KurtosisStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def kurtosis_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> KurtosisStream: ...
 
 @final
 class KvoStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> KVO: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> KVO: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> KVO: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> KVO: ...
     @property
     def value(self) -> KVO: ...
     @property
@@ -4508,18 +5388,17 @@ def kvo_stream(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> KvoStream: ...
 
 @final
 class LinearregStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4528,13 +5407,16 @@ class LinearregStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def linearreg_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> LinearregStream: ...
 
 @final
 class LinearregAngleStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4543,13 +5425,16 @@ class LinearregAngleStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def linearreg_angle_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> LinearregAngleStream: ...
 
 @final
 class LinearregInterceptStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4558,13 +5443,16 @@ class LinearregInterceptStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def linearreg_intercept_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> LinearregInterceptStream: ...
 
 @final
 class LinearregSlopeStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4573,13 +5461,16 @@ class LinearregSlopeStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def linearreg_slope_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> LinearregSlopeStream: ...
 
 @final
 class LnStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4588,13 +5479,13 @@ class LnStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def ln_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> LnStream: ...
 
 @final
 class Log10Stream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4603,13 +5494,13 @@ class Log10Stream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def log10_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> Log10Stream: ...
 
 @final
 class MaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4619,17 +5510,16 @@ class MaStream:
 
 def ma_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    matype: int,
+    timeperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MaStream: ...
 
 @final
 class MacdStream:
-    def update(self, real: float) -> MACD: ...
-    def peek(self, real: float) -> MACD: ...
+    def update(self, real: float | np.floating | np.integer) -> MACD: ...
+    def peek(self, real: float | np.floating | np.integer) -> MACD: ...
     @property
     def value(self) -> MACD: ...
     @property
@@ -4639,18 +5529,17 @@ class MacdStream:
 
 def macd_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MacdStream: ...
 
 @final
 class MacdextStream:
-    def update(self, real: float) -> MACDEXT: ...
-    def peek(self, real: float) -> MACDEXT: ...
+    def update(self, real: float | np.floating | np.integer) -> MACDEXT: ...
+    def peek(self, real: float | np.floating | np.integer) -> MACDEXT: ...
     @property
     def value(self) -> MACDEXT: ...
     @property
@@ -4660,21 +5549,20 @@ class MacdextStream:
 
 def macdext_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    fastmatype: int,
-    slowperiod: int,
-    slowmatype: int,
-    signalperiod: int,
-    signalmatype: int,
+    fastperiod: int | np.integer,
+    fastmatype: int | np.integer,
+    slowperiod: int | np.integer,
+    slowmatype: int | np.integer,
+    signalperiod: int | np.integer,
+    signalmatype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MacdextStream: ...
 
 @final
 class MacdfixStream:
-    def update(self, real: float) -> MACDFIX: ...
-    def peek(self, real: float) -> MACDFIX: ...
+    def update(self, real: float | np.floating | np.integer) -> MACDFIX: ...
+    def peek(self, real: float | np.floating | np.integer) -> MACDFIX: ...
     @property
     def value(self) -> MACDFIX: ...
     @property
@@ -4683,13 +5571,16 @@ class MacdfixStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def macdfix_stream(
-    real: NDArray[np.float64], signalperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    signalperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MacdfixStream: ...
 
 @final
 class MamaStream:
-    def update(self, real: float) -> MAMA: ...
-    def peek(self, real: float) -> MAMA: ...
+    def update(self, real: float | np.floating | np.integer) -> MAMA: ...
+    def peek(self, real: float | np.floating | np.integer) -> MAMA: ...
     @property
     def value(self) -> MAMA: ...
     @property
@@ -4699,17 +5590,26 @@ class MamaStream:
 
 def mama_stream(
     real: NDArray[np.float64],
-    fastlimit: float,
-    slowlimit: float,
+    fastlimit: float | np.floating | np.integer,
+    slowlimit: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MamaStream: ...
 
 @final
 class MarketfiStream:
-    def update(self, high: float, low: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4723,13 +5623,12 @@ def marketfi_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MarketfiStream: ...
 
 @final
 class MassiStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4740,17 +5639,16 @@ class MassiStream:
 def massi_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MassiStream: ...
 
 @final
 class MavpStream:
-    def update(self, real: float, periods: float) -> float: ...
-    def peek(self, real: float, periods: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer, periods: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer, periods: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4761,18 +5659,17 @@ class MavpStream:
 def mavp_stream(
     real: NDArray[np.float64],
     periods: NDArray[np.float64],
-    minperiod: int,
-    maxperiod: int,
-    matype: int,
+    minperiod: int | np.integer,
+    maxperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MavpStream: ...
 
 @final
 class MaxStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4781,13 +5678,16 @@ class MaxStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def max_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MaxStream: ...
 
 @final
 class MaxindexStream:
-    def update(self, real: float) -> int: ...
-    def peek(self, real: float) -> int: ...
+    def update(self, real: float | np.floating | np.integer) -> int: ...
+    def peek(self, real: float | np.floating | np.integer) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -4796,13 +5696,16 @@ class MaxindexStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def maxindex_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MaxindexStream: ...
 
 @final
 class McgdStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4811,13 +5714,16 @@ class McgdStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def mcgd_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> McgdStream: ...
 
 @final
 class MedianStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4826,13 +5732,16 @@ class MedianStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def median_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MedianStream: ...
 
 @final
 class MedpriceStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4845,13 +5754,24 @@ def medprice_stream(
     low: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MedpriceStream: ...
 
 @final
 class MfiStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4864,16 +5784,15 @@ def mfi_stream(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MfiStream: ...
 
 @final
 class MidpointStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4882,13 +5801,16 @@ class MidpointStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def midpoint_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MidpointStream: ...
 
 @final
 class MidpriceStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4899,16 +5821,15 @@ class MidpriceStream:
 def midprice_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MidpriceStream: ...
 
 @final
 class MinStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4917,13 +5838,16 @@ class MinStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def min_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MinStream: ...
 
 @final
 class MinindexStream:
-    def update(self, real: float) -> int: ...
-    def peek(self, real: float) -> int: ...
+    def update(self, real: float | np.floating | np.integer) -> int: ...
+    def peek(self, real: float | np.floating | np.integer) -> int: ...
     @property
     def value(self) -> int: ...
     @property
@@ -4932,13 +5856,16 @@ class MinindexStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def minindex_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MinindexStream: ...
 
 @final
 class MinmaxStream:
-    def update(self, real: float) -> MINMAX: ...
-    def peek(self, real: float) -> MINMAX: ...
+    def update(self, real: float | np.floating | np.integer) -> MINMAX: ...
+    def peek(self, real: float | np.floating | np.integer) -> MINMAX: ...
     @property
     def value(self) -> MINMAX: ...
     @property
@@ -4947,13 +5874,16 @@ class MinmaxStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def minmax_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MinmaxStream: ...
 
 @final
 class MinmaxindexStream:
-    def update(self, real: float) -> MINMAXINDEX: ...
-    def peek(self, real: float) -> MINMAXINDEX: ...
+    def update(self, real: float | np.floating | np.integer) -> MINMAXINDEX: ...
+    def peek(self, real: float | np.floating | np.integer) -> MINMAXINDEX: ...
     @property
     def value(self) -> MINMAXINDEX: ...
     @property
@@ -4962,13 +5892,26 @@ class MinmaxindexStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def minmaxindex_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MinmaxindexStream: ...
 
 @final
 class MinusDiStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -4980,16 +5923,15 @@ def minus_di_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MinusDiStream: ...
 
 @final
 class MinusDmStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5000,16 +5942,15 @@ class MinusDmStream:
 def minus_dm_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MinusDmStream: ...
 
 @final
 class MomStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5018,13 +5959,16 @@ class MomStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def mom_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> MomStream: ...
 
 @final
 class MultStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5037,13 +5981,22 @@ def mult_stream(
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> MultStream: ...
 
 @final
 class NatrStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5055,16 +6008,15 @@ def natr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NatrStream: ...
 
 @final
 class NviStream:
-    def update(self, close: float, volume: float) -> float: ...
-    def peek(self, close: float, volume: float) -> float: ...
+    def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5077,13 +6029,12 @@ def nvi_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> NviStream: ...
 
 @final
 class ObvStream:
-    def update(self, real: float, volume: float) -> float: ...
-    def peek(self, real: float, volume: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5096,13 +6047,12 @@ def obv_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ObvStream: ...
 
 @final
 class PercentbStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5112,19 +6062,18 @@ class PercentbStream:
 
 def percentb_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdevup: float,
-    nbdevdn: float,
-    matype: int,
+    timeperiod: int | np.integer,
+    nbdevup: float | np.floating | np.integer,
+    nbdevdn: float | np.floating | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PercentbStream: ...
 
 @final
 class PercentileStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5134,17 +6083,16 @@ class PercentileStream:
 
 def percentile_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    percentile: float,
+    timeperiod: int | np.integer,
+    percentile: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PercentileStream: ...
 
 @final
 class PercentrankStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5153,13 +6101,26 @@ class PercentrankStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def percentrank_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> PercentrankStream: ...
 
 @final
 class PlusDiStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5171,16 +6132,15 @@ def plus_di_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PlusDiStream: ...
 
 @final
 class PlusDmStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5191,16 +6151,15 @@ class PlusDmStream:
 def plus_dm_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PlusDmStream: ...
 
 @final
 class PpoStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5210,18 +6169,27 @@ class PpoStream:
 
 def ppo_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PpoStream: ...
 
 @final
 class PsoStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5233,17 +6201,16 @@ def pso_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    emaperiod: int,
+    fastk_period: int | np.integer,
+    emaperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PsoStream: ...
 
 @final
 class PviStream:
-    def update(self, close: float, volume: float) -> float: ...
-    def peek(self, close: float, volume: float) -> float: ...
+    def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5256,13 +6223,12 @@ def pvi_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PviStream: ...
 
 @final
 class PvoStream:
-    def update(self, volume: float) -> float: ...
-    def peek(self, volume: float) -> float: ...
+    def update(self, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5272,18 +6238,17 @@ class PvoStream:
 
 def pvo_stream(
     volume: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    matype: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PvoStream: ...
 
 @final
 class PvtStream:
-    def update(self, close: float, volume: float) -> float: ...
-    def peek(self, close: float, volume: float) -> float: ...
+    def update(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, close: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5296,13 +6261,12 @@ def pvt_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> PvtStream: ...
 
 @final
 class QstickStream:
-    def update(self, open: float, close: float) -> float: ...
-    def peek(self, open: float, close: float) -> float: ...
+    def update(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float: ...
+    def peek(self, open: float | np.floating | np.integer, close: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5313,16 +6277,15 @@ class QstickStream:
 def qstick_stream(
     open: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> QstickStream: ...
 
 @final
 class RmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5331,13 +6294,16 @@ class RmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rma_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RmaStream: ...
 
 @final
 class RocStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5346,13 +6312,16 @@ class RocStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def roc_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RocStream: ...
 
 @final
 class RocpStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5361,13 +6330,16 @@ class RocpStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rocp_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RocpStream: ...
 
 @final
 class RocrStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5376,13 +6348,16 @@ class RocrStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rocr_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RocrStream: ...
 
 @final
 class Rocr100Stream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5391,13 +6366,28 @@ class Rocr100Stream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rocr100_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> Rocr100Stream: ...
 
 @final
 class RogerssatchellStream:
-    def update(self, open: float, high: float, low: float, close: float) -> float: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5410,17 +6400,16 @@ def rogerssatchell_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    annualization: float,
+    timeperiod: int | np.integer,
+    annualization: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> RogerssatchellStream: ...
 
 @final
 class RsiStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5429,13 +6418,16 @@ class RsiStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rsi_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RsiStream: ...
 
 @final
 class RviStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5445,17 +6437,16 @@ class RviStream:
 
 def rvi_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> RviStream: ...
 
 @final
 class RvirStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5466,17 +6457,16 @@ class RvirStream:
 def rvir_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    timeperiod: int,
-    stddevperiod: int,
+    timeperiod: int | np.integer,
+    stddevperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> RvirStream: ...
 
 @final
 class RvolStream:
-    def update(self, volume: float) -> float: ...
-    def peek(self, volume: float) -> float: ...
+    def update(self, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5485,13 +6475,16 @@ class RvolStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def rvol_stream(
-    volume: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    volume: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> RvolStream: ...
 
 @final
 class SarStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5502,17 +6495,16 @@ class SarStream:
 def sar_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    acceleration: float,
-    maximum: float,
+    acceleration: float | np.floating | np.integer,
+    maximum: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SarStream: ...
 
 @final
 class SarextStream:
-    def update(self, high: float, low: float) -> float: ...
-    def peek(self, high: float, low: float) -> float: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5523,23 +6515,34 @@ class SarextStream:
 def sarext_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    startvalue: float,
-    offsetonreverse: float,
-    accelerationinitlong: float,
-    accelerationlong: float,
-    accelerationmaxlong: float,
-    accelerationinitshort: float,
-    accelerationshort: float,
-    accelerationmaxshort: float,
+    startvalue: float | np.floating | np.integer,
+    offsetonreverse: float | np.floating | np.integer,
+    accelerationinitlong: float | np.floating | np.integer,
+    accelerationlong: float | np.floating | np.integer,
+    accelerationmaxlong: float | np.floating | np.integer,
+    accelerationinitshort: float | np.floating | np.integer,
+    accelerationshort: float | np.floating | np.integer,
+    accelerationmaxshort: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SarextStream: ...
 
 @final
 class SiStream:
-    def update(self, open: float, high: float, low: float, close: float) -> float: ...
-    def peek(self, open: float, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        open: float | np.floating | np.integer,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5552,16 +6555,15 @@ def si_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    limitmove: float,
+    limitmove: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SiStream: ...
 
 @final
 class SinStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5570,13 +6572,13 @@ class SinStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sin_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> SinStream: ...
 
 @final
 class SinhStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5585,13 +6587,13 @@ class SinhStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sinh_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> SinhStream: ...
 
 @final
 class SmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5600,13 +6602,26 @@ class SmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sma_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> SmaStream: ...
 
 @final
 class SmiStream:
-    def update(self, high: float, low: float, close: float) -> SMI: ...
-    def peek(self, high: float, low: float, close: float) -> SMI: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SMI: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SMI: ...
     @property
     def value(self) -> SMI: ...
     @property
@@ -5618,19 +6633,18 @@ def smi_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    fastperiod: int,
-    slowperiod: int,
-    signalperiod: int,
+    timeperiod: int | np.integer,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SmiStream: ...
 
 @final
 class SqrtStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5639,13 +6653,23 @@ class SqrtStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sqrt_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> SqrtStream: ...
 
 @final
 class SqzmomStream:
-    def update(self, high: float, low: float, close: float) -> SQZMOM: ...
-    def peek(self, high: float, low: float, close: float) -> SQZMOM: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SQZMOM: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SQZMOM: ...
     @property
     def value(self) -> SQZMOM: ...
     @property
@@ -5657,21 +6681,20 @@ def sqzmom_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    bbperiod: int,
-    nbdev: float,
-    kcperiod: int,
-    factorwide: float,
-    factornormal: float,
-    factornarrow: float,
+    bbperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
+    kcperiod: int | np.integer,
+    factorwide: float | np.floating | np.integer,
+    factornormal: float | np.floating | np.integer,
+    factornarrow: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SqzmomStream: ...
 
 @final
 class StcStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5681,18 +6704,17 @@ class StcStream:
 
 def stc_stream(
     real: NDArray[np.float64],
-    fastperiod: int,
-    slowperiod: int,
-    cycleperiod: int,
+    fastperiod: int | np.integer,
+    slowperiod: int | np.integer,
+    cycleperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> StcStream: ...
 
 @final
 class StddevStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5702,17 +6724,26 @@ class StddevStream:
 
 def stddev_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> StddevStream: ...
 
 @final
 class StochStream:
-    def update(self, high: float, low: float, close: float) -> STOCH: ...
-    def peek(self, high: float, low: float, close: float) -> STOCH: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> STOCH: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> STOCH: ...
     @property
     def value(self) -> STOCH: ...
     @property
@@ -5724,20 +6755,29 @@ def stoch_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    slowk_period: int,
-    slowk_matype: int,
-    slowd_period: int,
-    slowd_matype: int,
+    fastk_period: int | np.integer,
+    slowk_period: int | np.integer,
+    slowk_matype: int | np.integer,
+    slowd_period: int | np.integer,
+    slowd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> StochStream: ...
 
 @final
 class StochfStream:
-    def update(self, high: float, low: float, close: float) -> STOCHF: ...
-    def peek(self, high: float, low: float, close: float) -> STOCHF: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> STOCHF: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> STOCHF: ...
     @property
     def value(self) -> STOCHF: ...
     @property
@@ -5749,18 +6789,17 @@ def stochf_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> StochfStream: ...
 
 @final
 class StochrsiStream:
-    def update(self, real: float) -> STOCHRSI: ...
-    def peek(self, real: float) -> STOCHRSI: ...
+    def update(self, real: float | np.floating | np.integer) -> STOCHRSI: ...
+    def peek(self, real: float | np.floating | np.integer) -> STOCHRSI: ...
     @property
     def value(self) -> STOCHRSI: ...
     @property
@@ -5770,19 +6809,18 @@ class StochrsiStream:
 
 def stochrsi_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    fastk_period: int,
-    fastd_period: int,
-    fastd_matype: int,
+    timeperiod: int | np.integer,
+    fastk_period: int | np.integer,
+    fastd_period: int | np.integer,
+    fastd_matype: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> StochrsiStream: ...
 
 @final
 class SubStream:
-    def update(self, real0: float, real1: float) -> float: ...
-    def peek(self, real0: float, real1: float) -> float: ...
+    def update(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
+    def peek(self, real0: float | np.floating | np.integer, real1: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5795,13 +6833,12 @@ def sub_stream(
     real1: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SubStream: ...
 
 @final
 class SumStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5810,13 +6847,26 @@ class SumStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def sum_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> SumStream: ...
 
 @final
 class SupertrendStream:
-    def update(self, high: float, low: float, close: float) -> SUPERTREND: ...
-    def peek(self, high: float, low: float, close: float) -> SUPERTREND: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SUPERTREND: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> SUPERTREND: ...
     @property
     def value(self) -> SUPERTREND: ...
     @property
@@ -5828,17 +6878,16 @@ def supertrend_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
-    multiplier: float,
+    timeperiod: int | np.integer,
+    multiplier: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SupertrendStream: ...
 
 @final
 class Swak2phpStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5847,13 +6896,16 @@ class Swak2phpStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def swak_2php_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> Swak2phpStream: ...
 
 @final
 class SwakBpStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5863,17 +6915,16 @@ class SwakBpStream:
 
 def swak_bp_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    delta: float,
+    timeperiod: int | np.integer,
+    delta: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> SwakBpStream: ...
 
 @final
 class SwakButterStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5882,13 +6933,16 @@ class SwakButterStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def swak_butter_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> SwakButterStream: ...
 
 @final
 class SwakGaussStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5897,13 +6951,16 @@ class SwakGaussStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def swak_gauss_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> SwakGaussStream: ...
 
 @final
 class SwakHpStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5912,13 +6969,16 @@ class SwakHpStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def swak_hp_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> SwakHpStream: ...
 
 @final
 class T3Stream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5928,17 +6988,16 @@ class T3Stream:
 
 def t3_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    vfactor: float,
+    timeperiod: int | np.integer,
+    vfactor: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> T3Stream: ...
 
 @final
 class TanStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5947,13 +7006,13 @@ class TanStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def tan_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> TanStream: ...
 
 @final
 class TanhStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5962,13 +7021,13 @@ class TanhStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def tanh_stream(
-    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64], unstable: list[tuple[int, int]], candles: tuple[float, ...] | None
 ) -> TanhStream: ...
 
 @final
 class TemaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5977,13 +7036,26 @@ class TemaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def tema_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> TemaStream: ...
 
 @final
 class TrangeStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -5997,13 +7069,12 @@ def trange_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> TrangeStream: ...
 
 @final
 class TrimaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6012,13 +7083,16 @@ class TrimaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def trima_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> TrimaStream: ...
 
 @final
 class TrixStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6027,13 +7101,16 @@ class TrixStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def trix_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> TrixStream: ...
 
 @final
 class TsfStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6042,13 +7119,16 @@ class TsfStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def tsf_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> TsfStream: ...
 
 @final
 class TsiStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6058,17 +7138,26 @@ class TsiStream:
 
 def tsi_stream(
     real: NDArray[np.float64],
-    firstperiod: int,
-    secondperiod: int,
+    firstperiod: int | np.integer,
+    secondperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> TsiStream: ...
 
 @final
 class TyppriceStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6082,13 +7171,22 @@ def typprice_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> TyppriceStream: ...
 
 @final
 class UltoscStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6100,18 +7198,17 @@ def ultosc_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod1: int,
-    timeperiod2: int,
-    timeperiod3: int,
+    timeperiod1: int | np.integer,
+    timeperiod2: int | np.integer,
+    timeperiod3: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> UltoscStream: ...
 
 @final
 class VarStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6121,17 +7218,16 @@ class VarStream:
 
 def var_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    nbdev: float,
+    timeperiod: int | np.integer,
+    nbdev: float | np.floating | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> VarStream: ...
 
 @final
 class VhfStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6140,13 +7236,16 @@ class VhfStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def vhf_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> VhfStream: ...
 
 @final
 class VidyaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6156,17 +7255,26 @@ class VidyaStream:
 
 def vidya_stream(
     real: NDArray[np.float64],
-    timeperiod: int,
-    cmoperiod: int,
+    timeperiod: int | np.integer,
+    cmoperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> VidyaStream: ...
 
 @final
 class VortexStream:
-    def update(self, high: float, low: float, close: float) -> VORTEX: ...
-    def peek(self, high: float, low: float, close: float) -> VORTEX: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> VORTEX: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> VORTEX: ...
     @property
     def value(self) -> VORTEX: ...
     @property
@@ -6178,16 +7286,27 @@ def vortex_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> VortexStream: ...
 
 @final
 class VwapStream:
-    def update(self, high: float, low: float, close: float, volume: float) -> float: ...
-    def peek(self, high: float, low: float, close: float, volume: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+        volume: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6202,13 +7321,12 @@ def vwap_stream(
     volume: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> VwapStream: ...
 
 @final
 class VwmaStream:
-    def update(self, real: float, volume: float) -> float: ...
-    def peek(self, real: float, volume: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer, volume: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6219,16 +7337,25 @@ class VwmaStream:
 def vwma_stream(
     real: NDArray[np.float64],
     volume: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> VwmaStream: ...
 
 @final
 class WadStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6242,13 +7369,22 @@ def wad_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> WadStream: ...
 
 @final
 class WavetrendStream:
-    def update(self, high: float, low: float, close: float) -> WAVETREND: ...
-    def peek(self, high: float, low: float, close: float) -> WAVETREND: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> WAVETREND: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> WAVETREND: ...
     @property
     def value(self) -> WAVETREND: ...
     @property
@@ -6260,18 +7396,27 @@ def wavetrend_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    channelperiod: int,
-    averageperiod: int,
-    signalperiod: int,
+    channelperiod: int | np.integer,
+    averageperiod: int | np.integer,
+    signalperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> WavetrendStream: ...
 
 @final
 class WclpriceStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6285,13 +7430,22 @@ def wclprice_stream(
     close: NDArray[np.float64],
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> WclpriceStream: ...
 
 @final
 class WillrStream:
-    def update(self, high: float, low: float, close: float) -> float: ...
-    def peek(self, high: float, low: float, close: float) -> float: ...
+    def update(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
+    def peek(
+        self,
+        high: float | np.floating | np.integer,
+        low: float | np.floating | np.integer,
+        close: float | np.floating | np.integer,
+    ) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6303,16 +7457,15 @@ def willr_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    timeperiod: int,
+    timeperiod: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> WillrStream: ...
 
 @final
 class WmaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6321,13 +7474,16 @@ class WmaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def wma_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> WmaStream: ...
 
 @final
 class ZigzagStream:
-    def update(self, high: float, low: float) -> ZIGZAG: ...
-    def peek(self, high: float, low: float) -> ZIGZAG: ...
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZIGZAG: ...
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZIGZAG: ...
     @property
     def value(self) -> ZIGZAG: ...
     @property
@@ -6338,17 +7494,16 @@ class ZigzagStream:
 def zigzag_stream(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
-    sensitivity: float,
-    mintrendlength: int,
+    sensitivity: float | np.floating | np.integer,
+    mintrendlength: int | np.integer,
     unstable: list[tuple[int, int]],
     candles: tuple[float, ...] | None,
-    /,
 ) -> ZigzagStream: ...
 
 @final
 class ZlemaStream:
-    def update(self, real: float) -> float: ...
-    def peek(self, real: float) -> float: ...
+    def update(self, real: float | np.floating | np.integer) -> float: ...
+    def peek(self, real: float | np.floating | np.integer) -> float: ...
     @property
     def value(self) -> float: ...
     @property
@@ -6357,7 +7512,10 @@ class ZlemaStream:
     def __deepcopy__(self, memo: object, /) -> Self: ...
 
 def zlema_stream(
-    real: NDArray[np.float64], timeperiod: int, unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /
+    real: NDArray[np.float64],
+    timeperiod: int | np.integer,
+    unstable: list[tuple[int, int]],
+    candles: tuple[float, ...] | None,
 ) -> ZlemaStream: ...
 
 class _Testkit:

@@ -14,6 +14,7 @@ from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from types import ModuleType
 
     from numpy.typing import NDArray
@@ -79,7 +80,8 @@ def test_candles(fn: dict[str, Any]) -> None:
     assert case is not None, "the candle settings move nothing, so dropping them would go unseen"
     params, xs = case
     got = call(fn, xs, params, candles=candles)
-    for g, w in zip(arrays(got), expected(fn["name"], xs, params, candles=candle_tuple(candles)), strict=True):
+    want = expected(fn["name"], xs, params, candles=candle_tuple(fn["name"], candles))
+    for g, w in zip(arrays(got), want, strict=True):
         assert_same_bits(g, w)
     for g, w in zip(
         arrays(call(fn, xs, params, candles=fq.CandleSettings())), arrays(call(fn, xs, params)), strict=True
@@ -96,7 +98,7 @@ def test_every_reads_setting_moves(fn: dict[str, Any]) -> None:
         assert case is not None, name
         params, xs = case
         pairs = [(UNSTABLE_IDS[u], period) for u, period in kw.get("unstable", {}).items()]
-        want = expected(fn["name"], xs, params, pairs, candle_tuple(kw.get("candles")))
+        want = expected(fn["name"], xs, params, pairs, candle_tuple(fn["name"], kw.get("candles")))
         for g, w in zip(arrays(call(fn, xs, params, **kw)), want, strict=True):
             assert_same_bits(g, w)
 
@@ -182,7 +184,7 @@ def test_foreign_inputs() -> None:
 
 def test_int_param_types() -> None:
     reference = fq.ema(WALK, 10)
-    assert_same_bits(fq.ema(WALK, np.int64(10)), reference)  # ty: ignore[invalid-argument-type]
+    assert_same_bits(fq.ema(WALK, np.int64(10)), reference)  # type-checks too: the parameter is `int | np.integer`
     assert_same_bits(fq.ema(WALK, timeperiod=10), reference)
     assert_same_bits(fq.ema(WALK, True), fq.ema(WALK, 1))  # noqa: FBT003  # bool is an int
     with pytest.raises(TypeError):
@@ -287,7 +289,7 @@ def test_settings_refusal_names_the_setting() -> None:
         assert f"unstable EMA={INDEX_MAX + 1} {allowed}" in str(caught.value)
     with pytest.raises(fq.TALibError, match="unknown unstable id 99"):
         fq._native.ema(WALK, 10, [(99, 1)], None)
-    candles = list(candle_tuple(fq.CandleSettings()) or ())
+    candles = list(candle_tuple("CDLDOJI", fq.CandleSettings()) or ())
     candles[1] = -1  # body_long's avg_period
     with pytest.raises(fq.TALibError, match=r"candle BodyLong=\(0, -1, 1\.0\)") as caught:
         fq._native.cdldoji(*ohlc(WALK), [], tuple(candles))
@@ -392,3 +394,23 @@ def test_default_sentinel_is_never_named_as_out_of_range() -> None:
     with pytest.raises(fq.TALibError) as caught:
         fq.bbands(WALK, 0, nbdevup=-4e37)
     assert str(caught.value) == "BBANDS: bad parameter; timeperiod=0 (allowed 2..=100000)"
+
+
+@pytest.mark.parametrize(
+    ("call", "says"),
+    [
+        (lambda: fq.alma(WALK, sigma=-(2.0**31)), "ALMA: bad parameter; sigma=-2147483648 (allowed 0.01..=3e37)"),
+        (lambda: fq.sma(WALK, timeperiod=-4 * 10**37), "SMA: bad parameter; timeperiod=-4e37 (allowed 1..=100000)"),
+    ],
+    ids=["integer sentinel for a real", "real sentinel for an integer"],
+)
+def test_the_other_kinds_sentinel_is_out_of_range(call: Callable[[], object], says: str) -> None:
+    """Only a parameter's own kind's sentinel means "use the default"; the other kind's is out of range, and said so."""
+    with pytest.raises(fq.TALibError) as caught:
+        call()
+    assert str(caught.value) == says
+
+
+def test_series_too_big_for_a_float() -> None:
+    with pytest.raises(ValueError, match="SMA: real must be a 1-D array of numbers: int too large to convert to float"):
+        fq.sma([1.0, 10**400])

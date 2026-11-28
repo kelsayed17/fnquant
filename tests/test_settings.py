@@ -111,13 +111,13 @@ def test_candle_takes_a_plain_tuple() -> None:
     assert settings.body_doji.avg_period == 3
     assert settings == fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.SHADOWS, 3, 2.0))
     o, h, lo, c = (WALK + k for k in (0.0, 1.0, -1.0, 0.5))
-    want = expected("CDLDOJI", [o, h, lo, c], [], candles=candle_tuple(settings))[0]
+    want = expected("CDLDOJI", [o, h, lo, c], [], candles=candle_tuple("CDLDOJI", settings))[0]
     assert_same_bits(fq.cdldoji(o, h, lo, c, candles=settings), want)
 
 
 @pytest.mark.parametrize(("range_type", "avg_period"), [(0, math.nan), (0, 2.5), (1.5, 2), (math.nan, 2), (0, 3e9)])
 def test_testkit_rejects_inexact_candle_numbers(range_type: float, avg_period: float) -> None:
-    numbers = (range_type, avg_period, 1.0, *(candle_tuple(fq.CandleSettings()) or ())[3:])
+    numbers = (range_type, avg_period, 1.0, *(candle_tuple("CDLDOJI", fq.CandleSettings()) or ())[3:])
     with pytest.raises(ValueError, match="whole number"):
         fq._native._testkit.call("CDLDOJI", [np.ones(20)] * 4, [], [], numbers)
 
@@ -175,7 +175,7 @@ def test_unstable_must_be_a_mapping(unstable: object) -> None:
 
 @pytest.mark.parametrize("candles", [{}, fq.CandleSetting(fq.RangeType(0), 10, 0.1), (0, 10, 0.1)], ids=repr)
 def test_candles_must_be_candle_settings(candles: object) -> None:
-    with pytest.raises(TypeError, match="candles must be a CandleSettings, got"):
+    with pytest.raises(TypeError, match="CDLDOJI: candles must be a CandleSettings, got"):
         fq.cdldoji(WALK, WALK, WALK, WALK, candles=candles)  # ty: ignore[invalid-argument-type]
 
 
@@ -194,3 +194,15 @@ def test_candle_factor_too_big_for_a_float() -> None:
     """An integer too big for a float is refused as not finite, a `ValueError`, not an `OverflowError`."""
     with pytest.raises(ValueError, match=r"body_doji\.factor must be finite and not negative, got inf"):
         fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType(1), 10, 10**400))
+
+
+def test_candle_settings_repr_shows_what_differs() -> None:
+    """The defaults read `CandleSettings()`, so a signature with them as its default stays short."""
+    assert repr(fq.CandleSettings()) == "CandleSettings()"
+    loose = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType(1), 10, 0.2))
+    assert repr(loose) == f"CandleSettings(body_doji={fq.CandleSetting(fq.RangeType(1), 10, 0.2)!r})"
+
+
+def test_unknown_unstable_id_names_the_function() -> None:
+    with pytest.raises(ValueError, match=r"EMA: unknown unstable id 'ema'; an id is an UnstableId or its name"):
+        fq.ema(WALK, 30, unstable={"ema": 5})

@@ -114,7 +114,7 @@ def settings_cases(fn: dict[str, Any]) -> list[tuple[dict[str, Any], list[tuple[
         unstable = dict.fromkeys(fn["reads"]["unstable"], 20)
         cases.append(({"unstable": unstable}, [(UNSTABLE_IDS[k], 20) for k in unstable], None))
     if fn["reads"]["candles"]:
-        cases.append(({"candles": CANDLES}, [], candle_tuple(CANDLES)))
+        cases.append(({"candles": CANDLES}, [], candle_tuple("CDLDOJI", CANDLES)))
     return cases
 
 
@@ -385,3 +385,14 @@ def test_bars_take_keywords(stream: ModuleType) -> None:
     assert by_name.peek(**reordered) == by_position.peek(*bar.values())
     assert by_name.update(**reordered) == by_position.update(*bar.values())
     assert by_name.value == by_position.value
+
+
+def test_bar_too_big_for_a_float(stream: ModuleType) -> None:
+    """An integer bar too big for a float is refused as not finite, as an infinite one is, and changes nothing."""
+    s = stream.sma(WALK[:300], 20)
+    before = s.value
+    with pytest.raises(fq.TALibError) as caught:
+        s.update(10**400)
+    assert str(caught.value) == "SmaStream.update: bad parameter; refused real=inf, not finite"
+    assert s.value == before
+    assert s.update(np.int64(100)) == s.value  # numpy numbers are bars too

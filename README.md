@@ -89,27 +89,29 @@ assert s.update(close[-1]) == forming == fq.sma(close, 20)[-1]  # takes the bar,
 assert s.out_range == (19, len(close) - 19)  # OutRange(begidx, nbelement), begidx into the history
 
 m = fq.stream.macd(close[:-1])
-macd, macdsignal, macdhist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
+line, signal, hist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
 fork = copy.copy(m)  # an independent stream in the same state; copy.deepcopy too
 doji = fq.stream.cdldoji(open_[:-1], high[:-1], low[:-1], close[:-1])
 doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separate arguments, in input order
 ```
 
 - Parameters and settings (`unstable=`, `candles=`) are taken at open and fixed for the stream's life.
-- A NaN or infinite bar is refused with `TALibError` (code `BadParam`, naming the input) and changes nothing. A
-  history no longer than the lookback is `InsufficientHistory`.
+- A bar's numbers are Python's or numpy's. A NaN or infinite one (or an integer too big for a float) is refused with
+  `TALibError` (code `BadParam`, naming the input) and changes nothing. A history no longer than the lookback is
+  `InsufficientHistory`.
 - A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph
 
-`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring. Series are `open`, `high`, `low`,
+`fnquant.ta` has a node per function, so `fnloom.build(ta)` builds with no wiring (build `fnquant.ta`, not the package
+`fnquant`, which is no graph module). Series are `open`, `high`, `low`,
 `close`, `volume`, the generic `real`, `real0` and `real1` (the functions of two series) and `periods` (`mavp`);
 parameters are `<function>_<parameter>`; a multi-output function has one node per output (`macd_macdhist`); settings
-are inputs (`ta_unstable_<id>`, `ta_candle_settings`).
+are inputs (`ta_unstable_<id>`, `ta_candles`).
 
 fnloom checks every input against its node's annotation, so the graph takes less than the plain functions do: series
 are numpy arrays (not lists or pandas Series), real parameters floats (`2.0`, not `2`), integer parameters Python ints
-(not numpy integers), and `ta_candle_settings` a `CandleSettings`.
+(not numpy integers), and `ta_candles` a `CandleSettings`; anything else is fnloom's `ValueError`.
 
 ```python
 import fnloom
@@ -143,7 +145,7 @@ from fnloom import extract_fields, parameterize
 
 
 @parameterize(sma_20={"timeperiod": value(20)}, sma_50={"timeperiod": value(50)})
-def sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
+def close_sma(close: np.ndarray, timeperiod: int) -> np.ndarray:
     """SMA of the close over {timeperiod} bars."""
     return fq.sma(close, timeperiod)
 
@@ -165,7 +167,7 @@ vForce, whose last bits differ. One is not: on a series with a NaN inside it (no
 ## Known limits
 
 - In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
-  `ta_candle_settings` run uncached. Installed wheels cache normally.
+  `ta_candles` run uncached. Installed wheels cache normally.
 
 ## Upgrading TA-Lib
 

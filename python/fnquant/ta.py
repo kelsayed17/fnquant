@@ -6,7 +6,7 @@
 """The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
-`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candle_settings`). Several outputs
+`<function>_<parameter>`, and its settings are inputs (`ta_unstable_<id>`, `ta_candles`). Several outputs
 make one field node each, `<function>_<output>`.
 """
 
@@ -565,10 +565,10 @@ def cdl2crows(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Two Crows: `fnquant.cdl2crows` as a node."""
-    return fq.cdl2crows(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl2crows(open, high, low, close, candles=ta_candles)
 
 
 def cdl3blackcrows(
@@ -576,10 +576,10 @@ def cdl3blackcrows(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Three Black Crows: `fnquant.cdl3blackcrows` as a node."""
-    return fq.cdl3blackcrows(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl3blackcrows(open, high, low, close, candles=ta_candles)
 
 
 def cdl3inside(
@@ -587,10 +587,10 @@ def cdl3inside(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Three Inside Up/Down: `fnquant.cdl3inside` as a node."""
-    return fq.cdl3inside(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl3inside(open, high, low, close, candles=ta_candles)
 
 
 def cdl3linestrike(
@@ -598,10 +598,10 @@ def cdl3linestrike(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Three-Line Strike: `fnquant.cdl3linestrike` as a node."""
-    return fq.cdl3linestrike(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl3linestrike(open, high, low, close, candles=ta_candles)
 
 
 def cdl3outside(
@@ -616,10 +616,10 @@ def cdl3starsinsouth(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Three Stars In The South: `fnquant.cdl3starsinsouth` as a node."""
-    return fq.cdl3starsinsouth(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl3starsinsouth(open, high, low, close, candles=ta_candles)
 
 
 def cdl3whitesoldiers(
@@ -627,10 +627,10 @@ def cdl3whitesoldiers(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Three Advancing White Soldiers: `fnquant.cdl3whitesoldiers` as a node."""
-    return fq.cdl3whitesoldiers(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdl3whitesoldiers(open, high, low, close, candles=ta_candles)
 
 
 def cdlabandonedbaby(
@@ -639,12 +639,10 @@ def cdlabandonedbaby(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdlabandonedbaby_penetration: float = 0.3,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Abandoned Baby: `fnquant.cdlabandonedbaby` as a node."""
-    return fq.cdlabandonedbaby(
-        open, high, low, close, penetration=cdlabandonedbaby_penetration, candles=ta_candle_settings
-    )
+    return fq.cdlabandonedbaby(open, high, low, close, penetration=cdlabandonedbaby_penetration, candles=ta_candles)
 
 
 def cdladvanceblock(
@@ -652,10 +650,10 @@ def cdladvanceblock(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Advance Block: `fnquant.cdladvanceblock` as a node."""
-    return fq.cdladvanceblock(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdladvanceblock(open, high, low, close, candles=ta_candles)
 
 
 def cdlbelthold(
@@ -663,10 +661,10 @@ def cdlbelthold(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Belt-hold: `fnquant.cdlbelthold` as a node."""
-    return fq.cdlbelthold(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlbelthold(open, high, low, close, candles=ta_candles)
 
 
 def cdlbreakaway(
@@ -674,10 +672,10 @@ def cdlbreakaway(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Breakaway: `fnquant.cdlbreakaway` as a node."""
-    return fq.cdlbreakaway(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlbreakaway(open, high, low, close, candles=ta_candles)
 
 
 def cdlclosingmarubozu(
@@ -685,10 +683,10 @@ def cdlclosingmarubozu(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Closing Marubozu: `fnquant.cdlclosingmarubozu` as a node."""
-    return fq.cdlclosingmarubozu(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlclosingmarubozu(open, high, low, close, candles=ta_candles)
 
 
 def cdlconcealbabyswall(
@@ -696,10 +694,10 @@ def cdlconcealbabyswall(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Concealing Baby Swallow: `fnquant.cdlconcealbabyswall` as a node."""
-    return fq.cdlconcealbabyswall(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlconcealbabyswall(open, high, low, close, candles=ta_candles)
 
 
 def cdlcounterattack(
@@ -707,10 +705,10 @@ def cdlcounterattack(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Counterattack: `fnquant.cdlcounterattack` as a node."""
-    return fq.cdlcounterattack(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlcounterattack(open, high, low, close, candles=ta_candles)
 
 
 def cdldarkcloudcover(
@@ -719,12 +717,10 @@ def cdldarkcloudcover(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdldarkcloudcover_penetration: float = 0.5,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Dark Cloud Cover: `fnquant.cdldarkcloudcover` as a node."""
-    return fq.cdldarkcloudcover(
-        open, high, low, close, penetration=cdldarkcloudcover_penetration, candles=ta_candle_settings
-    )
+    return fq.cdldarkcloudcover(open, high, low, close, penetration=cdldarkcloudcover_penetration, candles=ta_candles)
 
 
 def cdldoji(
@@ -732,10 +728,10 @@ def cdldoji(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Doji: `fnquant.cdldoji` as a node."""
-    return fq.cdldoji(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdldoji(open, high, low, close, candles=ta_candles)
 
 
 def cdldojistar(
@@ -743,10 +739,10 @@ def cdldojistar(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Doji Star: `fnquant.cdldojistar` as a node."""
-    return fq.cdldojistar(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdldojistar(open, high, low, close, candles=ta_candles)
 
 
 def cdldragonflydoji(
@@ -754,10 +750,10 @@ def cdldragonflydoji(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Dragonfly Doji: `fnquant.cdldragonflydoji` as a node."""
-    return fq.cdldragonflydoji(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdldragonflydoji(open, high, low, close, candles=ta_candles)
 
 
 def cdlengulfing(
@@ -773,12 +769,10 @@ def cdleveningdojistar(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdleveningdojistar_penetration: float = 0.3,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Evening Doji Star: `fnquant.cdleveningdojistar` as a node."""
-    return fq.cdleveningdojistar(
-        open, high, low, close, penetration=cdleveningdojistar_penetration, candles=ta_candle_settings
-    )
+    return fq.cdleveningdojistar(open, high, low, close, penetration=cdleveningdojistar_penetration, candles=ta_candles)
 
 
 def cdleveningstar(
@@ -787,10 +781,10 @@ def cdleveningstar(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdleveningstar_penetration: float = 0.3,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Evening Star: `fnquant.cdleveningstar` as a node."""
-    return fq.cdleveningstar(open, high, low, close, penetration=cdleveningstar_penetration, candles=ta_candle_settings)
+    return fq.cdleveningstar(open, high, low, close, penetration=cdleveningstar_penetration, candles=ta_candles)
 
 
 def cdlgapsidesidewhite(
@@ -798,10 +792,10 @@ def cdlgapsidesidewhite(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Up/Down-gap side-by-side white lines: `fnquant.cdlgapsidesidewhite` as a node."""
-    return fq.cdlgapsidesidewhite(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlgapsidesidewhite(open, high, low, close, candles=ta_candles)
 
 
 def cdlgravestonedoji(
@@ -809,10 +803,10 @@ def cdlgravestonedoji(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Gravestone Doji: `fnquant.cdlgravestonedoji` as a node."""
-    return fq.cdlgravestonedoji(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlgravestonedoji(open, high, low, close, candles=ta_candles)
 
 
 def cdlhammer(
@@ -820,10 +814,10 @@ def cdlhammer(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Hammer: `fnquant.cdlhammer` as a node."""
-    return fq.cdlhammer(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlhammer(open, high, low, close, candles=ta_candles)
 
 
 def cdlhangingman(
@@ -831,10 +825,10 @@ def cdlhangingman(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Hanging Man: `fnquant.cdlhangingman` as a node."""
-    return fq.cdlhangingman(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlhangingman(open, high, low, close, candles=ta_candles)
 
 
 def cdlharami(
@@ -842,10 +836,10 @@ def cdlharami(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Harami Pattern: `fnquant.cdlharami` as a node."""
-    return fq.cdlharami(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlharami(open, high, low, close, candles=ta_candles)
 
 
 def cdlharamicross(
@@ -853,10 +847,10 @@ def cdlharamicross(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Harami Cross Pattern: `fnquant.cdlharamicross` as a node."""
-    return fq.cdlharamicross(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlharamicross(open, high, low, close, candles=ta_candles)
 
 
 def cdlhighwave(
@@ -864,10 +858,10 @@ def cdlhighwave(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """High-Wave Candle: `fnquant.cdlhighwave` as a node."""
-    return fq.cdlhighwave(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlhighwave(open, high, low, close, candles=ta_candles)
 
 
 def cdlhikkake(
@@ -882,10 +876,10 @@ def cdlhikkakemod(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Modified Hikkake Pattern: `fnquant.cdlhikkakemod` as a node."""
-    return fq.cdlhikkakemod(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlhikkakemod(open, high, low, close, candles=ta_candles)
 
 
 def cdlhomingpigeon(
@@ -893,10 +887,10 @@ def cdlhomingpigeon(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Homing Pigeon: `fnquant.cdlhomingpigeon` as a node."""
-    return fq.cdlhomingpigeon(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlhomingpigeon(open, high, low, close, candles=ta_candles)
 
 
 def cdlidentical3crows(
@@ -904,10 +898,10 @@ def cdlidentical3crows(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Identical Three Crows: `fnquant.cdlidentical3crows` as a node."""
-    return fq.cdlidentical3crows(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlidentical3crows(open, high, low, close, candles=ta_candles)
 
 
 def cdlinneck(
@@ -915,10 +909,10 @@ def cdlinneck(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """In-Neck Pattern: `fnquant.cdlinneck` as a node."""
-    return fq.cdlinneck(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlinneck(open, high, low, close, candles=ta_candles)
 
 
 def cdlinvertedhammer(
@@ -926,10 +920,10 @@ def cdlinvertedhammer(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Inverted Hammer: `fnquant.cdlinvertedhammer` as a node."""
-    return fq.cdlinvertedhammer(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlinvertedhammer(open, high, low, close, candles=ta_candles)
 
 
 def cdlkicking(
@@ -937,10 +931,10 @@ def cdlkicking(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Kicking: `fnquant.cdlkicking` as a node."""
-    return fq.cdlkicking(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlkicking(open, high, low, close, candles=ta_candles)
 
 
 def cdlkickingbylength(
@@ -948,10 +942,10 @@ def cdlkickingbylength(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Kicking - bull/bear determined by the longer marubozu: `fnquant.cdlkickingbylength` as a node."""
-    return fq.cdlkickingbylength(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlkickingbylength(open, high, low, close, candles=ta_candles)
 
 
 def cdlladderbottom(
@@ -959,10 +953,10 @@ def cdlladderbottom(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Ladder Bottom: `fnquant.cdlladderbottom` as a node."""
-    return fq.cdlladderbottom(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlladderbottom(open, high, low, close, candles=ta_candles)
 
 
 def cdllongleggeddoji(
@@ -970,10 +964,10 @@ def cdllongleggeddoji(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Long Legged Doji: `fnquant.cdllongleggeddoji` as a node."""
-    return fq.cdllongleggeddoji(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdllongleggeddoji(open, high, low, close, candles=ta_candles)
 
 
 def cdllongline(
@@ -981,10 +975,10 @@ def cdllongline(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Long Line Candle: `fnquant.cdllongline` as a node."""
-    return fq.cdllongline(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdllongline(open, high, low, close, candles=ta_candles)
 
 
 def cdlmarubozu(
@@ -992,10 +986,10 @@ def cdlmarubozu(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Marubozu: `fnquant.cdlmarubozu` as a node."""
-    return fq.cdlmarubozu(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlmarubozu(open, high, low, close, candles=ta_candles)
 
 
 def cdlmatchinglow(
@@ -1003,10 +997,10 @@ def cdlmatchinglow(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Matching Low: `fnquant.cdlmatchinglow` as a node."""
-    return fq.cdlmatchinglow(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlmatchinglow(open, high, low, close, candles=ta_candles)
 
 
 def cdlmathold(
@@ -1015,10 +1009,10 @@ def cdlmathold(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdlmathold_penetration: float = 0.5,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Mat Hold: `fnquant.cdlmathold` as a node."""
-    return fq.cdlmathold(open, high, low, close, penetration=cdlmathold_penetration, candles=ta_candle_settings)
+    return fq.cdlmathold(open, high, low, close, penetration=cdlmathold_penetration, candles=ta_candles)
 
 
 def cdlmorningdojistar(
@@ -1027,12 +1021,10 @@ def cdlmorningdojistar(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdlmorningdojistar_penetration: float = 0.3,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Morning Doji Star: `fnquant.cdlmorningdojistar` as a node."""
-    return fq.cdlmorningdojistar(
-        open, high, low, close, penetration=cdlmorningdojistar_penetration, candles=ta_candle_settings
-    )
+    return fq.cdlmorningdojistar(open, high, low, close, penetration=cdlmorningdojistar_penetration, candles=ta_candles)
 
 
 def cdlmorningstar(
@@ -1041,10 +1033,10 @@ def cdlmorningstar(
     low: NDArray[np.float64],
     close: NDArray[np.float64],
     cdlmorningstar_penetration: float = 0.3,
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Morning Star: `fnquant.cdlmorningstar` as a node."""
-    return fq.cdlmorningstar(open, high, low, close, penetration=cdlmorningstar_penetration, candles=ta_candle_settings)
+    return fq.cdlmorningstar(open, high, low, close, penetration=cdlmorningstar_penetration, candles=ta_candles)
 
 
 def cdlonneck(
@@ -1052,10 +1044,10 @@ def cdlonneck(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """On-Neck Pattern: `fnquant.cdlonneck` as a node."""
-    return fq.cdlonneck(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlonneck(open, high, low, close, candles=ta_candles)
 
 
 def cdlpiercing(
@@ -1063,10 +1055,10 @@ def cdlpiercing(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Piercing Pattern: `fnquant.cdlpiercing` as a node."""
-    return fq.cdlpiercing(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlpiercing(open, high, low, close, candles=ta_candles)
 
 
 def cdlrickshawman(
@@ -1074,10 +1066,10 @@ def cdlrickshawman(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Rickshaw Man: `fnquant.cdlrickshawman` as a node."""
-    return fq.cdlrickshawman(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlrickshawman(open, high, low, close, candles=ta_candles)
 
 
 def cdlrisefall3methods(
@@ -1085,10 +1077,10 @@ def cdlrisefall3methods(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Rising/Falling Three Methods: `fnquant.cdlrisefall3methods` as a node."""
-    return fq.cdlrisefall3methods(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlrisefall3methods(open, high, low, close, candles=ta_candles)
 
 
 def cdlseparatinglines(
@@ -1096,10 +1088,10 @@ def cdlseparatinglines(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Separating Lines: `fnquant.cdlseparatinglines` as a node."""
-    return fq.cdlseparatinglines(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlseparatinglines(open, high, low, close, candles=ta_candles)
 
 
 def cdlshootingstar(
@@ -1107,10 +1099,10 @@ def cdlshootingstar(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Shooting Star: `fnquant.cdlshootingstar` as a node."""
-    return fq.cdlshootingstar(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlshootingstar(open, high, low, close, candles=ta_candles)
 
 
 def cdlshortline(
@@ -1118,10 +1110,10 @@ def cdlshortline(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Short Line Candle: `fnquant.cdlshortline` as a node."""
-    return fq.cdlshortline(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlshortline(open, high, low, close, candles=ta_candles)
 
 
 def cdlspinningtop(
@@ -1129,10 +1121,10 @@ def cdlspinningtop(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Spinning Top: `fnquant.cdlspinningtop` as a node."""
-    return fq.cdlspinningtop(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlspinningtop(open, high, low, close, candles=ta_candles)
 
 
 def cdlstalledpattern(
@@ -1140,10 +1132,10 @@ def cdlstalledpattern(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Stalled Pattern: `fnquant.cdlstalledpattern` as a node."""
-    return fq.cdlstalledpattern(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlstalledpattern(open, high, low, close, candles=ta_candles)
 
 
 def cdlsticksandwich(
@@ -1151,10 +1143,10 @@ def cdlsticksandwich(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Stick Sandwich: `fnquant.cdlsticksandwich` as a node."""
-    return fq.cdlsticksandwich(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlsticksandwich(open, high, low, close, candles=ta_candles)
 
 
 def cdltakuri(
@@ -1162,10 +1154,10 @@ def cdltakuri(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Takuri (Dragonfly Doji with very long lower shadow): `fnquant.cdltakuri` as a node."""
-    return fq.cdltakuri(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdltakuri(open, high, low, close, candles=ta_candles)
 
 
 def cdltasukigap(
@@ -1173,10 +1165,10 @@ def cdltasukigap(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Tasuki Gap: `fnquant.cdltasukigap` as a node."""
-    return fq.cdltasukigap(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdltasukigap(open, high, low, close, candles=ta_candles)
 
 
 def cdlthrusting(
@@ -1184,10 +1176,10 @@ def cdlthrusting(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Thrusting Pattern: `fnquant.cdlthrusting` as a node."""
-    return fq.cdlthrusting(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlthrusting(open, high, low, close, candles=ta_candles)
 
 
 def cdltristar(
@@ -1195,10 +1187,10 @@ def cdltristar(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Tristar Pattern: `fnquant.cdltristar` as a node."""
-    return fq.cdltristar(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdltristar(open, high, low, close, candles=ta_candles)
 
 
 def cdlunique3river(
@@ -1206,10 +1198,10 @@ def cdlunique3river(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Unique 3 River: `fnquant.cdlunique3river` as a node."""
-    return fq.cdlunique3river(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlunique3river(open, high, low, close, candles=ta_candles)
 
 
 def cdlupsidegap2crows(
@@ -1217,10 +1209,10 @@ def cdlupsidegap2crows(
     high: NDArray[np.float64],
     low: NDArray[np.float64],
     close: NDArray[np.float64],
-    ta_candle_settings: fq.CandleSettings = fq.CandleSettings(),
+    ta_candles: fq.CandleSettings = fq.CandleSettings(),
 ) -> NDArray[np.int32]:
     """Upside Gap Two Crows: `fnquant.cdlupsidegap2crows` as a node."""
-    return fq.cdlupsidegap2crows(open, high, low, close, candles=ta_candle_settings)
+    return fq.cdlupsidegap2crows(open, high, low, close, candles=ta_candles)
 
 
 def cdlxsidegap3methods(

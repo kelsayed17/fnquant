@@ -183,7 +183,7 @@ def test_fuzz_matches_crate(fn: dict[str, Any]) -> None:
     def check(case: tuple[Any, ...]) -> None:
         xs, params, kw = case
         pairs = [(UNSTABLE_IDS[k], v) for k, v in kw.get("unstable", {}).items()]
-        numbers = candle_tuple(kw["candles"]) if "candles" in kw else None
+        numbers = candle_tuple(fn["name"], kw["candles"]) if "candles" in kw else None
         seen["n"] += 1
         try:
             want = expected(fn["name"], xs, list(params), pairs, numbers)

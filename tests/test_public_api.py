@@ -79,6 +79,16 @@ def test_public_api_matches_snapshot() -> None:
     assert got == json.loads(SNAPSHOT.read_text())
 
 
+def test_no_helper_under_a_public_name() -> None:
+    """No module shows one of fnquant's own functions under a public name it does not list."""
+    for module in MODULES:
+        for name in dir(module):
+            obj = getattr(module, name)
+            if name.startswith("_") or name in module.__all__ or name in UNLISTED or not inspect.isfunction(obj):
+                continue
+            assert not obj.__module__.startswith("fnquant"), (module.__name__, name)
+
+
 def test_no_stray_public_names() -> None:
     """The top-level namespace holds the API and its submodules, and no helper it imported."""
     stray = {n for n in dir(fq) if not n.startswith("_")} - set(fq.__all__) - set(UNLISTED) - SUBMODULES

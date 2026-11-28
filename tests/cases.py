@@ -366,7 +366,7 @@ def arrays(out: Any) -> list[Any]:  # noqa: ANN401
 def oracle_lookback(fn: dict[str, Any], params: list[int | float], settings: dict[str, Any]) -> int:
     """The function's lookback at `params` and the plain function's settings keywords, from the oracle."""
     pairs = [(fq.UnstableId[u].value, period) for u, period in settings.get("unstable", {}).items()]
-    return fq._native._testkit.lookback(fn["name"], params, pairs, candle_tuple(settings.get("candles")))
+    return fq._native._testkit.lookback(fn["name"], params, pairs, candle_tuple(fn["name"], settings.get("candles")))
 
 
 def lookback_edges(

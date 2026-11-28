@@ -112,18 +112,21 @@ fn ac(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ac_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -168,6 +171,7 @@ fn accbands(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.accbands_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -309,12 +313,14 @@ fn adosc(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.adosc_lookback(fastperiod.value, slowperiod.value),
@@ -359,6 +365,7 @@ fn adr(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -393,6 +400,7 @@ fn adx(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adx_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -435,6 +443,7 @@ fn adxr(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adxr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -478,18 +487,21 @@ fn alma(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sigma",
                     value: sigma.0,
                     min: 0.01,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "offset",
                     value: offset.0,
                     min: 0.0,
                     max: 1.0,
+                    integer: false,
                 },
             ],
             |core| core.alma_lookback(timeperiod.value, sigma.0, offset.0),
@@ -534,12 +546,14 @@ fn ao(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ao_lookback(fastperiod.value, slowperiod.value),
@@ -584,18 +598,21 @@ fn apo(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -644,6 +661,7 @@ fn aroon(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.aroon_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -685,6 +703,7 @@ fn aroonosc(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.aroonosc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -720,6 +739,7 @@ fn asi(
                 value: limitmove.0,
                 min: 1e-08,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.asi_lookback(limitmove.0),
             move |core, end, inputs, outs| {
@@ -815,6 +835,7 @@ fn atr(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.atr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -855,6 +876,7 @@ fn avgdev(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.avgdev_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -928,24 +950,28 @@ fn bbands(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -1005,24 +1031,28 @@ fn bbw(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -1073,6 +1103,7 @@ fn beta(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.beta_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -1144,6 +1175,7 @@ fn cci(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cci_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -1390,6 +1422,7 @@ fn cdlabandonedbaby(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlabandonedbaby_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -1624,6 +1657,7 @@ fn cdldarkcloudcover(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdldarkcloudcover_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -1784,6 +1818,7 @@ fn cdleveningdojistar(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdleveningdojistar_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -1828,6 +1863,7 @@ fn cdleveningstar(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdleveningstar_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -2476,6 +2512,7 @@ fn cdlmathold(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmathold_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -2520,6 +2557,7 @@ fn cdlmorningdojistar(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmorningdojistar_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -2564,6 +2602,7 @@ fn cdlmorningstar(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmorningstar_lookback(penetration.0),
             move |core, end, inputs, outs| {
@@ -3156,6 +3195,7 @@ fn cg(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cg_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3190,6 +3230,7 @@ fn chop(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.chop_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3232,6 +3273,7 @@ fn choptr(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.choptr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3277,18 +3319,21 @@ fn cksp(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "multiplier",
                     value: multiplier.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "stopperiod",
                     value: stopperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.cksp_lookback(timeperiod.value, multiplier.0, stopperiod.value),
@@ -3336,6 +3381,7 @@ fn cmf(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3377,6 +3423,7 @@ fn cmo(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmo_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3409,6 +3456,7 @@ fn cmou(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmou_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3444,18 +3492,21 @@ fn coppock(
                     value: wmaperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc1period",
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.coppock_lookback(wmaperiod.value, roc1period.value, roc2period.value),
@@ -3498,6 +3549,7 @@ fn correl(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.correl_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3585,18 +3637,21 @@ fn crsi(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "streakperiod",
                     value: streakperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rankperiod",
                     value: rankperiod.given,
                     min: 2.0,
                     max: 10000.0,
+                    integer: true,
                 },
             ],
             |core| core.crsi_lookback(timeperiod.value, streakperiod.value, rankperiod.value),
@@ -3638,6 +3693,7 @@ fn cti(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cti_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3699,12 +3755,14 @@ fn cvi(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rocperiod",
                     value: rocperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.cvi_lookback(timeperiod.value, rocperiod.value),
@@ -3746,6 +3804,7 @@ fn dema(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3806,6 +3865,7 @@ fn donchian(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.donchian_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3855,24 +3915,28 @@ fn dosc(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "firstperiod",
                     value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
                     value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -3922,6 +3986,7 @@ fn dpo(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dpo_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3956,6 +4021,7 @@ fn dx(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dx_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -3997,6 +4063,7 @@ fn efi(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.efi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4029,6 +4096,7 @@ fn ema(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.ema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4065,12 +4133,14 @@ fn emv(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "volumedivisor",
                     value: volumedivisor.0,
                     min: 1.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.emv_lookback(timeperiod.value, volumedivisor.0),
@@ -4113,6 +4183,7 @@ fn er(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.er_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4147,6 +4218,7 @@ fn eri(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.eri_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4215,6 +4287,7 @@ fn fisher(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.fisher_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4281,6 +4354,7 @@ fn fosc(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.fosc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4316,12 +4390,14 @@ fn fractal(
                     value: leftbars.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rightbars",
                     value: rightbars.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.fractal_lookback(leftbars.value, rightbars.value),
@@ -4365,6 +4441,7 @@ fn frama(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.frama_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4442,6 +4519,7 @@ fn hma(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.hma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4662,18 +4740,21 @@ fn ichimoku(
                     value: tenkanperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "kijunperiod",
                     value: kijunperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "senkoubperiod",
                     value: senkoubperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -4727,6 +4808,7 @@ fn imi(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.imi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4759,6 +4841,7 @@ fn kama(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.kama_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -4796,18 +4879,21 @@ fn kc(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "atrperiod",
                     value: atrperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.kc_lookback(timeperiod.value, atrperiod.value, nbdev.0),
@@ -4864,30 +4950,35 @@ fn kdj(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
                     value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
                     value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
                     value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
                     value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -4956,54 +5047,63 @@ fn kst(
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc3period",
                     value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc4period",
                     value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma1period",
                     value: sma1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma2period",
                     value: sma2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma3period",
                     value: sma3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma4period",
                     value: sma4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -5075,66 +5175,77 @@ fn kstext(
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc3period",
                     value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc4period",
                     value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma1period",
                     value: ma1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma2period",
                     value: ma2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma3period",
                     value: ma3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma4period",
                     value: ma4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rocmatype",
                     value: rocmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
                     value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -5199,6 +5310,7 @@ fn kurtosis(
                 value: timeperiod.given,
                 min: 4.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.kurtosis_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5237,18 +5349,21 @@ fn kvo(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.kvo_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -5294,6 +5409,7 @@ fn linearreg(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5326,6 +5442,7 @@ fn linearreg_angle(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_angle_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5358,6 +5475,7 @@ fn linearreg_intercept(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_intercept_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5390,6 +5508,7 @@ fn linearreg_slope(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_slope_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5476,12 +5595,14 @@ fn ma(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| core.ma_lookback(timeperiod.value, MAType::try_from(matype.value)?),
@@ -5525,18 +5646,21 @@ fn macd(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.macd_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -5590,36 +5714,42 @@ fn macdext(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastmatype",
                     value: fastmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowmatype",
                     value: slowmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
                     value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -5679,6 +5809,7 @@ fn macdfix(
                 value: signalperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.macdfix_lookback(signalperiod.value),
             move |core, end, inputs, outs| {
@@ -5725,12 +5856,14 @@ fn mama(
                     value: fastlimit.0,
                     min: 0.01,
                     max: 0.99,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "slowlimit",
                     value: slowlimit.0,
                     min: 0.01,
                     max: 0.99,
+                    integer: false,
                 },
             ],
             |core| core.mama_lookback(fastlimit.0, slowlimit.0),
@@ -5803,12 +5936,14 @@ fn massi(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.massi_lookback(fastperiod.value, slowperiod.value),
@@ -5854,18 +5989,21 @@ fn mavp(
                     value: minperiod.given,
                     min: 1.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "maxperiod",
                     value: maxperiod.given,
                     min: 1.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -5914,6 +6052,7 @@ fn max(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.max_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5946,6 +6085,7 @@ fn maxindex(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.maxindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -5978,6 +6118,7 @@ fn mcgd(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mcgd_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6010,6 +6151,7 @@ fn median(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.median_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6072,6 +6214,7 @@ fn mfi(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mfi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6113,6 +6256,7 @@ fn midpoint(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.midpoint_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6146,6 +6290,7 @@ fn midprice(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.midprice_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6178,6 +6323,7 @@ fn min(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.min_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6210,6 +6356,7 @@ fn minindex(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6242,6 +6389,7 @@ fn minmax(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minmax_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6274,6 +6422,7 @@ fn minmaxindex(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minmaxindex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6308,6 +6457,7 @@ fn minus_di(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minus_di_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6349,6 +6499,7 @@ fn minus_dm(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minus_dm_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6381,6 +6532,7 @@ fn mom(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mom_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6442,6 +6594,7 @@ fn natr(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.natr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6540,24 +6693,28 @@ fn percentb(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -6609,12 +6766,14 @@ fn percentile(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "percentile",
                     value: percentile.0,
                     min: 0.0,
                     max: 100.0,
+                    integer: false,
                 },
             ],
             |core| core.percentile_lookback(timeperiod.value, percentile.0),
@@ -6648,6 +6807,7 @@ fn percentrank(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.percentrank_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6682,6 +6842,7 @@ fn plus_di(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.plus_di_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6723,6 +6884,7 @@ fn plus_dm(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.plus_dm_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -6758,18 +6920,21 @@ fn ppo(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -6821,12 +6986,14 @@ fn pso(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "emaperiod",
                     value: emaperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.pso_lookback(fastk_period.value, emaperiod.value),
@@ -6899,18 +7066,21 @@ fn pvo(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -6986,6 +7156,7 @@ fn qstick(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.qstick_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7018,6 +7189,7 @@ fn rma(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7050,6 +7222,7 @@ fn roc(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.roc_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7082,6 +7255,7 @@ fn rocp(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocp_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7114,6 +7288,7 @@ fn rocr(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7146,6 +7321,7 @@ fn rocr100(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocr100_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7183,12 +7359,14 @@ fn rogerssatchell(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "annualization",
                     value: annualization.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.rogerssatchell_lookback(timeperiod.value, annualization.0),
@@ -7232,6 +7410,7 @@ fn rsi(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rsi_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7266,12 +7445,14 @@ fn rvi(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
                     value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.rvi_lookback(timeperiod.value, stddevperiod.value),
@@ -7315,12 +7496,14 @@ fn rvir(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
                     value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.rvir_lookback(timeperiod.value, stddevperiod.value),
@@ -7362,6 +7545,7 @@ fn rvol(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rvol_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7397,12 +7581,14 @@ fn sar(
                     value: acceleration.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "maximum",
                     value: maximum.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.sar_lookback(acceleration.0, maximum.0),
@@ -7453,48 +7639,56 @@ fn sarext(
                     value: startvalue.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "offsetonreverse",
                     value: offsetonreverse.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationinitlong",
                     value: accelerationinitlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationlong",
                     value: accelerationlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationmaxlong",
                     value: accelerationmaxlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationinitshort",
                     value: accelerationinitshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationshort",
                     value: accelerationshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationmaxshort",
                     value: accelerationmaxshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| {
@@ -7556,6 +7750,7 @@ fn si(
                 value: limitmove.0,
                 min: 1e-08,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.si_lookback(limitmove.0),
             move |core, end, inputs, outs| {
@@ -7649,6 +7844,7 @@ fn sma(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.sma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -7687,24 +7883,28 @@ fn smi(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastperiod",
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -7791,36 +7991,42 @@ fn sqzmom(
                     value: bbperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "kcperiod",
                     value: kcperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "factorwide",
                     value: factorwide.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "factornormal",
                     value: factornormal.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "factornarrow",
                     value: factornarrow.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| {
@@ -7880,18 +8086,21 @@ fn stc(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "cycleperiod",
                     value: cycleperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.stc_lookback(fastperiod.value, slowperiod.value, cycleperiod.value),
@@ -7935,12 +8144,14 @@ fn stddev(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.stddev_lookback(timeperiod.value, nbdev.0),
@@ -7981,30 +8192,35 @@ fn stoch(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
                     value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
                     value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
                     value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
                     value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -8064,18 +8280,21 @@ fn stochf(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
                     value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
                     value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -8130,24 +8349,28 @@ fn stochrsi(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastk_period",
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
                     value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
                     value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -8225,6 +8448,7 @@ fn sum(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.sum_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8261,12 +8485,14 @@ fn supertrend(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "multiplier",
                     value: multiplier.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.supertrend_lookback(timeperiod.value, multiplier.0),
@@ -8310,6 +8536,7 @@ fn swak_2php(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_2php_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8344,12 +8571,14 @@ fn swak_bp(
                     value: timeperiod.given,
                     min: 5.0,
                     max: 2000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "delta",
                     value: delta.0,
                     min: 0.05,
                     max: 0.5,
+                    integer: false,
                 },
             ],
             |core| core.swak_bp_lookback(timeperiod.value, delta.0),
@@ -8383,6 +8612,7 @@ fn swak_butter(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_butter_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8415,6 +8645,7 @@ fn swak_gauss(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_gauss_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8447,6 +8678,7 @@ fn swak_hp(
                 value: timeperiod.given,
                 min: 5.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.swak_hp_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8481,12 +8713,14 @@ fn t3(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "vfactor",
                     value: vfactor.0,
                     min: 0.0,
                     max: 1.0,
+                    integer: false,
                 },
             ],
             |core| core.t3_lookback(timeperiod.value, vfactor.0),
@@ -8572,6 +8806,7 @@ fn tema(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.tema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8632,6 +8867,7 @@ fn trima(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.trima_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8664,6 +8900,7 @@ fn trix(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.trix_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8696,6 +8933,7 @@ fn tsf(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.tsf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8730,12 +8968,14 @@ fn tsi(
                     value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
                     value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.tsi_lookback(firstperiod.value, secondperiod.value),
@@ -8809,18 +9049,21 @@ fn ultosc(
                     value: timeperiod1.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "timeperiod2",
                     value: timeperiod2.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "timeperiod3",
                     value: timeperiod3.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ultosc_lookback(timeperiod1.value, timeperiod2.value, timeperiod3.value),
@@ -8866,12 +9109,14 @@ fn var(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.var_lookback(timeperiod.value, nbdev.0),
@@ -8905,6 +9150,7 @@ fn vhf(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vhf_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -8939,12 +9185,14 @@ fn vidya(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "cmoperiod",
                     value: cmoperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.vidya_lookback(timeperiod.value, cmoperiod.value),
@@ -8987,6 +9235,7 @@ fn vortex(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vortex_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -9066,6 +9315,7 @@ fn vwma(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vwma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -9131,18 +9381,21 @@ fn wavetrend(
                     value: channelperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "averageperiod",
                     value: averageperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -9223,6 +9476,7 @@ fn willr(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.willr_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -9263,6 +9517,7 @@ fn wma(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.wma_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -9298,12 +9553,14 @@ fn zigzag(
                     value: sensitivity.0,
                     min: 0.0,
                     max: 100.0,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "mintrendlength",
                     value: mintrendlength.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.zigzag_lookback(sensitivity.0, mintrendlength.value),
@@ -9351,6 +9608,7 @@ fn zlema(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.zlema_lookback(timeperiod.value),
             move |core, end, inputs, outs| {
@@ -9379,27 +9637,27 @@ struct AcStream {
 #[pymethods]
 impl AcStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -9456,18 +9714,21 @@ fn ac_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ac_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -9506,27 +9767,39 @@ struct AccbandsStream {
 #[pymethods]
 impl AccbandsStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ACCBANDS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ACCBANDS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -9581,6 +9854,7 @@ fn accbands_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.accbands_lookback(timeperiod.value),
             move |core, inputs| {
@@ -9608,27 +9882,27 @@ struct AcosStream {
 #[pymethods]
 impl AcosStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ACOS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ACOS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -9702,10 +9976,10 @@ impl AdStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AD_OUTPUTS.output(
@@ -9713,12 +9987,12 @@ impl AdStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -9727,10 +10001,10 @@ impl AdStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AD_OUTPUTS.output(
@@ -9738,12 +10012,12 @@ impl AdStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -9820,27 +10094,32 @@ struct AddStream {
 #[pymethods]
 impl AddStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADD_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADD_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -9918,10 +10197,10 @@ impl AdoscStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADOSC_OUTPUTS.output(
@@ -9929,12 +10208,12 @@ impl AdoscStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -9943,10 +10222,10 @@ impl AdoscStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADOSC_OUTPUTS.output(
@@ -9954,12 +10233,12 @@ impl AdoscStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -10017,12 +10296,14 @@ fn adosc_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.adosc_lookback(fastperiod.value, slowperiod.value),
@@ -10058,27 +10339,27 @@ struct AdrStream {
 #[pymethods]
 impl AdrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -10132,6 +10413,7 @@ fn adr_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -10159,27 +10441,39 @@ struct AdxStream {
 #[pymethods]
 impl AdxStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -10234,6 +10528,7 @@ fn adx_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adx_lookback(timeperiod.value),
             move |core, inputs| {
@@ -10261,27 +10556,39 @@ struct AdxrStream {
 #[pymethods]
 impl AdxrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADXR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ADXR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -10336,6 +10643,7 @@ fn adxr_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.adxr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -10363,27 +10671,27 @@ struct AlmaStream {
 #[pymethods]
 impl AlmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ALMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ALMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -10439,18 +10747,21 @@ fn alma_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sigma",
                     value: sigma.0,
                     min: 0.01,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "offset",
                     value: offset.0,
                     min: 0.0,
                     max: 1.0,
+                    integer: false,
                 },
             ],
             |core| core.alma_lookback(timeperiod.value, sigma.0, offset.0),
@@ -10479,27 +10790,27 @@ struct AoStream {
 #[pymethods]
 impl AoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -10555,12 +10866,14 @@ fn ao_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ao_lookback(fastperiod.value, slowperiod.value),
@@ -10589,27 +10902,27 @@ struct ApoStream {
 #[pymethods]
 impl ApoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             APO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             APO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -10665,18 +10978,21 @@ fn apo_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -10716,27 +11032,27 @@ struct AroonStream {
 #[pymethods]
 impl AroonStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AROON_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AROON_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -10790,6 +11106,7 @@ fn aroon_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.aroon_lookback(timeperiod.value),
             move |core, inputs| {
@@ -10817,27 +11134,27 @@ struct AroonoscStream {
 #[pymethods]
 impl AroonoscStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AROONOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AROONOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -10891,6 +11208,7 @@ fn aroonosc_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.aroonosc_lookback(timeperiod.value),
             move |core, inputs| {
@@ -10921,10 +11239,10 @@ impl AsiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ASI_OUTPUTS.output(
@@ -10932,12 +11250,12 @@ impl AsiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -10946,10 +11264,10 @@ impl AsiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ASI_OUTPUTS.output(
@@ -10957,12 +11275,12 @@ impl AsiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -11018,6 +11336,7 @@ fn asi_stream(
                 value: limitmove.0,
                 min: 1e-08,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.asi_lookback(limitmove.0),
             move |core, inputs| {
@@ -11045,27 +11364,27 @@ struct AsinStream {
 #[pymethods]
 impl AsinStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ASIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ASIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -11136,27 +11455,27 @@ struct AtanStream {
 #[pymethods]
 impl AtanStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ATAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ATAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -11227,27 +11546,39 @@ struct AtrStream {
 #[pymethods]
 impl AtrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ATR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ATR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -11302,6 +11633,7 @@ fn atr_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.atr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -11329,27 +11661,27 @@ struct AvgdevStream {
 #[pymethods]
 impl AvgdevStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AVGDEV_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AVGDEV_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -11402,6 +11734,7 @@ fn avgdev_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.avgdev_lookback(timeperiod.value),
             move |core, inputs| {
@@ -11432,10 +11765,10 @@ impl AvgpriceStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AVGPRICE_OUTPUTS.output(
@@ -11443,12 +11776,12 @@ impl AvgpriceStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -11457,10 +11790,10 @@ impl AvgpriceStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             AVGPRICE_OUTPUTS.output(
@@ -11468,12 +11801,12 @@ impl AvgpriceStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -11554,27 +11887,27 @@ struct BbandsStream {
 #[pymethods]
 impl BbandsStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BBANDS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BBANDS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -11631,24 +11964,28 @@ fn bbands_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -11690,27 +12027,27 @@ struct BbwStream {
 #[pymethods]
 impl BbwStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BBW_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BBW_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -11767,24 +12104,28 @@ fn bbw_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -11826,27 +12167,32 @@ struct BetaStream {
 #[pymethods]
 impl BetaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BETA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BETA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -11900,6 +12246,7 @@ fn beta_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.beta_lookback(timeperiod.value),
             move |core, inputs| {
@@ -11930,10 +12277,10 @@ impl BopStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BOP_OUTPUTS.output(
@@ -11941,12 +12288,12 @@ impl BopStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -11955,10 +12302,10 @@ impl BopStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             BOP_OUTPUTS.output(
@@ -11966,12 +12313,12 @@ impl BopStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12048,27 +12395,39 @@ struct CciStream {
 #[pymethods]
 impl CciStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CCI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CCI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -12123,6 +12482,7 @@ fn cci_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cci_lookback(timeperiod.value),
             move |core, inputs| {
@@ -12153,10 +12513,10 @@ impl Cdl2crowsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL2CROWS_OUTPUTS.output(
@@ -12164,12 +12524,12 @@ impl Cdl2crowsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12178,10 +12538,10 @@ impl Cdl2crowsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL2CROWS_OUTPUTS.output(
@@ -12189,12 +12549,12 @@ impl Cdl2crowsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12274,10 +12634,10 @@ impl Cdl3blackcrowsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3BLACKCROWS_OUTPUTS.output(
@@ -12285,12 +12645,12 @@ impl Cdl3blackcrowsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12299,10 +12659,10 @@ impl Cdl3blackcrowsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3BLACKCROWS_OUTPUTS.output(
@@ -12310,12 +12670,12 @@ impl Cdl3blackcrowsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12397,10 +12757,10 @@ impl Cdl3insideStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3INSIDE_OUTPUTS.output(
@@ -12408,12 +12768,12 @@ impl Cdl3insideStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12422,10 +12782,10 @@ impl Cdl3insideStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3INSIDE_OUTPUTS.output(
@@ -12433,12 +12793,12 @@ impl Cdl3insideStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12518,10 +12878,10 @@ impl Cdl3linestrikeStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3LINESTRIKE_OUTPUTS.output(
@@ -12529,12 +12889,12 @@ impl Cdl3linestrikeStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12543,10 +12903,10 @@ impl Cdl3linestrikeStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3LINESTRIKE_OUTPUTS.output(
@@ -12554,12 +12914,12 @@ impl Cdl3linestrikeStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12641,10 +13001,10 @@ impl Cdl3outsideStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3OUTSIDE_OUTPUTS.output(
@@ -12652,12 +13012,12 @@ impl Cdl3outsideStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12666,10 +13026,10 @@ impl Cdl3outsideStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3OUTSIDE_OUTPUTS.output(
@@ -12677,12 +13037,12 @@ impl Cdl3outsideStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12762,10 +13122,10 @@ impl Cdl3starsinsouthStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3STARSINSOUTH_OUTPUTS.output(
@@ -12773,12 +13133,12 @@ impl Cdl3starsinsouthStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12787,10 +13147,10 @@ impl Cdl3starsinsouthStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3STARSINSOUTH_OUTPUTS.output(
@@ -12798,12 +13158,12 @@ impl Cdl3starsinsouthStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12885,10 +13245,10 @@ impl Cdl3whitesoldiersStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3WHITESOLDIERS_OUTPUTS.output(
@@ -12896,12 +13256,12 @@ impl Cdl3whitesoldiersStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -12910,10 +13270,10 @@ impl Cdl3whitesoldiersStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDL3WHITESOLDIERS_OUTPUTS.output(
@@ -12921,12 +13281,12 @@ impl Cdl3whitesoldiersStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13008,10 +13368,10 @@ impl CdlabandonedbabyStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLABANDONEDBABY_OUTPUTS.output(
@@ -13019,12 +13379,12 @@ impl CdlabandonedbabyStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13033,10 +13393,10 @@ impl CdlabandonedbabyStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLABANDONEDBABY_OUTPUTS.output(
@@ -13044,12 +13404,12 @@ impl CdlabandonedbabyStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13107,6 +13467,7 @@ fn cdlabandonedbaby_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlabandonedbaby_lookback(penetration.0),
             move |core, inputs| {
@@ -13143,10 +13504,10 @@ impl CdladvanceblockStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLADVANCEBLOCK_OUTPUTS.output(
@@ -13154,12 +13515,12 @@ impl CdladvanceblockStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13168,10 +13529,10 @@ impl CdladvanceblockStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLADVANCEBLOCK_OUTPUTS.output(
@@ -13179,12 +13540,12 @@ impl CdladvanceblockStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13266,10 +13627,10 @@ impl CdlbeltholdStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLBELTHOLD_OUTPUTS.output(
@@ -13277,12 +13638,12 @@ impl CdlbeltholdStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13291,10 +13652,10 @@ impl CdlbeltholdStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLBELTHOLD_OUTPUTS.output(
@@ -13302,12 +13663,12 @@ impl CdlbeltholdStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13387,10 +13748,10 @@ impl CdlbreakawayStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLBREAKAWAY_OUTPUTS.output(
@@ -13398,12 +13759,12 @@ impl CdlbreakawayStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13412,10 +13773,10 @@ impl CdlbreakawayStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLBREAKAWAY_OUTPUTS.output(
@@ -13423,12 +13784,12 @@ impl CdlbreakawayStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13510,10 +13871,10 @@ impl CdlclosingmarubozuStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCLOSINGMARUBOZU_OUTPUTS.output(
@@ -13521,12 +13882,12 @@ impl CdlclosingmarubozuStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13535,10 +13896,10 @@ impl CdlclosingmarubozuStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCLOSINGMARUBOZU_OUTPUTS.output(
@@ -13546,12 +13907,12 @@ impl CdlclosingmarubozuStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13633,10 +13994,10 @@ impl CdlconcealbabyswallStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCONCEALBABYSWALL_OUTPUTS.output(
@@ -13644,12 +14005,12 @@ impl CdlconcealbabyswallStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13658,10 +14019,10 @@ impl CdlconcealbabyswallStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCONCEALBABYSWALL_OUTPUTS.output(
@@ -13669,12 +14030,12 @@ impl CdlconcealbabyswallStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13756,10 +14117,10 @@ impl CdlcounterattackStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCOUNTERATTACK_OUTPUTS.output(
@@ -13767,12 +14128,12 @@ impl CdlcounterattackStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13781,10 +14142,10 @@ impl CdlcounterattackStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLCOUNTERATTACK_OUTPUTS.output(
@@ -13792,12 +14153,12 @@ impl CdlcounterattackStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13879,10 +14240,10 @@ impl CdldarkcloudcoverStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDARKCLOUDCOVER_OUTPUTS.output(
@@ -13890,12 +14251,12 @@ impl CdldarkcloudcoverStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13904,10 +14265,10 @@ impl CdldarkcloudcoverStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDARKCLOUDCOVER_OUTPUTS.output(
@@ -13915,12 +14276,12 @@ impl CdldarkcloudcoverStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -13978,6 +14339,7 @@ fn cdldarkcloudcover_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdldarkcloudcover_lookback(penetration.0),
             move |core, inputs| {
@@ -14014,10 +14376,10 @@ impl CdldojiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDOJI_OUTPUTS.output(
@@ -14025,12 +14387,12 @@ impl CdldojiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14039,10 +14401,10 @@ impl CdldojiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDOJI_OUTPUTS.output(
@@ -14050,12 +14412,12 @@ impl CdldojiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14135,10 +14497,10 @@ impl CdldojistarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDOJISTAR_OUTPUTS.output(
@@ -14146,12 +14508,12 @@ impl CdldojistarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14160,10 +14522,10 @@ impl CdldojistarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDOJISTAR_OUTPUTS.output(
@@ -14171,12 +14533,12 @@ impl CdldojistarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14256,10 +14618,10 @@ impl CdldragonflydojiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDRAGONFLYDOJI_OUTPUTS.output(
@@ -14267,12 +14629,12 @@ impl CdldragonflydojiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14281,10 +14643,10 @@ impl CdldragonflydojiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLDRAGONFLYDOJI_OUTPUTS.output(
@@ -14292,12 +14654,12 @@ impl CdldragonflydojiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14379,10 +14741,10 @@ impl CdlengulfingStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLENGULFING_OUTPUTS.output(
@@ -14390,12 +14752,12 @@ impl CdlengulfingStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14404,10 +14766,10 @@ impl CdlengulfingStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLENGULFING_OUTPUTS.output(
@@ -14415,12 +14777,12 @@ impl CdlengulfingStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14502,10 +14864,10 @@ impl CdleveningdojistarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLEVENINGDOJISTAR_OUTPUTS.output(
@@ -14513,12 +14875,12 @@ impl CdleveningdojistarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14527,10 +14889,10 @@ impl CdleveningdojistarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLEVENINGDOJISTAR_OUTPUTS.output(
@@ -14538,12 +14900,12 @@ impl CdleveningdojistarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14601,6 +14963,7 @@ fn cdleveningdojistar_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdleveningdojistar_lookback(penetration.0),
             move |core, inputs| {
@@ -14637,10 +15000,10 @@ impl CdleveningstarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLEVENINGSTAR_OUTPUTS.output(
@@ -14648,12 +15011,12 @@ impl CdleveningstarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14662,10 +15025,10 @@ impl CdleveningstarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLEVENINGSTAR_OUTPUTS.output(
@@ -14673,12 +15036,12 @@ impl CdleveningstarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14736,6 +15099,7 @@ fn cdleveningstar_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdleveningstar_lookback(penetration.0),
             move |core, inputs| {
@@ -14766,10 +15130,10 @@ impl CdlgapsidesidewhiteStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLGAPSIDESIDEWHITE_OUTPUTS.output(
@@ -14777,12 +15141,12 @@ impl CdlgapsidesidewhiteStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14791,10 +15155,10 @@ impl CdlgapsidesidewhiteStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLGAPSIDESIDEWHITE_OUTPUTS.output(
@@ -14802,12 +15166,12 @@ impl CdlgapsidesidewhiteStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14889,10 +15253,10 @@ impl CdlgravestonedojiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLGRAVESTONEDOJI_OUTPUTS.output(
@@ -14900,12 +15264,12 @@ impl CdlgravestonedojiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -14914,10 +15278,10 @@ impl CdlgravestonedojiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLGRAVESTONEDOJI_OUTPUTS.output(
@@ -14925,12 +15289,12 @@ impl CdlgravestonedojiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15012,10 +15376,10 @@ impl CdlhammerStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHAMMER_OUTPUTS.output(
@@ -15023,12 +15387,12 @@ impl CdlhammerStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15037,10 +15401,10 @@ impl CdlhammerStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHAMMER_OUTPUTS.output(
@@ -15048,12 +15412,12 @@ impl CdlhammerStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15133,10 +15497,10 @@ impl CdlhangingmanStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHANGINGMAN_OUTPUTS.output(
@@ -15144,12 +15508,12 @@ impl CdlhangingmanStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15158,10 +15522,10 @@ impl CdlhangingmanStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHANGINGMAN_OUTPUTS.output(
@@ -15169,12 +15533,12 @@ impl CdlhangingmanStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15256,10 +15620,10 @@ impl CdlharamiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHARAMI_OUTPUTS.output(
@@ -15267,12 +15631,12 @@ impl CdlharamiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15281,10 +15645,10 @@ impl CdlharamiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHARAMI_OUTPUTS.output(
@@ -15292,12 +15656,12 @@ impl CdlharamiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15377,10 +15741,10 @@ impl CdlharamicrossStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHARAMICROSS_OUTPUTS.output(
@@ -15388,12 +15752,12 @@ impl CdlharamicrossStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15402,10 +15766,10 @@ impl CdlharamicrossStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHARAMICROSS_OUTPUTS.output(
@@ -15413,12 +15777,12 @@ impl CdlharamicrossStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15500,10 +15864,10 @@ impl CdlhighwaveStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIGHWAVE_OUTPUTS.output(
@@ -15511,12 +15875,12 @@ impl CdlhighwaveStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15525,10 +15889,10 @@ impl CdlhighwaveStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIGHWAVE_OUTPUTS.output(
@@ -15536,12 +15900,12 @@ impl CdlhighwaveStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15621,10 +15985,10 @@ impl CdlhikkakeStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIKKAKE_OUTPUTS.output(
@@ -15632,12 +15996,12 @@ impl CdlhikkakeStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15646,10 +16010,10 @@ impl CdlhikkakeStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIKKAKE_OUTPUTS.output(
@@ -15657,12 +16021,12 @@ impl CdlhikkakeStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15742,10 +16106,10 @@ impl CdlhikkakemodStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIKKAKEMOD_OUTPUTS.output(
@@ -15753,12 +16117,12 @@ impl CdlhikkakemodStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15767,10 +16131,10 @@ impl CdlhikkakemodStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHIKKAKEMOD_OUTPUTS.output(
@@ -15778,12 +16142,12 @@ impl CdlhikkakemodStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15865,10 +16229,10 @@ impl CdlhomingpigeonStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHOMINGPIGEON_OUTPUTS.output(
@@ -15876,12 +16240,12 @@ impl CdlhomingpigeonStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15890,10 +16254,10 @@ impl CdlhomingpigeonStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLHOMINGPIGEON_OUTPUTS.output(
@@ -15901,12 +16265,12 @@ impl CdlhomingpigeonStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -15988,10 +16352,10 @@ impl Cdlidentical3crowsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLIDENTICAL3CROWS_OUTPUTS.output(
@@ -15999,12 +16363,12 @@ impl Cdlidentical3crowsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16013,10 +16377,10 @@ impl Cdlidentical3crowsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLIDENTICAL3CROWS_OUTPUTS.output(
@@ -16024,12 +16388,12 @@ impl Cdlidentical3crowsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16111,10 +16475,10 @@ impl CdlinneckStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLINNECK_OUTPUTS.output(
@@ -16122,12 +16486,12 @@ impl CdlinneckStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16136,10 +16500,10 @@ impl CdlinneckStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLINNECK_OUTPUTS.output(
@@ -16147,12 +16511,12 @@ impl CdlinneckStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16232,10 +16596,10 @@ impl CdlinvertedhammerStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLINVERTEDHAMMER_OUTPUTS.output(
@@ -16243,12 +16607,12 @@ impl CdlinvertedhammerStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16257,10 +16621,10 @@ impl CdlinvertedhammerStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLINVERTEDHAMMER_OUTPUTS.output(
@@ -16268,12 +16632,12 @@ impl CdlinvertedhammerStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16355,10 +16719,10 @@ impl CdlkickingStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLKICKING_OUTPUTS.output(
@@ -16366,12 +16730,12 @@ impl CdlkickingStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16380,10 +16744,10 @@ impl CdlkickingStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLKICKING_OUTPUTS.output(
@@ -16391,12 +16755,12 @@ impl CdlkickingStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16476,10 +16840,10 @@ impl CdlkickingbylengthStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLKICKINGBYLENGTH_OUTPUTS.output(
@@ -16487,12 +16851,12 @@ impl CdlkickingbylengthStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16501,10 +16865,10 @@ impl CdlkickingbylengthStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLKICKINGBYLENGTH_OUTPUTS.output(
@@ -16512,12 +16876,12 @@ impl CdlkickingbylengthStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16599,10 +16963,10 @@ impl CdlladderbottomStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLADDERBOTTOM_OUTPUTS.output(
@@ -16610,12 +16974,12 @@ impl CdlladderbottomStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16624,10 +16988,10 @@ impl CdlladderbottomStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLADDERBOTTOM_OUTPUTS.output(
@@ -16635,12 +16999,12 @@ impl CdlladderbottomStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16722,10 +17086,10 @@ impl CdllongleggeddojiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLONGLEGGEDDOJI_OUTPUTS.output(
@@ -16733,12 +17097,12 @@ impl CdllongleggeddojiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16747,10 +17111,10 @@ impl CdllongleggeddojiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLONGLEGGEDDOJI_OUTPUTS.output(
@@ -16758,12 +17122,12 @@ impl CdllongleggeddojiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16845,10 +17209,10 @@ impl CdllonglineStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLONGLINE_OUTPUTS.output(
@@ -16856,12 +17220,12 @@ impl CdllonglineStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16870,10 +17234,10 @@ impl CdllonglineStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLLONGLINE_OUTPUTS.output(
@@ -16881,12 +17245,12 @@ impl CdllonglineStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16966,10 +17330,10 @@ impl CdlmarubozuStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMARUBOZU_OUTPUTS.output(
@@ -16977,12 +17341,12 @@ impl CdlmarubozuStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -16991,10 +17355,10 @@ impl CdlmarubozuStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMARUBOZU_OUTPUTS.output(
@@ -17002,12 +17366,12 @@ impl CdlmarubozuStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17087,10 +17451,10 @@ impl CdlmatchinglowStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMATCHINGLOW_OUTPUTS.output(
@@ -17098,12 +17462,12 @@ impl CdlmatchinglowStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17112,10 +17476,10 @@ impl CdlmatchinglowStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMATCHINGLOW_OUTPUTS.output(
@@ -17123,12 +17487,12 @@ impl CdlmatchinglowStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17210,10 +17574,10 @@ impl CdlmatholdStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMATHOLD_OUTPUTS.output(
@@ -17221,12 +17585,12 @@ impl CdlmatholdStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17235,10 +17599,10 @@ impl CdlmatholdStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMATHOLD_OUTPUTS.output(
@@ -17246,12 +17610,12 @@ impl CdlmatholdStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17307,6 +17671,7 @@ fn cdlmathold_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmathold_lookback(penetration.0),
             move |core, inputs| {
@@ -17337,10 +17702,10 @@ impl CdlmorningdojistarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMORNINGDOJISTAR_OUTPUTS.output(
@@ -17348,12 +17713,12 @@ impl CdlmorningdojistarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17362,10 +17727,10 @@ impl CdlmorningdojistarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMORNINGDOJISTAR_OUTPUTS.output(
@@ -17373,12 +17738,12 @@ impl CdlmorningdojistarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17436,6 +17801,7 @@ fn cdlmorningdojistar_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmorningdojistar_lookback(penetration.0),
             move |core, inputs| {
@@ -17472,10 +17838,10 @@ impl CdlmorningstarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMORNINGSTAR_OUTPUTS.output(
@@ -17483,12 +17849,12 @@ impl CdlmorningstarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17497,10 +17863,10 @@ impl CdlmorningstarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLMORNINGSTAR_OUTPUTS.output(
@@ -17508,12 +17874,12 @@ impl CdlmorningstarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17571,6 +17937,7 @@ fn cdlmorningstar_stream(
                 value: penetration.0,
                 min: 0.0,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.cdlmorningstar_lookback(penetration.0),
             move |core, inputs| {
@@ -17601,10 +17968,10 @@ impl CdlonneckStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLONNECK_OUTPUTS.output(
@@ -17612,12 +17979,12 @@ impl CdlonneckStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17626,10 +17993,10 @@ impl CdlonneckStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLONNECK_OUTPUTS.output(
@@ -17637,12 +18004,12 @@ impl CdlonneckStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17722,10 +18089,10 @@ impl CdlpiercingStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLPIERCING_OUTPUTS.output(
@@ -17733,12 +18100,12 @@ impl CdlpiercingStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17747,10 +18114,10 @@ impl CdlpiercingStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLPIERCING_OUTPUTS.output(
@@ -17758,12 +18125,12 @@ impl CdlpiercingStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17843,10 +18210,10 @@ impl CdlrickshawmanStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLRICKSHAWMAN_OUTPUTS.output(
@@ -17854,12 +18221,12 @@ impl CdlrickshawmanStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17868,10 +18235,10 @@ impl CdlrickshawmanStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLRICKSHAWMAN_OUTPUTS.output(
@@ -17879,12 +18246,12 @@ impl CdlrickshawmanStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17966,10 +18333,10 @@ impl Cdlrisefall3methodsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLRISEFALL3METHODS_OUTPUTS.output(
@@ -17977,12 +18344,12 @@ impl Cdlrisefall3methodsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -17991,10 +18358,10 @@ impl Cdlrisefall3methodsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLRISEFALL3METHODS_OUTPUTS.output(
@@ -18002,12 +18369,12 @@ impl Cdlrisefall3methodsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18089,10 +18456,10 @@ impl CdlseparatinglinesStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSEPARATINGLINES_OUTPUTS.output(
@@ -18100,12 +18467,12 @@ impl CdlseparatinglinesStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18114,10 +18481,10 @@ impl CdlseparatinglinesStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSEPARATINGLINES_OUTPUTS.output(
@@ -18125,12 +18492,12 @@ impl CdlseparatinglinesStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18212,10 +18579,10 @@ impl CdlshootingstarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSHOOTINGSTAR_OUTPUTS.output(
@@ -18223,12 +18590,12 @@ impl CdlshootingstarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18237,10 +18604,10 @@ impl CdlshootingstarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSHOOTINGSTAR_OUTPUTS.output(
@@ -18248,12 +18615,12 @@ impl CdlshootingstarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18335,10 +18702,10 @@ impl CdlshortlineStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSHORTLINE_OUTPUTS.output(
@@ -18346,12 +18713,12 @@ impl CdlshortlineStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18360,10 +18727,10 @@ impl CdlshortlineStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSHORTLINE_OUTPUTS.output(
@@ -18371,12 +18738,12 @@ impl CdlshortlineStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18458,10 +18825,10 @@ impl CdlspinningtopStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSPINNINGTOP_OUTPUTS.output(
@@ -18469,12 +18836,12 @@ impl CdlspinningtopStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18483,10 +18850,10 @@ impl CdlspinningtopStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSPINNINGTOP_OUTPUTS.output(
@@ -18494,12 +18861,12 @@ impl CdlspinningtopStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18581,10 +18948,10 @@ impl CdlstalledpatternStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSTALLEDPATTERN_OUTPUTS.output(
@@ -18592,12 +18959,12 @@ impl CdlstalledpatternStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18606,10 +18973,10 @@ impl CdlstalledpatternStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSTALLEDPATTERN_OUTPUTS.output(
@@ -18617,12 +18984,12 @@ impl CdlstalledpatternStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18704,10 +19071,10 @@ impl CdlsticksandwichStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSTICKSANDWICH_OUTPUTS.output(
@@ -18715,12 +19082,12 @@ impl CdlsticksandwichStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18729,10 +19096,10 @@ impl CdlsticksandwichStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLSTICKSANDWICH_OUTPUTS.output(
@@ -18740,12 +19107,12 @@ impl CdlsticksandwichStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18827,10 +19194,10 @@ impl CdltakuriStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTAKURI_OUTPUTS.output(
@@ -18838,12 +19205,12 @@ impl CdltakuriStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18852,10 +19219,10 @@ impl CdltakuriStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTAKURI_OUTPUTS.output(
@@ -18863,12 +19230,12 @@ impl CdltakuriStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18948,10 +19315,10 @@ impl CdltasukigapStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTASUKIGAP_OUTPUTS.output(
@@ -18959,12 +19326,12 @@ impl CdltasukigapStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -18973,10 +19340,10 @@ impl CdltasukigapStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTASUKIGAP_OUTPUTS.output(
@@ -18984,12 +19351,12 @@ impl CdltasukigapStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19071,10 +19438,10 @@ impl CdlthrustingStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTHRUSTING_OUTPUTS.output(
@@ -19082,12 +19449,12 @@ impl CdlthrustingStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19096,10 +19463,10 @@ impl CdlthrustingStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTHRUSTING_OUTPUTS.output(
@@ -19107,12 +19474,12 @@ impl CdlthrustingStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19194,10 +19561,10 @@ impl CdltristarStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTRISTAR_OUTPUTS.output(
@@ -19205,12 +19572,12 @@ impl CdltristarStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19219,10 +19586,10 @@ impl CdltristarStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLTRISTAR_OUTPUTS.output(
@@ -19230,12 +19597,12 @@ impl CdltristarStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19315,10 +19682,10 @@ impl Cdlunique3riverStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLUNIQUE3RIVER_OUTPUTS.output(
@@ -19326,12 +19693,12 @@ impl Cdlunique3riverStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19340,10 +19707,10 @@ impl Cdlunique3riverStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLUNIQUE3RIVER_OUTPUTS.output(
@@ -19351,12 +19718,12 @@ impl Cdlunique3riverStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19438,10 +19805,10 @@ impl Cdlupsidegap2crowsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLUPSIDEGAP2CROWS_OUTPUTS.output(
@@ -19449,12 +19816,12 @@ impl Cdlupsidegap2crowsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19463,10 +19830,10 @@ impl Cdlupsidegap2crowsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLUPSIDEGAP2CROWS_OUTPUTS.output(
@@ -19474,12 +19841,12 @@ impl Cdlupsidegap2crowsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19561,10 +19928,10 @@ impl Cdlxsidegap3methodsStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLXSIDEGAP3METHODS_OUTPUTS.output(
@@ -19572,12 +19939,12 @@ impl Cdlxsidegap3methodsStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19586,10 +19953,10 @@ impl Cdlxsidegap3methodsStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CDLXSIDEGAP3METHODS_OUTPUTS.output(
@@ -19597,12 +19964,12 @@ impl Cdlxsidegap3methodsStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -19681,27 +20048,27 @@ struct CeilStream {
 #[pymethods]
 impl CeilStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CEIL_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CEIL_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -19772,27 +20139,27 @@ struct CgStream {
 #[pymethods]
 impl CgStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CG_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CG_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -19845,6 +20212,7 @@ fn cg_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cg_lookback(timeperiod.value),
             move |core, inputs| {
@@ -19872,27 +20240,39 @@ struct ChopStream {
 #[pymethods]
 impl ChopStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CHOP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CHOP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -19947,6 +20327,7 @@ fn chop_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.chop_lookback(timeperiod.value),
             move |core, inputs| {
@@ -19974,27 +20355,39 @@ struct ChoptrStream {
 #[pymethods]
 impl ChoptrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CHOPTR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CHOPTR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -20049,6 +20442,7 @@ fn choptr_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.choptr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -20076,27 +20470,39 @@ struct CkspStream {
 #[pymethods]
 impl CkspStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CKSP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CKSP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -20154,18 +20560,21 @@ fn cksp_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "multiplier",
                     value: multiplier.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "stopperiod",
                     value: stopperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.cksp_lookback(timeperiod.value, multiplier.0, stopperiod.value),
@@ -20204,10 +20613,10 @@ impl CmfStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMF_OUTPUTS.output(
@@ -20215,12 +20624,12 @@ impl CmfStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -20229,10 +20638,10 @@ impl CmfStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMF_OUTPUTS.output(
@@ -20240,12 +20649,12 @@ impl CmfStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -20301,6 +20710,7 @@ fn cmf_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmf_lookback(timeperiod.value),
             move |core, inputs| {
@@ -20328,27 +20738,27 @@ struct CmoStream {
 #[pymethods]
 impl CmoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -20401,6 +20811,7 @@ fn cmo_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmo_lookback(timeperiod.value),
             move |core, inputs| {
@@ -20428,27 +20839,27 @@ struct CmouStream {
 #[pymethods]
 impl CmouStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMOU_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CMOU_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -20501,6 +20912,7 @@ fn cmou_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cmou_lookback(timeperiod.value),
             move |core, inputs| {
@@ -20528,27 +20940,27 @@ struct CoppockStream {
 #[pymethods]
 impl CoppockStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COPPOCK_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COPPOCK_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -20604,18 +21016,21 @@ fn coppock_stream(
                     value: wmaperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc1period",
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.coppock_lookback(wmaperiod.value, roc1period.value, roc2period.value),
@@ -20649,27 +21064,32 @@ struct CorrelStream {
 #[pymethods]
 impl CorrelStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CORREL_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CORREL_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -20723,6 +21143,7 @@ fn correl_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.correl_lookback(timeperiod.value),
             move |core, inputs| {
@@ -20750,27 +21171,27 @@ struct CosStream {
 #[pymethods]
 impl CosStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -20841,27 +21262,27 @@ struct CoshStream {
 #[pymethods]
 impl CoshStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COSH_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             COSH_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -20932,27 +21353,27 @@ struct CrsiStream {
 #[pymethods]
 impl CrsiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CRSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CRSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21008,18 +21429,21 @@ fn crsi_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "streakperiod",
                     value: streakperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rankperiod",
                     value: rankperiod.given,
                     min: 2.0,
                     max: 10000.0,
+                    integer: true,
                 },
             ],
             |core| core.crsi_lookback(timeperiod.value, streakperiod.value, rankperiod.value),
@@ -21053,27 +21477,27 @@ struct CtiStream {
 #[pymethods]
 impl CtiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CTI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CTI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21126,6 +21550,7 @@ fn cti_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.cti_lookback(timeperiod.value),
             move |core, inputs| {
@@ -21153,27 +21578,27 @@ struct CumsumStream {
 #[pymethods]
 impl CumsumStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CUMSUM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CUMSUM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21244,27 +21669,27 @@ struct CviStream {
 #[pymethods]
 impl CviStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             CVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -21320,12 +21745,14 @@ fn cvi_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rocperiod",
                     value: rocperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.cvi_lookback(timeperiod.value, rocperiod.value),
@@ -21354,27 +21781,27 @@ struct DemaStream {
 #[pymethods]
 impl DemaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21427,6 +21854,7 @@ fn dema_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dema_lookback(timeperiod.value),
             move |core, inputs| {
@@ -21454,27 +21882,32 @@ struct DivStream {
 #[pymethods]
 impl DivStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DIV_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DIV_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -21553,27 +21986,27 @@ struct DonchianStream {
 #[pymethods]
 impl DonchianStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DONCHIAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DONCHIAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -21627,6 +22060,7 @@ fn donchian_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.donchian_lookback(timeperiod.value),
             move |core, inputs| {
@@ -21654,27 +22088,27 @@ struct DoscStream {
 #[pymethods]
 impl DoscStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21731,24 +22165,28 @@ fn dosc_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "firstperiod",
                     value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
                     value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -21790,27 +22228,27 @@ struct DpoStream {
 #[pymethods]
 impl DpoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DPO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DPO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -21863,6 +22301,7 @@ fn dpo_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dpo_lookback(timeperiod.value),
             move |core, inputs| {
@@ -21890,27 +22329,39 @@ struct DxStream {
 #[pymethods]
 impl DxStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             DX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -21965,6 +22416,7 @@ fn dx_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.dx_lookback(timeperiod.value),
             move |core, inputs| {
@@ -21992,27 +22444,32 @@ struct EfiStream {
 #[pymethods]
 impl EfiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        close: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EFI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("close", close), ("volume", volume)],
-                self.inner.update(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.update(close.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, close: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EFI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("close", close), ("volume", volume)],
-                self.inner.peek(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.peek(close.0, volume.0),
             )
         })
     }
@@ -22066,6 +22523,7 @@ fn efi_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.efi_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22093,27 +22551,27 @@ struct EmaStream {
 #[pymethods]
 impl EmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -22166,6 +22624,7 @@ fn ema_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.ema_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22193,27 +22652,39 @@ struct EmvStream {
 #[pymethods]
 impl EmvStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EMV_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("volume", volume)],
-                self.inner.update(high, low, volume),
+                &[("high", high.0), ("low", low.0), ("volume", volume.0)],
+                self.inner.update(high.0, low.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EMV_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("volume", volume)],
-                self.inner.peek(high, low, volume),
+                &[("high", high.0), ("low", low.0), ("volume", volume.0)],
+                self.inner.peek(high.0, low.0, volume.0),
             )
         })
     }
@@ -22270,12 +22741,14 @@ fn emv_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "volumedivisor",
                     value: volumedivisor.0,
                     min: 1.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.emv_lookback(timeperiod.value, volumedivisor.0),
@@ -22310,27 +22783,27 @@ struct ErStream {
 #[pymethods]
 impl ErStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ER_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ER_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -22383,6 +22856,7 @@ fn er_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.er_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22410,27 +22884,39 @@ struct EriStream {
 #[pymethods]
 impl EriStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ERI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ERI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -22485,6 +22971,7 @@ fn eri_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.eri_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22512,27 +22999,27 @@ struct ExpStream {
 #[pymethods]
 impl ExpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EXP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             EXP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -22603,27 +23090,27 @@ struct FisherStream {
 #[pymethods]
 impl FisherStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FISHER_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FISHER_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -22677,6 +23164,7 @@ fn fisher_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.fisher_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22704,27 +23192,27 @@ struct FloorStream {
 #[pymethods]
 impl FloorStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FLOOR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FLOOR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -22795,27 +23283,27 @@ struct FoscStream {
 #[pymethods]
 impl FoscStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -22868,6 +23356,7 @@ fn fosc_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.fosc_lookback(timeperiod.value),
             move |core, inputs| {
@@ -22895,27 +23384,27 @@ struct FractalStream {
 #[pymethods]
 impl FractalStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FRACTAL_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FRACTAL_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -22971,12 +23460,14 @@ fn fractal_stream(
                     value: leftbars.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rightbars",
                     value: rightbars.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.fractal_lookback(leftbars.value, rightbars.value),
@@ -23005,27 +23496,27 @@ struct FramaStream {
 #[pymethods]
 impl FramaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FRAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             FRAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -23079,6 +23570,7 @@ fn frama_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.frama_lookback(timeperiod.value),
             move |core, inputs| {
@@ -23114,10 +23606,10 @@ impl HaStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HA_OUTPUTS.output(
@@ -23125,12 +23617,12 @@ impl HaStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -23139,10 +23631,10 @@ impl HaStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HA_OUTPUTS.output(
@@ -23150,12 +23642,12 @@ impl HaStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -23232,27 +23724,27 @@ struct HmaStream {
 #[pymethods]
 impl HmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23305,6 +23797,7 @@ fn hma_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.hma_lookback(timeperiod.value),
             move |core, inputs| {
@@ -23332,27 +23825,27 @@ struct HtDcperiodStream {
 #[pymethods]
 impl HtDcperiodStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_DCPERIOD_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_DCPERIOD_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23423,27 +23916,27 @@ struct HtDcphaseStream {
 #[pymethods]
 impl HtDcphaseStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_DCPHASE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_DCPHASE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23514,27 +24007,27 @@ struct HtPhasorStream {
 #[pymethods]
 impl HtPhasorStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_PHASOR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_PHASOR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23605,27 +24098,27 @@ struct HtSineStream {
 #[pymethods]
 impl HtSineStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_SINE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_SINE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23696,27 +24189,27 @@ struct HtTrendlineStream {
 #[pymethods]
 impl HtTrendlineStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_TRENDLINE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_TRENDLINE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23789,27 +24282,27 @@ struct HtTrendmodeStream {
 #[pymethods]
 impl HtTrendmodeStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_TRENDMODE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             HT_TRENDMODE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -23882,27 +24375,39 @@ struct IbsStream {
 #[pymethods]
 impl IbsStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             IBS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             IBS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -23983,27 +24488,27 @@ struct IchimokuStream {
 #[pymethods]
 impl IchimokuStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ICHIMOKU_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ICHIMOKU_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -24060,18 +24565,21 @@ fn ichimoku_stream(
                     value: tenkanperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "kijunperiod",
                     value: kijunperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "senkoubperiod",
                     value: senkoubperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -24108,27 +24616,32 @@ struct ImiStream {
 #[pymethods]
 impl ImiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, open: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        open: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             IMI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("open", open), ("close", close)],
-                self.inner.update(open, close),
+                &[("open", open.0), ("close", close.0)],
+                self.inner.update(open.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, open: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, open: call::Real, close: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             IMI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("open", open), ("close", close)],
-                self.inner.peek(open, close),
+                &[("open", open.0), ("close", close.0)],
+                self.inner.peek(open.0, close.0),
             )
         })
     }
@@ -24182,6 +24695,7 @@ fn imi_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.imi_lookback(timeperiod.value),
             move |core, inputs| {
@@ -24209,27 +24723,27 @@ struct KamaStream {
 #[pymethods]
 impl KamaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -24282,6 +24796,7 @@ fn kama_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.kama_lookback(timeperiod.value),
             move |core, inputs| {
@@ -24313,27 +24828,39 @@ struct KcStream {
 #[pymethods]
 impl KcStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -24391,18 +24918,21 @@ fn kc_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "atrperiod",
                     value: atrperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.kc_lookback(timeperiod.value, atrperiod.value, nbdev.0),
@@ -24442,27 +24972,39 @@ struct KdjStream {
 #[pymethods]
 impl KdjStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KDJ_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KDJ_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -24522,30 +25064,35 @@ fn kdj_stream(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
                     value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
                     value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
                     value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
                     value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -24591,27 +25138,27 @@ struct KstStream {
 #[pymethods]
 impl KstStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KST_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KST_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -24673,54 +25220,63 @@ fn kst_stream(
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc3period",
                     value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc4period",
                     value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma1period",
                     value: sma1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma2period",
                     value: sma2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma3period",
                     value: sma3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "sma4period",
                     value: sma4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -24772,27 +25328,27 @@ struct KstextStream {
 #[pymethods]
 impl KstextStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KSTEXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KSTEXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -24856,66 +25412,77 @@ fn kstext_stream(
                     value: roc1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc2period",
                     value: roc2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc3period",
                     value: roc3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "roc4period",
                     value: roc4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma1period",
                     value: ma1period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma2period",
                     value: ma2period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma3period",
                     value: ma3period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "ma4period",
                     value: ma4period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "rocmatype",
                     value: rocmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
                     value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -24971,27 +25538,27 @@ struct KurtosisStream {
 #[pymethods]
 impl KurtosisStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KURTOSIS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KURTOSIS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25044,6 +25611,7 @@ fn kurtosis_stream(
                 value: timeperiod.given,
                 min: 4.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.kurtosis_lookback(timeperiod.value),
             move |core, inputs| {
@@ -25074,10 +25642,10 @@ impl KvoStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KVO_OUTPUTS.output(
@@ -25085,12 +25653,12 @@ impl KvoStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -25099,10 +25667,10 @@ impl KvoStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             KVO_OUTPUTS.output(
@@ -25110,12 +25678,12 @@ impl KvoStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -25174,18 +25742,21 @@ fn kvo_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.kvo_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -25222,27 +25793,27 @@ struct LinearregStream {
 #[pymethods]
 impl LinearregStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25295,6 +25866,7 @@ fn linearreg_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_lookback(timeperiod.value),
             move |core, inputs| {
@@ -25322,27 +25894,27 @@ struct LinearregAngleStream {
 #[pymethods]
 impl LinearregAngleStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_ANGLE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_ANGLE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25397,6 +25969,7 @@ fn linearreg_angle_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_angle_lookback(timeperiod.value),
             move |core, inputs| {
@@ -25424,27 +25997,27 @@ struct LinearregInterceptStream {
 #[pymethods]
 impl LinearregInterceptStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_INTERCEPT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_INTERCEPT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25499,6 +26072,7 @@ fn linearreg_intercept_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_intercept_lookback(timeperiod.value),
             move |core, inputs| {
@@ -25526,27 +26100,27 @@ struct LinearregSlopeStream {
 #[pymethods]
 impl LinearregSlopeStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_SLOPE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LINEARREG_SLOPE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25601,6 +26175,7 @@ fn linearreg_slope_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.linearreg_slope_lookback(timeperiod.value),
             move |core, inputs| {
@@ -25628,27 +26203,27 @@ struct LnStream {
 #[pymethods]
 impl LnStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25719,27 +26294,27 @@ struct Log10Stream {
 #[pymethods]
 impl Log10Stream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LOG10_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             LOG10_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25810,27 +26385,27 @@ struct MaStream {
 #[pymethods]
 impl MaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25885,12 +26460,14 @@ fn ma_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| core.ma_lookback(timeperiod.value, MAType::try_from(matype.value)?),
@@ -25923,27 +26500,27 @@ struct MacdStream {
 #[pymethods]
 impl MacdStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACD_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACD_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -25999,18 +26576,21 @@ fn macd_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.macd_lookback(fastperiod.value, slowperiod.value, signalperiod.value),
@@ -26048,27 +26628,27 @@ struct MacdextStream {
 #[pymethods]
 impl MacdextStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACDEXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACDEXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -26127,36 +26707,42 @@ fn macdext_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastmatype",
                     value: fastmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowmatype",
                     value: slowmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalmatype",
                     value: signalmatype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -26206,27 +26792,27 @@ struct MacdfixStream {
 #[pymethods]
 impl MacdfixStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACDFIX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MACDFIX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -26279,6 +26865,7 @@ fn macdfix_stream(
                 value: signalperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.macdfix_lookback(signalperiod.value),
             move |core, inputs| {
@@ -26306,27 +26893,27 @@ struct MamaStream {
 #[pymethods]
 impl MamaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -26381,12 +26968,14 @@ fn mama_stream(
                     value: fastlimit.0,
                     min: 0.01,
                     max: 0.99,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "slowlimit",
                     value: slowlimit.0,
                     min: 0.01,
                     max: 0.99,
+                    integer: false,
                 },
             ],
             |core| core.mama_lookback(fastlimit.0, slowlimit.0),
@@ -26415,27 +27004,39 @@ struct MarketfiStream {
 #[pymethods]
 impl MarketfiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MARKETFI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("volume", volume)],
-                self.inner.update(high, low, volume),
+                &[("high", high.0), ("low", low.0), ("volume", volume.0)],
+                self.inner.update(high.0, low.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MARKETFI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("volume", volume)],
-                self.inner.peek(high, low, volume),
+                &[("high", high.0), ("low", low.0), ("volume", volume.0)],
+                self.inner.peek(high.0, low.0, volume.0),
             )
         })
     }
@@ -26511,27 +27112,27 @@ struct MassiStream {
 #[pymethods]
 impl MassiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MASSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MASSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -26587,12 +27188,14 @@ fn massi_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.massi_lookback(fastperiod.value, slowperiod.value),
@@ -26621,27 +27224,32 @@ struct MavpStream {
 #[pymethods]
 impl MavpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64, periods: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real: call::Real,
+        periods: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAVP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real), ("periods", periods)],
-                self.inner.update(real, periods),
+                &[("real", real.0), ("periods", periods.0)],
+                self.inner.update(real.0, periods.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64, periods: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real, periods: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAVP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real), ("periods", periods)],
-                self.inner.peek(real, periods),
+                &[("real", real.0), ("periods", periods.0)],
+                self.inner.peek(real.0, periods.0),
             )
         })
     }
@@ -26698,18 +27306,21 @@ fn mavp_stream(
                     value: minperiod.given,
                     min: 1.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "maxperiod",
                     value: maxperiod.given,
                     min: 1.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -26750,27 +27361,27 @@ struct MaxStream {
 #[pymethods]
 impl MaxStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -26823,6 +27434,7 @@ fn max_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.max_lookback(timeperiod.value),
             move |core, inputs| {
@@ -26850,27 +27462,27 @@ struct MaxindexStream {
 #[pymethods]
 impl MaxindexStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAXINDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MAXINDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -26923,6 +27535,7 @@ fn maxindex_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.maxindex_lookback(timeperiod.value),
             move |core, inputs| {
@@ -26950,27 +27563,27 @@ struct McgdStream {
 #[pymethods]
 impl McgdStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MCGD_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MCGD_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27023,6 +27636,7 @@ fn mcgd_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mcgd_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27050,27 +27664,27 @@ struct MedianStream {
 #[pymethods]
 impl MedianStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MEDIAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MEDIAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27123,6 +27737,7 @@ fn median_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.median_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27150,27 +27765,27 @@ struct MedpriceStream {
 #[pymethods]
 impl MedpriceStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MEDPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MEDPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -27248,10 +27863,10 @@ impl MfiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MFI_OUTPUTS.output(
@@ -27259,12 +27874,12 @@ impl MfiStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -27273,10 +27888,10 @@ impl MfiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MFI_OUTPUTS.output(
@@ -27284,12 +27899,12 @@ impl MfiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -27345,6 +27960,7 @@ fn mfi_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mfi_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27372,27 +27988,27 @@ struct MidpointStream {
 #[pymethods]
 impl MidpointStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIDPOINT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIDPOINT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27445,6 +28061,7 @@ fn midpoint_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.midpoint_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27472,27 +28089,27 @@ struct MidpriceStream {
 #[pymethods]
 impl MidpriceStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIDPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIDPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -27546,6 +28163,7 @@ fn midprice_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.midprice_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27573,27 +28191,27 @@ struct MinStream {
 #[pymethods]
 impl MinStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27646,6 +28264,7 @@ fn min_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.min_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27673,27 +28292,27 @@ struct MinindexStream {
 #[pymethods]
 impl MinindexStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MININDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MININDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27746,6 +28365,7 @@ fn minindex_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minindex_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27773,27 +28393,27 @@ struct MinmaxStream {
 #[pymethods]
 impl MinmaxStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINMAX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINMAX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27846,6 +28466,7 @@ fn minmax_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minmax_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27873,27 +28494,27 @@ struct MinmaxindexStream {
 #[pymethods]
 impl MinmaxindexStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINMAXINDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINMAXINDEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -27946,6 +28567,7 @@ fn minmaxindex_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minmaxindex_lookback(timeperiod.value),
             move |core, inputs| {
@@ -27973,27 +28595,39 @@ struct MinusDiStream {
 #[pymethods]
 impl MinusDiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINUS_DI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINUS_DI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -28048,6 +28682,7 @@ fn minus_di_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minus_di_lookback(timeperiod.value),
             move |core, inputs| {
@@ -28075,27 +28710,27 @@ struct MinusDmStream {
 #[pymethods]
 impl MinusDmStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINUS_DM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MINUS_DM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -28149,6 +28784,7 @@ fn minus_dm_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.minus_dm_lookback(timeperiod.value),
             move |core, inputs| {
@@ -28176,27 +28812,27 @@ struct MomStream {
 #[pymethods]
 impl MomStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MOM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MOM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -28249,6 +28885,7 @@ fn mom_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.mom_lookback(timeperiod.value),
             move |core, inputs| {
@@ -28276,27 +28913,32 @@ struct MultStream {
 #[pymethods]
 impl MultStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MULT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             MULT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -28371,27 +29013,39 @@ struct NatrStream {
 #[pymethods]
 impl NatrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             NATR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             NATR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -28446,6 +29100,7 @@ fn natr_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.natr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -28473,27 +29128,32 @@ struct NviStream {
 #[pymethods]
 impl NviStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        close: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             NVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("close", close), ("volume", volume)],
-                self.inner.update(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.update(close.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, close: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             NVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("close", close), ("volume", volume)],
-                self.inner.peek(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.peek(close.0, volume.0),
             )
         })
     }
@@ -28568,27 +29228,32 @@ struct ObvStream {
 #[pymethods]
 impl ObvStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             OBV_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real), ("volume", volume)],
-                self.inner.update(real, volume),
+                &[("real", real.0), ("volume", volume.0)],
+                self.inner.update(real.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             OBV_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real), ("volume", volume)],
-                self.inner.peek(real, volume),
+                &[("real", real.0), ("volume", volume.0)],
+                self.inner.peek(real.0, volume.0),
             )
         })
     }
@@ -28663,27 +29328,27 @@ struct PercentbStream {
 #[pymethods]
 impl PercentbStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTB_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTB_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -28740,24 +29405,28 @@ fn percentb_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdevup",
                     value: nbdevup.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "nbdevdn",
                     value: nbdevdn.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -28799,27 +29468,27 @@ struct PercentileStream {
 #[pymethods]
 impl PercentileStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTILE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTILE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -28874,12 +29543,14 @@ fn percentile_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 10000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "percentile",
                     value: percentile.0,
                     min: 0.0,
                     max: 100.0,
+                    integer: false,
                 },
             ],
             |core| core.percentile_lookback(timeperiod.value, percentile.0),
@@ -28908,27 +29579,27 @@ struct PercentrankStream {
 #[pymethods]
 impl PercentrankStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTRANK_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PERCENTRANK_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -28981,6 +29652,7 @@ fn percentrank_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.percentrank_lookback(timeperiod.value),
             move |core, inputs| {
@@ -29008,27 +29680,39 @@ struct PlusDiStream {
 #[pymethods]
 impl PlusDiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PLUS_DI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PLUS_DI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -29083,6 +29767,7 @@ fn plus_di_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.plus_di_lookback(timeperiod.value),
             move |core, inputs| {
@@ -29110,27 +29795,27 @@ struct PlusDmStream {
 #[pymethods]
 impl PlusDmStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PLUS_DM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PLUS_DM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -29184,6 +29869,7 @@ fn plus_dm_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.plus_dm_lookback(timeperiod.value),
             move |core, inputs| {
@@ -29211,27 +29897,27 @@ struct PpoStream {
 #[pymethods]
 impl PpoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PPO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PPO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -29287,18 +29973,21 @@ fn ppo_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -29338,27 +30027,39 @@ struct PsoStream {
 #[pymethods]
 impl PsoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PSO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PSO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -29415,12 +30116,14 @@ fn pso_stream(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "emaperiod",
                     value: emaperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.pso_lookback(fastk_period.value, emaperiod.value),
@@ -29455,27 +30158,32 @@ struct PviStream {
 #[pymethods]
 impl PviStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        close: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("close", close), ("volume", volume)],
-                self.inner.update(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.update(close.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, close: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("close", close), ("volume", volume)],
-                self.inner.peek(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.peek(close.0, volume.0),
             )
         })
     }
@@ -29550,27 +30258,27 @@ struct PvoStream {
 #[pymethods]
 impl PvoStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVO_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("volume", volume)],
-                self.inner.update(volume),
+                &[("volume", volume.0)],
+                self.inner.update(volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVO_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("volume", volume)],
-                self.inner.peek(volume),
+                &[("volume", volume.0)],
+                self.inner.peek(volume.0),
             )
         })
     }
@@ -29626,18 +30334,21 @@ fn pvo_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "matype",
                     value: matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -29677,27 +30388,32 @@ struct PvtStream {
 #[pymethods]
 impl PvtStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        close: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("close", close), ("volume", volume)],
-                self.inner.update(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.update(close.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, close: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, close: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             PVT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("close", close), ("volume", volume)],
-                self.inner.peek(close, volume),
+                &[("close", close.0), ("volume", volume.0)],
+                self.inner.peek(close.0, volume.0),
             )
         })
     }
@@ -29772,27 +30488,32 @@ struct QstickStream {
 #[pymethods]
 impl QstickStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, open: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        open: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             QSTICK_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("open", open), ("close", close)],
-                self.inner.update(open, close),
+                &[("open", open.0), ("close", close.0)],
+                self.inner.update(open.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, open: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, open: call::Real, close: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             QSTICK_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("open", open), ("close", close)],
-                self.inner.peek(open, close),
+                &[("open", open.0), ("close", close.0)],
+                self.inner.peek(open.0, close.0),
             )
         })
     }
@@ -29846,6 +30567,7 @@ fn qstick_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.qstick_lookback(timeperiod.value),
             move |core, inputs| {
@@ -29873,27 +30595,27 @@ struct RmaStream {
 #[pymethods]
 impl RmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -29946,6 +30668,7 @@ fn rma_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rma_lookback(timeperiod.value),
             move |core, inputs| {
@@ -29973,27 +30696,27 @@ struct RocStream {
 #[pymethods]
 impl RocStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30046,6 +30769,7 @@ fn roc_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.roc_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30073,27 +30797,27 @@ struct RocpStream {
 #[pymethods]
 impl RocpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30146,6 +30870,7 @@ fn rocp_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocp_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30173,27 +30898,27 @@ struct RocrStream {
 #[pymethods]
 impl RocrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30246,6 +30971,7 @@ fn rocr_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30273,27 +30999,27 @@ struct Rocr100Stream {
 #[pymethods]
 impl Rocr100Stream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCR100_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROCR100_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30346,6 +31072,7 @@ fn rocr100_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rocr100_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30376,10 +31103,10 @@ impl RogerssatchellStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROGERSSATCHELL_OUTPUTS.output(
@@ -30387,12 +31114,12 @@ impl RogerssatchellStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -30401,10 +31128,10 @@ impl RogerssatchellStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ROGERSSATCHELL_OUTPUTS.output(
@@ -30412,12 +31139,12 @@ impl RogerssatchellStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -30477,12 +31204,14 @@ fn rogerssatchell_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "annualization",
                     value: annualization.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.rogerssatchell_lookback(timeperiod.value, annualization.0),
@@ -30518,27 +31247,27 @@ struct RsiStream {
 #[pymethods]
 impl RsiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30591,6 +31320,7 @@ fn rsi_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rsi_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30618,27 +31348,27 @@ struct RviStream {
 #[pymethods]
 impl RviStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -30693,12 +31423,14 @@ fn rvi_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
                     value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.rvi_lookback(timeperiod.value, stddevperiod.value),
@@ -30727,27 +31459,27 @@ struct RvirStream {
 #[pymethods]
 impl RvirStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVIR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVIR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -30803,12 +31535,14 @@ fn rvir_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "stddevperiod",
                     value: stddevperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.rvir_lookback(timeperiod.value, stddevperiod.value),
@@ -30837,27 +31571,27 @@ struct RvolStream {
 #[pymethods]
 impl RvolStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVOL_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("volume", volume)],
-                self.inner.update(volume),
+                &[("volume", volume.0)],
+                self.inner.update(volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             RVOL_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("volume", volume)],
-                self.inner.peek(volume),
+                &[("volume", volume.0)],
+                self.inner.peek(volume.0),
             )
         })
     }
@@ -30910,6 +31644,7 @@ fn rvol_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.rvol_lookback(timeperiod.value),
             move |core, inputs| {
@@ -30937,27 +31672,27 @@ struct SarStream {
 #[pymethods]
 impl SarStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SAR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SAR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -31013,12 +31748,14 @@ fn sar_stream(
                     value: acceleration.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "maximum",
                     value: maximum.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.sar_lookback(acceleration.0, maximum.0),
@@ -31047,27 +31784,27 @@ struct SarextStream {
 #[pymethods]
 impl SarextStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SAREXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SAREXT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -31129,48 +31866,56 @@ fn sarext_stream(
                     value: startvalue.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "offsetonreverse",
                     value: offsetonreverse.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationinitlong",
                     value: accelerationinitlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationlong",
                     value: accelerationlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationmaxlong",
                     value: accelerationmaxlong.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationinitshort",
                     value: accelerationinitshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationshort",
                     value: accelerationshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "accelerationmaxshort",
                     value: accelerationmaxshort.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| {
@@ -31224,10 +31969,10 @@ impl SiStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SI_OUTPUTS.output(
@@ -31235,12 +31980,12 @@ impl SiStream {
                 self.begin,
                 "update",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.update(open, high, low, close),
+                self.inner.update(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -31249,10 +31994,10 @@ impl SiStream {
     fn peek(
         &self,
         py: Python<'_>,
-        open: f64,
-        high: f64,
-        low: f64,
-        close: f64,
+        open: call::Real,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SI_OUTPUTS.output(
@@ -31260,12 +32005,12 @@ impl SiStream {
                 self.begin,
                 "peek",
                 &[
-                    ("open", open),
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
+                    ("open", open.0),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
                 ],
-                self.inner.peek(open, high, low, close),
+                self.inner.peek(open.0, high.0, low.0, close.0),
             )
         })
     }
@@ -31321,6 +32066,7 @@ fn si_stream(
                 value: limitmove.0,
                 min: 1e-08,
                 max: 3e+37,
+                integer: false,
             }],
             |core| core.si_lookback(limitmove.0),
             move |core, inputs| {
@@ -31348,27 +32094,27 @@ struct SinStream {
 #[pymethods]
 impl SinStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SIN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -31439,27 +32185,27 @@ struct SinhStream {
 #[pymethods]
 impl SinhStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SINH_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SINH_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -31530,27 +32276,27 @@ struct SmaStream {
 #[pymethods]
 impl SmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -31603,6 +32349,7 @@ fn sma_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.sma_lookback(timeperiod.value),
             move |core, inputs| {
@@ -31630,27 +32377,39 @@ struct SmiStream {
 #[pymethods]
 impl SmiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SMI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SMI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -31709,24 +32468,28 @@ fn smi_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastperiod",
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -31770,27 +32533,27 @@ struct SqrtStream {
 #[pymethods]
 impl SqrtStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SQRT_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SQRT_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -31861,27 +32624,39 @@ struct SqzmomStream {
 #[pymethods]
 impl SqzmomStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SQZMOM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SQZMOM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -31942,36 +32717,42 @@ fn sqzmom_stream(
                     value: bbperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "kcperiod",
                     value: kcperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "factorwide",
                     value: factorwide.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "factornormal",
                     value: factornormal.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "factornarrow",
                     value: factornarrow.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| {
@@ -32019,27 +32800,27 @@ struct StcStream {
 #[pymethods]
 impl StcStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -32095,18 +32876,21 @@ fn stc_stream(
                     value: fastperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowperiod",
                     value: slowperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "cycleperiod",
                     value: cycleperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.stc_lookback(fastperiod.value, slowperiod.value, cycleperiod.value),
@@ -32140,27 +32924,27 @@ struct StddevStream {
 #[pymethods]
 impl StddevStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STDDEV_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STDDEV_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -32215,12 +32999,14 @@ fn stddev_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.stddev_lookback(timeperiod.value, nbdev.0),
@@ -32249,27 +33035,39 @@ struct StochStream {
 #[pymethods]
 impl StochStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCH_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCH_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -32329,30 +33127,35 @@ fn stoch_stream(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_period",
                     value: slowk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowk_matype",
                     value: slowk_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_period",
                     value: slowd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "slowd_matype",
                     value: slowd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -32398,27 +33201,39 @@ struct StochfStream {
 #[pymethods]
 impl StochfStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCHF_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCHF_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -32476,18 +33291,21 @@ fn stochf_stream(
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
                     value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
                     value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -32529,27 +33347,27 @@ struct StochrsiStream {
 #[pymethods]
 impl StochrsiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCHRSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             STOCHRSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -32606,24 +33424,28 @@ fn stochrsi_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastk_period",
                     value: fastk_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_period",
                     value: fastd_period.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "fastd_matype",
                     value: fastd_matype.given,
                     min: 0.0,
                     max: 15.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -32665,27 +33487,32 @@ struct SubStream {
 #[pymethods]
 impl SubStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real0: call::Real,
+        real1: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUB_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.update(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.update(real0.0, real1.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real0: f64, real1: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real0: call::Real, real1: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUB_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real0", real0), ("real1", real1)],
-                self.inner.peek(real0, real1),
+                &[("real0", real0.0), ("real1", real1.0)],
+                self.inner.peek(real0.0, real1.0),
             )
         })
     }
@@ -32760,27 +33587,27 @@ struct SumStream {
 #[pymethods]
 impl SumStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUM_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUM_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -32833,6 +33660,7 @@ fn sum_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.sum_lookback(timeperiod.value),
             move |core, inputs| {
@@ -32860,27 +33688,39 @@ struct SupertrendStream {
 #[pymethods]
 impl SupertrendStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUPERTREND_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SUPERTREND_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -32937,12 +33777,14 @@ fn supertrend_stream(
                     value: timeperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "multiplier",
                     value: multiplier.0,
                     min: 0.0,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.supertrend_lookback(timeperiod.value, multiplier.0),
@@ -32977,27 +33819,27 @@ struct Swak2phpStream {
 #[pymethods]
 impl Swak2phpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_2PHP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_2PHP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33050,6 +33892,7 @@ fn swak_2php_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_2php_lookback(timeperiod.value),
             move |core, inputs| {
@@ -33077,27 +33920,27 @@ struct SwakBpStream {
 #[pymethods]
 impl SwakBpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_BP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_BP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33152,12 +33995,14 @@ fn swak_bp_stream(
                     value: timeperiod.given,
                     min: 5.0,
                     max: 2000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "delta",
                     value: delta.0,
                     min: 0.05,
                     max: 0.5,
+                    integer: false,
                 },
             ],
             |core| core.swak_bp_lookback(timeperiod.value, delta.0),
@@ -33186,27 +34031,27 @@ struct SwakButterStream {
 #[pymethods]
 impl SwakButterStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_BUTTER_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_BUTTER_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33259,6 +34104,7 @@ fn swak_butter_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_butter_lookback(timeperiod.value),
             move |core, inputs| {
@@ -33286,27 +34132,27 @@ struct SwakGaussStream {
 #[pymethods]
 impl SwakGaussStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_GAUSS_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_GAUSS_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33359,6 +34205,7 @@ fn swak_gauss_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 10000.0,
+                integer: true,
             }],
             |core| core.swak_gauss_lookback(timeperiod.value),
             move |core, inputs| {
@@ -33386,27 +34233,27 @@ struct SwakHpStream {
 #[pymethods]
 impl SwakHpStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_HP_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             SWAK_HP_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33459,6 +34306,7 @@ fn swak_hp_stream(
                 value: timeperiod.given,
                 min: 5.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.swak_hp_lookback(timeperiod.value),
             move |core, inputs| {
@@ -33486,27 +34334,27 @@ struct T3Stream {
 #[pymethods]
 impl T3Stream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             T3_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             T3_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33561,12 +34409,14 @@ fn t3_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "vfactor",
                     value: vfactor.0,
                     min: 0.0,
                     max: 1.0,
+                    integer: false,
                 },
             ],
             |core| core.t3_lookback(timeperiod.value, vfactor.0),
@@ -33595,27 +34445,27 @@ struct TanStream {
 #[pymethods]
 impl TanStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TAN_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33686,27 +34536,27 @@ struct TanhStream {
 #[pymethods]
 impl TanhStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TANH_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TANH_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33777,27 +34627,27 @@ struct TemaStream {
 #[pymethods]
 impl TemaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -33850,6 +34700,7 @@ fn tema_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.tema_lookback(timeperiod.value),
             move |core, inputs| {
@@ -33877,27 +34728,39 @@ struct TrangeStream {
 #[pymethods]
 impl TrangeStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRANGE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRANGE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -33973,27 +34836,27 @@ struct TrimaStream {
 #[pymethods]
 impl TrimaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRIMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRIMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34046,6 +34909,7 @@ fn trima_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.trima_lookback(timeperiod.value),
             move |core, inputs| {
@@ -34073,27 +34937,27 @@ struct TrixStream {
 #[pymethods]
 impl TrixStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRIX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TRIX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34146,6 +35010,7 @@ fn trix_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.trix_lookback(timeperiod.value),
             move |core, inputs| {
@@ -34173,27 +35038,27 @@ struct TsfStream {
 #[pymethods]
 impl TsfStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TSF_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TSF_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34246,6 +35111,7 @@ fn tsf_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.tsf_lookback(timeperiod.value),
             move |core, inputs| {
@@ -34273,27 +35139,27 @@ struct TsiStream {
 #[pymethods]
 impl TsiStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TSI_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34348,12 +35214,14 @@ fn tsi_stream(
                     value: firstperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "secondperiod",
                     value: secondperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.tsi_lookback(firstperiod.value, secondperiod.value),
@@ -34382,27 +35250,39 @@ struct TyppriceStream {
 #[pymethods]
 impl TyppriceStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TYPPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             TYPPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -34478,27 +35358,39 @@ struct UltoscStream {
 #[pymethods]
 impl UltoscStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ULTOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ULTOSC_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -34556,18 +35448,21 @@ fn ultosc_stream(
                     value: timeperiod1.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "timeperiod2",
                     value: timeperiod2.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "timeperiod3",
                     value: timeperiod3.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.ultosc_lookback(timeperiod1.value, timeperiod2.value, timeperiod3.value),
@@ -34603,27 +35498,27 @@ struct VarStream {
 #[pymethods]
 impl VarStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VAR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VAR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34678,12 +35573,14 @@ fn var_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "nbdev",
                     value: nbdev.0,
                     min: -3e+37,
                     max: 3e+37,
+                    integer: false,
                 },
             ],
             |core| core.var_lookback(timeperiod.value, nbdev.0),
@@ -34712,27 +35609,27 @@ struct VhfStream {
 #[pymethods]
 impl VhfStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VHF_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VHF_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34785,6 +35682,7 @@ fn vhf_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vhf_lookback(timeperiod.value),
             move |core, inputs| {
@@ -34812,27 +35710,27 @@ struct VidyaStream {
 #[pymethods]
 impl VidyaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VIDYA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VIDYA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -34887,12 +35785,14 @@ fn vidya_stream(
                     value: timeperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "cmoperiod",
                     value: cmoperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.vidya_lookback(timeperiod.value, cmoperiod.value),
@@ -34921,27 +35821,39 @@ struct VortexStream {
 #[pymethods]
 impl VortexStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VORTEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VORTEX_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -34996,6 +35908,7 @@ fn vortex_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vortex_lookback(timeperiod.value),
             move |core, inputs| {
@@ -35026,10 +35939,10 @@ impl VwapStream {
     fn update(
         &mut self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VWAP_OUTPUTS.output(
@@ -35037,12 +35950,12 @@ impl VwapStream {
                 self.begin,
                 "update",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.update(high, low, close, volume),
+                self.inner.update(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -35051,10 +35964,10 @@ impl VwapStream {
     fn peek(
         &self,
         py: Python<'_>,
-        high: f64,
-        low: f64,
-        close: f64,
-        volume: f64,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+        volume: call::Real,
     ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VWAP_OUTPUTS.output(
@@ -35062,12 +35975,12 @@ impl VwapStream {
                 self.begin,
                 "peek",
                 &[
-                    ("high", high),
-                    ("low", low),
-                    ("close", close),
-                    ("volume", volume),
+                    ("high", high.0),
+                    ("low", low.0),
+                    ("close", close.0),
+                    ("volume", volume.0),
                 ],
-                self.inner.peek(high, low, close, volume),
+                self.inner.peek(high.0, low.0, close.0, volume.0),
             )
         })
     }
@@ -35144,27 +36057,32 @@ struct VwmaStream {
 #[pymethods]
 impl VwmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        real: call::Real,
+        volume: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VWMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real), ("volume", volume)],
-                self.inner.update(real, volume),
+                &[("real", real.0), ("volume", volume.0)],
+                self.inner.update(real.0, volume.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64, volume: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real, volume: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             VWMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real), ("volume", volume)],
-                self.inner.peek(real, volume),
+                &[("real", real.0), ("volume", volume.0)],
+                self.inner.peek(real.0, volume.0),
             )
         })
     }
@@ -35218,6 +36136,7 @@ fn vwma_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.vwma_lookback(timeperiod.value),
             move |core, inputs| {
@@ -35245,27 +36164,39 @@ struct WadStream {
 #[pymethods]
 impl WadStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WAD_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WAD_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -35341,27 +36272,39 @@ struct WavetrendStream {
 #[pymethods]
 impl WavetrendStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WAVETREND_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WAVETREND_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -35419,18 +36362,21 @@ fn wavetrend_stream(
                     value: channelperiod.given,
                     min: 2.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "averageperiod",
                     value: averageperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
                 call::ParamDesc {
                     name: "signalperiod",
                     value: signalperiod.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| {
@@ -35472,27 +36418,39 @@ struct WclpriceStream {
 #[pymethods]
 impl WclpriceStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WCLPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WCLPRICE_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -35568,27 +36526,39 @@ struct WillrStream {
 #[pymethods]
 impl WillrStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn update(
+        &mut self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WILLR_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.update(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.update(high.0, low.0, close.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64, close: f64) -> PyResult<Py<PyAny>> {
+    fn peek(
+        &self,
+        py: Python<'_>,
+        high: call::Real,
+        low: call::Real,
+        close: call::Real,
+    ) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WILLR_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low), ("close", close)],
-                self.inner.peek(high, low, close),
+                &[("high", high.0), ("low", low.0), ("close", close.0)],
+                self.inner.peek(high.0, low.0, close.0),
             )
         })
     }
@@ -35643,6 +36613,7 @@ fn willr_stream(
                 value: timeperiod.given,
                 min: 2.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.willr_lookback(timeperiod.value),
             move |core, inputs| {
@@ -35670,27 +36641,27 @@ struct WmaStream {
 #[pymethods]
 impl WmaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             WMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -35743,6 +36714,7 @@ fn wma_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.wma_lookback(timeperiod.value),
             move |core, inputs| {
@@ -35774,27 +36746,27 @@ struct ZigzagStream {
 #[pymethods]
 impl ZigzagStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ZIGZAG_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("high", high), ("low", low)],
-                self.inner.update(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.update(high.0, low.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, high: f64, low: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, high: call::Real, low: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ZIGZAG_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("high", high), ("low", low)],
-                self.inner.peek(high, low),
+                &[("high", high.0), ("low", low.0)],
+                self.inner.peek(high.0, low.0),
             )
         })
     }
@@ -35850,12 +36822,14 @@ fn zigzag_stream(
                     value: sensitivity.0,
                     min: 0.0,
                     max: 100.0,
+                    integer: false,
                 },
                 call::ParamDesc {
                     name: "mintrendlength",
                     value: mintrendlength.given,
                     min: 1.0,
                     max: 100000.0,
+                    integer: true,
                 },
             ],
             |core| core.zigzag_lookback(sensitivity.0, mintrendlength.value),
@@ -35884,27 +36858,27 @@ struct ZlemaStream {
 #[pymethods]
 impl ZlemaStream {
     /// Takes the bar; returns the new output.
-    fn update(&mut self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn update(&mut self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ZLEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "update",
-                &[("real", real)],
-                self.inner.update(real),
+                &[("real", real.0)],
+                self.inner.update(real.0),
             )
         })
     }
 
     /// What the next bar would give; the stream is unchanged.
-    fn peek(&self, py: Python<'_>, real: f64) -> PyResult<Py<PyAny>> {
+    fn peek(&self, py: Python<'_>, real: call::Real) -> PyResult<Py<PyAny>> {
         guarded(|| {
             ZLEMA_OUTPUTS.output(
                 py,
                 self.begin,
                 "peek",
-                &[("real", real)],
-                self.inner.peek(real),
+                &[("real", real.0)],
+                self.inner.peek(real.0),
             )
         })
     }
@@ -35957,6 +36931,7 @@ fn zlema_stream(
                 value: timeperiod.given,
                 min: 1.0,
                 max: 100000.0,
+                integer: true,
             }],
             |core| core.zlema_lookback(timeperiod.value),
             move |core, inputs| {
