@@ -12,22 +12,18 @@ use crate::settings::Settings;
 use crate::talib_error;
 
 /// What an output holds: a real, an integer, or an index into the input (shifted past the skipped leading NaN).
-#[expect(
-    dead_code,
-    reason = "integer and index outputs arrive with the functions that have them"
-)]
 #[derive(Clone, Copy)]
 pub enum OutKind {
     Real,
     Integer,
+    #[expect(
+        dead_code,
+        reason = "index outputs arrive with the functions that have them"
+    )]
     Index,
 }
 
 /// One output's slice from its first computed bar, as the crate writes it.
-#[expect(
-    dead_code,
-    reason = "integer and index outputs arrive with the functions that have them"
-)]
 pub enum Out<'a> {
     Real(&'a mut [f64]),
     Int(&'a mut [i32]),
@@ -43,10 +39,6 @@ impl Out<'_> {
     }
 
     /// The slice of an integer or index output.
-    #[expect(
-        dead_code,
-        reason = "integer and index outputs arrive with the functions that have them"
-    )]
     pub fn int(&mut self) -> &mut [i32] {
         match self {
             Out::Int(slice) => slice,

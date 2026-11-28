@@ -66,6 +66,35 @@ pub const CANDLE_TYPES: [CandleSettingType; 11] = [
     CandleSettingType::Equal,
 ];
 
+/// `CDLDOJI`: Doji.
+#[pyfunction]
+fn cdldoji(
+    py: Python<'_>,
+    open: PyReadonlyArray1<'_, f64>,
+    high: PyReadonlyArray1<'_, f64>,
+    low: PyReadonlyArray1<'_, f64>,
+    close: PyReadonlyArray1<'_, f64>,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<Py<PyAny>> {
+    guarded(|| {
+        let [o0] = call::run(
+            py,
+            "CDLDOJI",
+            vec![owned(open), owned(high), owned(low), owned(close)],
+            Settings::new(unstable, candles)?,
+            &[],
+            |core| core.cdldoji_lookback(),
+            move |core, end, inputs, outs| {
+                let [o0] = outs;
+                core.cdldoji(0, end, inputs[0], inputs[1], inputs[2], inputs[3], o0.int())
+            },
+            [call::OutKind::Integer],
+        )?;
+        Ok(o0)
+    })
+}
+
 /// `EMA`: Exponential Moving Average.
 #[pyfunction]
 fn ema(
@@ -126,6 +155,7 @@ fn sin(
 
 /// Registers every binding on the native module.
 pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {
+    m.add_function(wrap_pyfunction!(cdldoji, m)?)?;
     m.add_function(wrap_pyfunction!(ema, m)?)?;
     m.add_function(wrap_pyfunction!(sin, m)?)?;
     Ok(())

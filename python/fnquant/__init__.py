@@ -5,7 +5,7 @@ from importlib.metadata import version
 
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant._errors import KernelPanic, TALibError
-from fnquant._functions import ema, sin
+from fnquant._functions import cdldoji, ema, sin
 from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, CandleSetting, CandleSettings, MAType, RangeType, UnstableId
 
 __version__ = version("fnquant")
@@ -23,6 +23,7 @@ __all__ = [
     "TALibError",
     "UnstableId",
     "__version__",
+    "cdldoji",
     "ema",
     "sin",
 ]

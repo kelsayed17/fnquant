@@ -8,39 +8,40 @@ import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
-from cases import WALK, datasets, param_cases
+from cases import WALK, datasets, inputs_for, ohlc, param_cases
+from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
 from support import FUNCS, assert_same_bits, expected
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
 
-# Every generated function with one real input.
-SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"]) and [i["kind"] for i in f["inputs"]] == ["real"]]
+# Every generated function.
+SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"])]
 EMA_ID = fq.UnstableId.EMA.value
 
 
-def call(fn: dict[str, Any], x: object, params: list[int | float], **settings: object) -> Any:  # noqa: ANN401
-    return getattr(fq, fn["py"])(x, *params, **settings)
+def call(fn: dict[str, Any], inputs: list[Any], params: list[int | float], **settings: object) -> Any:  # noqa: ANN401
+    return getattr(fq, fn["py"])(*inputs, *params, **settings)
 
 
-def test_slice_is_ema_and_sin() -> None:
-    assert {f["name"] for f in SLICE} >= {"EMA", "SIN"}
+def test_slice() -> None:
+    assert {f["name"] for f in SLICE} >= {"EMA", "SIN", "CDLDOJI"}
 
 
 @pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
 def test_matches_crate(fn: dict[str, Any]) -> None:
-    for label, x in datasets(fn):
+    for label, xs in datasets(fn):
         for params in param_cases(fn):
             try:
-                want = expected(fn["name"], [x], params)[0]
+                want = expected(fn["name"], xs, params)[0]
             except fq.TALibError as error:
                 refused = error.code
             else:
-                assert_same_bits(call(fn, x, params), want)
+                assert_same_bits(call(fn, xs, params), want)
                 continue
             with pytest.raises(fq.TALibError) as caught:
-                call(fn, x, params)
+                call(fn, xs, params)
             assert (caught.value.function, caught.value.code) == (fn["name"], refused), (label, params)
 
 
@@ -63,9 +64,9 @@ def test_refuses_unread_setting() -> None:
 
 @pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
 def test_all_nan(fn: dict[str, Any]) -> None:
-    out = call(fn, np.full(50, np.nan), [p["default"] for p in fn["params"]])
+    out = call(fn, inputs_for(fn, np.full(50, np.nan)), [p["default"] for p in fn["params"]])
     assert out.shape == (50,)
-    assert np.isnan(out).all()
+    assert (np.isnan(out) if out.dtype == np.float64 else out == 0).all()
 
 
 def test_shorter_than_lookback() -> None:
@@ -147,3 +148,36 @@ def test_exports() -> None:
     assert {"ema", "sin", "TALibError", "CandleSettings", "TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
     assert "_native" not in fq.__all__
     assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
+
+
+def test_cdldoji_matches_default_candles() -> None:
+    xs = ohlc(WALK)
+    assert_same_bits(fq.cdldoji(*xs, candles=fq.CandleSettings()), fq.cdldoji(*xs))
+
+
+def test_candles() -> None:
+    xs = ohlc(WALK)
+    custom = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 0.5))
+    numbers = candle_tuple(custom)
+    got = fq.cdldoji(*xs, candles=custom)
+    assert_same_bits(got, expected("CDLDOJI", xs, [], candles=numbers)[0])
+    assert not np.array_equal(got, fq.cdldoji(*xs))
+
+
+def test_int_output_dtype() -> None:
+    out = fq.cdldoji(*ohlc(WALK))
+    assert out.dtype == np.int32
+    assert out.shape == WALK.shape
+    lookback = fq._native._testkit.lookback("CDLDOJI", [], [], None)
+    assert lookback > 0
+    assert (out[:lookback] == 0).all()
+    assert out.any()
+    lead = WALK.copy()
+    lead[:5] = np.nan
+    assert (fq.cdldoji(*ohlc(lead))[:5] == 0).all()
+
+
+def test_unequal_lengths() -> None:
+    o, h, lo, c = ohlc(WALK)
+    with pytest.raises(ValueError, match="CDLDOJI"):
+        fq.cdldoji(o, h, lo, c[:-1])

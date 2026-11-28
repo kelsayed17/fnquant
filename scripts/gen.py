@@ -116,7 +116,7 @@ pub fn func_id(name: &str) -> Option<FuncId> {{
 
 
 # shortcut: the functions generated so far; Task 13 widens this to every function in the spec.
-SLICE = {"EMA", "SIN"}
+SLICE = {"EMA", "SIN", "CDLDOJI"}
 RUST_PARAM = {"int": "i32", "real": "f64"}
 PY_PARAM = {"int": "int", "real": "float", "int_list": "int", "real_list": "float"}
 SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings", "MAType", "RangeType", "UnstableId"]
@@ -292,8 +292,9 @@ def functions_py(spec: Spec) -> str:
     settings_import = f"from fnquant._settings import {', '.join(settings)}\n" if settings else ""
     body = "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
-# The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them.
-# ruff: noqa: TC001, TC002, TC003
+# The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them; `open` is the
+# crate's input name and the argument's.
+# ruff: noqa: A002, TC001, TC002, TC003
 \"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
 
 {mapping}import numpy as np
@@ -343,6 +344,7 @@ def native_pyi(spec: Spec) -> str:
         for fn in sliced(spec)
     )
     return f"""# {HEADER}
+# ruff: noqa: A002
 import numpy as np
 from numpy.typing import NDArray
 
