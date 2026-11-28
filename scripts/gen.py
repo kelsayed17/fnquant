@@ -673,10 +673,12 @@ __all__ = [
 {exports}
 ]
 
-# Each public function and class names this module as its own, so pickles, tracebacks and `help` show `fnquant.MACD`
-# and `fnquant.TALibError`, never the private module that defines it.
+# Each public function names this module as its own, so pickles and `help` show `fnquant.sma`, not the private module
+# that defines it. A class keeps its defining module: `inspect.getsource` finds a class's file through it, where a
+# function's code object holds its own. So a pickled result names `fnquant._functions.MACD`, and the private modules
+# keep their names.
 for _public in [*map(globals().get, __all__), max, min, sum]:
-    if callable(_public):
+    if callable(_public) and not isinstance(_public, type):
         _public.__module__ = __name__
 del _public
 """
