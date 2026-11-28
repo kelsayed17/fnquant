@@ -11,8 +11,12 @@ use pyo3::sync::PyOnceLock;
 use pyo3::types::PyTuple;
 use ta_lib::RetCode;
 
+mod call;
+mod convert;
+mod generated;
 #[cfg(feature = "testkit")]
 mod generated_testkit;
+mod settings;
 #[cfg(feature = "testkit")]
 mod testkit;
 
@@ -83,6 +87,7 @@ fn bad_param_hook(py: Python<'_>) -> PyResult<()> {
 fn native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(panic_hook, m)?)?;
     m.add_function(wrap_pyfunction!(bad_param_hook, m)?)?;
+    generated::register(m)?;
     #[cfg(feature = "testkit")]
     testkit::register(m)?;
     Ok(())

@@ -8,7 +8,9 @@ use pyo3::types::PyInt;
 use ta_lib::abstract_api::{FuncId, InputType, OutputType};
 use ta_lib::{CandleSetting, Core, RangeType, RetCode};
 
-use crate::generated_testkit::{CANDLE_TYPES, func_id, unstable_id};
+use crate::generated::{CANDLE_TYPES, unstable_id};
+use crate::generated_testkit::func_id;
+use crate::settings::whole;
 use crate::{guarded, talib_error};
 
 enum Param {
@@ -84,18 +86,6 @@ fn run(
     Ok((range.beg_idx, outs))
 }
 
-/// `x` as an `i32`, or a `ValueError` when it is not finite, fractional or out of range.
-fn whole(x: f64, what: &str) -> PyResult<i32> {
-    if x.is_finite() && x.fract() == 0.0 && (f64::from(i32::MIN)..=f64::from(i32::MAX)).contains(&x)
-    {
-        Ok(x as i32)
-    } else {
-        Err(value_error(format!(
-            "candle {what} must be a whole number in the i32 range, got {x}"
-        )))
-    }
-}
-
 fn value_error(message: String) -> PyErr {
     PyValueError::new_err(message)
 }
@@ -108,7 +98,7 @@ fn call_hook<'py>(
     name: &str,
     inputs: Vec<PyReadonlyArray1<'py, f64>>,
     params: Vec<Bound<'py, PyAny>>,
-    unstable: Vec<(i32, u32)>,
+    unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(usize, Vec<Bound<'py, PyAny>>)> {
     guarded(|| {

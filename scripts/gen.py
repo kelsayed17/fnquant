@@ -100,13 +100,10 @@ class CandleSettings:
 
 
 def testkit_rs(spec: Spec) -> str:
-    """crates/native/src/generated_testkit.rs: name and id lookups for the oracle."""
+    """crates/native/src/generated_testkit.rs: the name lookup for the oracle."""
     funcs = "\n".join(f'        "{f["name"]}" => FuncId::{f["name"]},' for f in spec["functions"])
-    unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
-    candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
     return f"""// {HEADER}
 use ta_lib::abstract_api::FuncId;
-use ta_lib::{{CandleSettingType, FuncUnstId}};
 
 /// The crate's function for an upper-case TA-Lib name.
 pub fn func_id(name: &str) -> Option<FuncId> {{
@@ -115,9 +112,101 @@ pub fn func_id(name: &str) -> Option<FuncId> {{
         _ => return None,
     }})
 }}
+"""
+
+
+# shortcut: the functions generated so far; Task 13 widens this to every function in the spec.
+SLICE = {"EMA", "SIN"}
+RUST_PARAM = {"int": "i32", "real": "f64"}
+PY_PARAM = {"int": "int", "real": "float", "int_list": "int", "real_list": "float"}
+SETTINGS_TYPES = ["AUTO_PREC_4", "AUTO_PREC_8", "CandleSetting", "CandleSettings", "MAType", "RangeType", "UnstableId"]
+
+
+def sliced(spec: Spec) -> list[Spec]:
+    """The functions generated so far, in spec order."""
+    return [f for f in spec["functions"] if f["name"] in SLICE]
+
+
+def series(fn: Spec) -> list[str]:
+    """The function's input series in crate order: a price input's columns, else the input itself."""
+    return [column for i in fn["inputs"] for column in (i["columns"] or [i["name"]])]
+
+
+def out_kind(output: Spec) -> str:
+    """The driver's `OutKind` for an output."""
+    if output["index"]:
+        return "Index"
+    return "Integer" if output["kind"] == "integer" else "Real"
+
+
+def binding_rs(fn: Spec) -> str:
+    """One `#[pyfunction]`: its arguments bound into `call::run` with two closures, the lookback and the call."""
+    name, params, outputs = fn["name"], fn["params"], fn["outputs"]
+    crate = name.lower()
+    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in params]
+    descs = ", ".join(
+        f'call::ParamDesc {{ name: "{p["name"]}", value: f64::from({p["name"]}), '
+        f"min: {float(p['min'])!r}, max: {float(p['max'])!r} }}"
+        for p in params
+    )
+    values = [p["name"] for p in params]
+    outs = [f"o{k}" for k in range(len(outputs))]
+    call_args = ["0", "end"] + [f"inputs[{k}]" for k in range(len(series(fn)))] + values
+    call_args += [f"{o}.{'real' if out['kind'] == 'real' else 'int'}()" for o, out in zip(outs, outputs, strict=True)]
+    kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in outputs)
+    pattern = f"[{', '.join(outs)}]"
+    single = len(outs) == 1
+    returns = outs[0] if single else f"({', '.join(outs)})"
+    ret_type = "Py<PyAny>" if single else f"({', '.join(['Py<PyAny>'] * len(outs))})"
+    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    return f"""
+/// `{name}`: {fn["hint"]}.
+#[pyfunction]
+fn {fn["py"]}(
+    py: Python<'_>, {", ".join(args)}, unstable: Vec<(u32, u32)>, candles: Option<Vec<f64>>,
+) -> PyResult<{ret_type}> {{
+    guarded(|| {{
+        let {pattern} = call::run(
+            py,
+            "{name}",
+            vec![{owned_inputs}],
+            Settings::new(unstable, candles)?,
+            &[{descs}],
+            |core| core.{crate}_lookback({", ".join(values)}),
+            move |core, end, inputs, outs| {{
+                let {pattern} = outs;
+                core.{crate}({", ".join(call_args)})
+            }},
+            [{kinds}],
+        )?;
+        Ok({returns})
+    }})
+}}
+"""
+
+
+def native_rs(spec: Spec) -> str:
+    """crates/native/src/generated.rs: the settings lookups, one binding per function, and their registration."""
+    unstable = "\n".join(f"        {u['id']} => FuncUnstId::{u['name']}," for u in spec["unstable_ids"])
+    candles = "\n".join(f"    CandleSettingType::{c['crate']}," for c in spec["candle_settings"])
+    bindings = "".join(binding_rs(fn) for fn in sliced(spec))
+    adds = "\n".join(f"    m.add_function(wrap_pyfunction!({fn['py']}, m)?)?;" for fn in sliced(spec))
+    return f"""// {HEADER}
+// Generated literals and closures are kept uniform across functions, so they read as the spec does.
+#![allow(clippy::unreadable_literal, clippy::redundant_closure_for_method_calls)]
+
+use numpy::PyReadonlyArray1;
+use pyo3::prelude::*;
+use ta_lib::{{CandleSettingType, FuncUnstId}};
+
+use crate::call;
+use crate::convert::owned;
+use crate::guarded;
+use crate::settings::Settings;
 
 /// The crate's unstable-period id for a spec id.
-pub fn unstable_id(id: i32) -> Option<FuncUnstId> {{
+pub fn unstable_id(id: u32) -> Option<FuncUnstId> {{
     Some(match id {{
 {unstable}
         _ => return None,
@@ -128,6 +217,150 @@ pub fn unstable_id(id: i32) -> Option<FuncUnstId> {{
 pub const CANDLE_TYPES: [CandleSettingType; {len(spec["candle_settings"])}] = [
 {candles}
 ];
+{bindings}
+/// Registers every binding on the native module.
+pub fn register(m: &Bound<'_, PyModule>) -> PyResult<()> {{
+{adds}
+    Ok(())
+}}
+"""
+
+
+def returns_py(fn: Spec) -> str:
+    """The plain function's return annotation."""
+    # shortcut: one output only; Task 8 adds the TypedDicts of functions with several.
+    (output,) = fn["outputs"]
+    return "NDArray[np.float64]" if output["kind"] == "real" else "NDArray[np.int32]"
+
+
+def docstring_py(fn: Spec) -> str:
+    """Hint, group, and each argument's display name, range and default."""
+    lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", "", "Args:"]
+    lines += [f"    {s}: input series." for s in series(fn)]
+    for p in fn["params"]:
+        if p["values"] is None:
+            allowed = f"{p['min']}..={p['max']}"
+        else:
+            allowed = ", ".join(f"{v['value']} ({v['name']})" for v in p["values"])
+        lines.append(f"    {p['name']}: {p['display']}, {allowed}, default {p['default']!r}.")
+    if fn["reads"]["unstable"]:
+        lines.append(f"    unstable: unstable periods by id; reads {', '.join(fn['reads']['unstable'])}.")
+    if fn["reads"]["candles"]:
+        lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
+    lines += ["", "Returns:", f"    {', '.join(o['name'] for o in fn['outputs'])}, at the input's length.", ""]
+    return "\n    ".join(lines)
+
+
+def function_py(fn: Spec) -> str:
+    """One plain function: inputs and settings converted in Python, computed by the native binding."""
+    reads = fn["reads"]
+    args = [f"{s}: ArrayLike" for s in series(fn)]
+    args += [f"{p['name']}: {PY_PARAM[p['kind']]} = {p['default']!r}" for p in fn["params"]]
+    keywords = []
+    if reads["unstable"]:
+        keywords.append("unstable: Mapping[str | UnstableId, int] | None = None")
+    if reads["candles"]:
+        keywords.append("candles: CandleSettings | None = None")
+    if keywords:
+        args += ["*", *keywords]
+    values = [f'doubles({s}, "{s}")' for s in series(fn)] + [p["name"] for p in fn["params"]]
+    ids = ", ".join(f'"{u}"' for u in reads["unstable"])
+    values.append(f'unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)' if reads["unstable"] else "[]")
+    values.append("candle_tuple(candles)" if reads["candles"] else "None")
+    doc = docstring_py(fn)
+    return f"""
+
+def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
+    \"\"\"{doc}
+    \"\"\"
+    return _native.{fn["py"]}({", ".join(values)})
+"""
+
+
+def functions_py(spec: Spec) -> str:
+    """python/fnquant/_functions.py: the plain functions."""
+    fns = sliced(spec)
+    helpers = ["doubles"]
+    settings = []
+    if any(fn["reads"]["candles"] for fn in fns):
+        helpers.insert(0, "candle_tuple")
+        settings.append("CandleSettings")
+    if any(fn["reads"]["unstable"] for fn in fns):
+        helpers.append("unstable_pairs")
+        settings.append("UnstableId")
+    mapping = "from collections.abc import Mapping\n\n" if "UnstableId" in settings else ""
+    settings_import = f"from fnquant._settings import {', '.join(settings)}\n" if settings else ""
+    body = "".join(function_py(fn) for fn in fns)
+    return f"""# {HEADER}
+# The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them.
+# ruff: noqa: TC001, TC002, TC003
+\"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
+
+{mapping}import numpy as np
+from numpy.typing import ArrayLike, NDArray
+
+from fnquant import _native
+from fnquant._inputs import {", ".join(helpers)}
+{settings_import}{body}"""
+
+
+def export_key(name: str) -> tuple[bool, bool, str]:
+    """Ruff's `__all__` order: constants, then classes, then the rest."""
+    return (not name.isupper(), not name[:1].isupper(), name)
+
+
+def init_py(spec: Spec) -> str:
+    """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
+    functions = sorted(fn["py"] for fn in sliced(spec))
+    names = [*functions, *SETTINGS_TYPES, "KernelPanic", "TALibError", "TA_LIB_VERSION", "__version__"]
+    exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key))
+    return f"""# {HEADER}
+\"\"\"fnquant: TA-Lib's official Rust crate for Python.\"\"\"
+
+from importlib.metadata import version
+
+from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
+from fnquant._errors import KernelPanic, TALibError
+from fnquant._functions import {", ".join(functions)}
+from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
+
+__version__ = version("fnquant")
+TA_LIB_VERSION = "{spec["ta_lib"]}"
+
+__all__ = [
+{exports}
+]
+"""
+
+
+def native_pyi(spec: Spec) -> str:
+    """python/fnquant/_native.pyi: the native module's stubs."""
+    stubs = "\n".join(
+        f"def {fn['py']}("
+        + "".join(f"{s}: NDArray[np.float64], " for s in series(fn))
+        + "".join(f"{p['name']}: {PY_PARAM[p['kind']]}, " for p in fn["params"])
+        + f"unstable: list[tuple[int, int]], candles: tuple[float, ...] | None, /) -> {returns_py(fn)}: ..."
+        for fn in sliced(spec)
+    )
+    return f"""# {HEADER}
+import numpy as np
+from numpy.typing import NDArray
+
+def _panic() -> None: ...
+def _bad_param() -> None: ...
+{stubs}
+
+class _Testkit:
+    def call(
+        self,
+        name: str,
+        inputs: list[NDArray[np.float64]],
+        params: list[int | float],
+        unstable: list[tuple[int, int]],
+        candles: tuple[float, ...] | None,
+    ) -> tuple[int, list[NDArray]]: ...
+
+_testkit: _Testkit  # only in builds with the testkit feature
 """
 
 
@@ -154,6 +387,10 @@ def rustfmt(_path: str, source: str) -> str:
 FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
     ("python/fnquant/_settings.py", settings_py, ruff_format),
     ("crates/native/src/generated_testkit.rs", testkit_rs, rustfmt),
+    ("crates/native/src/generated.rs", native_rs, rustfmt),
+    ("python/fnquant/_functions.py", functions_py, ruff_format),
+    ("python/fnquant/__init__.py", init_py, ruff_format),
+    ("python/fnquant/_native.pyi", native_pyi, ruff_format),
 ]
 
 

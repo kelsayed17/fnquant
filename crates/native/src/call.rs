@@ -1,0 +1,151 @@
+//! The batch driver every generated function goes through: leading-NaN skip, full-length outputs, the GIL released
+//! for the computation, and the crate's refusals raised as `TALibError`.
+
+use std::fmt::Write;
+
+use numpy::PyArray1;
+use pyo3::exceptions::PyValueError;
+use pyo3::prelude::*;
+use ta_lib::{Core, OutRange, RetCode};
+
+use crate::settings::Settings;
+use crate::talib_error;
+
+/// What an output holds: a real, an integer, or an index into the input (shifted past the skipped leading NaN).
+#[expect(
+    dead_code,
+    reason = "integer and index outputs arrive with the functions that have them"
+)]
+#[derive(Clone, Copy)]
+pub enum OutKind {
+    Real,
+    Integer,
+    Index,
+}
+
+/// One output's slice from its first computed bar, as the crate writes it.
+#[expect(
+    dead_code,
+    reason = "integer and index outputs arrive with the functions that have them"
+)]
+pub enum Out<'a> {
+    Real(&'a mut [f64]),
+    Int(&'a mut [i32]),
+}
+
+impl Out<'_> {
+    /// The slice of a real output.
+    pub fn real(&mut self) -> &mut [f64] {
+        match self {
+            Out::Real(slice) => slice,
+            Out::Int(_) => unreachable!("generated code asked a real output of an integer one"),
+        }
+    }
+
+    /// The slice of an integer or index output.
+    #[expect(
+        dead_code,
+        reason = "integer and index outputs arrive with the functions that have them"
+    )]
+    pub fn int(&mut self) -> &mut [i32] {
+        match self {
+            Out::Int(slice) => slice,
+            Out::Real(_) => unreachable!("generated code asked an integer output of a real one"),
+        }
+    }
+}
+
+/// A parameter as the call got it, with the range the spec allows, for the `BadParam` message.
+pub struct ParamDesc {
+    pub name: &'static str,
+    pub value: f64,
+    pub min: f64,
+    pub max: f64,
+}
+
+enum Buffer {
+    Real(Vec<f64>),
+    Int(Vec<i32>),
+}
+
+/// `function` on `inputs` (one owned series per crate input column, in the crate's order).
+///
+/// Computation starts at `begin`, the first bar where no input is NaN; outputs are full length, NaN (real) or 0
+/// (integer) before `begin + lookback`. `compute` gets the core, the last index of the slices, the inputs from
+/// `begin`, and the outputs from `begin + lookback`.
+pub fn run<const N: usize>(
+    py: Python<'_>,
+    function: &'static str,
+    inputs: Vec<Vec<f64>>,
+    settings: Settings,
+    params: &[ParamDesc],
+    lookback: impl FnOnce(&Core) -> Result<usize, RetCode>,
+    compute: impl FnOnce(&Core, usize, &[&[f64]], &mut [Out<'_>; N]) -> Result<OutRange, RetCode> + Send,
+    kinds: [OutKind; N],
+) -> PyResult<[Py<PyAny>; N]> {
+    let n = inputs.first().map_or(0, Vec::len);
+    if inputs.iter().any(|series| series.len() != n) {
+        let lengths: Vec<usize> = inputs.iter().map(Vec::len).collect();
+        return Err(PyValueError::new_err(format!(
+            "{function}: inputs must have equal lengths, got {lengths:?}"
+        )));
+    }
+    let mut buffers = kinds.map(|kind| match kind {
+        OutKind::Real => Buffer::Real(vec![f64::NAN; n]),
+        OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
+    });
+    let begin = (0..n).find(|&i| inputs.iter().all(|series| !series[i].is_nan()));
+    if let Some(begin) = begin {
+        let fail = |code| talib_error(py, function, code, message(function, code, params));
+        let core = settings.core().map_err(fail)?;
+        let lookback = lookback(&core).map_err(fail)?;
+        let len = n - begin;
+        // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
+        if lookback < len {
+            let from = begin + lookback;
+            let mut outs = buffers.each_mut().map(|buffer| match buffer {
+                Buffer::Real(values) => Out::Real(&mut values[from..]),
+                Buffer::Int(values) => Out::Int(&mut values[from..]),
+            });
+            let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
+            let range = py
+                .detach(|| compute(&core, len - 1, &slices, &mut outs))
+                .map_err(fail)?;
+            assert_eq!(
+                (range.beg_idx, range.count),
+                (lookback, len - lookback),
+                "{function}: the crate's output range disagrees with its lookback"
+            );
+            for (kind, buffer) in kinds.iter().zip(&mut buffers) {
+                if let (OutKind::Index, Buffer::Int(values)) = (kind, buffer) {
+                    for value in &mut values[from..] {
+                        *value += begin as i32;
+                    }
+                }
+            }
+        }
+    }
+    Ok(buffers.map(|buffer| match buffer {
+        Buffer::Real(values) => PyArray1::from_vec(py, values).into_any().unbind(),
+        Buffer::Int(values) => PyArray1::from_vec(py, values).into_any().unbind(),
+    }))
+}
+
+/// `EMA: BadParam`, with each parameter outside its range as `name=value (allowed min..=max)` when the code is
+/// `BadParam`.
+fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
+    let mut text = format!("{function}: {code}");
+    if code == RetCode::BadParam {
+        for p in params
+            .iter()
+            .filter(|p| !(p.min..=p.max).contains(&p.value))
+        {
+            let _ = write!(
+                text,
+                "; {}={} (allowed {}..={})",
+                p.name, p.value, p.min, p.max
+            );
+        }
+    }
+    text
+}

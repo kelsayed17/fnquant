@@ -1,0 +1,128 @@
+"""The plain functions against the oracle, bit for bit, plus the wrapper's own edges."""
+
+import inspect
+from concurrent.futures import ThreadPoolExecutor
+from typing import Any
+
+import fnquant as fq
+import numpy as np
+import pandas as pd
+import pytest
+from cases import WALK, datasets, param_cases
+from support import FUNCS, assert_same_bits, expected
+
+# Every generated function with one real input.
+SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"]) and [i["kind"] for i in f["inputs"]] == ["real"]]
+EMA_ID = fq.UnstableId.EMA.value
+
+
+def call(fn: dict[str, Any], x: object, params: list[int | float], **settings: object) -> Any:  # noqa: ANN401
+    return getattr(fq, fn["py"])(x, *params, **settings)
+
+
+def test_slice_is_ema_and_sin() -> None:
+    assert {f["name"] for f in SLICE} >= {"EMA", "SIN"}
+
+
+@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
+def test_matches_crate(fn: dict[str, Any]) -> None:
+    for label, x in datasets(fn):
+        for params in param_cases(fn):
+            try:
+                want = expected(fn["name"], [x], params)[0]
+            except fq.TALibError as error:
+                refused = error.code
+            else:
+                assert_same_bits(call(fn, x, params), want)
+                continue
+            with pytest.raises(fq.TALibError) as caught:
+                call(fn, x, params)
+            assert (caught.value.function, caught.value.code) == (fn["name"], refused), (label, params)
+
+
+@pytest.mark.parametrize("period", [20, fq.AUTO_PREC_4])
+def test_unstable(period: int) -> None:
+    got = fq.ema(WALK, 10, unstable={"EMA": period})
+    assert_same_bits(got, expected("EMA", [WALK], [10], unstable=[(EMA_ID, period)])[0])
+    assert_same_bits(fq.ema(WALK, 10, unstable={fq.UnstableId.EMA: period}), got)
+    assert not np.array_equal(got, fq.ema(WALK, 10), equal_nan=True)
+
+
+def test_refuses_unread_setting() -> None:
+    with pytest.raises(ValueError, match="RSI"):
+        fq.ema(WALK, unstable={"RSI": 3})
+    with pytest.raises(TypeError):
+        fq.sin(WALK, unstable={})  # ty: ignore[unknown-argument]
+    with pytest.raises(TypeError):
+        fq.ema(WALK, candles=fq.CandleSettings())  # ty: ignore[unknown-argument]
+
+
+@pytest.mark.parametrize("fn", SLICE, ids=lambda f: f["name"])
+def test_all_nan(fn: dict[str, Any]) -> None:
+    out = call(fn, np.full(50, np.nan), [p["default"] for p in fn["params"]])
+    assert out.shape == (50,)
+    assert np.isnan(out).all()
+
+
+def test_shorter_than_lookback() -> None:
+    out = fq.ema(np.arange(10.0), 30)
+    assert out.shape == (10,)
+    assert np.isnan(out).all()
+    assert fq.ema([]).shape == (0,)
+
+
+def test_foreign_inputs() -> None:
+    reference = fq.ema(WALK[::2], 10)
+    assert_same_bits(fq.ema(WALK[::2].copy(), 10), reference)  # strided view vs contiguous copy
+    assert_same_bits(fq.ema(list(WALK[::2]), 10), reference)
+    assert_same_bits(fq.ema(pd.Series(WALK[::2]), 10), reference)
+    ints = np.arange(100)
+    assert_same_bits(fq.ema(ints, 10), fq.ema(ints.astype(np.float64), 10))
+    with pytest.raises(ValueError, match="1-D"):
+        fq.ema(np.ones((2, 50)))
+
+
+def test_int_param_types() -> None:
+    reference = fq.ema(WALK, 10)
+    assert_same_bits(fq.ema(WALK, np.int64(10)), reference)  # ty: ignore[invalid-argument-type]
+    assert_same_bits(fq.ema(WALK, timeperiod=10), reference)
+    assert_same_bits(fq.ema(WALK, True), fq.ema(WALK, 1))  # noqa: FBT003  # bool is an int
+    with pytest.raises(TypeError):
+        fq.ema(WALK, 10.0)  # ty: ignore[invalid-argument-type]
+
+
+def test_threads() -> None:
+    series = [WALK + k for k in range(8)]
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda x: [fq.ema(x, 10) for _ in range(50)], series))
+    for x, outs in zip(series, results, strict=True):
+        want = expected("EMA", [x], [10])[0]
+        for out in outs:
+            assert_same_bits(out, want)
+
+
+def test_bad_param_message() -> None:
+    (p,) = FUNCS["EMA"]["params"]
+    for value in (p["min"] - 1, p["max"] + 1):
+        with pytest.raises(fq.TALibError) as caught:
+            fq.ema(WALK, value)
+        assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+        assert f"timeperiod={value} (allowed {p['min']}..={p['max']})" in str(caught.value)
+
+
+def test_signature_and_docstring() -> None:
+    (p,) = FUNCS["EMA"]["params"]
+    params = inspect.signature(fq.ema).parameters
+    assert params["timeperiod"].default == p["default"]
+    assert params["unstable"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert "unstable" not in inspect.signature(fq.sin).parameters
+    doc = fq.ema.__doc__ or ""
+    assert "Exponential Moving Average" in doc
+    assert "Overlap Studies" in doc
+    assert f"{p['min']}..={p['max']}" in doc
+
+
+def test_exports() -> None:
+    assert {"ema", "sin", "TALibError", "CandleSettings", "TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
+    assert "_native" not in fq.__all__
+    assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))
