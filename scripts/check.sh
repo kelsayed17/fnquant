@@ -7,12 +7,13 @@ cargo clippy --workspace --all-targets --locked --release --features fnquant-nat
 # The spec is regenerated from the crate's source and must match what is committed.
 cargo run -p dump-spec --release --locked -- scripts/spec.json
 git diff --exit-code scripts/spec.json
-# The dev environments build the extension with the test oracle; release wheels do not.
-export MATURIN_PEP517_ARGS="--features testkit"
 first=1
 for py in ${PYTHONS:-3.14 3.14t}; do
     export UV_PROJECT_ENVIRONMENT=".venv-$py"
-    uv sync --python "$py" --reinstall-package fnquant
+    uv sync --python "$py"
+    # The dev environments build the extension with the test oracle; release wheels do not. Only fnquant takes the
+    # feature, so it is rebuilt apart from the dependencies (fnloom builds from source and has no such feature).
+    MATURIN_PEP517_ARGS="--features testkit" uv sync --python "$py" --reinstall-package fnquant
     if [ "$first" = 1 ]; then
         uv run --no-sync python scripts/gen.py --check
         uv run --no-sync ruff check .

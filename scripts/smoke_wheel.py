@@ -6,10 +6,9 @@ import fnquant as fq
 import numpy as np
 from fnquant import _native
 
-# Task 13 adds fq.sma: delete the ty ignore below then (ty flags an unused one).
-out = fq.sma(np.arange(40.0), 30)  # ty: ignore[missing-attribute]
+out = fq.ema(np.arange(40.0), 30)
 assert out.shape == (40,)
-assert np.isnan(out[:29]).all(), "sma(30) must have 29 leading NaN"
+assert np.isnan(out[:29]).all(), "ema(30) must have 29 leading NaN"
 assert not np.isnan(out[29:]).any()
 assert out[29] == 14.5, out[29]
 

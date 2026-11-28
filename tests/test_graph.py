@@ -161,6 +161,10 @@ def test_candle_settings_default_fingerprints(tmp_path: Path) -> None:
     """
     site = tmp_path / "site-packages"
     shutil.copytree(Path(fq.__file__).parent, site / "fnquant", ignore=shutil.ignore_patterns("__pycache__"))
+    # A repaired wheel (musllinux) bundles shared libraries in a sibling `fnquant.libs` that the extension needs.
+    libs = Path(fq.__file__).parent.parent / "fnquant.libs"
+    if libs.is_dir():
+        shutil.copytree(libs, site / "fnquant.libs")
     done = run_python(
         f"""
         import sys
