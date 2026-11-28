@@ -23,8 +23,10 @@ Python 3.14, including the free-threaded 3.14t build. Calls release the GIL and 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
 input's. Outputs are NaN (integer outputs: 0) before the first value, and computation starts at the first bar where no
-input is NaN. A function with several outputs returns a NamedTuple named for it, in the crate's order, so `macd,
-macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
+input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes to the crate as it is, and what
+follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0 from there on, which hides the gap.
+Fill or drop gaps first. A function with several outputs returns a NamedTuple named for it, in the crate's order, so
+`macd, macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np

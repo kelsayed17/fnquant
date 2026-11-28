@@ -72,6 +72,7 @@ def ema(
         real: input series.
         timeperiod: Time Period, 1..=100000, default 30.
         unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
+            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
 
     Returns:
         a stream of real (`EmaStream`), opened on the history (leading NaN skipped).
@@ -103,6 +104,7 @@ def macd(
         slowperiod: Slow Period, 2..=100000, default 26.
         signalperiod: Signal Period, 1..=100000, default 9.
         unstable: unstable periods, keyed by UnstableId or its name; reads EMA.
+            A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation).
 
     Returns:
         a stream of macd, macdsignal, macdhist (`MacdStream`), opened on the history (leading NaN skipped).

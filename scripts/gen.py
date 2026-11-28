@@ -25,13 +25,15 @@ def settings_py(spec: Spec) -> str:
     ma = "\n".join(f"    {m['name']} = {m['value']}" for m in spec["ma_types"])
     unstable = "\n".join(f"    {u['name']} = {u['id']}" for u in spec["unstable_ids"])
     ranges = "\n".join(f"    {name} = {value}" for name, value in RANGE_TYPES.values())
-    consts = "\n".join(
-        f"_{c['name'].upper()} = CandleSetting(RangeType.{RANGE_TYPES[c['range_type']][0]}, "
+    # Each default is written out, so an editor shows its value and not a private name.
+    fields = "\n".join(
+        f"    {c['name']}: CandleSetting = CandleSetting(RangeType.{RANGE_TYPES[c['range_type']][0]}, "
         f"{c['avg_period']}, {c['factor']!r})"
         for c in spec["candle_settings"]
     )
-    fields = "\n".join(f"    {c['name']}: CandleSetting = _{c['name'].upper()}" for c in spec["candle_settings"])
     return f'''# {HEADER}
+# A CandleSetting is an immutable NamedTuple, so a call to one is a safe dataclass default.
+# ruff: noqa: RUF009
 """Settings types: moving-average types, unstable-period ids and candlestick settings."""
 
 import math
@@ -70,9 +72,6 @@ class CandleSetting(NamedTuple):
     range_type: RangeType
     avg_period: int
     factor: float
-
-
-{consts}
 
 
 @dataclass(frozen=True, repr=False)
@@ -491,6 +490,9 @@ def docstring_py(fn: Spec, returns: str) -> str:
     if fn["reads"]["unstable"]:
         reads = ", ".join(fn["reads"]["unstable"])
         lines.append(f"    unstable: unstable periods, keyed by UnstableId or its name; reads {reads}.")
+        lines.append(
+            "        A period is 0..=100000000, AUTO_PREC_4 or AUTO_PREC_8 (the crate's automatic stabilisation)."
+        )
     if fn["reads"]["candles"]:
         lines.append(f"    candles: candlestick settings; reads {', '.join(fn['reads']['candles'])}.")
     lines += ["", "Returns:", f"    {returns}", ""]
