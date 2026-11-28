@@ -4,7 +4,7 @@
 use std::fmt::Write;
 
 use numpy::PyArray1;
-use pyo3::exceptions::PyValueError;
+use pyo3::exceptions::{PyOverflowError, PyValueError};
 use pyo3::prelude::*;
 use ta_lib::{Core, OutRange, RetCode};
 
@@ -43,6 +43,50 @@ impl Out<'_> {
     }
 }
 
+/// An integer parameter: `given` as Python passed it, for the `BadParam` message, and `value` as the crate takes
+/// it. Any Python integer is taken (bool and numpy's too, not a float); one past i32 reaches the crate as a value every
+/// range refuses, so it is `BadParam` like any other out of range rather than an `OverflowError`.
+#[derive(Clone, Copy)]
+pub struct Int {
+    pub given: f64,
+    pub value: i32,
+}
+
+impl FromPyObject<'_, '_> for Int {
+    type Error = PyErr;
+
+    fn extract(obj: Borrowed<'_, '_, PyAny>) -> PyResult<Self> {
+        let wide = match obj.extract::<i64>() {
+            Ok(wide) => wide,
+            Err(err) if err.is_instance_of::<PyOverflowError>(obj.py()) => {
+                let negative = obj.lt(0)?;
+                let infinity = if negative {
+                    f64::NEG_INFINITY
+                } else {
+                    f64::INFINITY
+                };
+                let given = obj.extract::<f64>().unwrap_or(infinity);
+                return Ok(Self {
+                    given,
+                    value: outside(negative),
+                });
+            }
+            Err(err) => return Err(err),
+        };
+        let value = i32::try_from(wide).unwrap_or_else(|_| outside(wide < 0));
+        Ok(Self {
+            given: wide as f64,
+            value,
+        })
+    }
+}
+
+/// The i32 an integer past i32 reaches the crate as: outside every parameter's range, and never `i32::MIN`, which the
+/// crate reads as "use the default".
+fn outside(negative: bool) -> i32 {
+    if negative { i32::MIN + 1 } else { i32::MAX }
+}
+
 /// A parameter as the call got it, with the range the spec allows, for the `BadParam` message.
 pub struct ParamDesc {
     pub name: &'static str,
@@ -78,7 +122,9 @@ pub fn run<const N: usize>(
     });
     // Settings and parameters are checked before the data, so whether a call errors never depends on its inputs.
     let fail = |code| talib_error(py, function, code, message(function, code, params));
-    let core = settings.core().map_err(fail)?;
+    let core = settings.core().map_err(|(code, setting)| {
+        talib_error(py, function, code, format!("{function}: {code}; {setting}"))
+    })?;
     let lookback = lookback(&core).map_err(fail)?;
     if let Some(begin) = first_clean(&inputs) {
         let len = n - begin;

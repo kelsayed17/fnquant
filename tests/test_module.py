@@ -1,9 +1,13 @@
+import copy
 import importlib.metadata
 import importlib.util
+import pickle
 import sys
 import sysconfig
+from concurrent.futures import ProcessPoolExecutor
 
 import fnquant
+import numpy as np
 import pytest
 
 
@@ -16,6 +20,24 @@ def test_talib_error_is_value_error() -> None:
     assert issubclass(fnquant.TALibError, ValueError)
     error = fnquant.TALibError("bad", "SMA", "BadParam")
     assert (error.function, error.code, str(error)) == ("SMA", "BadParam", "bad")
+
+
+def test_talib_error_pickles_and_copies() -> None:
+    error = fnquant.TALibError("bad", "SMA", "BadParam")
+    twins = [pickle.loads(pickle.dumps(error)), copy.copy(error), copy.deepcopy(error)]  # noqa: S301  # our own bytes
+    for twin in twins:
+        assert type(twin) is fnquant.TALibError
+        assert (twin.function, twin.code, str(twin)) == ("SMA", "BadParam", "bad")
+
+
+def test_talib_error_crosses_processes() -> None:
+    """A refusal in a worker process reaches the parent as itself, not as `BrokenProcessPool`."""
+    with ProcessPoolExecutor(1) as pool:
+        future = pool.submit(fnquant.ema, np.arange(50.0), 0)
+        with pytest.raises(fnquant.TALibError) as caught:
+            future.result()
+    assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+    assert "timeperiod=0" in str(caught.value)
 
 
 def test_panic_becomes_kernel_panic() -> None:

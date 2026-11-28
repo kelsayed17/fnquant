@@ -1,10 +1,18 @@
 import math
+from typing import TYPE_CHECKING, Any
 
 import fnquant as fq
 import numpy as np
 import pytest
+from cases import WALK
+from fnquant import ta
 from fnquant._inputs import candle_tuple, unstable_pairs
-from support import expected
+from fnquant._settings import INDEX_MAX
+from support import assert_same_bits, expected
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+    from types import ModuleType
 
 
 def test_ma_type() -> None:
@@ -86,15 +94,25 @@ def test_expected_places_leading_nan() -> None:
 
 
 def test_candle_rejects_non_integer_and_bad_range_type() -> None:
+    """A wrong type is a `TypeError`, a value the crate refuses a `ValueError`, as for the parameters."""
     rb = fq.RangeType.REAL_BODY
-    with pytest.raises(ValueError, match="body_long"):
-        fq.CandleSettings(body_long=fq.CandleSetting(rb, 2.5, 1.0))  # ty: ignore[invalid-argument-type]
+    for bad in [(rb, 2.5, 1.0), (1.0, 2, 1.0), (rb, 2, "1.0"), (rb, "2", 1.0), (rb, 2, None), (rb, 2), 5, "abc"]:
+        with pytest.raises(TypeError, match="body_long"):
+            fq.CandleSettings(body_long=bad)  # ty: ignore[invalid-argument-type]
     with pytest.raises(ValueError, match="body_long"):
         fq.CandleSettings(body_long=fq.CandleSetting(7, 2, 1.0))  # ty: ignore[invalid-argument-type]
-    with pytest.raises(ValueError, match="body_long"):
-        fq.CandleSettings(body_long=fq.CandleSetting(1.0, 2, 1.0))  # ty: ignore[invalid-argument-type]
-    # a plain int that is a RangeType value, and a numpy integer, are accepted
-    fq.CandleSettings(body_long=fq.CandleSetting(1, np.int64(2), 1.0))  # ty: ignore[invalid-argument-type]
+    # a plain int that is a RangeType value, a numpy integer and a numpy float are accepted
+    fq.CandleSettings(body_long=fq.CandleSetting(1, np.int64(2), np.float32(1.0)))  # ty: ignore[invalid-argument-type]
+
+
+def test_candle_takes_a_plain_tuple() -> None:
+    settings = fq.CandleSettings(body_doji=(fq.RangeType.SHADOWS, 3, 2.0))  # ty: ignore[invalid-argument-type]
+    assert settings.body_doji == fq.CandleSetting(fq.RangeType.SHADOWS, 3, 2.0)
+    assert settings.body_doji.avg_period == 3
+    assert settings == fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.SHADOWS, 3, 2.0))
+    o, h, lo, c = (WALK + k for k in (0.0, 1.0, -1.0, 0.5))
+    want = expected("CDLDOJI", [o, h, lo, c], [], candles=candle_tuple(settings))[0]
+    assert_same_bits(fq.cdldoji(o, h, lo, c, candles=settings), want)
 
 
 @pytest.mark.parametrize(("range_type", "avg_period"), [(0, math.nan), (0, 2.5), (1.5, 2), (math.nan, 2), (0, 3e9)])
@@ -102,3 +120,47 @@ def test_testkit_rejects_inexact_candle_numbers(range_type: float, avg_period: f
     numbers = (range_type, avg_period, 1.0, *(candle_tuple(fq.CandleSettings()) or ())[3:])
     with pytest.raises(ValueError, match="whole number"):
         fq._native._testkit.call("CDLDOJI", [np.ones(20)] * 4, [], [], numbers)
+
+
+def unstable_forms(stream: ModuleType) -> dict[str, Callable[[dict[Any, Any]], object]]:
+    """EMA with `unstable=` as a plain function, a graph node (one id, by name only) and a stream."""
+    return {
+        "plain": lambda unstable: fq.ema(WALK, 10, unstable=unstable),
+        "node": lambda unstable: ta.ema(WALK, 10, **{f"ta_unstable_{k.lower()}": v for k, v in unstable.items()}),
+        "stream": lambda unstable: stream.ema(WALK, 10, unstable=unstable).value,
+    }
+
+
+@pytest.mark.parametrize("form", ["plain", "node", "stream"])
+@pytest.mark.parametrize("period", [20.7, 20.0, "20", None], ids=repr)
+def test_unstable_period_must_be_an_integer(stream: ModuleType, form: str, period: object) -> None:
+    with pytest.raises(TypeError, match=r"EMA.*integer"):
+        unstable_forms(stream)[form]({"EMA": period})
+
+
+@pytest.mark.parametrize("form", ["plain", "node", "stream"])
+@pytest.mark.parametrize("period", [-1, INDEX_MAX + 1, fq.AUTO_PREC_4 - 1, fq.AUTO_PREC_8 + 1, 2**31, 2**64])
+def test_unstable_period_must_be_in_range(stream: ModuleType, form: str, period: int) -> None:
+    with pytest.raises(fq.TALibError) as caught:
+        unstable_forms(stream)[form]({"EMA": period})
+    assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+    assert f"EMA={period} (allowed 0..={INDEX_MAX}, AUTO_PREC_4 or AUTO_PREC_8)" in str(caught.value)
+
+
+@pytest.mark.parametrize("form", ["plain", "node", "stream"])
+def test_unstable_period_integer_types(stream: ModuleType, form: str) -> None:
+    """As the integer parameters do, an `unstable` period takes any integer: numpy's, and bool."""
+    run = unstable_forms(stream)[form]
+    cases = [(np.int64(20), 20), (True, 1), (fq.AUTO_PREC_8, fq.AUTO_PREC_8)]
+    if form != "stream":  # a stream needs history past the lookback, and INDEX_MAX's is longer than any
+        cases.append((INDEX_MAX, INDEX_MAX))
+    for period, same in cases:
+        want = expected("EMA", [WALK], [10], [(fq.UnstableId.EMA.value, same)])[0]
+        got = np.asarray(run({"EMA": period})).reshape(-1)  # a stream's value is the last bar's
+        assert_same_bits(got, want[-1:] if form == "stream" else want)
+
+
+@pytest.mark.parametrize("form", ["plain", "stream"])
+def test_unstable_id_given_twice(stream: ModuleType, form: str) -> None:
+    with pytest.raises(ValueError, match="EMA is given twice"):
+        unstable_forms(stream)[form]({"EMA": 10, fq.UnstableId.EMA: 20})

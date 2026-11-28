@@ -35,6 +35,7 @@ def settings_py(spec: Spec) -> str:
 """Settings types: moving-average types, unstable-period ids and candlestick settings."""
 
 import math
+import numbers
 import operator
 from dataclasses import dataclass, fields
 from enum import IntEnum
@@ -81,17 +82,28 @@ class CandleSettings:
 {fields}
 
     def __post_init__(self) -> None:
-        """Reject what the crate rejects: `avg_period` outside 0..=INDEX_MAX, `factor` negative or not finite."""
+        """Check each setting, a plain 3-tuple taken as a `CandleSetting`.
+
+        As for the parameters, a wrong type is a `TypeError`: a range type or `avg_period` that is not an integer
+        (bool is one), a `factor` that is not a real number. A value the crate refuses is a `ValueError`: a range
+        type that is no `RangeType`, `avg_period` outside 0..=INDEX_MAX, `factor` negative or not finite.
+        """
         for field in fields(self):
-            setting = getattr(self, field.name)
+            given = getattr(self, field.name)
             try:
-                RangeType(operator.index(setting.range_type))
-                operator.index(setting.avg_period)
-            except (TypeError, ValueError):
-                msg = f"{{field.name}} needs a RangeType and an integer avg_period, got {{setting!r}}"
-                raise ValueError(msg) from None
-            if not 0 <= setting.avg_period <= INDEX_MAX:
-                msg = f"{{field.name}}.avg_period must be in 0..={{INDEX_MAX}}, got {{setting.avg_period}}"
+                setting = CandleSetting(*given)
+                range_type, avg_period = operator.index(setting.range_type), operator.index(setting.avg_period)
+                if not isinstance(setting.factor, numbers.Real):
+                    raise TypeError  # noqa: TRY301  # the one message below
+            except TypeError:
+                msg = f"{{field.name}} needs an integer range type and avg_period and a real factor, got {{given!r}}"
+                raise TypeError(msg) from None
+            object.__setattr__(self, field.name, setting)
+            if range_type not in RangeType:
+                msg = f"{{field.name}}.range_type must be a RangeType value, got {{range_type}}"
+                raise ValueError(msg)
+            if not 0 <= avg_period <= INDEX_MAX:
+                msg = f"{{field.name}}.avg_period must be in 0..={{INDEX_MAX}}, got {{avg_period}}"
                 raise ValueError(msg)
             if not math.isfinite(setting.factor) or setting.factor < 0:
                 msg = f"{{field.name}}.factor must be finite and not negative, got {{setting.factor}}"
@@ -151,8 +163,9 @@ pub fn replay(
 """
 
 
-# A list parameter (every one is a `matype`) arrives as an i32 and is converted to the crate's `MAType` in the call.
-RUST_PARAM = {"int": "i32", "real": "f64", "int_list": "i32"}
+# An integer arrives as a `call::Int` (an i32 for the crate, and what Python gave, for the message); a list parameter
+# (every one is a `matype`) is one too, converted to the crate's `MAType` in the call.
+RUST_PARAM = {"int": "call::Int", "real": "f64", "int_list": "call::Int"}
 # How the replay takes each parameter kind from the oracle's list; a `matype` is converted as the binding does.
 TESTKIT_PARAM = {"int": "int_param({})", "real": "real_param({})", "int_list": "MAType::try_from(int_param({})?)"}
 # Where the stream classes and constructors live.
@@ -185,7 +198,7 @@ def bounds(p: Spec) -> tuple[float, float]:
 
 def param_descs_rs(fn: Spec) -> str:
     """The parameters as the drivers get them, for the `BadParam` message."""
-    value = {"int": "f64::from({})", "real": "{}", "int_list": "f64::from({})"}
+    value = {"int": "{}.given", "real": "{}", "int_list": "{}.given"}
     return ", ".join(
         f'call::ParamDesc {{ name: "{p["name"]}", value: {value[p["kind"]].format(p["name"])}, '
         f"min: {bounds(p)[0]!r}, max: {bounds(p)[1]!r} }}"
@@ -195,7 +208,8 @@ def param_descs_rs(fn: Spec) -> str:
 
 def param_values_rs(fn: Spec) -> list[str]:
     """The parameters as the crate takes them: a `matype` converted, a refusal returned as `BadParam`."""
-    return [f"MAType::try_from({p['name']})?" if p["kind"] == "int_list" else p["name"] for p in fn["params"]]
+    value = {"int": "{}.value", "real": "{}", "int_list": "MAType::try_from({}.value)?"}
+    return [value[p["kind"]].format(p["name"]) for p in fn["params"]]
 
 
 def stream_type(fn: Spec) -> str:

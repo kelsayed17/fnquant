@@ -49,8 +49,9 @@ graphs and for live per-bar use.
 
 ## Constraints
 
-- Public repo, Apache-2.0. The crate is BSD-3-Clause and is statically linked into every wheel, so its notice ships
-  in `NOTICE` in the sdist and every wheel.
+- Public repo, Apache-2.0. The crate is BSD-3-Clause and is statically linked into every wheel, with the crates it and
+  the bindings depend on (rust-numpy, BSD-2-Clause; PyO3 and others, MIT), so their notices ship in `NOTICE` in the
+  sdist and every wheel. `scripts/notice.py` writes it from the lock file, and CI fails while it is stale.
 - Our crates: `#![forbid(unsafe_code)]`, no fast-math, clippy `-D warnings`, every export under a panic guard (a
   panic raises `KernelPanic`). MSRV 1.88, the crate's own. The crate's support crate `ta-lib-dispatch` has one
   `unsafe` (a hardware-FMA call behind `is_x86_feature_detected!("fma")`); it is outside our `forbid`, as pyo3's and
@@ -106,7 +107,8 @@ python/fnquant/
   py.typed
 scripts/spec.json          committed output of dump-spec
 scripts/gen.py             writes every generated file above
-NOTICE                     the crate's BSD-3 notice
+scripts/notice.py          writes NOTICE from Cargo.lock
+NOTICE                     the notice of every crate linked into the extension
 ```
 
 CI reruns `dump-spec` and `gen.py` and fails if any committed file changes. Generated files are committed so they can
@@ -149,9 +151,13 @@ fq.maxindex(close, 30)  # -> NDArray[int32], indices into `close`
   `UnstableId` or its name to a period) and `candles=` (a `CandleSettings`, taken whole). An `unstable=` key outside the
   function's `reads` raises `ValueError`. `reads` is the union over the function's `matype` values, so `ma(...,
   matype=SMA, unstable={"EMA": 20})` is accepted, because the same call with `matype=EMA` would read it. A function
-  without `candles=` or `unstable=` refuses it as an unexpected keyword. `CandleSettings` is a frozen, hashable dataclass of 11 `CandleSetting(range_type, avg_period, factor)`
-  fields with the crate's defaults, validated as the crate's builder validates (`avg_period` in 0..=`INDEX_MAX`,
-  `factor` finite and not negative).
+  without `candles=` or `unstable=` refuses it as an unexpected keyword. A period is checked as an integer parameter
+  is: not an integer (bool is one) raises `TypeError`; outside 0..=`INDEX_MAX` and not `AUTO_PREC_4`/`AUTO_PREC_8`,
+  `TALibError` (`BadParam`); an id given twice, by name and by `UnstableId`, `ValueError`. `CandleSettings` is a
+  frozen, hashable dataclass of 11 `CandleSetting(range_type, avg_period, factor)` fields with the crate's defaults (a
+  plain 3-tuple is taken as one), validated as the crate's builder validates: a wrong type (a range type or
+  `avg_period` that is not an integer, a `factor` that is not a real number) raises `TypeError`, a value it refuses (no
+  `RangeType`, `avg_period` outside 0..=`INDEX_MAX`, `factor` negative or not finite) `ValueError`.
 - **Inputs.** Anything `numpy.asarray(x, dtype=float64)` turns into a 1-D array, so lists, int arrays and pandas
   Series are accepted; 2-D raises `ValueError`. Inputs of one call must have equal lengths.
 - **Leading NaN.** Computation starts at the first bar where no input is NaN, as Python `talib` does, so an indicator
@@ -160,10 +166,13 @@ fq.maxindex(close, 30)  # -> NDArray[int32], indices into `close`
   outputs (as the spec finds them) point into the full input. Several outputs return a TypedDict keyed by the crate's
   output name (`fq.MACD`: `macd`, `macdsignal`, `macdhist`). Empty input returns empty outputs.
 - **Scalars.** Integer parameters take an `int` or anything with `__index__` (numpy ints); a float raises `TypeError`
-  rather than truncating. Real parameters take `int` or `float`. Range checks are the crate's.
+  rather than truncating. Real parameters take `int` or `float`. Range checks are the crate's; an integer past i32
+  reaches it as a value every range refuses, so it is `BadParam`, not `OverflowError`. As in the crate, `-2**31`
+  (integer) and `-4e37` (real) mean "use the default".
 - **Errors.** A crate refusal raises `fnquant.TALibError(ValueError)` with `.function`, `.code` (the `RetCode` name)
-  and a message naming the parameter and its range from the spec where the code is `BadParam`. `KernelPanic(RuntimeError)`
-  is a bug in the extension.
+  and a message naming the parameter and its range from the spec where the code is `BadParam` (or the setting the
+  crate's builder refused). It pickles and copies, so it crosses a process pool. `KernelPanic(RuntimeError)` is a bug
+  in the extension.
 - **Threads.** Inputs are copied into owned buffers and the GIL is released for the computation, so calls run in
   parallel on 3.14 and 3.14t. The copy is what makes releasing the GIL safe without `unsafe`; dropping it is an
   optimisation for later, if a benchmark asks for it.

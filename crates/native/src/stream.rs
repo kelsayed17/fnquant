@@ -33,11 +33,18 @@ pub fn open<S: Send>(
 ) -> PyResult<(S, usize)> {
     let n = call::equal_lengths(function, &inputs)?;
     let fail = |code| talib_error(py, function, code, call::message(function, code, params));
-    let core = settings.core().map_err(fail)?;
+    let core = settings.core().map_err(|(code, setting)| {
+        talib_error(py, function, code, format!("{function}: {code}; {setting}"))
+    })?;
     let lookback = lookback(&core).map_err(fail)?;
     let begin = call::first_clean(&inputs).unwrap_or(n);
     if n - begin <= lookback {
-        return Err(fail(RetCode::InsufficientHistory));
+        let short = RetCode::InsufficientHistory;
+        let message = format!(
+            "{function}: {short}; the lookback is {lookback} and the history has {} bars after its leading NaN",
+            n - begin
+        );
+        return Err(talib_error(py, function, short, message));
     }
     let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
     let stream = py.detach(|| open(&core, &slices)).map_err(fail)?;

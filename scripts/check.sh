@@ -16,6 +16,7 @@ for py in ${PYTHONS:-3.14 3.14t}; do
     MATURIN_PEP517_ARGS="--features testkit" uv sync --python "$py" --reinstall-package fnquant
     if [ "$first" = 1 ]; then
         uv run --no-sync python scripts/gen.py --check
+        uv run --no-sync python scripts/notice.py --check
         uv run --no-sync ruff check .
         uv run --no-sync ruff format --check .
         uv run --no-sync ty check
