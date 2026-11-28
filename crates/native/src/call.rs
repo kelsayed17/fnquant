@@ -94,11 +94,12 @@ pub fn run<const N: usize>(
         OutKind::Real => Buffer::Real(vec![f64::NAN; n]),
         OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
     });
+    // Settings and parameters are checked before the data, so whether a call errors never depends on its inputs.
+    let fail = |code| talib_error(py, function, code, message(function, code, params));
+    let core = settings.core().map_err(fail)?;
+    let lookback = lookback(&core).map_err(fail)?;
     let begin = (0..n).find(|&i| inputs.iter().all(|series| !series[i].is_nan()));
     if let Some(begin) = begin {
-        let fail = |code| talib_error(py, function, code, message(function, code, params));
-        let core = settings.core().map_err(fail)?;
-        let lookback = lookback(&core).map_err(fail)?;
         let len = n - begin;
         // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
         if lookback < len {

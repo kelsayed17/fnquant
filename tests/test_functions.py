@@ -2,14 +2,18 @@
 
 import inspect
 from concurrent.futures import ThreadPoolExecutor
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
 from cases import WALK, datasets, param_cases
+from fnquant._settings import INDEX_MAX
 from support import FUNCS, assert_same_bits, expected
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
 
 # Every generated function with one real input.
 SLICE = [f for f in FUNCS.values() if hasattr(fq, f["py"]) and [i["kind"] for i in f["inputs"]] == ["real"]]
@@ -108,6 +112,23 @@ def test_bad_param_message() -> None:
             fq.ema(WALK, value)
         assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
         assert f"timeperiod={value} (allowed {p['min']}..={p['max']})" in str(caught.value)
+
+
+@pytest.mark.parametrize("x", [np.empty(0), np.full(5, np.nan)], ids=["empty", "all_nan"])
+def test_refusal_does_not_depend_on_data(x: NDArray[np.float64]) -> None:
+    (p,) = FUNCS["EMA"]["params"]
+    for value in (p["min"] - 1, p["max"] + 1):
+        for data in (x, WALK):
+            with pytest.raises(fq.TALibError) as caught:
+                fq.ema(data, value)
+            assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+            with pytest.raises(fq.TALibError) as caught:
+                expected("EMA", [data], [value])
+            assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
+    too_long = INDEX_MAX + 1  # neither a period the builder takes nor an auto-precision value
+    with pytest.raises(fq.TALibError) as caught:
+        fq.ema(x, unstable={"EMA": too_long})
+    assert (caught.value.function, caught.value.code) == ("EMA", "BadParam")
 
 
 def test_signature_and_docstring() -> None:

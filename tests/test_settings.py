@@ -63,6 +63,22 @@ def test_testkit_errors() -> None:
         fq._native._testkit.call("SMA", [np.arange(1.0, 6.0)], [3], [(99, 1)], None)
 
 
+def test_testkit_lookback() -> None:
+    assert fq._native._testkit.lookback("SMA", [3], [], None) == 2
+    assert fq._native._testkit.lookback("EMA", [10], [(fq.UnstableId.EMA.value, 5)], None) == 14
+    with pytest.raises(fq.TALibError) as caught:
+        fq._native._testkit.lookback("SMA", [0], [], None)
+    assert (caught.value.function, caught.value.code) == ("SMA", "BadParam")
+    with pytest.raises(fq.TALibError) as caught:
+        fq._native._testkit.lookback("EMA", [10], [(fq.UnstableId.EMA.value, 2**31 - 1)], None)
+    assert caught.value.code == "BadParam"
+
+
+def test_expected_refuses_bad_params_on_empty_input() -> None:
+    with pytest.raises(fq.TALibError):
+        expected("SMA", [np.empty(0)], [0])
+
+
 def test_expected_places_leading_nan() -> None:
     (out,) = expected("SMA", [np.array([math.nan, 1.0, 2.0, 3.0, 4.0])], [3])
     assert out.tolist()[3:] == [2.0, 3.0]

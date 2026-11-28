@@ -33,7 +33,11 @@ def expected(
     unstable: Sequence[tuple[int, int]] = (),
     candles: tuple[float, ...] | None = None,
 ) -> list[NDArray]:
-    """The function's outputs at full length: leading bars with a NaN input are NaN (real) or 0 (integer)."""
+    """The function's outputs at full length: leading bars with a NaN input are NaN (real) or 0 (integer).
+
+    The parameters and settings go to the crate first, so a refusal raises whatever the data.
+    """
+    fq._native._testkit.lookback(name, params, list(unstable), candles)
     n = len(inputs[0])
     outputs = FUNCS[name]["outputs"]
     results = [np.full(n, np.nan) if o["kind"] == "real" else np.zeros(n, dtype=np.int32) for o in outputs]

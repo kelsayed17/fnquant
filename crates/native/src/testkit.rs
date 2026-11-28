@@ -5,7 +5,7 @@ use numpy::{PyArray1, PyReadonlyArray1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;
 use pyo3::types::PyInt;
-use ta_lib::abstract_api::{FuncId, InputType, OutputType};
+use ta_lib::abstract_api::{FuncId, InputType, OutputType, ParamHolder};
 use ta_lib::{CandleSetting, Core, RangeType, RetCode};
 
 use crate::generated::{CANDLE_TYPES, unstable_id};
@@ -55,12 +55,7 @@ fn run(
     if next.next().is_some() {
         return Err(RetCode::BadParam);
     }
-    for (index, param) in params.iter().enumerate() {
-        match *param {
-            Param::Int(value) => holder.set_opt_input(index, value)?,
-            Param::Real(value) => holder.set_opt_input(index, value)?,
-        };
-    }
+    bind(&mut holder, params)?;
     let mut outs: Vec<Out> = func
         .info()
         .outputs
@@ -86,8 +81,65 @@ fn run(
     Ok((range.beg_idx, outs))
 }
 
+/// Binds the optional parameters, in order.
+fn bind(holder: &mut ParamHolder<'_>, params: &[Param]) -> Result<(), RetCode> {
+    for (index, param) in params.iter().enumerate() {
+        match *param {
+            Param::Int(value) => holder.set_opt_input(index, value)?,
+            Param::Real(value) => holder.set_opt_input(index, value)?,
+        };
+    }
+    Ok(())
+}
+
 fn value_error(message: String) -> PyErr {
     PyValueError::new_err(message)
+}
+
+/// The function, the `Core` for the settings, and the parameters, as both hooks take them.
+fn setup(
+    py: Python<'_>,
+    name: &str,
+    params: &[Bound<'_, PyAny>],
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<(FuncId, Core, Vec<Param>)> {
+    let func = func_id(name).ok_or_else(|| value_error(format!("unknown function {name:?}")))?;
+    let fail = |code: RetCode| talib_error(py, name, code, format!("{name}: {code}"));
+    let mut builder = Core::builder();
+    for (id, period) in unstable {
+        let id = unstable_id(id).ok_or_else(|| value_error(format!("unknown unstable id {id}")))?;
+        builder = builder.unstable_period(id, period);
+    }
+    if let Some(numbers) = candles {
+        if numbers.len() != 3 * CANDLE_TYPES.len() {
+            return Err(value_error(format!(
+                "candles must hold {} numbers",
+                3 * CANDLE_TYPES.len()
+            )));
+        }
+        for (kind, triple) in CANDLE_TYPES.iter().zip(numbers.chunks(3)) {
+            let range_type = RangeType::try_from(whole(triple[0], "range type")?).map_err(fail)?;
+            let setting = CandleSetting {
+                range_type,
+                avg_period: whole(triple[1], "average period")?,
+                factor: triple[2],
+            };
+            builder = builder.candle_setting(*kind, setting);
+        }
+    }
+    let core = builder.build().map_err(fail)?;
+    let params = params
+        .iter()
+        .map(|p| {
+            if p.is_instance_of::<PyInt>() {
+                p.extract().map(Param::Int)
+            } else {
+                p.extract().map(Param::Real)
+            }
+        })
+        .collect::<PyResult<Vec<_>>>()?;
+    Ok((func, core, params))
 }
 
 /// `(out_beg_idx, outputs)` of function `name` on `inputs` (price inputs flattened to their columns in OHLCV order).
@@ -102,49 +154,13 @@ fn call_hook<'py>(
     candles: Option<Vec<f64>>,
 ) -> PyResult<(usize, Vec<Bound<'py, PyAny>>)> {
     guarded(|| {
-        let func =
-            func_id(name).ok_or_else(|| value_error(format!("unknown function {name:?}")))?;
-        let fail = |code: RetCode| talib_error(py, name, code, format!("{name}: {code}"));
-        let mut builder = Core::builder();
-        for (id, period) in unstable {
-            let id =
-                unstable_id(id).ok_or_else(|| value_error(format!("unknown unstable id {id}")))?;
-            builder = builder.unstable_period(id, period);
-        }
-        if let Some(numbers) = candles {
-            if numbers.len() != 3 * CANDLE_TYPES.len() {
-                return Err(value_error(format!(
-                    "candles must hold {} numbers",
-                    3 * CANDLE_TYPES.len()
-                )));
-            }
-            for (kind, triple) in CANDLE_TYPES.iter().zip(numbers.chunks(3)) {
-                let range_type =
-                    RangeType::try_from(whole(triple[0], "range type")?).map_err(fail)?;
-                let setting = CandleSetting {
-                    range_type,
-                    avg_period: whole(triple[1], "average period")?,
-                    factor: triple[2],
-                };
-                builder = builder.candle_setting(*kind, setting);
-            }
-        }
-        let core = builder.build().map_err(fail)?;
+        let (func, core, params) = setup(py, name, &params, unstable, candles)?;
         let series = inputs
             .iter()
             .map(|array| array.as_slice().map_err(|err| value_error(err.to_string())))
             .collect::<PyResult<Vec<_>>>()?;
-        let params = params
-            .iter()
-            .map(|p| {
-                if p.is_instance_of::<PyInt>() {
-                    p.extract().map(Param::Int)
-                } else {
-                    p.extract().map(Param::Real)
-                }
-            })
-            .collect::<PyResult<Vec<_>>>()?;
-        let (begin, outs) = run(func, &core, &series, &params).map_err(fail)?;
+        let (begin, outs) = run(func, &core, &series, &params)
+            .map_err(|code| talib_error(py, name, code, format!("{name}: {code}")))?;
         let arrays = outs
             .into_iter()
             .map(|out| match out {
@@ -156,9 +172,29 @@ fn call_hook<'py>(
     })
 }
 
+/// The lookback of function `name` at `params` and the settings, with no data: a refusal does not depend on inputs.
+#[pyfunction]
+#[pyo3(name = "lookback")]
+fn lookback_hook(
+    py: Python<'_>,
+    name: &str,
+    params: Vec<Bound<'_, PyAny>>,
+    unstable: Vec<(u32, u32)>,
+    candles: Option<Vec<f64>>,
+) -> PyResult<usize> {
+    guarded(|| {
+        let (func, core, params) = setup(py, name, &params, unstable, candles)?;
+        let mut holder = func.new_call(&core);
+        bind(&mut holder, &params)
+            .and_then(|()| holder.lookback())
+            .map_err(|code| talib_error(py, name, code, format!("{name}: {code}")))
+    })
+}
+
 /// Registers `_testkit` on the native module.
 pub fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     let module = PyModule::new(parent.py(), "_testkit")?;
     module.add_function(wrap_pyfunction!(call_hook, &module)?)?;
+    module.add_function(wrap_pyfunction!(lookback_hook, &module)?)?;
     parent.add_submodule(&module)
 }

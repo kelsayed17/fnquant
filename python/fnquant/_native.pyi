@@ -20,5 +20,12 @@ class _Testkit:
         unstable: list[tuple[int, int]],
         candles: tuple[float, ...] | None,
     ) -> tuple[int, list[NDArray]]: ...
+    def lookback(
+        self,
+        name: str,
+        params: list[int | float],
+        unstable: list[tuple[int, int]],
+        candles: tuple[float, ...] | None,
+    ) -> int: ...
 
 _testkit: _Testkit  # only in builds with the testkit feature
