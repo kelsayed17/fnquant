@@ -9621,7 +9621,8 @@ fn zlema(
     })
 }
 
-static AC_OUTPUTS: stream::Outputs = stream::Outputs::new("AC", "AcStream", &[call::OutKind::Real]);
+static AC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AC", "AcStream", "AcResult", &[call::OutKind::Real]);
 
 /// `AC` as a stream: Accelerator/Decelerator Oscillator.
 ///
@@ -9749,6 +9750,7 @@ fn ac_stream(
 static ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "ACCBANDS",
     "AccbandsStream",
+    "AccbandsResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -9759,7 +9761,7 @@ static ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `ACCBANDS` as a stream: Acceleration Bands.
 ///
 /// Open one with `fnquant.stream.accbands`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.ACCBANDS`.
+/// `update`, `peek` and `value` give a `fnquant.stream.AccbandsResult`.
 #[pyclass(name = "AccbandsStream", module = "fnquant.stream")]
 struct AccbandsStream {
     inner: ta_lib::AccbandsStream,
@@ -9869,7 +9871,7 @@ fn accbands_stream(
 }
 
 static ACOS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ACOS", "AcosStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ACOS", "AcosStream", "AcosResult", &[call::OutKind::Real]);
 
 /// `ACOS` as a stream: Vector Trigonometric ACos.
 ///
@@ -9959,7 +9961,8 @@ fn acos_stream(
     })
 }
 
-static AD_OUTPUTS: stream::Outputs = stream::Outputs::new("AD", "AdStream", &[call::OutKind::Real]);
+static AD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AD", "AdStream", "AdResult", &[call::OutKind::Real]);
 
 /// `AD` as a stream: Chaikin A/D Line.
 ///
@@ -10080,7 +10083,7 @@ fn ad_stream(
 }
 
 static ADD_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ADD", "AddStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ADD", "AddStream", "AddResult", &[call::OutKind::Real]);
 
 /// `ADD` as a stream: Vector Arithmetic Add.
 ///
@@ -10179,8 +10182,12 @@ fn add_stream(
     })
 }
 
-static ADOSC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ADOSC", "AdoscStream", &[call::OutKind::Real]);
+static ADOSC_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ADOSC",
+    "AdoscStream",
+    "AdoscResult",
+    &[call::OutKind::Real],
+);
 
 /// `ADOSC` as a stream: Chaikin A/D Oscillator.
 ///
@@ -10325,7 +10332,7 @@ fn adosc_stream(
 }
 
 static ADR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ADR", "AdrStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ADR", "AdrStream", "AdrResult", &[call::OutKind::Real]);
 
 /// `ADR` as a stream: Average Day Range.
 ///
@@ -10427,7 +10434,7 @@ fn adr_stream(
 }
 
 static ADX_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ADX", "AdxStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ADX", "AdxStream", "AdxResult", &[call::OutKind::Real]);
 
 /// `ADX` as a stream: Average Directional Movement Index.
 ///
@@ -10542,7 +10549,7 @@ fn adx_stream(
 }
 
 static ADXR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ADXR", "AdxrStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ADXR", "AdxrStream", "AdxrResult", &[call::OutKind::Real]);
 
 /// `ADXR` as a stream: Average Directional Movement Index Rating.
 ///
@@ -10657,7 +10664,7 @@ fn adxr_stream(
 }
 
 static ALMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ALMA", "AlmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ALMA", "AlmaStream", "AlmaResult", &[call::OutKind::Real]);
 
 /// `ALMA` as a stream: Arnaud Legoux Moving Average.
 ///
@@ -10775,7 +10782,8 @@ fn alma_stream(
     })
 }
 
-static AO_OUTPUTS: stream::Outputs = stream::Outputs::new("AO", "AoStream", &[call::OutKind::Real]);
+static AO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AO", "AoStream", "AoResult", &[call::OutKind::Real]);
 
 /// `AO` as a stream: Awesome Oscillator.
 ///
@@ -10887,7 +10895,7 @@ fn ao_stream(
 }
 
 static APO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("APO", "ApoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("APO", "ApoStream", "ApoResult", &[call::OutKind::Real]);
 
 /// `APO` as a stream: Absolute Price Oscillator.
 ///
@@ -11019,13 +11027,14 @@ fn apo_stream(
 static AROON_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "AROON",
     "AroonStream",
+    "AroonResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `AROON` as a stream: Aroon.
 ///
 /// Open one with `fnquant.stream.aroon`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.AROON`.
+/// `update`, `peek` and `value` give a `fnquant.stream.AroonResult`.
 #[pyclass(name = "AroonStream", module = "fnquant.stream")]
 struct AroonStream {
     inner: ta_lib::AroonStream,
@@ -11121,8 +11130,12 @@ fn aroon_stream(
     })
 }
 
-static AROONOSC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("AROONOSC", "AroonoscStream", &[call::OutKind::Real]);
+static AROONOSC_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "AROONOSC",
+    "AroonoscStream",
+    "AroonoscResult",
+    &[call::OutKind::Real],
+);
 
 /// `AROONOSC` as a stream: Aroon Oscillator.
 ///
@@ -11224,7 +11237,7 @@ fn aroonosc_stream(
 }
 
 static ASI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ASI", "AsiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ASI", "AsiStream", "AsiResult", &[call::OutKind::Real]);
 
 /// `ASI` as a stream: Wilder Accumulative Swing Index.
 ///
@@ -11352,7 +11365,7 @@ fn asi_stream(
 }
 
 static ASIN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ASIN", "AsinStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ASIN", "AsinStream", "AsinResult", &[call::OutKind::Real]);
 
 /// `ASIN` as a stream: Vector Trigonometric ASin.
 ///
@@ -11443,7 +11456,7 @@ fn asin_stream(
 }
 
 static ATAN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ATAN", "AtanStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ATAN", "AtanStream", "AtanResult", &[call::OutKind::Real]);
 
 /// `ATAN` as a stream: Vector Trigonometric ATan.
 ///
@@ -11534,7 +11547,7 @@ fn atan_stream(
 }
 
 static ATR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ATR", "AtrStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ATR", "AtrStream", "AtrResult", &[call::OutKind::Real]);
 
 /// `ATR` as a stream: Average True Range.
 ///
@@ -11648,8 +11661,12 @@ fn atr_stream(
     })
 }
 
-static AVGDEV_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("AVGDEV", "AvgdevStream", &[call::OutKind::Real]);
+static AVGDEV_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "AVGDEV",
+    "AvgdevStream",
+    "AvgdevResult",
+    &[call::OutKind::Real],
+);
 
 /// `AVGDEV` as a stream: Average Deviation.
 ///
@@ -11749,8 +11766,12 @@ fn avgdev_stream(
     })
 }
 
-static AVGPRICE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("AVGPRICE", "AvgpriceStream", &[call::OutKind::Real]);
+static AVGPRICE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "AVGPRICE",
+    "AvgpriceStream",
+    "AvgpriceResult",
+    &[call::OutKind::Real],
+);
 
 /// `AVGPRICE` as a stream: Average Price.
 ///
@@ -11873,6 +11894,7 @@ fn avgprice_stream(
 static BBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "BBANDS",
     "BbandsStream",
+    "BbandsResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -11883,7 +11905,7 @@ static BBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `BBANDS` as a stream: Bollinger Bands.
 ///
 /// Open one with `fnquant.stream.bbands`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.BBANDS`.
+/// `update`, `peek` and `value` give a `fnquant.stream.BbandsResult`.
 #[pyclass(name = "BbandsStream", module = "fnquant.stream")]
 struct BbandsStream {
     inner: ta_lib::BbandsStream,
@@ -12018,7 +12040,7 @@ fn bbands_stream(
 }
 
 static BBW_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("BBW", "BbwStream", &[call::OutKind::Real]);
+    stream::Outputs::new("BBW", "BbwStream", "BbwResult", &[call::OutKind::Real]);
 
 /// `BBW` as a stream: Bollinger BandWidth.
 ///
@@ -12158,7 +12180,7 @@ fn bbw_stream(
 }
 
 static BETA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("BETA", "BetaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("BETA", "BetaStream", "BetaResult", &[call::OutKind::Real]);
 
 /// `BETA` as a stream: Beta.
 ///
@@ -12265,7 +12287,7 @@ fn beta_stream(
 }
 
 static BOP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("BOP", "BopStream", &[call::OutKind::Real]);
+    stream::Outputs::new("BOP", "BopStream", "BopResult", &[call::OutKind::Real]);
 
 /// `BOP` as a stream: Balance Of Power.
 ///
@@ -12386,7 +12408,7 @@ fn bop_stream(
 }
 
 static CCI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CCI", "CciStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CCI", "CciStream", "CciResult", &[call::OutKind::Real]);
 
 /// `CCI` as a stream: Commodity Channel Index.
 ///
@@ -12500,8 +12522,12 @@ fn cci_stream(
     })
 }
 
-static CDL2CROWS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDL2CROWS", "Cdl2crowsStream", &[call::OutKind::Integer]);
+static CDL2CROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL2CROWS",
+    "Cdl2crowsStream",
+    "Cdl2crowsResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL2CROWS` as a stream: Two Crows.
 ///
@@ -12624,6 +12650,7 @@ fn cdl2crows_stream(
 static CDL3BLACKCROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDL3BLACKCROWS",
     "Cdl3blackcrowsStream",
+    "Cdl3blackcrowsResult",
     &[call::OutKind::Integer],
 );
 
@@ -12747,8 +12774,12 @@ fn cdl3blackcrows_stream(
     })
 }
 
-static CDL3INSIDE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDL3INSIDE", "Cdl3insideStream", &[call::OutKind::Integer]);
+static CDL3INSIDE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3INSIDE",
+    "Cdl3insideStream",
+    "Cdl3insideResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3INSIDE` as a stream: Three Inside Up/Down.
 ///
@@ -12871,6 +12902,7 @@ fn cdl3inside_stream(
 static CDL3LINESTRIKE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDL3LINESTRIKE",
     "Cdl3linestrikeStream",
+    "Cdl3linestrikeResult",
     &[call::OutKind::Integer],
 );
 
@@ -12997,6 +13029,7 @@ fn cdl3linestrike_stream(
 static CDL3OUTSIDE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDL3OUTSIDE",
     "Cdl3outsideStream",
+    "Cdl3outsideResult",
     &[call::OutKind::Integer],
 );
 
@@ -13121,6 +13154,7 @@ fn cdl3outside_stream(
 static CDL3STARSINSOUTH_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDL3STARSINSOUTH",
     "Cdl3starsinsouthStream",
+    "Cdl3starsinsouthResult",
     &[call::OutKind::Integer],
 );
 
@@ -13247,6 +13281,7 @@ fn cdl3starsinsouth_stream(
 static CDL3WHITESOLDIERS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDL3WHITESOLDIERS",
     "Cdl3whitesoldiersStream",
+    "Cdl3whitesoldiersResult",
     &[call::OutKind::Integer],
 );
 
@@ -13373,6 +13408,7 @@ fn cdl3whitesoldiers_stream(
 static CDLABANDONEDBABY_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLABANDONEDBABY",
     "CdlabandonedbabyStream",
+    "CdlabandonedbabyResult",
     &[call::OutKind::Integer],
 );
 
@@ -13512,6 +13548,7 @@ fn cdlabandonedbaby_stream(
 static CDLADVANCEBLOCK_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLADVANCEBLOCK",
     "CdladvanceblockStream",
+    "CdladvanceblockResult",
     &[call::OutKind::Integer],
 );
 
@@ -13638,6 +13675,7 @@ fn cdladvanceblock_stream(
 static CDLBELTHOLD_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLBELTHOLD",
     "CdlbeltholdStream",
+    "CdlbeltholdResult",
     &[call::OutKind::Integer],
 );
 
@@ -13762,6 +13800,7 @@ fn cdlbelthold_stream(
 static CDLBREAKAWAY_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLBREAKAWAY",
     "CdlbreakawayStream",
+    "CdlbreakawayResult",
     &[call::OutKind::Integer],
 );
 
@@ -13888,6 +13927,7 @@ fn cdlbreakaway_stream(
 static CDLCLOSINGMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLCLOSINGMARUBOZU",
     "CdlclosingmarubozuStream",
+    "CdlclosingmarubozuResult",
     &[call::OutKind::Integer],
 );
 
@@ -14014,6 +14054,7 @@ fn cdlclosingmarubozu_stream(
 static CDLCONCEALBABYSWALL_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLCONCEALBABYSWALL",
     "CdlconcealbabyswallStream",
+    "CdlconcealbabyswallResult",
     &[call::OutKind::Integer],
 );
 
@@ -14140,6 +14181,7 @@ fn cdlconcealbabyswall_stream(
 static CDLCOUNTERATTACK_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLCOUNTERATTACK",
     "CdlcounterattackStream",
+    "CdlcounterattackResult",
     &[call::OutKind::Integer],
 );
 
@@ -14266,6 +14308,7 @@ fn cdlcounterattack_stream(
 static CDLDARKCLOUDCOVER_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLDARKCLOUDCOVER",
     "CdldarkcloudcoverStream",
+    "CdldarkcloudcoverResult",
     &[call::OutKind::Integer],
 );
 
@@ -14402,8 +14445,12 @@ fn cdldarkcloudcover_stream(
     })
 }
 
-static CDLDOJI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLDOJI", "CdldojiStream", &[call::OutKind::Integer]);
+static CDLDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLDOJI",
+    "CdldojiStream",
+    "CdldojiResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLDOJI` as a stream: Doji.
 ///
@@ -14526,6 +14573,7 @@ fn cdldoji_stream(
 static CDLDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLDOJISTAR",
     "CdldojistarStream",
+    "CdldojistarResult",
     &[call::OutKind::Integer],
 );
 
@@ -14650,6 +14698,7 @@ fn cdldojistar_stream(
 static CDLDRAGONFLYDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLDRAGONFLYDOJI",
     "CdldragonflydojiStream",
+    "CdldragonflydojiResult",
     &[call::OutKind::Integer],
 );
 
@@ -14776,6 +14825,7 @@ fn cdldragonflydoji_stream(
 static CDLENGULFING_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLENGULFING",
     "CdlengulfingStream",
+    "CdlengulfingResult",
     &[call::OutKind::Integer],
 );
 
@@ -14902,6 +14952,7 @@ fn cdlengulfing_stream(
 static CDLEVENINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLEVENINGDOJISTAR",
     "CdleveningdojistarStream",
+    "CdleveningdojistarResult",
     &[call::OutKind::Integer],
 );
 
@@ -15041,6 +15092,7 @@ fn cdleveningdojistar_stream(
 static CDLEVENINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLEVENINGSTAR",
     "CdleveningstarStream",
+    "CdleveningstarResult",
     &[call::OutKind::Integer],
 );
 
@@ -15174,6 +15226,7 @@ fn cdleveningstar_stream(
 static CDLGAPSIDESIDEWHITE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLGAPSIDESIDEWHITE",
     "CdlgapsidesidewhiteStream",
+    "CdlgapsidesidewhiteResult",
     &[call::OutKind::Integer],
 );
 
@@ -15300,6 +15353,7 @@ fn cdlgapsidesidewhite_stream(
 static CDLGRAVESTONEDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLGRAVESTONEDOJI",
     "CdlgravestonedojiStream",
+    "CdlgravestonedojiResult",
     &[call::OutKind::Integer],
 );
 
@@ -15423,8 +15477,12 @@ fn cdlgravestonedoji_stream(
     })
 }
 
-static CDLHAMMER_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLHAMMER", "CdlhammerStream", &[call::OutKind::Integer]);
+static CDLHAMMER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHAMMER",
+    "CdlhammerStream",
+    "CdlhammerResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHAMMER` as a stream: Hammer.
 ///
@@ -15547,6 +15605,7 @@ fn cdlhammer_stream(
 static CDLHANGINGMAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLHANGINGMAN",
     "CdlhangingmanStream",
+    "CdlhangingmanResult",
     &[call::OutKind::Integer],
 );
 
@@ -15670,8 +15729,12 @@ fn cdlhangingman_stream(
     })
 }
 
-static CDLHARAMI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLHARAMI", "CdlharamiStream", &[call::OutKind::Integer]);
+static CDLHARAMI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHARAMI",
+    "CdlharamiStream",
+    "CdlharamiResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHARAMI` as a stream: Harami Pattern.
 ///
@@ -15794,6 +15857,7 @@ fn cdlharami_stream(
 static CDLHARAMICROSS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLHARAMICROSS",
     "CdlharamicrossStream",
+    "CdlharamicrossResult",
     &[call::OutKind::Integer],
 );
 
@@ -15920,6 +15984,7 @@ fn cdlharamicross_stream(
 static CDLHIGHWAVE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLHIGHWAVE",
     "CdlhighwaveStream",
+    "CdlhighwaveResult",
     &[call::OutKind::Integer],
 );
 
@@ -16041,8 +16106,12 @@ fn cdlhighwave_stream(
     })
 }
 
-static CDLHIKKAKE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLHIKKAKE", "CdlhikkakeStream", &[call::OutKind::Integer]);
+static CDLHIKKAKE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHIKKAKE",
+    "CdlhikkakeStream",
+    "CdlhikkakeResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHIKKAKE` as a stream: Hikkake Pattern.
 ///
@@ -16165,6 +16234,7 @@ fn cdlhikkake_stream(
 static CDLHIKKAKEMOD_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLHIKKAKEMOD",
     "CdlhikkakemodStream",
+    "CdlhikkakemodResult",
     &[call::OutKind::Integer],
 );
 
@@ -16291,6 +16361,7 @@ fn cdlhikkakemod_stream(
 static CDLHOMINGPIGEON_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLHOMINGPIGEON",
     "CdlhomingpigeonStream",
+    "CdlhomingpigeonResult",
     &[call::OutKind::Integer],
 );
 
@@ -16417,6 +16488,7 @@ fn cdlhomingpigeon_stream(
 static CDLIDENTICAL3CROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLIDENTICAL3CROWS",
     "Cdlidentical3crowsStream",
+    "Cdlidentical3crowsResult",
     &[call::OutKind::Integer],
 );
 
@@ -16540,8 +16612,12 @@ fn cdlidentical3crows_stream(
     })
 }
 
-static CDLINNECK_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLINNECK", "CdlinneckStream", &[call::OutKind::Integer]);
+static CDLINNECK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLINNECK",
+    "CdlinneckStream",
+    "CdlinneckResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLINNECK` as a stream: In-Neck Pattern.
 ///
@@ -16664,6 +16740,7 @@ fn cdlinneck_stream(
 static CDLINVERTEDHAMMER_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLINVERTEDHAMMER",
     "CdlinvertedhammerStream",
+    "CdlinvertedhammerResult",
     &[call::OutKind::Integer],
 );
 
@@ -16787,8 +16864,12 @@ fn cdlinvertedhammer_stream(
     })
 }
 
-static CDLKICKING_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLKICKING", "CdlkickingStream", &[call::OutKind::Integer]);
+static CDLKICKING_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLKICKING",
+    "CdlkickingStream",
+    "CdlkickingResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLKICKING` as a stream: Kicking.
 ///
@@ -16911,6 +16992,7 @@ fn cdlkicking_stream(
 static CDLKICKINGBYLENGTH_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLKICKINGBYLENGTH",
     "CdlkickingbylengthStream",
+    "CdlkickingbylengthResult",
     &[call::OutKind::Integer],
 );
 
@@ -17037,6 +17119,7 @@ fn cdlkickingbylength_stream(
 static CDLLADDERBOTTOM_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLLADDERBOTTOM",
     "CdlladderbottomStream",
+    "CdlladderbottomResult",
     &[call::OutKind::Integer],
 );
 
@@ -17163,6 +17246,7 @@ fn cdlladderbottom_stream(
 static CDLLONGLEGGEDDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLLONGLEGGEDDOJI",
     "CdllongleggeddojiStream",
+    "CdllongleggeddojiResult",
     &[call::OutKind::Integer],
 );
 
@@ -17289,6 +17373,7 @@ fn cdllongleggeddoji_stream(
 static CDLLONGLINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLLONGLINE",
     "CdllonglineStream",
+    "CdllonglineResult",
     &[call::OutKind::Integer],
 );
 
@@ -17413,6 +17498,7 @@ fn cdllongline_stream(
 static CDLMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLMARUBOZU",
     "CdlmarubozuStream",
+    "CdlmarubozuResult",
     &[call::OutKind::Integer],
 );
 
@@ -17537,6 +17623,7 @@ fn cdlmarubozu_stream(
 static CDLMATCHINGLOW_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLMATCHINGLOW",
     "CdlmatchinglowStream",
+    "CdlmatchinglowResult",
     &[call::OutKind::Integer],
 );
 
@@ -17660,8 +17747,12 @@ fn cdlmatchinglow_stream(
     })
 }
 
-static CDLMATHOLD_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLMATHOLD", "CdlmatholdStream", &[call::OutKind::Integer]);
+static CDLMATHOLD_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLMATHOLD",
+    "CdlmatholdStream",
+    "CdlmatholdResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLMATHOLD` as a stream: Mat Hold.
 ///
@@ -17791,6 +17882,7 @@ fn cdlmathold_stream(
 static CDLMORNINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLMORNINGDOJISTAR",
     "CdlmorningdojistarStream",
+    "CdlmorningdojistarResult",
     &[call::OutKind::Integer],
 );
 
@@ -17930,6 +18022,7 @@ fn cdlmorningdojistar_stream(
 static CDLMORNINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLMORNINGSTAR",
     "CdlmorningstarStream",
+    "CdlmorningstarResult",
     &[call::OutKind::Integer],
 );
 
@@ -18060,8 +18153,12 @@ fn cdlmorningstar_stream(
     })
 }
 
-static CDLONNECK_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLONNECK", "CdlonneckStream", &[call::OutKind::Integer]);
+static CDLONNECK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLONNECK",
+    "CdlonneckStream",
+    "CdlonneckResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLONNECK` as a stream: On-Neck Pattern.
 ///
@@ -18184,6 +18281,7 @@ fn cdlonneck_stream(
 static CDLPIERCING_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLPIERCING",
     "CdlpiercingStream",
+    "CdlpiercingResult",
     &[call::OutKind::Integer],
 );
 
@@ -18308,6 +18406,7 @@ fn cdlpiercing_stream(
 static CDLRICKSHAWMAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLRICKSHAWMAN",
     "CdlrickshawmanStream",
+    "CdlrickshawmanResult",
     &[call::OutKind::Integer],
 );
 
@@ -18434,6 +18533,7 @@ fn cdlrickshawman_stream(
 static CDLRISEFALL3METHODS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLRISEFALL3METHODS",
     "Cdlrisefall3methodsStream",
+    "Cdlrisefall3methodsResult",
     &[call::OutKind::Integer],
 );
 
@@ -18560,6 +18660,7 @@ fn cdlrisefall3methods_stream(
 static CDLSEPARATINGLINES_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSEPARATINGLINES",
     "CdlseparatinglinesStream",
+    "CdlseparatinglinesResult",
     &[call::OutKind::Integer],
 );
 
@@ -18686,6 +18787,7 @@ fn cdlseparatinglines_stream(
 static CDLSHOOTINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSHOOTINGSTAR",
     "CdlshootingstarStream",
+    "CdlshootingstarResult",
     &[call::OutKind::Integer],
 );
 
@@ -18812,6 +18914,7 @@ fn cdlshootingstar_stream(
 static CDLSHORTLINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSHORTLINE",
     "CdlshortlineStream",
+    "CdlshortlineResult",
     &[call::OutKind::Integer],
 );
 
@@ -18938,6 +19041,7 @@ fn cdlshortline_stream(
 static CDLSPINNINGTOP_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSPINNINGTOP",
     "CdlspinningtopStream",
+    "CdlspinningtopResult",
     &[call::OutKind::Integer],
 );
 
@@ -19064,6 +19168,7 @@ fn cdlspinningtop_stream(
 static CDLSTALLEDPATTERN_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSTALLEDPATTERN",
     "CdlstalledpatternStream",
+    "CdlstalledpatternResult",
     &[call::OutKind::Integer],
 );
 
@@ -19190,6 +19295,7 @@ fn cdlstalledpattern_stream(
 static CDLSTICKSANDWICH_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLSTICKSANDWICH",
     "CdlsticksandwichStream",
+    "CdlsticksandwichResult",
     &[call::OutKind::Integer],
 );
 
@@ -19313,8 +19419,12 @@ fn cdlsticksandwich_stream(
     })
 }
 
-static CDLTAKURI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLTAKURI", "CdltakuriStream", &[call::OutKind::Integer]);
+static CDLTAKURI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLTAKURI",
+    "CdltakuriStream",
+    "CdltakuriResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow).
 ///
@@ -19437,6 +19547,7 @@ fn cdltakuri_stream(
 static CDLTASUKIGAP_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLTASUKIGAP",
     "CdltasukigapStream",
+    "CdltasukigapResult",
     &[call::OutKind::Integer],
 );
 
@@ -19563,6 +19674,7 @@ fn cdltasukigap_stream(
 static CDLTHRUSTING_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLTHRUSTING",
     "CdlthrustingStream",
+    "CdlthrustingResult",
     &[call::OutKind::Integer],
 );
 
@@ -19686,8 +19798,12 @@ fn cdlthrusting_stream(
     })
 }
 
-static CDLTRISTAR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CDLTRISTAR", "CdltristarStream", &[call::OutKind::Integer]);
+static CDLTRISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLTRISTAR",
+    "CdltristarStream",
+    "CdltristarResult",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLTRISTAR` as a stream: Tristar Pattern.
 ///
@@ -19810,6 +19926,7 @@ fn cdltristar_stream(
 static CDLUNIQUE3RIVER_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLUNIQUE3RIVER",
     "Cdlunique3riverStream",
+    "Cdlunique3riverResult",
     &[call::OutKind::Integer],
 );
 
@@ -19936,6 +20053,7 @@ fn cdlunique3river_stream(
 static CDLUPSIDEGAP2CROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLUPSIDEGAP2CROWS",
     "Cdlupsidegap2crowsStream",
+    "Cdlupsidegap2crowsResult",
     &[call::OutKind::Integer],
 );
 
@@ -20062,6 +20180,7 @@ fn cdlupsidegap2crows_stream(
 static CDLXSIDEGAP3METHODS_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CDLXSIDEGAP3METHODS",
     "Cdlxsidegap3methodsStream",
+    "Cdlxsidegap3methodsResult",
     &[call::OutKind::Integer],
 );
 
@@ -20186,7 +20305,7 @@ fn cdlxsidegap3methods_stream(
 }
 
 static CEIL_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CEIL", "CeilStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CEIL", "CeilStream", "CeilResult", &[call::OutKind::Real]);
 
 /// `CEIL` as a stream: Vector Ceil.
 ///
@@ -20276,7 +20395,8 @@ fn ceil_stream(
     })
 }
 
-static CG_OUTPUTS: stream::Outputs = stream::Outputs::new("CG", "CgStream", &[call::OutKind::Real]);
+static CG_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CG", "CgStream", "CgResult", &[call::OutKind::Real]);
 
 /// `CG` as a stream: Center of Gravity Oscillator.
 ///
@@ -20377,7 +20497,7 @@ fn cg_stream(
 }
 
 static CHOP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CHOP", "ChopStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CHOP", "ChopStream", "ChopResult", &[call::OutKind::Real]);
 
 /// `CHOP` as a stream: Choppiness Index.
 ///
@@ -20491,8 +20611,12 @@ fn chop_stream(
     })
 }
 
-static CHOPTR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CHOPTR", "ChoptrStream", &[call::OutKind::Real]);
+static CHOPTR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CHOPTR",
+    "ChoptrStream",
+    "ChoptrResult",
+    &[call::OutKind::Real],
+);
 
 /// `CHOPTR` as a stream: Choppiness Index (True Range Box).
 ///
@@ -20609,13 +20733,14 @@ fn choptr_stream(
 static CKSP_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "CKSP",
     "CkspStream",
+    "CkspResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `CKSP` as a stream: Chande Kroll Stop.
 ///
 /// Open one with `fnquant.stream.cksp`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.CKSP`.
+/// `update`, `peek` and `value` give a `fnquant.stream.CkspResult`.
 #[pyclass(name = "CkspStream", module = "fnquant.stream")]
 struct CkspStream {
     inner: ta_lib::CkspStream,
@@ -20750,7 +20875,7 @@ fn cksp_stream(
 }
 
 static CMF_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CMF", "CmfStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CMF", "CmfStream", "CmfResult", &[call::OutKind::Real]);
 
 /// `CMF` as a stream: Chaikin Money Flow.
 ///
@@ -20878,7 +21003,7 @@ fn cmf_stream(
 }
 
 static CMO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CMO", "CmoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CMO", "CmoStream", "CmoResult", &[call::OutKind::Real]);
 
 /// `CMO` as a stream: Chande Momentum Oscillator.
 ///
@@ -20979,7 +21104,7 @@ fn cmo_stream(
 }
 
 static CMOU_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CMOU", "CmouStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CMOU", "CmouStream", "CmouResult", &[call::OutKind::Real]);
 
 /// `CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed).
 ///
@@ -21079,8 +21204,12 @@ fn cmou_stream(
     })
 }
 
-static COPPOCK_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("COPPOCK", "CoppockStream", &[call::OutKind::Real]);
+static COPPOCK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "COPPOCK",
+    "CoppockStream",
+    "CoppockResult",
+    &[call::OutKind::Real],
+);
 
 /// `COPPOCK` as a stream: Coppock Curve.
 ///
@@ -21203,8 +21332,12 @@ fn coppock_stream(
     })
 }
 
-static CORREL_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CORREL", "CorrelStream", &[call::OutKind::Real]);
+static CORREL_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CORREL",
+    "CorrelStream",
+    "CorrelResult",
+    &[call::OutKind::Real],
+);
 
 /// `CORREL` as a stream: Pearson's Correlation Coefficient (r).
 ///
@@ -21311,7 +21444,7 @@ fn correl_stream(
 }
 
 static COS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("COS", "CosStream", &[call::OutKind::Real]);
+    stream::Outputs::new("COS", "CosStream", "CosResult", &[call::OutKind::Real]);
 
 /// `COS` as a stream: Vector Trigonometric Cos.
 ///
@@ -21402,7 +21535,7 @@ fn cos_stream(
 }
 
 static COSH_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("COSH", "CoshStream", &[call::OutKind::Real]);
+    stream::Outputs::new("COSH", "CoshStream", "CoshResult", &[call::OutKind::Real]);
 
 /// `COSH` as a stream: Vector Trigonometric Cosh.
 ///
@@ -21493,7 +21626,7 @@ fn cosh_stream(
 }
 
 static CRSI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CRSI", "CrsiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CRSI", "CrsiStream", "CrsiResult", &[call::OutKind::Real]);
 
 /// `CRSI` as a stream: Connors Relative Strength Index.
 ///
@@ -21617,7 +21750,7 @@ fn crsi_stream(
 }
 
 static CTI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CTI", "CtiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CTI", "CtiStream", "CtiResult", &[call::OutKind::Real]);
 
 /// `CTI` as a stream: Correlation Trend Indicator.
 ///
@@ -21717,8 +21850,12 @@ fn cti_stream(
     })
 }
 
-static CUMSUM_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CUMSUM", "CumsumStream", &[call::OutKind::Real]);
+static CUMSUM_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CUMSUM",
+    "CumsumStream",
+    "CumsumResult",
+    &[call::OutKind::Real],
+);
 
 /// `CUMSUM` as a stream: Cumulative Sum.
 ///
@@ -21809,7 +21946,7 @@ fn cumsum_stream(
 }
 
 static CVI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("CVI", "CviStream", &[call::OutKind::Real]);
+    stream::Outputs::new("CVI", "CviStream", "CviResult", &[call::OutKind::Real]);
 
 /// `CVI` as a stream: Chaikin's Volatility.
 ///
@@ -21921,7 +22058,7 @@ fn cvi_stream(
 }
 
 static DEMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("DEMA", "DemaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("DEMA", "DemaStream", "DemaResult", &[call::OutKind::Real]);
 
 /// `DEMA` as a stream: Double Exponential Moving Average.
 ///
@@ -22022,7 +22159,7 @@ fn dema_stream(
 }
 
 static DIV_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("DIV", "DivStream", &[call::OutKind::Real]);
+    stream::Outputs::new("DIV", "DivStream", "DivResult", &[call::OutKind::Real]);
 
 /// `DIV` as a stream: Vector Arithmetic Div.
 ///
@@ -22124,6 +22261,7 @@ fn div_stream(
 static DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "DONCHIAN",
     "DonchianStream",
+    "DonchianResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -22134,7 +22272,7 @@ static DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `DONCHIAN` as a stream: Donchian Channels.
 ///
 /// Open one with `fnquant.stream.donchian`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.DONCHIAN`.
+/// `update`, `peek` and `value` give a `fnquant.stream.DonchianResult`.
 #[pyclass(name = "DonchianStream", module = "fnquant.stream")]
 struct DonchianStream {
     inner: ta_lib::DonchianStream,
@@ -22231,7 +22369,7 @@ fn donchian_stream(
 }
 
 static DOSC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("DOSC", "DoscStream", &[call::OutKind::Real]);
+    stream::Outputs::new("DOSC", "DoscStream", "DoscResult", &[call::OutKind::Real]);
 
 /// `DOSC` as a stream: Derivative Oscillator.
 ///
@@ -22371,7 +22509,7 @@ fn dosc_stream(
 }
 
 static DPO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("DPO", "DpoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("DPO", "DpoStream", "DpoResult", &[call::OutKind::Real]);
 
 /// `DPO` as a stream: Detrended Price Oscillator.
 ///
@@ -22471,7 +22609,8 @@ fn dpo_stream(
     })
 }
 
-static DX_OUTPUTS: stream::Outputs = stream::Outputs::new("DX", "DxStream", &[call::OutKind::Real]);
+static DX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("DX", "DxStream", "DxResult", &[call::OutKind::Real]);
 
 /// `DX` as a stream: Directional Movement Index.
 ///
@@ -22586,7 +22725,7 @@ fn dx_stream(
 }
 
 static EFI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("EFI", "EfiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("EFI", "EfiStream", "EfiResult", &[call::OutKind::Real]);
 
 /// `EFI` as a stream: Elder's Force Index.
 ///
@@ -22693,7 +22832,7 @@ fn efi_stream(
 }
 
 static EMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("EMA", "EmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("EMA", "EmaStream", "EmaResult", &[call::OutKind::Real]);
 
 /// `EMA` as a stream: Exponential Moving Average.
 ///
@@ -22794,7 +22933,7 @@ fn ema_stream(
 }
 
 static EMV_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("EMV", "EmvStream", &[call::OutKind::Real]);
+    stream::Outputs::new("EMV", "EmvStream", "EmvResult", &[call::OutKind::Real]);
 
 /// `EMV` as a stream: Arms Ease of Movement.
 ///
@@ -22924,7 +23063,8 @@ fn emv_stream(
     })
 }
 
-static ER_OUTPUTS: stream::Outputs = stream::Outputs::new("ER", "ErStream", &[call::OutKind::Real]);
+static ER_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ER", "ErStream", "ErResult", &[call::OutKind::Real]);
 
 /// `ER` as a stream: Kaufman Efficiency Ratio.
 ///
@@ -23027,13 +23167,14 @@ fn er_stream(
 static ERI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "ERI",
     "EriStream",
+    "EriResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
 ///
 /// Open one with `fnquant.stream.eri`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.ERI`.
+/// `update`, `peek` and `value` give a `fnquant.stream.EriResult`.
 #[pyclass(name = "EriStream", module = "fnquant.stream")]
 struct EriStream {
     inner: ta_lib::EriStream,
@@ -23143,7 +23284,7 @@ fn eri_stream(
 }
 
 static EXP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("EXP", "ExpStream", &[call::OutKind::Real]);
+    stream::Outputs::new("EXP", "ExpStream", "ExpResult", &[call::OutKind::Real]);
 
 /// `EXP` as a stream: Vector Arithmetic Exp.
 ///
@@ -23236,13 +23377,14 @@ fn exp_stream(
 static FISHER_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "FISHER",
     "FisherStream",
+    "FisherResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `FISHER` as a stream: Fisher Transform.
 ///
 /// Open one with `fnquant.stream.fisher`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.FISHER`.
+/// `update`, `peek` and `value` give a `fnquant.stream.FisherResult`.
 #[pyclass(name = "FisherStream", module = "fnquant.stream")]
 struct FisherStream {
     inner: ta_lib::FisherStream,
@@ -23338,8 +23480,12 @@ fn fisher_stream(
     })
 }
 
-static FLOOR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("FLOOR", "FloorStream", &[call::OutKind::Real]);
+static FLOOR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "FLOOR",
+    "FloorStream",
+    "FloorResult",
+    &[call::OutKind::Real],
+);
 
 /// `FLOOR` as a stream: Vector Floor.
 ///
@@ -23430,7 +23576,7 @@ fn floor_stream(
 }
 
 static FOSC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("FOSC", "FoscStream", &[call::OutKind::Real]);
+    stream::Outputs::new("FOSC", "FoscStream", "FoscResult", &[call::OutKind::Real]);
 
 /// `FOSC` as a stream: Forecast Oscillator.
 ///
@@ -23533,13 +23679,14 @@ fn fosc_stream(
 static FRACTAL_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "FRACTAL",
     "FractalStream",
+    "FractalResult",
     &[call::OutKind::Integer, call::OutKind::Integer],
 );
 
 /// `FRACTAL` as a stream: Williams Fractal.
 ///
 /// Open one with `fnquant.stream.fractal`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.FRACTAL`.
+/// `update`, `peek` and `value` give a `fnquant.stream.FractalResult`.
 #[pyclass(name = "FractalStream", module = "fnquant.stream")]
 struct FractalStream {
     inner: ta_lib::FractalStream,
@@ -23645,8 +23792,12 @@ fn fractal_stream(
     })
 }
 
-static FRAMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("FRAMA", "FramaStream", &[call::OutKind::Real]);
+static FRAMA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "FRAMA",
+    "FramaStream",
+    "FramaResult",
+    &[call::OutKind::Real],
+);
 
 /// `FRAMA` as a stream: Fractal Adaptive Moving Average.
 ///
@@ -23750,6 +23901,7 @@ fn frama_stream(
 static HA_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "HA",
     "HaStream",
+    "HaResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -23761,7 +23913,7 @@ static HA_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `HA` as a stream: Heikin-Ashi Candles.
 ///
 /// Open one with `fnquant.stream.ha`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.HA`.
+/// `update`, `peek` and `value` give a `fnquant.stream.HaResult`.
 #[pyclass(name = "HaStream", module = "fnquant.stream")]
 struct HaStream {
     inner: ta_lib::HaStream,
@@ -23877,7 +24029,7 @@ fn ha_stream(
 }
 
 static HMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("HMA", "HmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("HMA", "HmaStream", "HmaResult", &[call::OutKind::Real]);
 
 /// `HMA` as a stream: Hull Moving Average.
 ///
@@ -23977,8 +24129,12 @@ fn hma_stream(
     })
 }
 
-static HT_DCPERIOD_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("HT_DCPERIOD", "HtDcperiodStream", &[call::OutKind::Real]);
+static HT_DCPERIOD_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_DCPERIOD",
+    "HtDcperiodStream",
+    "HtDcperiodResult",
+    &[call::OutKind::Real],
+);
 
 /// `HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period.
 ///
@@ -24068,8 +24224,12 @@ fn ht_dcperiod_stream(
     })
 }
 
-static HT_DCPHASE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("HT_DCPHASE", "HtDcphaseStream", &[call::OutKind::Real]);
+static HT_DCPHASE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_DCPHASE",
+    "HtDcphaseStream",
+    "HtDcphaseResult",
+    &[call::OutKind::Real],
+);
 
 /// `HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase.
 ///
@@ -24162,13 +24322,14 @@ fn ht_dcphase_stream(
 static HT_PHASOR_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "HT_PHASOR",
     "HtPhasorStream",
+    "HtPhasorResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
 ///
 /// Open one with `fnquant.stream.ht_phasor`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.HT_PHASOR`.
+/// `update`, `peek` and `value` give a `fnquant.stream.HtPhasorResult`.
 #[pyclass(name = "HtPhasorStream", module = "fnquant.stream")]
 struct HtPhasorStream {
     inner: ta_lib::HtPhasorStream,
@@ -24256,13 +24417,14 @@ fn ht_phasor_stream(
 static HT_SINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "HT_SINE",
     "HtSineStream",
+    "HtSineResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `HT_SINE` as a stream: Hilbert Transform - SineWave.
 ///
 /// Open one with `fnquant.stream.ht_sine`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.HT_SINE`.
+/// `update`, `peek` and `value` give a `fnquant.stream.HtSineResult`.
 #[pyclass(name = "HtSineStream", module = "fnquant.stream")]
 struct HtSineStream {
     inner: ta_lib::HtSineStream,
@@ -24347,8 +24509,12 @@ fn ht_sine_stream(
     })
 }
 
-static HT_TRENDLINE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("HT_TRENDLINE", "HtTrendlineStream", &[call::OutKind::Real]);
+static HT_TRENDLINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_TRENDLINE",
+    "HtTrendlineStream",
+    "HtTrendlineResult",
+    &[call::OutKind::Real],
+);
 
 /// `HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline.
 ///
@@ -24443,6 +24609,7 @@ fn ht_trendline_stream(
 static HT_TRENDMODE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "HT_TRENDMODE",
     "HtTrendmodeStream",
+    "HtTrendmodeResult",
     &[call::OutKind::Integer],
 );
 
@@ -24537,7 +24704,7 @@ fn ht_trendmode_stream(
 }
 
 static IBS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("IBS", "IbsStream", &[call::OutKind::Real]);
+    stream::Outputs::new("IBS", "IbsStream", "IbsResult", &[call::OutKind::Real]);
 
 /// `IBS` as a stream: Internal Bar Strength.
 ///
@@ -24647,6 +24814,7 @@ fn ibs_stream(
 static ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "ICHIMOKU",
     "IchimokuStream",
+    "IchimokuResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -24658,7 +24826,7 @@ static ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
 ///
 /// Open one with `fnquant.stream.ichimoku`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.ICHIMOKU`.
+/// `update`, `peek` and `value` give a `fnquant.stream.IchimokuResult`.
 #[pyclass(name = "IchimokuStream", module = "fnquant.stream")]
 struct IchimokuStream {
     inner: ta_lib::IchimokuStream,
@@ -24781,7 +24949,7 @@ fn ichimoku_stream(
 }
 
 static IMI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("IMI", "ImiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("IMI", "ImiStream", "ImiResult", &[call::OutKind::Real]);
 
 /// `IMI` as a stream: Intraday Momentum Index.
 ///
@@ -24888,7 +25056,7 @@ fn imi_stream(
 }
 
 static KAMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("KAMA", "KamaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("KAMA", "KamaStream", "KamaResult", &[call::OutKind::Real]);
 
 /// `KAMA` as a stream: Kaufman Adaptive Moving Average.
 ///
@@ -24991,6 +25159,7 @@ fn kama_stream(
 static KC_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "KC",
     "KcStream",
+    "KcResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -25001,7 +25170,7 @@ static KC_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `KC` as a stream: Keltner Channels.
 ///
 /// Open one with `fnquant.stream.kc`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.KC`.
+/// `update`, `peek` and `value` give a `fnquant.stream.KcResult`.
 #[pyclass(name = "KcStream", module = "fnquant.stream")]
 struct KcStream {
     inner: ta_lib::KcStream,
@@ -25138,6 +25307,7 @@ fn kc_stream(
 static KDJ_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "KDJ",
     "KdjStream",
+    "KdjResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -25148,7 +25318,7 @@ static KDJ_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `KDJ` as a stream: KDJ Stochastic.
 ///
 /// Open one with `fnquant.stream.kdj`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.KDJ`.
+/// `update`, `peek` and `value` give a `fnquant.stream.KdjResult`.
 #[pyclass(name = "KdjStream", module = "fnquant.stream")]
 struct KdjStream {
     inner: ta_lib::KdjStream,
@@ -25311,13 +25481,14 @@ fn kdj_stream(
 static KST_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "KST",
     "KstStream",
+    "KstResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `KST` as a stream: Know Sure Thing (Pring).
 ///
 /// Open one with `fnquant.stream.kst`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.KST`.
+/// `update`, `peek` and `value` give a `fnquant.stream.KstResult`.
 #[pyclass(name = "KstStream", module = "fnquant.stream")]
 struct KstStream {
     inner: ta_lib::KstStream,
@@ -25504,13 +25675,14 @@ fn kst_stream(
 static KSTEXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "KSTEXT",
     "KstextStream",
+    "KstextResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `KSTEXT` as a stream: Know Sure Thing with controllable MA type.
 ///
 /// Open one with `fnquant.stream.kstext`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.KSTEXT`.
+/// `update`, `peek` and `value` give a `fnquant.stream.KstextResult`.
 #[pyclass(name = "KstextStream", module = "fnquant.stream")]
 struct KstextStream {
     inner: ta_lib::KstextStream,
@@ -25714,8 +25886,12 @@ fn kstext_stream(
     })
 }
 
-static KURTOSIS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("KURTOSIS", "KurtosisStream", &[call::OutKind::Real]);
+static KURTOSIS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KURTOSIS",
+    "KurtosisStream",
+    "KurtosisResult",
+    &[call::OutKind::Real],
+);
 
 /// `KURTOSIS` as a stream: Rolling Excess Kurtosis.
 ///
@@ -25818,13 +25994,14 @@ fn kurtosis_stream(
 static KVO_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "KVO",
     "KvoStream",
+    "KvoResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `KVO` as a stream: Klinger Volume Oscillator.
 ///
 /// Open one with `fnquant.stream.kvo`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.KVO`.
+/// `update`, `peek` and `value` give a `fnquant.stream.KvoResult`.
 #[pyclass(name = "KvoStream", module = "fnquant.stream")]
 struct KvoStream {
     inner: ta_lib::KvoStream,
@@ -25972,8 +26149,12 @@ fn kvo_stream(
     })
 }
 
-static LINEARREG_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("LINEARREG", "LinearregStream", &[call::OutKind::Real]);
+static LINEARREG_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "LINEARREG",
+    "LinearregStream",
+    "LinearregResult",
+    &[call::OutKind::Real],
+);
 
 /// `LINEARREG` as a stream: Linear Regression.
 ///
@@ -26076,6 +26257,7 @@ fn linearreg_stream(
 static LINEARREG_ANGLE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "LINEARREG_ANGLE",
     "LinearregAngleStream",
+    "LinearregAngleResult",
     &[call::OutKind::Real],
 );
 
@@ -26182,6 +26364,7 @@ fn linearreg_angle_stream(
 static LINEARREG_INTERCEPT_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "LINEARREG_INTERCEPT",
     "LinearregInterceptStream",
+    "LinearregInterceptResult",
     &[call::OutKind::Real],
 );
 
@@ -26288,6 +26471,7 @@ fn linearreg_intercept_stream(
 static LINEARREG_SLOPE_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "LINEARREG_SLOPE",
     "LinearregSlopeStream",
+    "LinearregSlopeResult",
     &[call::OutKind::Real],
 );
 
@@ -26391,7 +26575,8 @@ fn linearreg_slope_stream(
     })
 }
 
-static LN_OUTPUTS: stream::Outputs = stream::Outputs::new("LN", "LnStream", &[call::OutKind::Real]);
+static LN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("LN", "LnStream", "LnResult", &[call::OutKind::Real]);
 
 /// `LN` as a stream: Vector Log Natural.
 ///
@@ -26481,8 +26666,12 @@ fn ln_stream(
     })
 }
 
-static LOG10_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("LOG10", "Log10Stream", &[call::OutKind::Real]);
+static LOG10_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "LOG10",
+    "Log10Stream",
+    "Log10Result",
+    &[call::OutKind::Real],
+);
 
 /// `LOG10` as a stream: Vector Log10.
 ///
@@ -26572,7 +26761,8 @@ fn log10_stream(
     })
 }
 
-static MA_OUTPUTS: stream::Outputs = stream::Outputs::new("MA", "MaStream", &[call::OutKind::Real]);
+static MA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MA", "MaStream", "MaResult", &[call::OutKind::Real]);
 
 /// `MA` as a stream: Moving average.
 ///
@@ -26685,6 +26875,7 @@ fn ma_stream(
 static MACD_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MACD",
     "MacdStream",
+    "MacdResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -26695,7 +26886,7 @@ static MACD_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `MACD` as a stream: Moving Average Convergence/Divergence.
 ///
 /// Open one with `fnquant.stream.macd`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MACD`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MacdResult`.
 #[pyclass(name = "MacdStream", module = "fnquant.stream")]
 struct MacdStream {
     inner: ta_lib::MacdStream,
@@ -26816,6 +27007,7 @@ fn macd_stream(
 static MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MACDEXT",
     "MacdextStream",
+    "MacdextResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -26826,7 +27018,7 @@ static MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `MACDEXT` as a stream: MACD with controllable MA type.
 ///
 /// Open one with `fnquant.stream.macdext`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MACDEXT`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MacdextResult`.
 #[pyclass(name = "MacdextStream", module = "fnquant.stream")]
 struct MacdextStream {
     inner: ta_lib::MacdextStream,
@@ -26983,6 +27175,7 @@ fn macdext_stream(
 static MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MACDFIX",
     "MacdfixStream",
+    "MacdfixResult",
     &[
         call::OutKind::Real,
         call::OutKind::Real,
@@ -26993,7 +27186,7 @@ static MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
 ///
 /// Open one with `fnquant.stream.macdfix`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MACDFIX`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MacdfixResult`.
 #[pyclass(name = "MacdfixStream", module = "fnquant.stream")]
 struct MacdfixStream {
     inner: ta_lib::MacdfixStream,
@@ -27091,13 +27284,14 @@ fn macdfix_stream(
 static MAMA_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MAMA",
     "MamaStream",
+    "MamaResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `MAMA` as a stream: MESA Adaptive Moving Average.
 ///
 /// Open one with `fnquant.stream.mama`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MAMA`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MamaResult`.
 #[pyclass(name = "MamaStream", module = "fnquant.stream")]
 struct MamaStream {
     inner: ta_lib::MamaStream,
@@ -27202,8 +27396,12 @@ fn mama_stream(
     })
 }
 
-static MARKETFI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MARKETFI", "MarketfiStream", &[call::OutKind::Real]);
+static MARKETFI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MARKETFI",
+    "MarketfiStream",
+    "MarketfiResult",
+    &[call::OutKind::Real],
+);
 
 /// `MARKETFI` as a stream: Market Facilitation Index.
 ///
@@ -27310,8 +27508,12 @@ fn marketfi_stream(
     })
 }
 
-static MASSI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MASSI", "MassiStream", &[call::OutKind::Real]);
+static MASSI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MASSI",
+    "MassiStream",
+    "MassiResult",
+    &[call::OutKind::Real],
+);
 
 /// `MASSI` as a stream: Mass Index.
 ///
@@ -27423,7 +27625,7 @@ fn massi_stream(
 }
 
 static MAVP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MAVP", "MavpStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MAVP", "MavpStream", "MavpResult", &[call::OutKind::Real]);
 
 /// `MAVP` as a stream: Moving average with variable period.
 ///
@@ -27560,7 +27762,7 @@ fn mavp_stream(
 }
 
 static MAX_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MAX", "MaxStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MAX", "MaxStream", "MaxResult", &[call::OutKind::Real]);
 
 /// `MAX` as a stream: Highest value over a specified period.
 ///
@@ -27660,8 +27862,12 @@ fn max_stream(
     })
 }
 
-static MAXINDEX_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MAXINDEX", "MaxindexStream", &[call::OutKind::Index]);
+static MAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MAXINDEX",
+    "MaxindexStream",
+    "MaxindexResult",
+    &[call::OutKind::Index],
+);
 
 /// `MAXINDEX` as a stream: Index of highest value over a specified period.
 ///
@@ -27762,7 +27968,7 @@ fn maxindex_stream(
 }
 
 static MCGD_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MCGD", "McgdStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MCGD", "McgdStream", "McgdResult", &[call::OutKind::Real]);
 
 /// `MCGD` as a stream: McGinley Dynamic.
 ///
@@ -27862,8 +28068,12 @@ fn mcgd_stream(
     })
 }
 
-static MEDIAN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MEDIAN", "MedianStream", &[call::OutKind::Real]);
+static MEDIAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MEDIAN",
+    "MedianStream",
+    "MedianResult",
+    &[call::OutKind::Real],
+);
 
 /// `MEDIAN` as a stream: Rolling Median.
 ///
@@ -27963,8 +28173,12 @@ fn median_stream(
     })
 }
 
-static MEDPRICE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MEDPRICE", "MedpriceStream", &[call::OutKind::Real]);
+static MEDPRICE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MEDPRICE",
+    "MedpriceStream",
+    "MedpriceResult",
+    &[call::OutKind::Real],
+);
 
 /// `MEDPRICE` as a stream: Median Price.
 ///
@@ -28059,7 +28273,7 @@ fn medprice_stream(
 }
 
 static MFI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MFI", "MfiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MFI", "MfiStream", "MfiResult", &[call::OutKind::Real]);
 
 /// `MFI` as a stream: Money Flow Index.
 ///
@@ -28186,8 +28400,12 @@ fn mfi_stream(
     })
 }
 
-static MIDPOINT_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MIDPOINT", "MidpointStream", &[call::OutKind::Real]);
+static MIDPOINT_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MIDPOINT",
+    "MidpointStream",
+    "MidpointResult",
+    &[call::OutKind::Real],
+);
 
 /// `MIDPOINT` as a stream: MidPoint over period.
 ///
@@ -28287,8 +28505,12 @@ fn midpoint_stream(
     })
 }
 
-static MIDPRICE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MIDPRICE", "MidpriceStream", &[call::OutKind::Real]);
+static MIDPRICE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MIDPRICE",
+    "MidpriceStream",
+    "MidpriceResult",
+    &[call::OutKind::Real],
+);
 
 /// `MIDPRICE` as a stream: Midpoint Price over period.
 ///
@@ -28390,7 +28612,7 @@ fn midprice_stream(
 }
 
 static MIN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MIN", "MinStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MIN", "MinStream", "MinResult", &[call::OutKind::Real]);
 
 /// `MIN` as a stream: Lowest value over a specified period.
 ///
@@ -28490,8 +28712,12 @@ fn min_stream(
     })
 }
 
-static MININDEX_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MININDEX", "MinindexStream", &[call::OutKind::Index]);
+static MININDEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MININDEX",
+    "MinindexStream",
+    "MinindexResult",
+    &[call::OutKind::Index],
+);
 
 /// `MININDEX` as a stream: Index of lowest value over a specified period.
 ///
@@ -28594,13 +28820,14 @@ fn minindex_stream(
 static MINMAX_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MINMAX",
     "MinmaxStream",
+    "MinmaxResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `MINMAX` as a stream: Lowest and highest values over a specified period.
 ///
 /// Open one with `fnquant.stream.minmax`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MINMAX`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MinmaxResult`.
 #[pyclass(name = "MinmaxStream", module = "fnquant.stream")]
 struct MinmaxStream {
     inner: ta_lib::MinmaxStream,
@@ -28698,13 +28925,14 @@ fn minmax_stream(
 static MINMAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "MINMAXINDEX",
     "MinmaxindexStream",
+    "MinmaxindexResult",
     &[call::OutKind::Index, call::OutKind::Index],
 );
 
 /// `MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
 ///
 /// Open one with `fnquant.stream.minmaxindex`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.MINMAXINDEX`.
+/// `update`, `peek` and `value` give a `fnquant.stream.MinmaxindexResult`.
 #[pyclass(name = "MinmaxindexStream", module = "fnquant.stream")]
 struct MinmaxindexStream {
     inner: ta_lib::MinmaxindexStream,
@@ -28799,8 +29027,12 @@ fn minmaxindex_stream(
     })
 }
 
-static MINUS_DI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MINUS_DI", "MinusDiStream", &[call::OutKind::Real]);
+static MINUS_DI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MINUS_DI",
+    "MinusDiStream",
+    "MinusDiResult",
+    &[call::OutKind::Real],
+);
 
 /// `MINUS_DI` as a stream: Minus Directional Indicator.
 ///
@@ -28914,8 +29146,12 @@ fn minus_di_stream(
     })
 }
 
-static MINUS_DM_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MINUS_DM", "MinusDmStream", &[call::OutKind::Real]);
+static MINUS_DM_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MINUS_DM",
+    "MinusDmStream",
+    "MinusDmResult",
+    &[call::OutKind::Real],
+);
 
 /// `MINUS_DM` as a stream: Minus Directional Movement.
 ///
@@ -29017,7 +29253,7 @@ fn minus_dm_stream(
 }
 
 static MOM_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MOM", "MomStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MOM", "MomStream", "MomResult", &[call::OutKind::Real]);
 
 /// `MOM` as a stream: Momentum.
 ///
@@ -29118,7 +29354,7 @@ fn mom_stream(
 }
 
 static MULT_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("MULT", "MultStream", &[call::OutKind::Real]);
+    stream::Outputs::new("MULT", "MultStream", "MultResult", &[call::OutKind::Real]);
 
 /// `MULT` as a stream: Vector Arithmetic Mult.
 ///
@@ -29218,7 +29454,7 @@ fn mult_stream(
 }
 
 static NATR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("NATR", "NatrStream", &[call::OutKind::Real]);
+    stream::Outputs::new("NATR", "NatrStream", "NatrResult", &[call::OutKind::Real]);
 
 /// `NATR` as a stream: Normalized Average True Range.
 ///
@@ -29333,7 +29569,7 @@ fn natr_stream(
 }
 
 static NVI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("NVI", "NviStream", &[call::OutKind::Real]);
+    stream::Outputs::new("NVI", "NviStream", "NviResult", &[call::OutKind::Real]);
 
 /// `NVI` as a stream: Negative Volume Index.
 ///
@@ -29433,7 +29669,7 @@ fn nvi_stream(
 }
 
 static OBV_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("OBV", "ObvStream", &[call::OutKind::Real]);
+    stream::Outputs::new("OBV", "ObvStream", "ObvResult", &[call::OutKind::Real]);
 
 /// `OBV` as a stream: On Balance Volume.
 ///
@@ -29532,8 +29768,12 @@ fn obv_stream(
     })
 }
 
-static PERCENTB_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PERCENTB", "PercentbStream", &[call::OutKind::Real]);
+static PERCENTB_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "PERCENTB",
+    "PercentbStream",
+    "PercentbResult",
+    &[call::OutKind::Real],
+);
 
 /// `PERCENTB` as a stream: Bollinger Bands %B.
 ///
@@ -29672,8 +29912,12 @@ fn percentb_stream(
     })
 }
 
-static PERCENTILE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PERCENTILE", "PercentileStream", &[call::OutKind::Real]);
+static PERCENTILE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "PERCENTILE",
+    "PercentileStream",
+    "PercentileResult",
+    &[call::OutKind::Real],
+);
 
 /// `PERCENTILE` as a stream: Percentile (nearest rank).
 ///
@@ -29783,8 +30027,12 @@ fn percentile_stream(
     })
 }
 
-static PERCENTRANK_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PERCENTRANK", "PercentrankStream", &[call::OutKind::Real]);
+static PERCENTRANK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "PERCENTRANK",
+    "PercentrankStream",
+    "PercentrankResult",
+    &[call::OutKind::Real],
+);
 
 /// `PERCENTRANK` as a stream: Percent Rank.
 ///
@@ -29884,8 +30132,12 @@ fn percentrank_stream(
     })
 }
 
-static PLUS_DI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PLUS_DI", "PlusDiStream", &[call::OutKind::Real]);
+static PLUS_DI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "PLUS_DI",
+    "PlusDiStream",
+    "PlusDiResult",
+    &[call::OutKind::Real],
+);
 
 /// `PLUS_DI` as a stream: Plus Directional Indicator.
 ///
@@ -29999,8 +30251,12 @@ fn plus_di_stream(
     })
 }
 
-static PLUS_DM_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PLUS_DM", "PlusDmStream", &[call::OutKind::Real]);
+static PLUS_DM_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "PLUS_DM",
+    "PlusDmStream",
+    "PlusDmResult",
+    &[call::OutKind::Real],
+);
 
 /// `PLUS_DM` as a stream: Plus Directional Movement.
 ///
@@ -30102,7 +30358,7 @@ fn plus_dm_stream(
 }
 
 static PPO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PPO", "PpoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("PPO", "PpoStream", "PpoResult", &[call::OutKind::Real]);
 
 /// `PPO` as a stream: Percentage Price Oscillator.
 ///
@@ -30232,7 +30488,7 @@ fn ppo_stream(
 }
 
 static PSO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PSO", "PsoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("PSO", "PsoStream", "PsoResult", &[call::OutKind::Real]);
 
 /// `PSO` as a stream: Premier Stochastic Oscillator.
 ///
@@ -30363,7 +30619,7 @@ fn pso_stream(
 }
 
 static PVI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PVI", "PviStream", &[call::OutKind::Real]);
+    stream::Outputs::new("PVI", "PviStream", "PviResult", &[call::OutKind::Real]);
 
 /// `PVI` as a stream: Positive Volume Index.
 ///
@@ -30463,7 +30719,7 @@ fn pvi_stream(
 }
 
 static PVO_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PVO", "PvoStream", &[call::OutKind::Real]);
+    stream::Outputs::new("PVO", "PvoStream", "PvoResult", &[call::OutKind::Real]);
 
 /// `PVO` as a stream: Percentage Volume Oscillator.
 ///
@@ -30593,7 +30849,7 @@ fn pvo_stream(
 }
 
 static PVT_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("PVT", "PvtStream", &[call::OutKind::Real]);
+    stream::Outputs::new("PVT", "PvtStream", "PvtResult", &[call::OutKind::Real]);
 
 /// `PVT` as a stream: Price Volume Trend.
 ///
@@ -30692,8 +30948,12 @@ fn pvt_stream(
     })
 }
 
-static QSTICK_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("QSTICK", "QstickStream", &[call::OutKind::Real]);
+static QSTICK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "QSTICK",
+    "QstickStream",
+    "QstickResult",
+    &[call::OutKind::Real],
+);
 
 /// `QSTICK` as a stream: Qstick.
 ///
@@ -30800,7 +31060,7 @@ fn qstick_stream(
 }
 
 static RMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("RMA", "RmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("RMA", "RmaStream", "RmaResult", &[call::OutKind::Real]);
 
 /// `RMA` as a stream: Wilder's Smoothed Moving Average.
 ///
@@ -30901,7 +31161,7 @@ fn rma_stream(
 }
 
 static ROC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ROC", "RocStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ROC", "RocStream", "RocResult", &[call::OutKind::Real]);
 
 /// `ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100.
 ///
@@ -31002,7 +31262,7 @@ fn roc_stream(
 }
 
 static ROCP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ROCP", "RocpStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ROCP", "RocpStream", "RocpResult", &[call::OutKind::Real]);
 
 /// `ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice.
 ///
@@ -31103,7 +31363,7 @@ fn rocp_stream(
 }
 
 static ROCR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ROCR", "RocrStream", &[call::OutKind::Real]);
+    stream::Outputs::new("ROCR", "RocrStream", "RocrResult", &[call::OutKind::Real]);
 
 /// `ROCR` as a stream: Rate of change ratio: (price/prevPrice).
 ///
@@ -31203,8 +31463,12 @@ fn rocr_stream(
     })
 }
 
-static ROCR100_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ROCR100", "Rocr100Stream", &[call::OutKind::Real]);
+static ROCR100_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ROCR100",
+    "Rocr100Stream",
+    "Rocr100Result",
+    &[call::OutKind::Real],
+);
 
 /// `ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100.
 ///
@@ -31307,6 +31571,7 @@ fn rocr100_stream(
 static ROGERSSATCHELL_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "ROGERSSATCHELL",
     "RogerssatchellStream",
+    "RogerssatchellResult",
     &[call::OutKind::Real],
 );
 
@@ -31455,7 +31720,7 @@ fn rogerssatchell_stream(
 }
 
 static RSI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("RSI", "RsiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("RSI", "RsiStream", "RsiResult", &[call::OutKind::Real]);
 
 /// `RSI` as a stream: Relative Strength Index.
 ///
@@ -31556,7 +31821,7 @@ fn rsi_stream(
 }
 
 static RVI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("RVI", "RviStream", &[call::OutKind::Real]);
+    stream::Outputs::new("RVI", "RviStream", "RviResult", &[call::OutKind::Real]);
 
 /// `RVI` as a stream: Relative Volatility Index.
 ///
@@ -31667,7 +31932,7 @@ fn rvi_stream(
 }
 
 static RVIR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("RVIR", "RvirStream", &[call::OutKind::Real]);
+    stream::Outputs::new("RVIR", "RvirStream", "RvirResult", &[call::OutKind::Real]);
 
 /// `RVIR` as a stream: Relative Volatility Index, refined high/low form.
 ///
@@ -31779,7 +32044,7 @@ fn rvir_stream(
 }
 
 static RVOL_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("RVOL", "RvolStream", &[call::OutKind::Real]);
+    stream::Outputs::new("RVOL", "RvolStream", "RvolResult", &[call::OutKind::Real]);
 
 /// `RVOL` as a stream: Relative Volume.
 ///
@@ -31880,7 +32145,7 @@ fn rvol_stream(
 }
 
 static SAR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SAR", "SarStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SAR", "SarStream", "SarResult", &[call::OutKind::Real]);
 
 /// `SAR` as a stream: Parabolic SAR.
 ///
@@ -31991,8 +32256,12 @@ fn sar_stream(
     })
 }
 
-static SAREXT_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SAREXT", "SarextStream", &[call::OutKind::Real]);
+static SAREXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SAREXT",
+    "SarextStream",
+    "SarextResult",
+    &[call::OutKind::Real],
+);
 
 /// `SAREXT` as a stream: Parabolic SAR - Extended.
 ///
@@ -32173,7 +32442,8 @@ fn sarext_stream(
     })
 }
 
-static SI_OUTPUTS: stream::Outputs = stream::Outputs::new("SI", "SiStream", &[call::OutKind::Real]);
+static SI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SI", "SiStream", "SiResult", &[call::OutKind::Real]);
 
 /// `SI` as a stream: Wilder Swing Index.
 ///
@@ -32301,7 +32571,7 @@ fn si_stream(
 }
 
 static SIN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SIN", "SinStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SIN", "SinStream", "SinResult", &[call::OutKind::Real]);
 
 /// `SIN` as a stream: Vector Trigonometric Sin.
 ///
@@ -32392,7 +32662,7 @@ fn sin_stream(
 }
 
 static SINH_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SINH", "SinhStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SINH", "SinhStream", "SinhResult", &[call::OutKind::Real]);
 
 /// `SINH` as a stream: Vector Trigonometric Sinh.
 ///
@@ -32483,7 +32753,7 @@ fn sinh_stream(
 }
 
 static SMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SMA", "SmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SMA", "SmaStream", "SmaResult", &[call::OutKind::Real]);
 
 /// `SMA` as a stream: Simple Moving Average.
 ///
@@ -32586,13 +32856,14 @@ fn sma_stream(
 static SMI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "SMI",
     "SmiStream",
+    "SmiResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `SMI` as a stream: Stochastic Momentum Index.
 ///
 /// Open one with `fnquant.stream.smi`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.SMI`.
+/// `update`, `peek` and `value` give a `fnquant.stream.SmiResult`.
 #[pyclass(name = "SmiStream", module = "fnquant.stream")]
 struct SmiStream {
     inner: ta_lib::SmiStream,
@@ -32743,7 +33014,7 @@ fn smi_stream(
 }
 
 static SQRT_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SQRT", "SqrtStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SQRT", "SqrtStream", "SqrtResult", &[call::OutKind::Real]);
 
 /// `SQRT` as a stream: Vector Square Root.
 ///
@@ -32836,13 +33107,14 @@ fn sqrt_stream(
 static SQZMOM_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "SQZMOM",
     "SqzmomStream",
+    "SqzmomResult",
     &[call::OutKind::Real, call::OutKind::Integer],
 );
 
 /// `SQZMOM` as a stream: Squeeze Momentum and Level.
 ///
 /// Open one with `fnquant.stream.sqzmom`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.SQZMOM`.
+/// `update`, `peek` and `value` give a `fnquant.stream.SqzmomResult`.
 #[pyclass(name = "SqzmomStream", module = "fnquant.stream")]
 struct SqzmomStream {
     inner: ta_lib::SqzmomStream,
@@ -33013,7 +33285,7 @@ fn sqzmom_stream(
 }
 
 static STC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("STC", "StcStream", &[call::OutKind::Real]);
+    stream::Outputs::new("STC", "StcStream", "StcResult", &[call::OutKind::Real]);
 
 /// `STC` as a stream: Schaff Trend Cycle.
 ///
@@ -33136,8 +33408,12 @@ fn stc_stream(
     })
 }
 
-static STDDEV_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("STDDEV", "StddevStream", &[call::OutKind::Real]);
+static STDDEV_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "STDDEV",
+    "StddevStream",
+    "StddevResult",
+    &[call::OutKind::Real],
+);
 
 /// `STDDEV` as a stream: Standard Deviation.
 ///
@@ -33250,13 +33526,14 @@ fn stddev_stream(
 static STOCH_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "STOCH",
     "StochStream",
+    "StochResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `STOCH` as a stream: Stochastic.
 ///
 /// Open one with `fnquant.stream.stoch`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.STOCH`.
+/// `update`, `peek` and `value` give a `fnquant.stream.StochResult`.
 #[pyclass(name = "StochStream", module = "fnquant.stream")]
 struct StochStream {
     inner: ta_lib::StochStream,
@@ -33419,13 +33696,14 @@ fn stoch_stream(
 static STOCHF_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "STOCHF",
     "StochfStream",
+    "StochfResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `STOCHF` as a stream: Stochastic Fast.
 ///
 /// Open one with `fnquant.stream.stochf`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.STOCHF`.
+/// `update`, `peek` and `value` give a `fnquant.stream.StochfResult`.
 #[pyclass(name = "StochfStream", module = "fnquant.stream")]
 struct StochfStream {
     inner: ta_lib::StochfStream,
@@ -33568,13 +33846,14 @@ fn stochf_stream(
 static STOCHRSI_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "STOCHRSI",
     "StochrsiStream",
+    "StochrsiResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `STOCHRSI` as a stream: Stochastic Relative Strength Index.
 ///
 /// Open one with `fnquant.stream.stochrsi`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.STOCHRSI`.
+/// `update`, `peek` and `value` give a `fnquant.stream.StochrsiResult`.
 #[pyclass(name = "StochrsiStream", module = "fnquant.stream")]
 struct StochrsiStream {
     inner: ta_lib::StochrsiStream,
@@ -33709,7 +33988,7 @@ fn stochrsi_stream(
 }
 
 static SUB_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SUB", "SubStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SUB", "SubStream", "SubResult", &[call::OutKind::Real]);
 
 /// `SUB` as a stream: Vector Arithmetic Subtraction.
 ///
@@ -33809,7 +34088,7 @@ fn sub_stream(
 }
 
 static SUM_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SUM", "SumStream", &[call::OutKind::Real]);
+    stream::Outputs::new("SUM", "SumStream", "SumResult", &[call::OutKind::Real]);
 
 /// `SUM` as a stream: Summation.
 ///
@@ -33912,13 +34191,14 @@ fn sum_stream(
 static SUPERTREND_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "SUPERTREND",
     "SupertrendStream",
+    "SupertrendResult",
     &[call::OutKind::Real, call::OutKind::Integer],
 );
 
 /// `SUPERTREND` as a stream: SuperTrend.
 ///
 /// Open one with `fnquant.stream.supertrend`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.SUPERTREND`.
+/// `update`, `peek` and `value` give a `fnquant.stream.SupertrendResult`.
 #[pyclass(name = "SupertrendStream", module = "fnquant.stream")]
 struct SupertrendStream {
     inner: ta_lib::SupertrendStream,
@@ -34043,8 +34323,12 @@ fn supertrend_stream(
     })
 }
 
-static SWAK_2PHP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SWAK_2PHP", "Swak2phpStream", &[call::OutKind::Real]);
+static SWAK_2PHP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SWAK_2PHP",
+    "Swak2phpStream",
+    "Swak2phpResult",
+    &[call::OutKind::Real],
+);
 
 /// `SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter.
 ///
@@ -34144,8 +34428,12 @@ fn swak_2php_stream(
     })
 }
 
-static SWAK_BP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SWAK_BP", "SwakBpStream", &[call::OutKind::Real]);
+static SWAK_BP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SWAK_BP",
+    "SwakBpStream",
+    "SwakBpResult",
+    &[call::OutKind::Real],
+);
 
 /// `SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter.
 ///
@@ -34255,8 +34543,12 @@ fn swak_bp_stream(
     })
 }
 
-static SWAK_BUTTER_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SWAK_BUTTER", "SwakButterStream", &[call::OutKind::Real]);
+static SWAK_BUTTER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SWAK_BUTTER",
+    "SwakButterStream",
+    "SwakButterResult",
+    &[call::OutKind::Real],
+);
 
 /// `SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter.
 ///
@@ -34356,8 +34648,12 @@ fn swak_butter_stream(
     })
 }
 
-static SWAK_GAUSS_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SWAK_GAUSS", "SwakGaussStream", &[call::OutKind::Real]);
+static SWAK_GAUSS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SWAK_GAUSS",
+    "SwakGaussStream",
+    "SwakGaussResult",
+    &[call::OutKind::Real],
+);
 
 /// `SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter.
 ///
@@ -34457,8 +34753,12 @@ fn swak_gauss_stream(
     })
 }
 
-static SWAK_HP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("SWAK_HP", "SwakHpStream", &[call::OutKind::Real]);
+static SWAK_HP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SWAK_HP",
+    "SwakHpStream",
+    "SwakHpResult",
+    &[call::OutKind::Real],
+);
 
 /// `SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter.
 ///
@@ -34558,7 +34858,8 @@ fn swak_hp_stream(
     })
 }
 
-static T3_OUTPUTS: stream::Outputs = stream::Outputs::new("T3", "T3Stream", &[call::OutKind::Real]);
+static T3_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("T3", "T3Stream", "T3Result", &[call::OutKind::Real]);
 
 /// `T3` as a stream: Triple Exponential Moving Average (T3).
 ///
@@ -34669,7 +34970,7 @@ fn t3_stream(
 }
 
 static TAN_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TAN", "TanStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TAN", "TanStream", "TanResult", &[call::OutKind::Real]);
 
 /// `TAN` as a stream: Vector Trigonometric Tan.
 ///
@@ -34760,7 +35061,7 @@ fn tan_stream(
 }
 
 static TANH_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TANH", "TanhStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TANH", "TanhStream", "TanhResult", &[call::OutKind::Real]);
 
 /// `TANH` as a stream: Vector Trigonometric Tanh.
 ///
@@ -34851,7 +35152,7 @@ fn tanh_stream(
 }
 
 static TEMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TEMA", "TemaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TEMA", "TemaStream", "TemaResult", &[call::OutKind::Real]);
 
 /// `TEMA` as a stream: Triple Exponential Moving Average.
 ///
@@ -34951,8 +35252,12 @@ fn tema_stream(
     })
 }
 
-static TRANGE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TRANGE", "TrangeStream", &[call::OutKind::Real]);
+static TRANGE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "TRANGE",
+    "TrangeStream",
+    "TrangeResult",
+    &[call::OutKind::Real],
+);
 
 /// `TRANGE` as a stream: True Range.
 ///
@@ -35059,8 +35364,12 @@ fn trange_stream(
     })
 }
 
-static TRIMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TRIMA", "TrimaStream", &[call::OutKind::Real]);
+static TRIMA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "TRIMA",
+    "TrimaStream",
+    "TrimaResult",
+    &[call::OutKind::Real],
+);
 
 /// `TRIMA` as a stream: Triangular Moving Average.
 ///
@@ -35161,7 +35470,7 @@ fn trima_stream(
 }
 
 static TRIX_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TRIX", "TrixStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TRIX", "TrixStream", "TrixResult", &[call::OutKind::Real]);
 
 /// `TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
 ///
@@ -35262,7 +35571,7 @@ fn trix_stream(
 }
 
 static TSF_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TSF", "TsfStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TSF", "TsfStream", "TsfResult", &[call::OutKind::Real]);
 
 /// `TSF` as a stream: Time Series Forecast.
 ///
@@ -35363,7 +35672,7 @@ fn tsf_stream(
 }
 
 static TSI_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TSI", "TsiStream", &[call::OutKind::Real]);
+    stream::Outputs::new("TSI", "TsiStream", "TsiResult", &[call::OutKind::Real]);
 
 /// `TSI` as a stream: True Strength Index.
 ///
@@ -35473,8 +35782,12 @@ fn tsi_stream(
     })
 }
 
-static TYPPRICE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("TYPPRICE", "TyppriceStream", &[call::OutKind::Real]);
+static TYPPRICE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "TYPPRICE",
+    "TyppriceStream",
+    "TyppriceResult",
+    &[call::OutKind::Real],
+);
 
 /// `TYPPRICE` as a stream: Typical Price.
 ///
@@ -35581,8 +35894,12 @@ fn typprice_stream(
     })
 }
 
-static ULTOSC_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ULTOSC", "UltoscStream", &[call::OutKind::Real]);
+static ULTOSC_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ULTOSC",
+    "UltoscStream",
+    "UltoscResult",
+    &[call::OutKind::Real],
+);
 
 /// `ULTOSC` as a stream: Ultimate Oscillator.
 ///
@@ -35722,7 +36039,7 @@ fn ultosc_stream(
 }
 
 static VAR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("VAR", "VarStream", &[call::OutKind::Real]);
+    stream::Outputs::new("VAR", "VarStream", "VarResult", &[call::OutKind::Real]);
 
 /// `VAR` as a stream: Variance.
 ///
@@ -35833,7 +36150,7 @@ fn var_stream(
 }
 
 static VHF_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("VHF", "VhfStream", &[call::OutKind::Real]);
+    stream::Outputs::new("VHF", "VhfStream", "VhfResult", &[call::OutKind::Real]);
 
 /// `VHF` as a stream: Vertical Horizontal Filter.
 ///
@@ -35933,8 +36250,12 @@ fn vhf_stream(
     })
 }
 
-static VIDYA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("VIDYA", "VidyaStream", &[call::OutKind::Real]);
+static VIDYA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "VIDYA",
+    "VidyaStream",
+    "VidyaResult",
+    &[call::OutKind::Real],
+);
 
 /// `VIDYA` as a stream: Variable Index Dynamic Average.
 ///
@@ -36047,13 +36368,14 @@ fn vidya_stream(
 static VORTEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "VORTEX",
     "VortexStream",
+    "VortexResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `VORTEX` as a stream: Vortex Indicator.
 ///
 /// Open one with `fnquant.stream.vortex`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.VORTEX`.
+/// `update`, `peek` and `value` give a `fnquant.stream.VortexResult`.
 #[pyclass(name = "VortexStream", module = "fnquant.stream")]
 struct VortexStream {
     inner: ta_lib::VortexStream,
@@ -36163,7 +36485,7 @@ fn vortex_stream(
 }
 
 static VWAP_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("VWAP", "VwapStream", &[call::OutKind::Real]);
+    stream::Outputs::new("VWAP", "VwapStream", "VwapResult", &[call::OutKind::Real]);
 
 /// `VWAP` as a stream: Volume Weighted Average Price.
 ///
@@ -36284,7 +36606,7 @@ fn vwap_stream(
 }
 
 static VWMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("VWMA", "VwmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("VWMA", "VwmaStream", "VwmaResult", &[call::OutKind::Real]);
 
 /// `VWMA` as a stream: Volume Weighted Moving Average.
 ///
@@ -36391,7 +36713,7 @@ fn vwma_stream(
 }
 
 static WAD_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("WAD", "WadStream", &[call::OutKind::Real]);
+    stream::Outputs::new("WAD", "WadStream", "WadResult", &[call::OutKind::Real]);
 
 /// `WAD` as a stream: Williams' Accumulation/Distribution.
 ///
@@ -36501,13 +36823,14 @@ fn wad_stream(
 static WAVETREND_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "WAVETREND",
     "WavetrendStream",
+    "WavetrendResult",
     &[call::OutKind::Real, call::OutKind::Real],
 );
 
 /// `WAVETREND` as a stream: WaveTrend Oscillator.
 ///
 /// Open one with `fnquant.stream.wavetrend`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.WAVETREND`.
+/// `update`, `peek` and `value` give a `fnquant.stream.WavetrendResult`.
 #[pyclass(name = "WavetrendStream", module = "fnquant.stream")]
 struct WavetrendStream {
     inner: ta_lib::WavetrendStream,
@@ -36647,8 +36970,12 @@ fn wavetrend_stream(
     })
 }
 
-static WCLPRICE_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("WCLPRICE", "WclpriceStream", &[call::OutKind::Real]);
+static WCLPRICE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "WCLPRICE",
+    "WclpriceStream",
+    "WclpriceResult",
+    &[call::OutKind::Real],
+);
 
 /// `WCLPRICE` as a stream: Weighted Close Price.
 ///
@@ -36755,8 +37082,12 @@ fn wclprice_stream(
     })
 }
 
-static WILLR_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("WILLR", "WillrStream", &[call::OutKind::Real]);
+static WILLR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "WILLR",
+    "WillrStream",
+    "WillrResult",
+    &[call::OutKind::Real],
+);
 
 /// `WILLR` as a stream: Williams' %R.
 ///
@@ -36871,7 +37202,7 @@ fn willr_stream(
 }
 
 static WMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("WMA", "WmaStream", &[call::OutKind::Real]);
+    stream::Outputs::new("WMA", "WmaStream", "WmaResult", &[call::OutKind::Real]);
 
 /// `WMA` as a stream: Weighted Moving Average.
 ///
@@ -36974,6 +37305,7 @@ fn wma_stream(
 static ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs::new(
     "ZIGZAG",
     "ZigzagStream",
+    "ZigzagResult",
     &[
         call::OutKind::Real,
         call::OutKind::Integer,
@@ -36984,7 +37316,7 @@ static ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs::new(
 /// `ZIGZAG` as a stream: Zig Zag.
 ///
 /// Open one with `fnquant.stream.zigzag`; the class itself has no constructor.
-/// `update`, `peek` and `value` give a `fnquant.stream.ZIGZAG`.
+/// `update`, `peek` and `value` give a `fnquant.stream.ZigzagResult`.
 #[pyclass(name = "ZigzagStream", module = "fnquant.stream")]
 struct ZigzagStream {
     inner: ta_lib::ZigzagStream,
@@ -37090,8 +37422,12 @@ fn zigzag_stream(
     })
 }
 
-static ZLEMA_OUTPUTS: stream::Outputs =
-    stream::Outputs::new("ZLEMA", "ZlemaStream", &[call::OutKind::Real]);
+static ZLEMA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ZLEMA",
+    "ZlemaStream",
+    "ZlemaResult",
+    &[call::OutKind::Real],
+);
 
 /// `ZLEMA` as a stream: Zero-Lag Exponential Moving Average.
 ///

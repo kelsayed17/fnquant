@@ -24,7 +24,7 @@ from cases import (
     param_cases,
 )
 from fnquant._inputs import candle_tuple
-from support import FUNCS, SPEC, expected, replayed
+from support import FUNCS, SPEC, expected, replayed, result_name
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -59,7 +59,7 @@ def raw(fn: dict[str, Any], out: Any) -> Any:  # noqa: ANN401
     if len(names) == 1:
         assert not isinstance(out, tuple)
         return out
-    assert type(out).__name__ == fn["name"]
+    assert type(out).__name__ == result_name(fn)
     assert out._fields == tuple(names)
     return tuple(out)
 
@@ -298,8 +298,8 @@ def test_concurrent_use_raises(stream: ModuleType, fn: dict[str, Any]) -> None:
     """Two threads updating one stream: a clash is pyo3's borrow error, never corrupt state.
 
     Every update feeds the same bar, so whatever order the successful ones ran in, they are a single-thread replay
-    of that many copies of the bar. With the GIL (3.14) a clash needs a thread switch inside an update, which a
-    several-output update allows while it builds its NamedTuple, so a clash is only required on 3.14t.
+    of that many copies of the bar. With the GIL (3.14) a clash needs a thread switch inside an update, which runs no
+    Python code, so a clash is only required on 3.14t.
     """
     history, bar = inputs_for(fn, WALK[:300]), bars_for(fn)[0]
     s = open_stream(stream, fn, history, defaults(fn))
@@ -387,7 +387,7 @@ def test_matches_batch(stream: ModuleType, fn: dict[str, Any]) -> None:
 
 def test_star_import_takes_only_the_streams(stream: ModuleType) -> None:
     """`from fnquant.stream import *` gives the constructors, their classes, their output types and `OutRange`."""
-    dicts = [fn["name"] for fn in ALL if len(fn["outputs"]) > 1]
+    dicts = [result_name(fn) for fn in ALL if len(fn["outputs"]) > 1]
     classes = [type(open_stream(stream, fn, inputs_for(fn, WALK), defaults(fn))).__name__ for fn in ALL]
     want = {*(fn["py"] for fn in ALL), *classes, *dicts, "OutRange"} - {"max", "min", "sum"}  # the builtins stay
     namespace: dict[str, object] = {}

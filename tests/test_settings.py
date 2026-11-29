@@ -1,3 +1,4 @@
+import dataclasses
 import math
 from typing import TYPE_CHECKING, Any
 
@@ -8,7 +9,7 @@ from cases import WALK
 from fnquant import ta
 from fnquant._inputs import candle_tuple, unstable_pairs
 from fnquant._settings import INDEX_MAX
-from support import assert_same_bits, expected
+from support import SPEC, assert_same_bits, expected
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -22,6 +23,19 @@ def test_ma_type() -> None:
 
 def test_candle_defaults() -> None:
     assert fq.CandleSettings().body_doji == (fq.RangeType.HIGH_LOW, 10, 0.1)
+
+
+def test_candle_numbers_in_crate_order() -> None:
+    """`candles=` reaches the crate as 33 numbers: each setting's range type, average period and factor, in order."""
+    names = [s["name"] for s in SPEC["candle_settings"]]
+    ranges = {"RealBody": 0, "HighLow": 1, "Shadows": 2}
+    want = [n for s in SPEC["candle_settings"] for n in (ranges[s["range_type"]], s["avg_period"], s["factor"])]
+    assert candle_tuple("CDLDOJI", fq.CandleSettings()) == tuple(want)
+    near = names.index("near")
+    want[3 * near : 3 * near + 3] = [2, 3, 2.5]
+    near_shadows = fq.CandleSettings(near=fq.CandleSetting(fq.RangeType.SHADOWS, 3, 2.5))
+    assert candle_tuple("CDLDOJI", near_shadows) == tuple(want)
+    assert [field.name for field in dataclasses.fields(fq.CandleSettings)] == names
 
 
 def test_candle_frozen_and_hashable() -> None:
@@ -42,13 +56,13 @@ def test_candle_zero_factor_accepted() -> None:
 
 
 def test_unstable_pairs() -> None:
-    assert unstable_pairs("EMA", frozenset({"EMA"}), {"EMA": 20}) == [(5, 20)]
-    assert unstable_pairs("EMA", frozenset({"EMA"}), {fq.UnstableId.EMA: fq.AUTO_PREC_4}) == [(5, fq.AUTO_PREC_4)]
-    assert unstable_pairs("EMA", frozenset({"EMA"}), None) == []
+    assert unstable_pairs("EMA", ("EMA",), {"EMA": 20}) == [(5, 20)]
+    assert unstable_pairs("EMA", ("EMA",), {fq.UnstableId.EMA: fq.AUTO_PREC_4}) == [(5, fq.AUTO_PREC_4)]
+    assert unstable_pairs("EMA", ("EMA",), None) == []
     with pytest.raises(ValueError, match=r"(?s)EMA.*RSI"):
-        unstable_pairs("EMA", frozenset({"EMA"}), {"RSI": 1})
+        unstable_pairs("EMA", ("EMA",), {"RSI": 1})
     with pytest.raises(ValueError, match="NOPE"):
-        unstable_pairs("EMA", frozenset({"EMA"}), {"NOPE": 1})
+        unstable_pairs("EMA", ("EMA",), {"NOPE": 1})
 
 
 def test_testkit_present() -> None:

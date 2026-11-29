@@ -20,11 +20,17 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
 on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
 
-Plain functions, graph nodes and opening a stream release the GIL while the crate computes, so threads run them in
-parallel on long series; on the GIL build, threads slow short series down. A stream's `update`, `peek` and `value`
-keep the GIL, so on the GIL build streams in threads take turns.
+Plain functions, graph nodes and opening a stream release the GIL while the crate computes on 2,000 bars or more. On the
+GIL build, threads then run them in parallel: with four threads at 10,000 bars, SMA, RSI and KAMA run three to four
+times as fast as with one. A call copies its inputs with the GIL held, so the cheapest functions, such as ADD, DIV and
+the price transforms, gain little or nothing from threads. A call on fewer than 2,000 bars keeps the GIL, since
+releasing it would cost more than it saves, and so do a stream's `update`, `peek` and `value`: on the GIL build, threads
+take turns at those. On the free-threaded 3.14t, threads run every call in parallel, though short ones gain little.
 
 ## Plain functions
+
+Each function has Python ta-lib's name in lower case: `fq.sma` for `talib.SMA`. `fq.SMA` raises an `AttributeError`
+that names `fnquant.sma`.
 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
@@ -32,8 +38,8 @@ input's. Outputs are NaN (integer outputs: 0) before the first value, over the f
 starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes
 to the crate as it is, and what follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0
 from there on, which hides the gap. Fill or drop gaps first. A function with several outputs returns a NamedTuple
-named for it, in the crate's order, so `macd, macdsignal, macdhist = fq.macd(close)` unpacks it and
-`fq.macd(close).macdhist` reads one.
+of them in the crate's order (`fq.MacdResult` for `fq.macd`), so `macd, macdsignal, macdhist = fq.macd(close)` unpacks
+it and `fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np
@@ -44,7 +50,7 @@ close = 100 + np.cumsum(rng.standard_normal(300))
 open_, high, low = close * 0.999, close * 1.004, close * 0.996
 
 sma = fq.sma(close, timeperiod=20)  # NDArray[float64]
-macd = fq.macd(close)  # fq.MACD, a NamedTuple: macd, macdsignal, macdhist
+macd = fq.macd(close)  # fq.MacdResult, a NamedTuple: macd, macdsignal, macdhist
 top = fq.maxindex(close, 30)  # NDArray[int32], indices into `close`
 assert len(sma) == len(close) and macd._fields == ("macd", "macdsignal", "macdhist")
 assert close[top[-1]] == close[-30:].max()
@@ -98,7 +104,7 @@ assert s.update(close[-1]) == forming == fq.sma(close, 20)[-1]  # takes the bar,
 assert s.out_range == (19, len(close) - 19)  # OutRange(begidx, nbelement), begidx into the history
 
 m = fq.stream.macd(close[:-1])
-line, signal, hist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
+line, signal, hist = m.update(close[-1])  # fq.stream.MacdResult, a NamedTuple of floats
 fork = copy.copy(m)  # an independent stream in the same state; copy.deepcopy too
 doji = fq.stream.cdldoji(open_[:-1], high[:-1], low[:-1], close[:-1])
 doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separate arguments, in input order
@@ -182,18 +188,21 @@ it (not only leading). fnquant gives the crate's answer.
 ## Speed
 
 `scripts/bench.py` times every function, and a few streams, against Python ta-lib on your machine (in a dev
-environment, `uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/bench.py`). On an Apple Silicon Mac with
-Python 3.14:
+environment, `uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/bench.py`). It times ta-lib's own functions:
+with pandas or polars installed, ta-lib wraps each in Python, which adds about 0.4 µs a call. On an Apple Silicon Mac
+with Python 3.14:
 
-- A plain function's median time is 1.1 to 1.2 times ta-lib's, at 100, 10,000 and 1,000,000 bars. Each call copies its
-  inputs so that it can release the GIL safely; on long series the copy about doubles the time of the cheapest
-  functions, such as DIV.
+- A plain function's median time is 1.1 to 1.2 times ta-lib's at 10,000 and 1,000,000 bars, and 1.7 times at 100
+  bars. Each input costs a call about 0.15 µs more than in ta-lib, to check, convert and copy it, which shows on short
+  series: the cheap functions of four price inputs, such as AVGPRICE, take up to three times ta-lib's time at 100 bars.
+- The copy lets a call release the GIL safely. On long series it takes about as long as the cheapest functions
+  compute, so ADD and DIV take two and a half to three times ta-lib's time at a million bars.
 - PERCENTRANK, and CRSI, which calls it, take about ten times ta-lib's time. fnquant builds the crate with integer
   overflow checks, and those two slow down most under them.
 - On Apple Silicon ta-lib's maths functions use vForce, so they run several times faster there (SIN about five times).
-- A stream's `update` takes about 0.6 times ta-lib's time with one output (about 30 ns), and about 1.6 times with
-  several (about 140 ns), which build a NamedTuple.
-- On the free-threaded 3.14t the same holds from 10,000 bars. At 100 bars the median is 1.3 times, and a stream's
+- A stream's `update` takes about half ta-lib's time with one output (about 30 ns), and about 1.5 times with several
+  (about 140 ns), which build a NamedTuple.
+- On the free-threaded 3.14t the same holds from 10,000 bars. At 100 bars the median is 2.2 times, and a stream's
   `update` takes about ta-lib's time with one output and about 1.9 times with several.
 
 ## Known limits

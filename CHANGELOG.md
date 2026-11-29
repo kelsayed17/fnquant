@@ -11,6 +11,15 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   history with the plain function's arguments, then takes one bar at a time (`update`, `peek`, `value`, `out_range`);
   `copy.copy` and `copy.deepcopy` fork it.
 
+### Changed
+
+- A function with several outputs returns a NamedTuple named `MacdResult` (for `macd`), not `MACD`, in `fnquant` and
+  in `fnquant.stream`; the graph's output TypedDicts are `MacdFields`, not `MACDFields`. The old names were ta-lib's
+  function names, so ta-lib's own call, `fq.ACCBANDS(high, low, close)`, built a tuple of its inputs without an error.
+  Each of ta-lib's names now raises an `AttributeError` that names fnquant's function: `fq.SMA` names `fnquant.sma`.
+- A call on fewer than 2,000 bars keeps the GIL: releasing it there made four threads slower than one. Calls cost
+  less in Python: about 0.05 µs less per input, and about 9 µs less with `candles=`.
+
 ## 0.1.0
 
 ### Added

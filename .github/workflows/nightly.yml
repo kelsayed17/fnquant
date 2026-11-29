@@ -33,9 +33,9 @@ jobs:
           toolchain: stable
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
       - run: uv python install "${{ matrix.python }}"
-      - run: uv sync --python "${{ matrix.python }}" --no-install-project
+      - run: uv sync --python "${{ matrix.python }}" --locked --no-install-project
       # The test oracle is built in, as in scripts/check.sh.
-      - run: MATURIN_PEP517_ARGS="--features testkit" uv sync --python "${{ matrix.python }}" --reinstall-package fnquant
+      - run: MATURIN_PEP517_ARGS="--features testkit" uv sync --python "${{ matrix.python }}" --locked --reinstall-package fnquant
       - name: Fuzz
         run: HYPOTHESIS_PROFILE=nightly uv run --no-sync pytest tests/test_fuzz.py -q
       - name: Report against Python ta-lib

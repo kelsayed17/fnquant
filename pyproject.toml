@@ -30,6 +30,7 @@ graph = ["fnloom>=0.6"]
 [project.urls]
 Repository = "https://github.com/kelsayed17/fnquant"
 Issues = "https://github.com/kelsayed17/fnquant/issues"
+Changelog = "https://github.com/kelsayed17/fnquant/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["maturin>=1.9,<2"]

@@ -9,11 +9,11 @@ fnquant needs Python 3.14 and the free-threaded 3.14t, a stable Rust toolchain (
 bash scripts/check.sh
 ```
 
-`scripts/check.sh` runs rustfmt and clippy, the spec regenerated from the crate, then for each Python an environment
-built from this checkout with the test oracle compiled in (`.venv-3.14`, `.venv-3.14t`), the generated files, `NOTICE`,
-ruff, ty and pytest. `PYTHONS=3.14 bash scripts/check.sh` runs one Python. CI runs all of it, and three jobs besides:
-the build on the minimum Rust, and audits of the locked dependencies (`uv audit`, `cargo audit`) and of the workflows
-(zizmor).
+`scripts/check.sh` runs rustfmt and clippy and regenerates the spec from the crate. Then, for each Python, it builds
+an environment from this checkout with the test oracle compiled in (`.venv-3.14`, `.venv-3.14t`) and runs pytest; in
+the first one, it also checks the generated files and `NOTICE` and runs ruff and ty. `PYTHONS=3.14 bash
+scripts/check.sh` runs one Python. CI runs all of it, and three jobs besides: the build on the minimum Rust, and audits
+of the locked dependencies (`uv audit`, `cargo audit`) and of the workflows (zizmor), which also run daily.
 
 ## Rules
 
@@ -30,6 +30,14 @@ the build on the minimum Rust, and audits of the locked dependencies (`uv audit`
 
 `scripts/talib_report.py` (numbers) and `scripts/bench.py` (speed) compare fnquant with Python ta-lib. Neither is a
 gate.
+
+## Pinned tools
+
+Dependabot updates the dependencies and the actions, but not the tool versions passed to the actions, which are bumped
+by hand: uv (0.13.10 in `release.yml`, 0.13.8 for `uv audit` in `audit.yml`, and the `astral/uv:0.13.6-alpine` image
+in `ci.yml` and `release.yml`), maturin 1.15.0 and Rust 1.100.1 in `release.yml`, and zizmor 1.31.1 in `audit.yml`.
+Rust 1.88.0 in `ci.yml`'s msrv job is the oldest Rust the crates build on, and moves only with a dependency that needs
+a newer one.
 
 ## Pull requests
 

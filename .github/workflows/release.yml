@@ -74,6 +74,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
+          # The release's tools are pinned, so a tag builds as its pull request did; ci.yml runs the latest uv.
+          version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
       # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (3.14t
       # included) and find one by name. macOS and Windows build on the runner, against a uv-managed interpreter.
@@ -86,11 +88,14 @@ jobs:
             uv python install "$PYTHON"
             echo "interpreter=$(uv python find --managed-python "$PYTHON")" >> "$GITHUB_OUTPUT"
           fi
-      # The test build: the same wheel plus the `_testkit` hook the fidelity suite drives.
+      # The test build: the same wheel plus the `_testkit` hook the fidelity suite drives. Both builds use a pinned
+      # Rust, so the shipped wheels compile as on the pull request; ci.yml's msrv job keeps every dependency building
+      # on 1.88, so no dependency update can outgrow the pin.
       - name: Build the test wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0
+          rust-toolchain: "1.100.1"
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || 'off' }}
           args: --release --locked --features testkit --out dist-test --interpreter ${{ steps.interpreter.outputs.interpreter }}
@@ -122,6 +127,7 @@ jobs:
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0
+          rust-toolchain: "1.100.1"
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || 'off' }}
           args: --release --locked --out dist --interpreter ${{ steps.interpreter.outputs.interpreter }}
@@ -154,6 +160,7 @@ jobs:
           fetch-depth: 0 # the main-branch check below needs history
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
+          version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
       # A tag pushed on a side branch would otherwise publish unreviewed code.
       - name: Check the tag is on main
@@ -206,7 +213,8 @@ jobs:
     needs: [wheels, sdist]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # The trusted publisher on PyPI names this environment; its protection rules gate the upload.
+    # The trusted publisher on PyPI names this environment, so no other job can upload. Protection rules on it, set in
+    # the repository's settings (a required reviewer, `v*` tags only), make each upload wait for approval.
     environment:
       name: pypi
       url: https://pypi.org/project/fnquant/
@@ -218,3 +226,7 @@ jobs:
           path: dist
           merge-multiple: true
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          # A re-run finishes an upload that stopped part-way: every file comes from this run, so one already on PyPI
+          # under its name is the same file.
+          skip-existing: true

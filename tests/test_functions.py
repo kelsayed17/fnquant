@@ -223,7 +223,7 @@ def test_several_outputs_unpack_in_crate_order() -> None:
     """A function with several outputs returns a NamedTuple: it unpacks to the arrays, in the crate's order."""
     got = fq.macd(WALK)
     macd, macdsignal, macdhist = got
-    assert isinstance(got, tuple)
+    assert type(got) is fq.MacdResult
     assert got._fields == ("macd", "macdsignal", "macdhist")
     for g, w in zip((macd, macdsignal, macdhist), expected("MACD", [WALK], [12, 26, 9]), strict=True):
         assert_same_bits(g, w)
@@ -310,7 +310,7 @@ def test_signature_and_docstring() -> None:
 
 
 def test_exports() -> None:
-    names = {"ema", "sin", "cdldoji", "maxindex", "macd", "MACD", "TALibError", "CandleSettings"}
+    names = {"ema", "sin", "cdldoji", "maxindex", "macd", "MacdResult", "TALibError", "CandleSettings"}
     assert names | {"TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
     assert "_native" not in fq.__all__
     assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))

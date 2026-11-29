@@ -7,6 +7,9 @@ A measurement, not a gate. Run it in a dev environment, with ta-lib installed (i
 Plain functions: every function both libraries have, at its defaults, on inputs built from one random walk per length
 (`tests/cases.py` builds them, as for the tests). Streams: one bar into a stream opened on 1,000 bars. Each time is the
 best of five repeats, the least disturbed; a ratio is fnquant's time over ta-lib's, so below 1 is faster.
+
+With pandas or polars installed, as in a dev environment, ta-lib wraps each function in Python so that it takes a
+Series. That wrapper costs about 0.4 µs a call, so ta-lib's own function, the one inside it, is what is timed.
 """
 
 import importlib
@@ -47,6 +50,11 @@ def walk(n: int) -> np.ndarray:
     return 100 * np.exp(np.cumsum(0.01 * np.random.default_rng(n).standard_normal(n)))
 
 
+def unwrapped(function: Any) -> Any:  # noqa: ANN401
+    """ta-lib's own function, inside the wrapper ta-lib puts around it when pandas or polars is installed."""
+    return getattr(function, "__wrapped__", function)
+
+
 def plain(funcs: list[dict[str, Any]], talib: Any) -> list[str]:  # noqa: ANN401
     """The plain-function section: per length, the spread of ratios and the functions furthest from ta-lib."""
     lines = [
@@ -62,7 +70,7 @@ def plain(funcs: list[dict[str, Any]], talib: Any) -> list[str]:  # noqa: ANN401
         for fn in funcs:
             series = inputs_for(fn, x)
             ours = per_call(partial(getattr(fq, fn["py"]), *series))
-            theirs = per_call(partial(getattr(talib, fn["name"]), *series))
+            theirs = per_call(partial(unwrapped(getattr(talib, fn["name"])), *series))
             ratios[fn["name"]] = ours / theirs
             ours_total += ours
             theirs_total += theirs
@@ -108,7 +116,8 @@ def report() -> str:
         "",
         (
             f"Python {platform.python_version()} ({gil}) on {platform.system()} {platform.machine()}. Best of "
-            f"{REPEATS} repeats; a ratio is fnquant's time over ta-lib's, so below 1 is faster."
+            f"{REPEATS} repeats; a ratio is fnquant's time over ta-lib's, so below 1 is faster. ta-lib's functions are "
+            "timed without the wrapper it adds when pandas or polars is installed."
         ),
         "",
     ]

@@ -47,7 +47,7 @@ pub fn open<S: Send>(
         return Err(talib_error(py, function, short, message));
     }
     let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
-    let stream = py.detach(|| open(&core, &slices)).map_err(fail)?;
+    let stream = call::detached(py, n - begin, || open(&core, &slices)).map_err(fail)?;
     Ok((stream, begin))
 }
 
@@ -56,8 +56,10 @@ pub struct Outputs {
     function: &'static str,
     /// The stream class's name, for refusals.
     class: &'static str,
+    /// The name of the function's `NamedTuple` in the stream module, for several outputs.
+    result: &'static str,
     kinds: &'static [OutKind],
-    /// The function's `NamedTuple` in the stream module, for several outputs: looked up once, not on every bar.
+    /// That `NamedTuple`: looked up once, not on every bar.
     named: PyOnceLock<Py<PyAny>>,
 }
 
@@ -72,11 +74,13 @@ impl Outputs {
     pub const fn new(
         function: &'static str,
         class: &'static str,
+        result: &'static str,
         kinds: &'static [OutKind],
     ) -> Self {
         Self {
             function,
             class,
+            result,
             kinds,
             named: PyOnceLock::new(),
         }
@@ -155,7 +159,7 @@ macro_rules! tuple_value {
                 let values = PyTuple::new(py, [$($v.scalar(py, outputs.kinds[$i], begin)?,)+])?;
                 let class = outputs
                     .named
-                    .get_or_try_init(py, || module(py)?.getattr(outputs.function).map(Bound::unbind))?;
+                    .get_or_try_init(py, || module(py)?.getattr(outputs.result).map(Bound::unbind))?;
                 tuple_new(py)?.call1((class, values)).map(Bound::unbind)
             }
         }

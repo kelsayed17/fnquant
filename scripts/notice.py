@@ -2,7 +2,9 @@
 
 `python scripts/notice.py` writes it; `--check` exits 1 when it would change. The crates are cargo's tree of the
 extension's normal dependencies on every target, less the proc-macro crates, which run at build and are not linked. A
-crate offered under MIT or Apache-2.0 ships under MIT, so its MIT licence is the one reproduced.
+crate offered under MIT or Apache-2.0 ships under MIT, so its MIT licence is the one reproduced. A section names its
+crate without the version, so a dependency update (a Dependabot pull request) changes NOTICE only when it changes a
+licence or the set of crates; each wheel's SBOM records the versions.
 """
 
 import json
@@ -47,7 +49,7 @@ def notice() -> str:
             continue
         text = licence_file(p["name"], p["license"], Path(p["manifest_path"]).parent).read_text()
         body = "\n".join(line.rstrip() for line in text.strip().splitlines())
-        sections.append(f"== {p['name']} {p['version']} ({p['license']}) ==\n\n{body}\n")
+        sections.append(f"== {p['name']} ({p['license']}) ==\n\n{body}\n")
     return "\n".join(sections)
 
 

@@ -143,39 +143,42 @@ pub fn run<const N: usize>(
     kinds: [OutKind; N],
 ) -> PyResult<[Py<PyAny>; N]> {
     let n = equal_lengths(function, &inputs)?;
-    let mut buffers = kinds.map(|kind| match kind {
-        OutKind::Real => Buffer::Real(vec![f64::NAN; n]),
-        OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
-    });
     // Settings and parameters are checked before the data, so whether a call errors never depends on its inputs.
     let fail = |code| talib_error(py, function, code, message(function, code, params));
     let core = settings.core().map_err(|(code, setting)| {
         talib_error(py, function, code, format!("{function}: {code}; {setting}"))
     })?;
     let lookback = lookback(&core).map_err(fail)?;
-    if let Some(begin) = first_clean(&inputs) {
+    // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
+    let begin = first_clean(&inputs).filter(|&begin| lookback < n - begin);
+    // The crate writes every output from `from` on (its range is checked below), so only the bars before are filled.
+    let from = begin.map_or(n, |begin| begin + lookback);
+    let mut buffers = kinds.map(|kind| match kind {
+        OutKind::Real => {
+            let mut values = vec![0.0; n];
+            values[..from].fill(f64::NAN);
+            Buffer::Real(values)
+        }
+        OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
+    });
+    if let Some(begin) = begin {
         let len = n - begin;
-        // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
-        if lookback < len {
-            let from = begin + lookback;
-            let mut outs = buffers.each_mut().map(|buffer| match buffer {
-                Buffer::Real(values) => Out::Real(&mut values[from..]),
-                Buffer::Int(values) => Out::Int(&mut values[from..]),
-            });
-            let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
-            let range = py
-                .detach(|| compute(&core, len - 1, &slices, &mut outs))
-                .map_err(fail)?;
-            assert_eq!(
-                (range.beg_idx, range.count),
-                (lookback, len - lookback),
-                "{function}: the crate's output range disagrees with its lookback"
-            );
-            for (kind, buffer) in kinds.iter().zip(&mut buffers) {
-                if let (OutKind::Index, Buffer::Int(values)) = (kind, buffer) {
-                    for value in &mut values[from..] {
-                        *value += begin as i32;
-                    }
+        let mut outs = buffers.each_mut().map(|buffer| match buffer {
+            Buffer::Real(values) => Out::Real(&mut values[from..]),
+            Buffer::Int(values) => Out::Int(&mut values[from..]),
+        });
+        let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
+        let range =
+            detached(py, len, || compute(&core, len - 1, &slices, &mut outs)).map_err(fail)?;
+        assert_eq!(
+            (range.beg_idx, range.count),
+            (lookback, len - lookback),
+            "{function}: the crate's output range disagrees with its lookback"
+        );
+        for (kind, buffer) in kinds.iter().zip(&mut buffers) {
+            if let (OutKind::Index, Buffer::Int(values)) = (kind, buffer) {
+                for value in &mut values[from..] {
+                    *value += begin as i32;
                 }
             }
         }
@@ -184,6 +187,19 @@ pub fn run<const N: usize>(
         Buffer::Real(values) => PyArray1::from_vec(py, values).into_any().unbind(),
         Buffer::Int(values) => PyArray1::from_vec(py, values).into_any().unbind(),
     }))
+}
+
+/// Below this many bars, releasing the GIL on every call costs more than it gives: on the GIL build, four threads ran
+/// every function measured slower than one thread did, as they handed the GIL back and forth.
+pub const DETACH_FROM: usize = 2_000;
+
+/// `work` on `bars` bars, with the GIL released (on a free-threaded build, the thread detached) from `DETACH_FROM` on.
+pub fn detached<T: Send>(py: Python<'_>, bars: usize, work: impl FnOnce() -> T + Send) -> T {
+    if bars < DETACH_FROM {
+        work()
+    } else {
+        py.detach(work)
+    }
 }
 
 /// The inputs' common length, or a `ValueError` naming `function` when they differ.
