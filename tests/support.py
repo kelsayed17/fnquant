@@ -3,7 +3,6 @@
 `call` is the crate's abstract API; `replay` drives the crate's stream types by name.
 """
 
-import importlib
 import json
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -60,11 +59,8 @@ def expected(
 
 @pytest.fixture
 def stream() -> ModuleType:
-    """The stream module: `fnquant.stream` once it is public, `fnquant._stream` until then."""
-    try:
-        return importlib.import_module("fnquant.stream")
-    except ModuleNotFoundError:
-        return importlib.import_module("fnquant._stream")
+    """The stream module, `fnquant.stream`."""
+    return fq.stream
 
 
 def replayed(

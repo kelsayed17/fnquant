@@ -28,9 +28,28 @@ pub fn int_param(params: &[Param], index: usize) -> Result<i32, RetCode> {
     }
 }
 
+/// Parameter `index` as a real; a missing or integer one is `BadParam`.
+pub fn real_param(params: &[Param], index: usize) -> Result<f64, RetCode> {
+    match params.get(index) {
+        Some(Param::Real(value)) => Ok(*value),
+        _ => Err(RetCode::BadParam),
+    }
+}
+
 /// One replayed bar: the update (or its refusal's code name), the peek before it (likewise), then the value and
 /// `(beg_idx, count)` after it, all raw.
 pub type Step = (Py<PyAny>, Py<PyAny>, Py<PyAny>, (usize, usize));
+
+/// A call's output, or its refusal as the code's name.
+fn outcome<'py, T: IntoPyObject<'py>>(
+    py: Python<'py>,
+    result: Result<T, RetCode>,
+) -> PyResult<Py<PyAny>> {
+    match result {
+        Ok(out) => out.into_py_any(py),
+        Err(code) => format!("{code:?}").into_py_any(py),
+    }
+}
 
 /// The stream `open` makes from `history` (`series` columns), driven over `bars` of `series` numbers each.
 pub fn drive<'py, S, T: IntoPyObject<'py>>(
@@ -52,14 +71,10 @@ pub fn drive<'py, S, T: IntoPyObject<'py>>(
     }
     let mut stream =
         open(history).map_err(|code| talib_error(py, name, code, format!("{name}: {code}")))?;
-    let outcome = |result: Result<T, RetCode>| match result {
-        Ok(out) => out.into_py_any(py),
-        Err(code) => format!("{code:?}").into_py_any(py),
-    };
     bars.iter()
         .map(|bar| {
-            let peeked = outcome(peek(&stream, bar))?;
-            let updated = outcome(update(&mut stream, bar))?;
+            let peeked = outcome(py, peek(&stream, bar))?;
+            let updated = outcome(py, update(&mut stream, bar))?;
             let OutRange { beg_idx, count } = range(&stream);
             Ok((
                 updated,

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import fnquant as fq
+import fnquant.stream
 import fnquant.ta
 
 if TYPE_CHECKING:
@@ -19,11 +20,11 @@ if TYPE_CHECKING:
     from types import ModuleType
 
 SNAPSHOT = Path(__file__).with_name("public_api.json")
-MODULES = [fq, fnquant.ta]
+MODULES = [fq, fnquant.stream, fnquant.ta]
 # Public, but kept out of `__all__` so that a star-import leaves the builtins alone.
 UNLISTED = ["max", "min", "sum"]
 # Submodules, reachable once imported.
-SUBMODULES = {"ta"}
+SUBMODULES = {"ta"}  # `stream` is in `__all__`
 
 
 def signature(obj: Callable[..., object]) -> str:
@@ -76,6 +77,16 @@ def test_public_api_matches_snapshot() -> None:
     if os.environ.get("FNQUANT_UPDATE_API") == "1":
         SNAPSHOT.write_text(json.dumps(got, indent=1, sort_keys=True) + "\n")
     assert got == json.loads(SNAPSHOT.read_text())
+
+
+def test_no_helper_under_a_public_name() -> None:
+    """No module shows one of fnquant's own functions under a public name it does not list."""
+    for module in MODULES:
+        for name in dir(module):
+            obj = getattr(module, name)
+            if name.startswith("_") or name in module.__all__ or name in UNLISTED or not inspect.isroutine(obj):
+                continue
+            assert not obj.__module__.startswith("fnquant"), (module.__name__, name)
 
 
 def test_no_stray_public_names() -> None:

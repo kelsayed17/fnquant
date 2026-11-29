@@ -1,7 +1,7 @@
 [project]
 name = "fnquant"
 dynamic = ["version"]
-description = "TA-Lib's official Rust crate for Python: plain functions and an fnloom graph."
+description = "TA-Lib's official Rust crate for Python: plain functions, streams and an fnloom graph."
 readme = "README.md"
 requires-python = ">=3.14"
 license = "Apache-2.0"

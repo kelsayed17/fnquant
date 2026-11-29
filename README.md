@@ -5,7 +5,7 @@ three forms:
 
 - **Plain functions:** `fnquant.sma(close, 20)`, numpy in and numpy out.
 - **An [fnloom](https://github.com/kelsayed17/fnloom) graph:** `fnquant.ta`, a module where every function is a node.
-- **Streams:** one bar at a time. They arrive in 0.2.0 and are private until then.
+- **Streams:** `fnquant.stream`, one bar at a time.
 
 The crate is the reference: fnquant passes its values through unchanged (index outputs count from the start of your
 array).
@@ -20,18 +20,20 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
 on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
 
-Plain functions and graph nodes release the GIL while the crate computes, so threads run them in parallel on long
-series; on the GIL build, threads slow short series down.
+Plain functions, graph nodes and opening a stream release the GIL while the crate computes, so threads run them in
+parallel on long series; on the GIL build, threads slow short series down. A stream's `update`, `peek` and `value`
+keep the GIL, so on the GIL build streams in threads take turns.
 
 ## Plain functions
 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
 input's. Outputs are NaN (integer outputs: 0) before the first value, over the function's lookback, and computation
-starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes to the crate as it is, and what
-follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0 from there on, which hides the gap.
-Fill or drop gaps first. A function with several outputs returns a NamedTuple named for it, in the crate's order, so
-`macd, macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
+starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes
+to the crate as it is, and what follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0
+from there on, which hides the gap. Fill or drop gaps first. A function with several outputs returns a NamedTuple
+named for it, in the crate's order, so `macd, macdsignal, macdhist = fq.macd(close)` unpacks it and
+`fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np
@@ -80,6 +82,36 @@ loose = fq.CandleSettings(body_doji=fq.CandleSetting(fq.RangeType.HIGH_LOW, 10, 
 dojis = fq.cdldoji(open_, high, low, close, candles=loose)  # NDArray[int32]
 assert len(dojis) == len(close)
 ```
+
+## Streams
+
+`fnquant.stream` has a constructor per function, with the plain function's arguments, over the crate's own stream
+types. A stream opens on a history and then takes one bar at a time.
+
+```python
+import copy
+
+s = fq.stream.sma(close[:-1], timeperiod=20)  # opens on the history; leading NaN skipped
+assert s.value == fq.sma(close[:-1], 20)[-1]  # the latest output: float, int, or a NamedTuple
+forming = s.peek(close[-1])  # what this bar would give; the stream is unchanged
+assert s.update(close[-1]) == forming == fq.sma(close, 20)[-1]  # takes the bar, returns the new output
+assert s.out_range == (19, len(close) - 19)  # OutRange(begidx, nbelement), begidx into the history
+
+m = fq.stream.macd(close[:-1])
+line, signal, hist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
+fork = copy.copy(m)  # an independent stream in the same state; copy.deepcopy too
+doji = fq.stream.cdldoji(open_[:-1], high[:-1], low[:-1], close[:-1])
+doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separate arguments, in input order
+```
+
+- Parameters and settings (`unstable=`, `candles=`) are taken at open and fixed for the stream's life.
+- A bar's numbers are Python's or numpy's. A NaN or infinite one (or an integer too big for a float) is refused with
+  `TALibError` (code `BadParam`, naming the input) and changes nothing. A history no longer than the lookback is
+  `InsufficientHistory`.
+- A gap in the history goes to the crate as it is, and a stream can then part from the plain function, as Python
+  ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or drop
+  gaps first.
+- A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph
 
@@ -139,11 +171,12 @@ def macd_lines(close: np.ndarray) -> dict[str, np.ndarray]:  # needs another nam
 
 Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
-Hypothesis run. The crate is the reference, so Python `ta-lib` is only compared against, not held to: a nightly job
-publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the maths functions; on
-Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN inside it (not only
-leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN differently. fnquant gives
-the crate's answer.
+Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
+gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
+to: a nightly job publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the
+maths functions; on Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN
+inside it (not only leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN
+differently. fnquant gives the crate's answer.
 
 ## Known limits
 
@@ -154,8 +187,8 @@ the crate's answer.
 
 The names come from TA-Lib and stay: the functions, their parameters and defaults, and their outputs. Until 1.0, a
 minor release (0.x) may change anything else. A test pins every public name (`tests/test_public_api.py`), so no change
-to them is an accident. `max`, `min` and `sum` are public but not in `__all__`, so `from fnquant import *` leaves the
-builtins alone.
+to them is an accident. `max`, `min` and `sum` are public but not in the `__all__` of `fnquant` or `fnquant.stream`, so
+a star-import leaves the builtins alone; `fnquant.ta` lists them, since fnloom builds only a module's listed functions.
 
 ## Licence
 

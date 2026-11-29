@@ -264,6 +264,7 @@
   "stoch": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 5, slowk_period: int | numpy.integer = 3, slowk_matype: int | numpy.integer = 0, slowd_period: int | numpy.integer = 3, slowd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant._functions.STOCH",
   "stochf": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 5, fastd_period: int | numpy.integer = 3, fastd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant._functions.STOCHF",
   "stochrsi": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, fastk_period: int | numpy.integer = 5, fastd_period: int | numpy.integer = 3, fastd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant._functions.STOCHRSI",
+  "stream": "module fnquant.stream",
   "sub": "(real0: ArrayLike, real1: ArrayLike) -> NDArray[numpy.float64]",
   "sum (not in __all__)": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> NDArray[numpy.float64]",
   "supertrend": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 10, multiplier: float | numpy.floating | numpy.integer = 3.0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant._functions.SUPERTREND",
@@ -296,6 +297,1937 @@
   "wma": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> NDArray[numpy.float64]",
   "zigzag": "(high: ArrayLike, low: ArrayLike, sensitivity: float | numpy.floating | numpy.integer = 5.0, mintrendlength: int | numpy.integer = 1) -> fnquant._functions.ZIGZAG",
   "zlema": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> NDArray[numpy.float64]"
+ },
+ "fnquant.stream": {
+  "ACCBANDS": "namedtuple ['upperband', 'middleband', 'lowerband']",
+  "AROON": "namedtuple ['aroondown', 'aroonup']",
+  "AcStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "AccbandsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "AcosStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AdStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "AddStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "AdoscStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "AdrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "AdxStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "AdxrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "AlmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "ApoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AroonStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "AroonoscStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "AsiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "AsinStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AtanStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AtrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "AvgdevStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "AvgpriceStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "BBANDS": "namedtuple ['upperband', 'middleband', 'lowerband']",
+  "BbandsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "BbwStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "BetaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "BopStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CKSP": "namedtuple ['highstop', 'lowstop']",
+  "CciStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "Cdl2crowsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3blackcrowsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3insideStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3linestrikeStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3outsideStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3starsinsouthStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdl3whitesoldiersStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlabandonedbabyStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdladvanceblockStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlbeltholdStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlbreakawayStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlclosingmarubozuStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlconcealbabyswallStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlcounterattackStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdldarkcloudcoverStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdldojiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdldojistarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdldragonflydojiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlengulfingStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdleveningdojistarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdleveningstarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlgapsidesidewhiteStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlgravestonedojiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhammerStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhangingmanStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlharamiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlharamicrossStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhighwaveStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhikkakeStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhikkakemodStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlhomingpigeonStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdlidentical3crowsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlinneckStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlinvertedhammerStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlkickingStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlkickingbylengthStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlladderbottomStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdllongleggeddojiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdllonglineStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlmarubozuStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlmatchinglowStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlmatholdStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlmorningdojistarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlmorningstarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlonneckStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlpiercingStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlrickshawmanStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdlrisefall3methodsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlseparatinglinesStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlshootingstarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlshortlineStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlspinningtopStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlstalledpatternStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlsticksandwichStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdltakuriStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdltasukigapStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdlthrustingStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CdltristarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdlunique3riverStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdlupsidegap2crowsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "Cdlxsidegap3methodsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "CeilStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CgStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "ChopStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "ChoptrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "CkspStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "CmfStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "CmoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CmouStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CoppockStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CorrelStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "CosStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CoshStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CrsiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CtiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CumsumStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "CviStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "DONCHIAN": "namedtuple ['upperband', 'middleband', 'lowerband']",
+  "DemaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "DivStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "DonchianStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "DoscStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "DpoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "DxStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "ERI": "namedtuple ['bullpower', 'bearpower']",
+  "EfiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, close, volume)",
+   "update": "(self, /, close, volume)",
+   "value": "property"
+  },
+  "EmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "EmvStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, volume)",
+   "update": "(self, /, high, low, volume)",
+   "value": "property"
+  },
+  "ErStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "EriStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "ExpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "FISHER": "namedtuple ['fisher', 'trigger']",
+  "FRACTAL": "namedtuple ['swinghigh', 'swinglow']",
+  "FisherStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "FloorStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "FoscStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "FractalStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "FramaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "HA": "namedtuple ['haopen', 'hahigh', 'halow', 'haclose']",
+  "HT_PHASOR": "namedtuple ['inphase', 'quadrature']",
+  "HT_SINE": "namedtuple ['sine', 'leadsine']",
+  "HaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "HmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtDcperiodStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtDcphaseStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtPhasorStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtSineStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtTrendlineStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "HtTrendmodeStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "ICHIMOKU": "namedtuple ['tenkansen', 'kijunsen', 'senkouspana', 'senkouspanb']",
+  "IbsStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "IchimokuStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "ImiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, close)",
+   "update": "(self, /, open, close)",
+   "value": "property"
+  },
+  "KC": "namedtuple ['upperband', 'middleband', 'lowerband']",
+  "KDJ": "namedtuple ['k', 'd', 'j']",
+  "KST": "namedtuple ['kst', 'kstsignal']",
+  "KSTEXT": "namedtuple ['kst', 'kstsignal']",
+  "KVO": "namedtuple ['kvo', 'kvosignal']",
+  "KamaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "KcStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "KdjStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "KstStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "KstextStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "KurtosisStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "KvoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "LinearregAngleStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "LinearregInterceptStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "LinearregSlopeStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "LinearregStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "LnStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "Log10Stream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MACD": "namedtuple ['macd', 'macdsignal', 'macdhist']",
+  "MACDEXT": "namedtuple ['macd', 'macdsignal', 'macdhist']",
+  "MACDFIX": "namedtuple ['macd', 'macdsignal', 'macdhist']",
+  "MAMA": "namedtuple ['mama', 'fama']",
+  "MINMAX": "namedtuple ['min', 'max']",
+  "MINMAXINDEX": "namedtuple ['minidx', 'maxidx']",
+  "MaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MacdStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MacdextStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MacdfixStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MamaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MarketfiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, volume)",
+   "update": "(self, /, high, low, volume)",
+   "value": "property"
+  },
+  "MassiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "MavpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real, periods)",
+   "update": "(self, /, real, periods)",
+   "value": "property"
+  },
+  "MaxStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MaxindexStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "McgdStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MedianStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MedpriceStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "MfiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "MidpointStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MidpriceStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "MinStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MinindexStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MinmaxStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MinmaxindexStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MinusDiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "MinusDmStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "MomStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "MultStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "NatrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "NviStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, close, volume)",
+   "update": "(self, /, close, volume)",
+   "value": "property"
+  },
+  "ObvStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real, volume)",
+   "update": "(self, /, real, volume)",
+   "value": "property"
+  },
+  "OutRange": "namedtuple ['begidx', 'nbelement']",
+  "PercentbStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "PercentileStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "PercentrankStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "PlusDiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "PlusDmStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "PpoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "PsoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "PviStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, close, volume)",
+   "update": "(self, /, close, volume)",
+   "value": "property"
+  },
+  "PvoStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, volume)",
+   "update": "(self, /, volume)",
+   "value": "property"
+  },
+  "PvtStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, close, volume)",
+   "update": "(self, /, close, volume)",
+   "value": "property"
+  },
+  "QstickStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, close)",
+   "update": "(self, /, open, close)",
+   "value": "property"
+  },
+  "RmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RocStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RocpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "Rocr100Stream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RocrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RogerssatchellStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "RsiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RviStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "RvirStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "RvolStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, volume)",
+   "update": "(self, /, volume)",
+   "value": "property"
+  },
+  "SMI": "namedtuple ['smi', 'smisignal']",
+  "SQZMOM": "namedtuple ['momentum', 'squeeze']",
+  "STOCH": "namedtuple ['slowk', 'slowd']",
+  "STOCHF": "namedtuple ['fastk', 'fastd']",
+  "STOCHRSI": "namedtuple ['fastk', 'fastd']",
+  "SUPERTREND": "namedtuple ['supertrend', 'trend']",
+  "SarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "SarextStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "SiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, open, high, low, close)",
+   "update": "(self, /, open, high, low, close)",
+   "value": "property"
+  },
+  "SinStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SinhStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SmiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "SqrtStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SqzmomStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "StcStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "StddevStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "StochStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "StochfStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "StochrsiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SubStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real0, real1)",
+   "update": "(self, /, real0, real1)",
+   "value": "property"
+  },
+  "SumStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SupertrendStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "Swak2phpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SwakBpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SwakButterStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SwakGaussStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "SwakHpStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "T3Stream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TanStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TanhStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TemaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TrangeStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "TrimaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TrixStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TsfStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TsiStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "TyppriceStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "UltoscStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "VORTEX": "namedtuple ['plusvi', 'minusvi']",
+  "VarStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "VhfStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "VidyaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "VortexStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "VwapStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close, volume)",
+   "update": "(self, /, high, low, close, volume)",
+   "value": "property"
+  },
+  "VwmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real, volume)",
+   "update": "(self, /, real, volume)",
+   "value": "property"
+  },
+  "WAVETREND": "namedtuple ['wt1', 'wt2']",
+  "WadStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "WavetrendStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "WclpriceStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "WillrStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low, close)",
+   "update": "(self, /, high, low, close)",
+   "value": "property"
+  },
+  "WmaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "ZIGZAG": "namedtuple ['zigzag', 'trend', 'pivotidx']",
+  "ZigzagStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, high, low)",
+   "update": "(self, /, high, low)",
+   "value": "property"
+  },
+  "ZlemaStream": {
+   "(class)": "()",
+   "out_range": "property",
+   "peek": "(self, /, real)",
+   "update": "(self, /, real)",
+   "value": "property"
+  },
+  "ac": "(high: ArrayLike, low: ArrayLike, fastperiod: int | numpy.integer = 5, slowperiod: int | numpy.integer = 34, signalperiod: int | numpy.integer = 5) -> fnquant.stream.AcStream",
+  "accbands": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.AccbandsStream",
+  "acos": "(real: ArrayLike) -> fnquant.stream.AcosStream",
+  "ad": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike) -> fnquant.stream.AdStream",
+  "add": "(real0: ArrayLike, real1: ArrayLike) -> fnquant.stream.AddStream",
+  "adosc": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, fastperiod: int | numpy.integer = 3, slowperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.AdoscStream",
+  "adr": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.AdrStream",
+  "adx": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.AdxStream",
+  "adxr": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.AdxrStream",
+  "alma": "(real: ArrayLike, timeperiod: int | numpy.integer = 9, sigma: float | numpy.floating | numpy.integer = 6.0, offset: float | numpy.floating | numpy.integer = 0.85) -> fnquant.stream.AlmaStream",
+  "ao": "(high: ArrayLike, low: ArrayLike, fastperiod: int | numpy.integer = 5, slowperiod: int | numpy.integer = 34) -> fnquant.stream.AoStream",
+  "apo": "(real: ArrayLike, fastperiod: int | numpy.integer = 12, slowperiod: int | numpy.integer = 26, matype: int | numpy.integer = 1, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.ApoStream",
+  "aroon": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.AroonStream",
+  "aroonosc": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.AroonoscStream",
+  "asi": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, limitmove: float | numpy.floating | numpy.integer = 3.0) -> fnquant.stream.AsiStream",
+  "asin": "(real: ArrayLike) -> fnquant.stream.AsinStream",
+  "atan": "(real: ArrayLike) -> fnquant.stream.AtanStream",
+  "atr": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.AtrStream",
+  "avgdev": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.AvgdevStream",
+  "avgprice": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.AvgpriceStream",
+  "bbands": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, nbdevup: float | numpy.floating | numpy.integer = 2.0, nbdevdn: float | numpy.floating | numpy.integer = 2.0, matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.BbandsStream",
+  "bbw": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, nbdevup: float | numpy.floating | numpy.integer = 2.0, nbdevdn: float | numpy.floating | numpy.integer = 2.0, matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.BbwStream",
+  "beta": "(real0: ArrayLike, real1: ArrayLike, timeperiod: int | numpy.integer = 5) -> fnquant.stream.BetaStream",
+  "bop": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.BopStream",
+  "cci": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.CciStream",
+  "cdl2crows": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl2crowsStream",
+  "cdl3blackcrows": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl3blackcrowsStream",
+  "cdl3inside": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl3insideStream",
+  "cdl3linestrike": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl3linestrikeStream",
+  "cdl3outside": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.Cdl3outsideStream",
+  "cdl3starsinsouth": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl3starsinsouthStream",
+  "cdl3whitesoldiers": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdl3whitesoldiersStream",
+  "cdlabandonedbaby": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.3, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlabandonedbabyStream",
+  "cdladvanceblock": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdladvanceblockStream",
+  "cdlbelthold": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlbeltholdStream",
+  "cdlbreakaway": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlbreakawayStream",
+  "cdlclosingmarubozu": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlclosingmarubozuStream",
+  "cdlconcealbabyswall": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlconcealbabyswallStream",
+  "cdlcounterattack": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlcounterattackStream",
+  "cdldarkcloudcover": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.5, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdldarkcloudcoverStream",
+  "cdldoji": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdldojiStream",
+  "cdldojistar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdldojistarStream",
+  "cdldragonflydoji": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdldragonflydojiStream",
+  "cdlengulfing": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.CdlengulfingStream",
+  "cdleveningdojistar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.3, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdleveningdojistarStream",
+  "cdleveningstar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.3, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdleveningstarStream",
+  "cdlgapsidesidewhite": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlgapsidesidewhiteStream",
+  "cdlgravestonedoji": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlgravestonedojiStream",
+  "cdlhammer": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlhammerStream",
+  "cdlhangingman": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlhangingmanStream",
+  "cdlharami": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlharamiStream",
+  "cdlharamicross": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlharamicrossStream",
+  "cdlhighwave": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlhighwaveStream",
+  "cdlhikkake": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.CdlhikkakeStream",
+  "cdlhikkakemod": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlhikkakemodStream",
+  "cdlhomingpigeon": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlhomingpigeonStream",
+  "cdlidentical3crows": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdlidentical3crowsStream",
+  "cdlinneck": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlinneckStream",
+  "cdlinvertedhammer": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlinvertedhammerStream",
+  "cdlkicking": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlkickingStream",
+  "cdlkickingbylength": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlkickingbylengthStream",
+  "cdlladderbottom": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlladderbottomStream",
+  "cdllongleggeddoji": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdllongleggeddojiStream",
+  "cdllongline": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdllonglineStream",
+  "cdlmarubozu": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlmarubozuStream",
+  "cdlmatchinglow": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlmatchinglowStream",
+  "cdlmathold": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.5, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlmatholdStream",
+  "cdlmorningdojistar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.3, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlmorningdojistarStream",
+  "cdlmorningstar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, penetration: float | numpy.floating | numpy.integer = 0.3, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlmorningstarStream",
+  "cdlonneck": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlonneckStream",
+  "cdlpiercing": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlpiercingStream",
+  "cdlrickshawman": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlrickshawmanStream",
+  "cdlrisefall3methods": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdlrisefall3methodsStream",
+  "cdlseparatinglines": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlseparatinglinesStream",
+  "cdlshootingstar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlshootingstarStream",
+  "cdlshortline": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlshortlineStream",
+  "cdlspinningtop": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlspinningtopStream",
+  "cdlstalledpattern": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlstalledpatternStream",
+  "cdlsticksandwich": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlsticksandwichStream",
+  "cdltakuri": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdltakuriStream",
+  "cdltasukigap": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdltasukigapStream",
+  "cdlthrusting": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdlthrustingStream",
+  "cdltristar": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.CdltristarStream",
+  "cdlunique3river": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdlunique3riverStream",
+  "cdlupsidegap2crows": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, candles: fnquant._settings.CandleSettings | None = None) -> fnquant.stream.Cdlupsidegap2crowsStream",
+  "cdlxsidegap3methods": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.Cdlxsidegap3methodsStream",
+  "ceil": "(real: ArrayLike) -> fnquant.stream.CeilStream",
+  "cg": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.CgStream",
+  "chop": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.ChopStream",
+  "choptr": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.ChoptrStream",
+  "cksp": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 10, multiplier: float | numpy.floating | numpy.integer = 1.0, stopperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.CkspStream",
+  "cmf": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.CmfStream",
+  "cmo": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.CmoStream",
+  "cmou": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.CmouStream",
+  "coppock": "(real: ArrayLike, wmaperiod: int | numpy.integer = 10, roc1period: int | numpy.integer = 11, roc2period: int | numpy.integer = 14) -> fnquant.stream.CoppockStream",
+  "correl": "(real0: ArrayLike, real1: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.CorrelStream",
+  "cos": "(real: ArrayLike) -> fnquant.stream.CosStream",
+  "cosh": "(real: ArrayLike) -> fnquant.stream.CoshStream",
+  "crsi": "(real: ArrayLike, timeperiod: int | numpy.integer = 3, streakperiod: int | numpy.integer = 2, rankperiod: int | numpy.integer = 100, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.CrsiStream",
+  "cti": "(real: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.CtiStream",
+  "cumsum": "(real: ArrayLike) -> fnquant.stream.CumsumStream",
+  "cvi": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 10, rocperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.CviStream",
+  "dema": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.DemaStream",
+  "div": "(real0: ArrayLike, real1: ArrayLike) -> fnquant.stream.DivStream",
+  "donchian": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.DonchianStream",
+  "dosc": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, firstperiod: int | numpy.integer = 5, secondperiod: int | numpy.integer = 3, signalperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.DoscStream",
+  "dpo": "(real: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.DpoStream",
+  "dx": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.DxStream",
+  "efi": "(close: ArrayLike, volume: ArrayLike, timeperiod: int | numpy.integer = 13, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.EfiStream",
+  "ema": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.EmaStream",
+  "emv": "(high: ArrayLike, low: ArrayLike, volume: ArrayLike, timeperiod: int | numpy.integer = 14, volumedivisor: float | numpy.floating | numpy.integer = 10000.0) -> fnquant.stream.EmvStream",
+  "er": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.ErStream",
+  "eri": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 13, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.EriStream",
+  "exp": "(real: ArrayLike) -> fnquant.stream.ExpStream",
+  "fisher": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.FisherStream",
+  "floor": "(real: ArrayLike) -> fnquant.stream.FloorStream",
+  "fosc": "(real: ArrayLike, timeperiod: int | numpy.integer = 5) -> fnquant.stream.FoscStream",
+  "fractal": "(high: ArrayLike, low: ArrayLike, leftbars: int | numpy.integer = 2, rightbars: int | numpy.integer = 2) -> fnquant.stream.FractalStream",
+  "frama": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 16, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.FramaStream",
+  "ha": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HaStream",
+  "hma": "(real: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.HmaStream",
+  "ht_dcperiod": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtDcperiodStream",
+  "ht_dcphase": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtDcphaseStream",
+  "ht_phasor": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtPhasorStream",
+  "ht_sine": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtSineStream",
+  "ht_trendline": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtTrendlineStream",
+  "ht_trendmode": "(real: ArrayLike, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.HtTrendmodeStream",
+  "ibs": "(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.IbsStream",
+  "ichimoku": "(high: ArrayLike, low: ArrayLike, tenkanperiod: int | numpy.integer = 9, kijunperiod: int | numpy.integer = 26, senkoubperiod: int | numpy.integer = 52) -> fnquant.stream.IchimokuStream",
+  "imi": "(open: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.ImiStream",
+  "kama": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.KamaStream",
+  "kc": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 20, atrperiod: int | numpy.integer = 10, nbdev: float | numpy.floating | numpy.integer = 2.0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.KcStream",
+  "kdj": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 9, slowk_period: int | numpy.integer = 3, slowk_matype: int | numpy.integer = 13, slowd_period: int | numpy.integer = 3, slowd_matype: int | numpy.integer = 13, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.KdjStream",
+  "kst": "(real: ArrayLike, roc1period: int | numpy.integer = 10, roc2period: int | numpy.integer = 15, roc3period: int | numpy.integer = 20, roc4period: int | numpy.integer = 30, sma1period: int | numpy.integer = 10, sma2period: int | numpy.integer = 10, sma3period: int | numpy.integer = 10, sma4period: int | numpy.integer = 15, signalperiod: int | numpy.integer = 9) -> fnquant.stream.KstStream",
+  "kstext": "(real: ArrayLike, roc1period: int | numpy.integer = 10, roc2period: int | numpy.integer = 15, roc3period: int | numpy.integer = 20, roc4period: int | numpy.integer = 30, ma1period: int | numpy.integer = 10, ma2period: int | numpy.integer = 10, ma3period: int | numpy.integer = 10, ma4period: int | numpy.integer = 15, signalperiod: int | numpy.integer = 9, rocmatype: int | numpy.integer = 0, signalmatype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.KstextStream",
+  "kurtosis": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.KurtosisStream",
+  "kvo": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, fastperiod: int | numpy.integer = 34, slowperiod: int | numpy.integer = 55, signalperiod: int | numpy.integer = 13, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.KvoStream",
+  "linearreg": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.LinearregStream",
+  "linearreg_angle": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.LinearregAngleStream",
+  "linearreg_intercept": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.LinearregInterceptStream",
+  "linearreg_slope": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.LinearregSlopeStream",
+  "ln": "(real: ArrayLike) -> fnquant.stream.LnStream",
+  "log10": "(real: ArrayLike) -> fnquant.stream.Log10Stream",
+  "ma": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MaStream",
+  "macd": "(real: ArrayLike, fastperiod: int | numpy.integer = 12, slowperiod: int | numpy.integer = 26, signalperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MacdStream",
+  "macdext": "(real: ArrayLike, fastperiod: int | numpy.integer = 12, fastmatype: int | numpy.integer = 0, slowperiod: int | numpy.integer = 26, slowmatype: int | numpy.integer = 0, signalperiod: int | numpy.integer = 9, signalmatype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MacdextStream",
+  "macdfix": "(real: ArrayLike, signalperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MacdfixStream",
+  "mama": "(real: ArrayLike, fastlimit: float | numpy.floating | numpy.integer = 0.5, slowlimit: float | numpy.floating | numpy.integer = 0.05, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MamaStream",
+  "marketfi": "(high: ArrayLike, low: ArrayLike, volume: ArrayLike) -> fnquant.stream.MarketfiStream",
+  "massi": "(high: ArrayLike, low: ArrayLike, fastperiod: int | numpy.integer = 9, slowperiod: int | numpy.integer = 25, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MassiStream",
+  "mavp": "(real: ArrayLike, periods: ArrayLike, minperiod: int | numpy.integer = 2, maxperiod: int | numpy.integer = 30, matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MavpStream",
+  "max (not in __all__)": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MaxStream",
+  "maxindex": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MaxindexStream",
+  "mcgd": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.McgdStream",
+  "median": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MedianStream",
+  "medprice": "(high: ArrayLike, low: ArrayLike) -> fnquant.stream.MedpriceStream",
+  "mfi": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.MfiStream",
+  "midpoint": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.MidpointStream",
+  "midprice": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.MidpriceStream",
+  "min (not in __all__)": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MinStream",
+  "minindex": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MinindexStream",
+  "minmax": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MinmaxStream",
+  "minmaxindex": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.MinmaxindexStream",
+  "minus_di": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MinusDiStream",
+  "minus_dm": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.MinusDmStream",
+  "mom": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.MomStream",
+  "mult": "(real0: ArrayLike, real1: ArrayLike) -> fnquant.stream.MultStream",
+  "natr": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.NatrStream",
+  "nvi": "(close: ArrayLike, volume: ArrayLike) -> fnquant.stream.NviStream",
+  "obv": "(real: ArrayLike, volume: ArrayLike) -> fnquant.stream.ObvStream",
+  "percentb": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, nbdevup: float | numpy.floating | numpy.integer = 2.0, nbdevdn: float | numpy.floating | numpy.integer = 2.0, matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PercentbStream",
+  "percentile": "(real: ArrayLike, timeperiod: int | numpy.integer = 100, percentile: float | numpy.floating | numpy.integer = 50.0) -> fnquant.stream.PercentileStream",
+  "percentrank": "(real: ArrayLike, timeperiod: int | numpy.integer = 100) -> fnquant.stream.PercentrankStream",
+  "plus_di": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PlusDiStream",
+  "plus_dm": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PlusDmStream",
+  "ppo": "(real: ArrayLike, fastperiod: int | numpy.integer = 12, slowperiod: int | numpy.integer = 26, matype: int | numpy.integer = 1, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PpoStream",
+  "pso": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 8, emaperiod: int | numpy.integer = 5, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PsoStream",
+  "pvi": "(close: ArrayLike, volume: ArrayLike) -> fnquant.stream.PviStream",
+  "pvo": "(volume: ArrayLike, fastperiod: int | numpy.integer = 12, slowperiod: int | numpy.integer = 26, matype: int | numpy.integer = 1, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.PvoStream",
+  "pvt": "(close: ArrayLike, volume: ArrayLike) -> fnquant.stream.PvtStream",
+  "qstick": "(open: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.QstickStream",
+  "rma": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.RmaStream",
+  "roc": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.RocStream",
+  "rocp": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.RocpStream",
+  "rocr": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.RocrStream",
+  "rocr100": "(real: ArrayLike, timeperiod: int | numpy.integer = 10) -> fnquant.stream.Rocr100Stream",
+  "rogerssatchell": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 10, annualization: float | numpy.floating | numpy.integer = 252.0) -> fnquant.stream.RogerssatchellStream",
+  "rsi": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.RsiStream",
+  "rvi": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, stddevperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.RviStream",
+  "rvir": "(high: ArrayLike, low: ArrayLike, timeperiod: int | numpy.integer = 14, stddevperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.RvirStream",
+  "rvol": "(volume: ArrayLike, timeperiod: int | numpy.integer = 20) -> fnquant.stream.RvolStream",
+  "sar": "(high: ArrayLike, low: ArrayLike, acceleration: float | numpy.floating | numpy.integer = 0.02, maximum: float | numpy.floating | numpy.integer = 0.2) -> fnquant.stream.SarStream",
+  "sarext": "(high: ArrayLike, low: ArrayLike, startvalue: float | numpy.floating | numpy.integer = 0.0, offsetonreverse: float | numpy.floating | numpy.integer = 0.0, accelerationinitlong: float | numpy.floating | numpy.integer = 0.02, accelerationlong: float | numpy.floating | numpy.integer = 0.02, accelerationmaxlong: float | numpy.floating | numpy.integer = 0.2, accelerationinitshort: float | numpy.floating | numpy.integer = 0.02, accelerationshort: float | numpy.floating | numpy.integer = 0.02, accelerationmaxshort: float | numpy.floating | numpy.integer = 0.2) -> fnquant.stream.SarextStream",
+  "si": "(open: ArrayLike, high: ArrayLike, low: ArrayLike, close: ArrayLike, limitmove: float | numpy.floating | numpy.integer = 3.0) -> fnquant.stream.SiStream",
+  "sin": "(real: ArrayLike) -> fnquant.stream.SinStream",
+  "sinh": "(real: ArrayLike) -> fnquant.stream.SinhStream",
+  "sma": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.SmaStream",
+  "smi": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 13, fastperiod: int | numpy.integer = 2, slowperiod: int | numpy.integer = 25, signalperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SmiStream",
+  "sqrt": "(real: ArrayLike) -> fnquant.stream.SqrtStream",
+  "sqzmom": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, bbperiod: int | numpy.integer = 20, nbdev: float | numpy.floating | numpy.integer = 2.0, kcperiod: int | numpy.integer = 20, factorwide: float | numpy.floating | numpy.integer = 2.0, factornormal: float | numpy.floating | numpy.integer = 1.5, factornarrow: float | numpy.floating | numpy.integer = 1.0) -> fnquant.stream.SqzmomStream",
+  "stc": "(real: ArrayLike, fastperiod: int | numpy.integer = 23, slowperiod: int | numpy.integer = 50, cycleperiod: int | numpy.integer = 10, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.StcStream",
+  "stddev": "(real: ArrayLike, timeperiod: int | numpy.integer = 5, nbdev: float | numpy.floating | numpy.integer = 1.0) -> fnquant.stream.StddevStream",
+  "stoch": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 5, slowk_period: int | numpy.integer = 3, slowk_matype: int | numpy.integer = 0, slowd_period: int | numpy.integer = 3, slowd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.StochStream",
+  "stochf": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, fastk_period: int | numpy.integer = 5, fastd_period: int | numpy.integer = 3, fastd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.StochfStream",
+  "stochrsi": "(real: ArrayLike, timeperiod: int | numpy.integer = 14, fastk_period: int | numpy.integer = 5, fastd_period: int | numpy.integer = 3, fastd_matype: int | numpy.integer = 0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.StochrsiStream",
+  "sub": "(real0: ArrayLike, real1: ArrayLike) -> fnquant.stream.SubStream",
+  "sum (not in __all__)": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.SumStream",
+  "supertrend": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 10, multiplier: float | numpy.floating | numpy.integer = 3.0, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SupertrendStream",
+  "swak_2php": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.Swak2phpStream",
+  "swak_bp": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, delta: float | numpy.floating | numpy.integer = 0.1, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SwakBpStream",
+  "swak_butter": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SwakButterStream",
+  "swak_gauss": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SwakGaussStream",
+  "swak_hp": "(real: ArrayLike, timeperiod: int | numpy.integer = 20, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.SwakHpStream",
+  "t3": "(real: ArrayLike, timeperiod: int | numpy.integer = 5, vfactor: float | numpy.floating | numpy.integer = 0.7, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.T3Stream",
+  "tan": "(real: ArrayLike) -> fnquant.stream.TanStream",
+  "tanh": "(real: ArrayLike) -> fnquant.stream.TanhStream",
+  "tema": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.TemaStream",
+  "trange": "(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.TrangeStream",
+  "trima": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.TrimaStream",
+  "trix": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.TrixStream",
+  "tsf": "(real: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.TsfStream",
+  "tsi": "(real: ArrayLike, firstperiod: int | numpy.integer = 25, secondperiod: int | numpy.integer = 13, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.TsiStream",
+  "typprice": "(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.TyppriceStream",
+  "ultosc": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod1: int | numpy.integer = 7, timeperiod2: int | numpy.integer = 14, timeperiod3: int | numpy.integer = 28) -> fnquant.stream.UltoscStream",
+  "var": "(real: ArrayLike, timeperiod: int | numpy.integer = 5, nbdev: float | numpy.floating | numpy.integer = 1.0) -> fnquant.stream.VarStream",
+  "vhf": "(real: ArrayLike, timeperiod: int | numpy.integer = 28) -> fnquant.stream.VhfStream",
+  "vidya": "(real: ArrayLike, timeperiod: int | numpy.integer = 12, cmoperiod: int | numpy.integer = 9, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.VidyaStream",
+  "vortex": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.VortexStream",
+  "vwap": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, volume: ArrayLike) -> fnquant.stream.VwapStream",
+  "vwma": "(real: ArrayLike, volume: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.VwmaStream",
+  "wad": "(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.WadStream",
+  "wavetrend": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, channelperiod: int | numpy.integer = 10, averageperiod: int | numpy.integer = 21, signalperiod: int | numpy.integer = 4, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.WavetrendStream",
+  "wclprice": "(high: ArrayLike, low: ArrayLike, close: ArrayLike) -> fnquant.stream.WclpriceStream",
+  "willr": "(high: ArrayLike, low: ArrayLike, close: ArrayLike, timeperiod: int | numpy.integer = 14) -> fnquant.stream.WillrStream",
+  "wma": "(real: ArrayLike, timeperiod: int | numpy.integer = 30) -> fnquant.stream.WmaStream",
+  "zigzag": "(high: ArrayLike, low: ArrayLike, sensitivity: float | numpy.floating | numpy.integer = 5.0, mintrendlength: int | numpy.integer = 1) -> fnquant.stream.ZigzagStream",
+  "zlema": "(real: ArrayLike, timeperiod: int | numpy.integer = 30, *, unstable: collections.abc.Mapping[Any, int | numpy.integer] | None = None) -> fnquant.stream.ZlemaStream"
  },
  "fnquant.ta": {
   "ac": "(high: NDArray[numpy.float64], low: NDArray[numpy.float64], ac_fastperiod: int = 5, ac_slowperiod: int = 34, ac_signalperiod: int = 5) -> NDArray[numpy.float64]",
