@@ -173,9 +173,10 @@ fq.maxindex(close, 30)  # -> NDArray[int32], indices into `close`
   and a message naming the parameter and its range from the spec where the code is `BadParam` (or the setting the
   crate's builder refused). It pickles and copies, so it crosses a process pool. `KernelPanic(RuntimeError)` is a bug
   in the extension.
-- **Threads.** Inputs are copied into owned buffers and the GIL is released for the computation, so calls run in
-  parallel on the GIL and free-threaded builds alike. The copy is what makes releasing the GIL safe without
-  `unsafe`; dropping it is an optimisation for later, if a benchmark asks for it.
+- **Threads.** Inputs are copied into owned buffers, and the GIL is released for a computation long enough to repay
+  it (a threshold per function, from `scripts/costs.json`), so long calls run in parallel on the GIL build, and every
+  call on the free-threaded builds. The copy is what makes releasing the GIL safe without `unsafe`; dropping it is an
+  optimisation for later, if a benchmark asks for it.
 
 ### Streams
 
@@ -269,8 +270,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 
 - **`call.rs`**, the batch driver: convert inputs to owned `Vec<f64>`; check lengths; return empty outputs for empty
   input; find the first bar with no NaN input; get the lookback from `core.<f>_lookback(...)`; allocate full-length
-  outputs (NaN or 0); release the GIL; call `core.<f>(0, end, &inputs[begin..], ..., &mut out[begin + lookback..])`;
-  shift index outputs by `begin`; map `RetCode` to `TALibError`. Generic over the output count (1-4).
+  outputs (NaN or 0); release the GIL past the function's threshold; call
+  `core.<f>(0, end, &inputs[begin..], ..., &mut out[begin + lookback..])`; shift index outputs by `begin`; map
+  `RetCode` to `TALibError`. Generic over the output count (1-4).
 - **Each generated binding** is a `#[pyfunction]` with the real signature (`#[pyo3(signature = ...)]`) that binds its
   arguments into the driver with two closures: the call and the lookback.
 - **`settings.rs`** turns `unstable=` and `candles=` into a `Core` through the crate's builder on each call that passes

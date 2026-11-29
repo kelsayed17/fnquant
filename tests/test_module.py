@@ -75,10 +75,12 @@ def test_talib_names_say_the_lower_case_function(module: object) -> None:
 
 @pytest.mark.skipif(sys.version_info < (3, 15), reason="lazy imports are new in 3.15")
 def test_talib_names_under_lazy_imports() -> None:
-    """Under 3.15's lazy imports (PEP 810) a function fnquant imports is a proxy until used; `SMA` still names it."""
+    """Under 3.15's lazy imports (PEP 810), where an import is a proxy until used, calls work and `SMA` names `sma`."""
     code = (
-        "import fnquant, fnquant.stream\n"
-        "for m in (fnquant, fnquant.stream):\n try: m.SMA\n except AttributeError as e: print(e)"
+        "import fnquant, fnquant.stream, fnquant.ta\n"
+        "for m in (fnquant, fnquant.stream):\n try: m.SMA\n except AttributeError as e: print(e)\n"
+        "x = [1.0, 2.0, 3.0]\n"
+        "print(fnquant.sma(x, 2)[-1], fnquant.stream.sma(x, 2).value, fnquant.ta.sma(x, 2)[-1])"
     )
     run = subprocess.run(  # noqa: S603
         [sys.executable, "-X", "lazy_imports=all", "-c", code], capture_output=True, text=True, check=False
@@ -86,6 +88,7 @@ def test_talib_names_under_lazy_imports() -> None:
     assert run.stdout.splitlines() == [
         "module 'fnquant' has no attribute 'SMA'; its functions are lower case: fnquant.sma",
         "module 'fnquant.stream' has no attribute 'SMA'; its functions are lower case: fnquant.stream.sma",
+        "2.5 2.5 2.5",
     ], run.stderr
 
 

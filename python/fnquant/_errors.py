@@ -38,10 +38,12 @@ def missing_name(module: str, names: Mapping[str, object]) -> Callable[[str], No
 
     def missing(name: str) -> NoReturn:
         """ta-lib's name of a function (`SMA`) is an AttributeError that names this module's (`sma`)."""
-        candidate = names.get(name.lower())
+        # Only ta-lib's upper-case names: the import system asks for a lower-case `_native` while resolving its proxy.
+        upper = name != name.lower()
+        candidate = names.get(name.lower()) if upper else None
         if isinstance(candidate, _LAZY):
             candidate = candidate.resolve()
-        if name != name.lower() and isinstance(candidate, types.FunctionType):
+        if upper and isinstance(candidate, types.FunctionType):
             hint = f"its functions are lower case: {module}.{name.lower()}"
             msg = f"module {module!r} has no attribute {name!r}; {hint}"
             raise AttributeError(msg)

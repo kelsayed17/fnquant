@@ -237,8 +237,8 @@ with Python 3.14:
 
 ## Known limits
 
-- In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
-  `ta_candles` run uncached. Installed wheels cache normally.
+- In an editable install, or any copy outside a `site-packages` or `dist-packages` directory, fnloom walks fnquant as
+  your code and runs every graph node uncached. Installed wheels cache normally.
 
 ## Stability
 
