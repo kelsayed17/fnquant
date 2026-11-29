@@ -116,6 +116,13 @@ impl Outputs {
                 let _ = write!(text, "; refused {name}={x}, not finite");
             }
         }
+        if code == RetCode::OutOfRangeEndIndex {
+            let most = Core::INDEX_MAX + 1;
+            let _ = write!(
+                text,
+                "; a stream counts at most {most} bars, its history included: open a new one"
+            );
+        }
         talib_error(py, self.function, code, text)
     }
 }

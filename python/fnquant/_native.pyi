@@ -42,6 +42,8 @@ from fnquant.stream import (
     ZigzagResult,
 )
 
+__version__: str
+
 def _panic() -> None: ...
 def _bad_param() -> None: ...
 def ac(

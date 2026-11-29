@@ -771,8 +771,6 @@ def init_py(spec: Spec) -> str:
 `max`, `min` and `sum` are here too, outside `__all__`, so `from fnquant import *` leaves the builtins alone.
 \"\"\"
 
-from importlib.metadata import version as _version
-
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
@@ -780,7 +778,7 @@ from fnquant._errors import missing_name as _missing_name
 from fnquant._functions import {imports}
 {builtin_imports}from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
 
-__version__ = _version("fnquant")
+__version__ = _native.__version__  # not the package metadata, which a vendored or frozen copy may lack
 TA_LIB_VERSION = "{spec["ta_lib"]}"
 
 __all__ = [
@@ -941,6 +939,8 @@ import numpy as np
 from numpy.typing import NDArray
 
 from fnquant.stream import {", ".join(sorted([*dicts, "OutRange"], key=import_key))}
+
+__version__: str
 
 def _panic() -> None: ...
 def _bad_param() -> None: ...

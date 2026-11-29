@@ -19,7 +19,7 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 
 Python 3.14 and 3.15, each with its free-threaded build (3.14t, 3.15t). Wheels cover Linux (glibc and musl) on x86_64
 and arm64, macOS on arm64 and x86_64, and Windows on x86_64 and arm64; elsewhere pip builds from source, which needs
-a Rust toolchain.
+Rust 1.88 or later.
 
 Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when that is long enough to
 repay it, so threads run them in parallel on long series; the free-threaded builds run every call in parallel. The
@@ -58,7 +58,8 @@ Errors are `fnquant.TALibError`, a `ValueError` naming the function and the para
 range (an integer past i32, or too big for a float, included). A parameter of the wrong type, such as a float for an
 integer, raises `TypeError`; bool and numpy integers are integers. As in the crate, an integer parameter of `-2**31` and
 a real one of `-4e37` (C's `TA_INTEGER_DEFAULT` and `TA_REAL_DEFAULT`) mean "use the default": `fq.sma(x, -2**31)` is
-`fq.sma(x)`, and `fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range.
+`fq.sma(x)`, and `fq.bbands(x, nbdevup=-4e37)` is accepted though outside the documented range. The crate computes at
+most 100,000,001 bars after the leading NaN: a longer series is a `TALibError` with code `OutOfRangeEndIndex`.
 
 ## Settings
 
@@ -110,8 +111,12 @@ doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separat
 
 - Parameters and settings (`unstable=`, `candles=`) are taken at open and fixed for the stream's life.
 - A bar's numbers are Python's or numpy's. A NaN or infinite one (or an integer too big for a float) is refused with
-  `TALibError` (code `BadParam`, naming the input) and changes nothing. A history no longer than the lookback is
-  `InsufficientHistory`.
+  `TALibError` (code `BadParam`, naming the input) and changes nothing. The stream does not count it, so
+  `out_range` and the index outputs (MAXINDEX, MININDEX, MINMAXINDEX, ZIGZAG's `pivotidx`) count the bars it took,
+  and after a refusal they run a bar behind a record of the feed that keeps the refused bar. A history no longer
+  than the lookback is `InsufficientHistory`.
+- A stream counts at most 100,000,001 bars, its history included. Past that, every `update` is refused with code
+  `OutOfRangeEndIndex`: open a new stream on recent bars.
 - A gap in the history goes to the crate as it is, and a stream can then part from the plain function, as Python
   ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or drop
   gaps first.

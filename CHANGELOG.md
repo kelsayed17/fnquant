@@ -27,6 +27,10 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   one; they now run them two to three times as fast.
 - A graph node at its default settings no longer checks them on every call: at 100 bars `ta.cdldoji` takes 0.9 µs,
   as `fq.cdldoji` does, and `ta.ema` 0.8 µs.
+- `fnquant.__version__` comes from the extension module, not the package metadata, so a vendored or frozen copy
+  that lacks the metadata imports.
+- A series past the crate's limit of 100,000,001 bars after the leading NaN, or a stream past it, is refused with a
+  message that names the limit, where it gave only "end index out of range".
 
 ### Fixed
 

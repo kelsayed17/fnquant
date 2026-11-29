@@ -259,6 +259,13 @@ pub fn message(function: &str, code: RetCode, params: &[ParamDesc]) -> String {
             let _ = write!(text, "; {rule}");
         }
     }
+    if code == RetCode::OutOfRangeEndIndex {
+        let most = Core::INDEX_MAX + 1;
+        let _ = write!(
+            text,
+            "; the crate computes at most {most} bars after the leading NaN"
+        );
+    }
     text
 }
 
