@@ -66,9 +66,19 @@ def inputs_for(fn: dict[str, Any], x: NDArray[np.float64], seed: int = 0) -> lis
 
 
 def datasets(fn: dict[str, Any]) -> Iterator[tuple[str, list[NDArray[np.float64]]]]:
-    """Named input series of the function, including the edge cases a wrapper can get wrong."""
+    """Named input series of the function, including the edge cases a wrapper can get wrong.
+
+    A function of several series also gets inputs whose leading NaN differ, the most in the last input and then in the
+    first: computation starts at the first bar where no input is NaN, which the first input alone does not show.
+    """
     for label, x in real_datasets(fn):
         yield label, inputs_for(fn, x)
+    if len(columns(fn)) > 1:
+        for label, order in (("staggered_nan_last", 1), ("staggered_nan_first", -1)):
+            xs = [x.copy() for x in inputs_for(fn, WALK)]  # copies: `real` and `real0` are WALK itself
+            for k, x in enumerate(xs[::order]):
+                x[: 3 + 4 * k] = np.nan
+            yield label, xs
 
 
 def real_datasets(fn: dict[str, Any]) -> Iterator[tuple[str, NDArray[np.float64]]]:

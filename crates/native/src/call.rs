@@ -205,8 +205,18 @@ pub fn detached<T: Send>(
     from: usize,
     work: impl FnOnce() -> T + Send,
 ) -> T {
-    if bars < from { work() } else { py.detach(work) }
+    if bars < from {
+        work()
+    } else {
+        #[cfg(feature = "testkit")]
+        RELEASES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        py.detach(work)
+    }
 }
+
+/// How many computations have released the GIL, for the tests to check each function's threshold.
+#[cfg(feature = "testkit")]
+pub static RELEASES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
 /// The inputs' common length, or a `ValueError` naming `function` when they differ.
 pub fn equal_lengths(function: &str, inputs: &[Vec<f64>]) -> PyResult<usize> {

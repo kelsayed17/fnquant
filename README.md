@@ -272,8 +272,9 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
 2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
    against `FuncUnstId` in the new version.
 3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
-   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
-   against the new version.
+   combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". It carries
+   another, `SHIFTS`, of what each output the crate shifts describes (DPO, FRACTAL, ICHIMOKU), from each function's
+   `<function>_display_shift`. Check both against the new version.
 4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`. Rebuild the dev environment
    with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
    staged). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`

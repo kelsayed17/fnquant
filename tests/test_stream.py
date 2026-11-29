@@ -258,14 +258,26 @@ def test_copy_forks(stream: ModuleType, fn: dict[str, Any]) -> None:
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_out_range_counts_leading_nan(stream: ModuleType, fn: dict[str, Any]) -> None:
-    xs = inputs_for(fn, np.concatenate([np.full(5, np.nan), WALK[:300]]))
+    """A stream opens at the first bar where no input is NaN, and counts its outputs from the history's start.
+
+    Each later input starts later still, so the last one, not the first, decides where the stream opens.
+    """
+    xs = [x.copy() for x in inputs_for(fn, np.concatenate([np.full(5, np.nan), WALK[:300]]))]
+    for k, x in enumerate(xs[1:], start=1):
+        x[: 5 + 4 * k] = np.nan
+    begin = 5 + 4 * (len(xs) - 1)
     bars = bars_for(fn)
     s = open_stream(stream, fn, xs, defaults(fn))
     assert isinstance(s.out_range, stream.OutRange)
-    want = replayed(fn["name"], [x[5:] for x in xs], defaults(fn), bars)
+    want = replayed(fn["name"], [x[begin:] for x in xs], defaults(fn), bars)
     got = drive(s, fn, bars)
     for g, (updated, peeked, value, (begidx, nbelement)) in zip(got, want, strict=True):
-        moved = (shifted(fn, updated, 5), shifted(fn, peeked, 5), shifted(fn, value, 5), (begidx + 5, nbelement))
+        moved = (
+            shifted(fn, updated, begin),
+            shifted(fn, peeked, begin),
+            shifted(fn, value, begin),
+            (begidx + begin, nbelement),
+        )
         assert bits(g) == bits(moved)
 
 
