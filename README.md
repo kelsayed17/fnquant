@@ -17,11 +17,12 @@ pip install fnquant              # plain functions
 pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 ```
 
-Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
-on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
+Python 3.14 and 3.15, each with its free-threaded build (3.14t, 3.15t). Wheels cover Linux (glibc and musl) on x86_64
+and arm64, macOS on arm64 and x86_64, and Windows on x86_64 and arm64; elsewhere pip builds from source, which needs
+a Rust toolchain.
 
 Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when that is long enough to
-repay it, so threads run them in parallel on long series; the free-threaded 3.14t runs every call in parallel. The
+repay it, so threads run them in parallel on long series; the free-threaded builds run every call in parallel. The
 Threads section says when, and what threads gain.
 
 ## Plain functions
@@ -177,10 +178,10 @@ and tiny and huge series, the lookback edge, every parameter's limits and every 
 Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
 gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
 to: a nightly job compares every function at its defaults on the test datasets, and publishes the differences, on
-Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows. On x86_64 Linux and on Windows it finds none. On Apple
-Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last bits, because
-`ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series with a NaN inside
-it (not only leading). fnquant gives the crate's answer.
+Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows (x86_64). On x86_64 Linux and x86_64 Windows it finds
+none. On Apple Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last
+bits, because `ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series
+with a NaN inside it (not only leading). fnquant gives the crate's answer.
 
 ## Threads
 
@@ -208,8 +209,10 @@ it (not only leading). fnquant gives the crate's answer.
   it. So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs
   computation, where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps
   it for about 0.3 ms a call at 3,000 bars.
-- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two
-  to three times as fast as with one, each thread on its own arrays.
+- On the free-threaded builds, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run
+  two to three times as fast as with one, each thread on its own arrays.
+- A call copies its inputs before it computes. If another thread writes to an input during the copy, the call can
+  see a mix of old and new values, as numpy's own copy would; later writes do not reach it.
 
 ## Speed
 
@@ -234,8 +237,8 @@ with Python 3.14:
 
 ## Known limits
 
-- In an editable or development install, fnloom treats fnquant as your code, so graph nodes that take
-  `ta_candles` run uncached. Installed wheels cache normally.
+- In an editable install, or any copy outside a `site-packages` or `dist-packages` directory, fnloom walks fnquant as
+  your code and runs every graph node uncached. Installed wheels cache normally.
 
 ## Stability
 
@@ -255,9 +258,9 @@ rust-numpy, BSD-2-Clause; PyO3 and others, MIT) are linked into every wheel; the
 For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
 
 1. Bump the pin and run `cargo update -p ta-lib`. Then bump the `ta_lib` version string in
-   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the expectation in `tests/test_module.py`, and run
-   `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is
-   stale).
+   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`), the expectation in `tests/test_module.py` and the
+   version in this README's first line and at the top of this section, and run `python scripts/notice.py` to
+   regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is stale).
 2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
    against `FuncUnstId` in the new version.
 3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
@@ -267,7 +270,8 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
    staged). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
    sets where its calls release the GIL), and `python scripts/gen.py` again.
-5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
-   README's Speed section) to the Python ta-lib of the same TA-Lib version.
-6. Review the diff (new or changed functions, parameters, `reads`), stage the regenerated files (`git add`), and run
-   `scripts/check.sh`.
+5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, this
+   README's Speed section and CONTRIBUTING's pinned tools) to the Python ta-lib of the same TA-Lib version.
+6. Rewrite the public API snapshot, which holds `TA_LIB_VERSION` and every signature:
+   `FNQUANT_UPDATE_API=1 pytest tests/test_public_api.py`. Review the diff (new or changed functions, parameters,
+   `reads`, the snapshot), stage the regenerated files (`git add`), and run `scripts/check.sh`.

@@ -29,9 +29,11 @@ SUBMODULES = {"ta"}  # `stream` is in `__all__`
 
 def signature(obj: Callable[..., object]) -> str:
     try:
-        return str(inspect.signature(obj))
+        text = str(inspect.signature(obj))
     except ValueError:  # no text signature
         return "(no signature)"
+    # 3.15 prints numpy's NDArray[...] with its module, numpy._typing._array_like.NDArray[...]; 3.14 does not.
+    return text.replace("numpy._typing._array_like.NDArray[", "NDArray[")
 
 
 def member(value: object) -> str:

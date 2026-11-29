@@ -299,8 +299,8 @@ def test_concurrent_use_raises(stream: ModuleType, fn: dict[str, Any]) -> None:
     """Two threads updating one stream: a clash is pyo3's borrow error, never corrupt state.
 
     Every update feeds the same bar, so whatever order the successful ones ran in, they are a single-thread replay
-    of that many copies of the bar. With the GIL (3.14) a clash needs a thread switch inside an update, which runs no
-    Python code, so a clash is only required on 3.14t.
+    of that many copies of the bar. With the GIL a clash needs a thread switch inside an update, which runs no Python
+    code, so a clash is only required on a free-threaded build.
     """
     history, bar = inputs_for(fn, WALK[:300]), bars_for(fn)[0]
     s = open_stream(stream, fn, history, defaults(fn))

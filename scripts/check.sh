@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Every gate CI runs, in order, except ci.yml's msrv job (the minimum Rust) and audit.yml's audits. PYTHONS lists the
-# interpreters to test under (default: both CI runs); each gets its own environment, built from this checkout, and the
+# interpreters to test under (default: CI's four); each gets its own environment, built from this checkout, and the
 # lint gates run in the first. `--locked` fails on a uv.lock that pyproject.toml has moved past, which `uv sync` would
 # quietly re-lock: the release tests with the committed lock.
 set -euo pipefail
@@ -10,7 +10,7 @@ cargo clippy --workspace --all-targets --locked --release --features fnquant-nat
 cargo run -p dump-spec --release --locked -- scripts/spec.json
 git diff --exit-code scripts/spec.json
 first=1
-for py in ${PYTHONS:-3.14 3.14t}; do
+for py in ${PYTHONS:-3.14 3.14t 3.15 3.15t}; do
     export UV_PROJECT_ENVIRONMENT=".venv-$py"
     uv sync --python "$py" --locked --no-install-project
     # The dev environments build the extension with the test oracle; release wheels do not. Only fnquant takes the

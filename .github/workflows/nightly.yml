@@ -17,8 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, windows-latest]
-        python: ["3.14", "3.14t"]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+        python: ["3.14", "3.14t", "3.15", "3.15t"]
     env:
       UV_PROJECT_ENVIRONMENT: .venv
     defaults:
@@ -39,7 +39,8 @@ jobs:
       - name: Fuzz
         run: HYPOTHESIS_PROFILE=nightly uv run --no-sync pytest tests/test_fuzz.py -q
       - name: Report against Python ta-lib
-        if: ${{ !cancelled() }}
+        # On the four platforms whose differences the README's Correctness section describes.
+        if: ${{ !cancelled() && matrix.os != 'macos-15-intel' && matrix.os != 'windows-11-arm' }}
         continue-on-error: true
         # The run's summary page shows the report, so the differences are read, not only stored.
         run: |

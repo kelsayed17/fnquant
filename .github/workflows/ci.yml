@@ -20,9 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Both Linux and both macOS architectures are native; macos-15-intel is the x86_64 wheel's runner.
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
-        python: ["3.14", "3.14t"]
+        # Every architecture is native: macos-15-intel for the x86_64 macOS wheel, windows-11-arm for arm64 Windows.
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest, windows-11-arm]
+        python: ["3.14", "3.14t", "3.15", "3.15t"]
     env:
       PYTHONS: ${{ matrix.python }}
     defaults:
@@ -52,7 +52,7 @@ jobs:
         platform:
           - { arch: x86_64, os: ubuntu-24.04 }
           - { arch: aarch64, os: ubuntu-24.04-arm }
-        python: ["3.14", "3.14t"]
+        python: ["3.14", "3.14t", "3.15", "3.15t"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

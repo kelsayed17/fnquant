@@ -1,7 +1,8 @@
 # fnquant: TA-Lib's Rust crate for Python, as plain functions, streams and an fnloom graph
 
-Status: design, awaiting approval. Date: 2026-11-27. This replaces the 2026-11-23 "talib graph mirror" design in
-fnquant-kernels, which is abandoned. Once approved, this document becomes the first commit of the new repo.
+Status: the design that 0.1.0 and 0.2.0 were built from, written on 2026-11-27. It is not kept up to date: the README
+describes what shipped, and where the two differ, the README is right. This design replaced the 2026-11-23 "talib
+graph mirror" design in fnquant-kernels, which is abandoned.
 
 ## Intent
 
@@ -57,7 +58,7 @@ graphs and for live per-bar use.
   `unsafe` (a hardware-FMA call behind `is_x86_feature_detected!("fma")`); it is outside our `forbid`, as pyo3's and
   numpy's code is.
 - The crate is pinned exactly (`ta-lib = "=0.8.3"`), because it is the reference.
-- Python 3.14 and free-threaded 3.14t. pyo3 0.30, numpy 0.30 (as in fnquant-kernels).
+- Python 3.14 and 3.15, each also free-threaded (3.14t, 3.15t). pyo3 0.30, numpy 0.30 (as in fnquant-kernels).
 - No secrets in the repo; publishing uses a PyPI trusted publisher, set up by the maintainer.
 
 ## Approaches
@@ -173,8 +174,9 @@ fq.maxindex(close, 30)  # -> NDArray[int32], indices into `close`
   and a message naming the parameter and its range from the spec where the code is `BadParam` (or the setting the
   crate's builder refused). It pickles and copies, so it crosses a process pool. `KernelPanic(RuntimeError)` is a bug
   in the extension.
-- **Threads.** Inputs are copied into owned buffers and the GIL is released for the computation, so calls run in
-  parallel on 3.14 and 3.14t. The copy is what makes releasing the GIL safe without `unsafe`; dropping it is an
+- **Threads.** Inputs are copied into owned buffers, and the GIL is released for a computation long enough to repay
+  it (a threshold per function, from `scripts/costs.json`), so long calls run in parallel on the GIL build, and every
+  call on the free-threaded builds. The copy is what makes releasing the GIL safe without `unsafe`; dropping it is an
   optimisation for later, if a benchmark asks for it.
 
 ### Streams
@@ -269,8 +271,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 
 - **`call.rs`**, the batch driver: convert inputs to owned `Vec<f64>`; check lengths; return empty outputs for empty
   input; find the first bar with no NaN input; get the lookback from `core.<f>_lookback(...)`; allocate full-length
-  outputs (NaN or 0); release the GIL; call `core.<f>(0, end, &inputs[begin..], ..., &mut out[begin + lookback..])`;
-  shift index outputs by `begin`; map `RetCode` to `TALibError`. Generic over the output count (1-4).
+  outputs (NaN or 0); release the GIL past the function's threshold; call
+  `core.<f>(0, end, &inputs[begin..], ..., &mut out[begin + lookback..])`; shift index outputs by `begin`; map
+  `RetCode` to `TALibError`. Generic over the output count (1-4).
 - **Each generated binding** is a `#[pyfunction]` with the real signature (`#[pyo3(signature = ...)]`) that binds its
   arguments into the driver with two closures: the call and the lookback.
 - **`settings.rs`** turns `unstable=` and `candles=` into a `Core` through the crate's builder on each call that passes
@@ -301,8 +304,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 
 ### Platforms and releases
 
-- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64, each for 3.14 and
-  3.14t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the fidelity suite where it is built.
+- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64 and arm64, each
+  for 3.14, 3.14t, 3.15 and 3.15t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the
+  fidelity suite where it is built.
 - `fnquant`'s version is its own. `TA_LIB_VERSION` names the crate. A crate upgrade is a minor bump before 1.0 and its
   release notes list what the crate changed.
 - The version lives in `Cargo.toml` only.
@@ -322,7 +326,7 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 - numpy only, with anything `numpy.asarray` turns into float64 accepted; a float integer parameter is refused, not
   truncated.
 - Leading NaN skipped, as Python `talib` does.
-- Inputs copied so the GIL can be released safely; 3.14t wheels.
+- Inputs copied so the GIL can be released safely; free-threaded wheels.
 - `TALibError` subclasses `ValueError`.
 - A function's `reads` is the union over its `matype` values; `candles=` is taken whole.
 - Index outputs found from the crate's docs plus a probe.

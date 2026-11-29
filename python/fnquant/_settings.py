@@ -148,3 +148,8 @@ class CandleSettings:
                 msg = f"{field.name}.factor must be finite and not negative, got {factor}"
                 raise ValueError(msg)
             object.__setattr__(self, field.name, CandleSetting(RangeType(range_type), avg_period, factor))
+
+
+# The default table, shared: `candle_tuple` passes it as no settings, so a graph node at its default, this object,
+# skips checking and converting them.
+DEFAULT_CANDLES = CandleSettings()

@@ -37,8 +37,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The module is declared free-threaded safe (gil_used = false), so 3.14t gets its own wheel.
-        python: ["3.14", "3.14t"]
+        # The module is declared free-threaded safe (gil_used = false), so each free-threaded build gets its own wheel.
+        python: ["3.14", "3.14t", "3.15", "3.15t"]
         # Every runner is native to its target, so each wheel is tested where it was built.
         platform:
           - name: manylinux-x86_64
@@ -66,6 +66,9 @@ jobs:
           - name: windows-x86_64
             os: windows-2025
             target: x86_64-pc-windows-msvc
+          - name: windows-arm64
+            os: windows-11-arm
+            target: aarch64-pc-windows-msvc
     env:
       PYTHON: ${{ matrix.python }}
     steps:
@@ -78,8 +81,9 @@ jobs:
           # Linux build images, maturin-action's defaults. ci.yml runs the latest uv.
           version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
-      # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (3.14t
-      # included) and find one by name. macOS and Windows build on the runner, against a uv-managed interpreter.
+      # manylinux wheels build in PyPA's manylinux_2_28 images, which ship every CPython (free-threaded included) and
+      # find one by name; musllinux wheels cross-build in rust-cross/rust-musl-cross, where maturin derives the
+      # interpreter from its name. macOS and Windows build on the runner, against a uv-managed interpreter.
       - name: Pick the interpreter
         id: interpreter
         run: |
@@ -187,7 +191,10 @@ jobs:
       # (`[tool.uv.sources]`) are left out, and so is the repo's uv config, whose `exclude-newer` users lack.
       - name: Check the dependencies resolve from PyPI alone
         if: startsWith(github.ref, 'refs/tags/v')
-        run: uv pip compile --no-config --no-sources --python-version 3.14 --all-extras pyproject.toml > /dev/null
+        run: |
+          for python in 3.14 3.15; do
+            uv pip compile --no-config --no-sources --python-version "$python" --all-extras pyproject.toml > /dev/null
+          done
       - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0

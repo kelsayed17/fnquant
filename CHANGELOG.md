@@ -10,6 +10,7 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
 - `fnquant.stream`: a stream for each of the 237 functions, over the crate's own stream types. A stream opens on a
   history with the plain function's arguments, then takes one bar at a time (`update`, `peek`, `value`, `out_range`);
   `copy.copy` and `copy.deepcopy` fork it.
+- Wheels for Python 3.15 and the free-threaded 3.15t, and for Windows on arm64.
 
 ### Changed
 
@@ -24,6 +25,8 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   short series. Calls cost about 0.1 µs less per input, and about 9 µs less with `candles=`. The inputs' copy no
   longer takes rust-numpy's borrow, whose process-wide lock made four threads on 3.14t run short calls slower than
   one; they now run them two to three times as fast.
+- A graph node at its default settings no longer checks them on every call: at 100 bars `ta.cdldoji` takes 0.9 µs,
+  as `fq.cdldoji` does, and `ta.ema` 0.8 µs.
 
 ### Fixed
 
