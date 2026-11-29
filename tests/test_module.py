@@ -83,6 +83,16 @@ def test_other_missing_names_keep_pythons_error() -> None:
     assert fnquant.stream.SmaStream.__name__ == "SmaStream"
 
 
+def test_missing_names_outside_sys_modules() -> None:
+    """A module that has left `sys.modules`, as a re-import leaves one, still answers `hasattr` and `getattr`."""
+    saved = sys.modules.pop("fnquant")
+    try:
+        assert not hasattr(saved, "smaa")
+        assert getattr(saved, "SMA", None) is None
+    finally:
+        sys.modules["fnquant"] = saved
+
+
 @pytest.mark.skipif(not sysconfig.get_config_var("Py_GIL_DISABLED"), reason="needs a free-threaded build")
 def test_free_threading_declared() -> None:
     assert not sys._is_gil_enabled()

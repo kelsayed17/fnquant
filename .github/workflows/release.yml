@@ -74,7 +74,8 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
-          # The release's tools are pinned, so a tag builds as its pull request did; ci.yml runs the latest uv.
+          # uv, maturin and Rust are pinned for the release, so a tag builds as its pull request did, but for the
+          # Linux build images, maturin-action's defaults. ci.yml runs the latest uv.
           version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
       # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (3.14t
@@ -225,8 +226,6 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # A re-run finishes an upload that stopped part-way: PyPI accepts again a file it already has, and refuses a
+      # different file under the same name, which a re-run that rebuilt the wheels would send.
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
-        with:
-          # A re-run finishes an upload that stopped part-way: every file comes from this run, so one already on PyPI
-          # under its name is the same file.
-          skip-existing: true

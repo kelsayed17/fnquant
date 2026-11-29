@@ -16,9 +16,19 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
 - A function with several outputs returns a NamedTuple named `MacdResult` (for `macd`), not `MACD`, in `fnquant` and
   in `fnquant.stream`; the graph's output TypedDicts are `MacdFields`, not `MACDFields`. The old names were ta-lib's
   function names, so ta-lib's own call, `fq.ACCBANDS(high, low, close)`, built a tuple of its inputs without an error.
-  Each of ta-lib's names now raises an `AttributeError` that names fnquant's function: `fq.SMA` names `fnquant.sma`.
-- A call on fewer than 2,000 bars keeps the GIL: releasing it there made four threads slower than one. Calls cost
-  less in Python: about 0.05 µs less per input, and about 9 µs less with `candles=`.
+  Each of ta-lib's names now raises an `AttributeError` that names fnquant's function: `fq.SMA` names `fnquant.sma`
+  (`from fnquant import SMA` raises Python's own `ImportError`).
+- A call releases the GIL only when its computation is expected to take 5 µs or more, from each function's measured
+  cost per bar: releasing it on shorter calls made four threads up to five times slower than one. Calls cost about
+  0.1 µs less per input, and about 9 µs less with `candles=`. The inputs' copy no longer takes rust-numpy's borrow,
+  whose process-wide lock made four threads on 3.14t run short calls slower than one; they now run them about three
+  times as fast.
+
+### Fixed
+
+- A float64 array that numpy does not flag as aligned gave wrong numbers without an error: a field of a packed record
+  array, such as `DataFrame.to_records()` gives with a bool column, or `np.genfromtxt(names=True, dtype=None)` with a
+  text column. Such an array is now copied first. The bug dates from 0.1.0.
 
 ## 0.1.0
 

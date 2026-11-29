@@ -1,5 +1,5 @@
 //! The batch driver every generated function goes through: leading-NaN skip, full-length outputs, the GIL released
-//! for the computation, and the crate's refusals raised as `TALibError`.
+//! for a computation long enough to repay it, and the crate's refusals raised as `TALibError`.
 
 use std::fmt::Write;
 
@@ -131,10 +131,11 @@ enum Buffer {
 ///
 /// Computation starts at `begin`, the first bar where no input is NaN; outputs are full length, NaN (real) or 0
 /// (integer) before `begin + lookback`. `compute` gets the core, the last index of the slices, the inputs from
-/// `begin`, and the outputs from `begin + lookback`.
+/// `begin`, and the outputs from `begin + lookback`; it runs with the GIL released from `detach_from` bars on.
 pub fn run<const N: usize>(
     py: Python<'_>,
     function: &'static str,
+    detach_from: usize,
     inputs: Vec<Vec<f64>>,
     settings: Settings,
     params: &[ParamDesc],
@@ -168,8 +169,10 @@ pub fn run<const N: usize>(
             Buffer::Int(values) => Out::Int(&mut values[from..]),
         });
         let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
-        let range =
-            detached(py, len, || compute(&core, len - 1, &slices, &mut outs)).map_err(fail)?;
+        let range = detached(py, len, detach_from, || {
+            compute(&core, len - 1, &slices, &mut outs)
+        })
+        .map_err(fail)?;
         assert_eq!(
             (range.beg_idx, range.count),
             (lookback, len - lookback),
@@ -189,17 +192,18 @@ pub fn run<const N: usize>(
     }))
 }
 
-/// Below this many bars, releasing the GIL on every call costs more than it gives: on the GIL build, four threads ran
-/// every function measured slower than one thread did, as they handed the GIL back and forth.
-pub const DETACH_FROM: usize = 2_000;
-
-/// `work` on `bars` bars, with the GIL released (on a free-threaded build, the thread detached) from `DETACH_FROM` on.
-pub fn detached<T: Send>(py: Python<'_>, bars: usize, work: impl FnOnce() -> T + Send) -> T {
-    if bars < DETACH_FROM {
-        work()
-    } else {
-        py.detach(work)
-    }
+/// `work` on `bars` bars, with the GIL released (on a free-threaded build, the thread detached) from `from` bars on.
+///
+/// Each function's `from` is generated from its measured cost per bar (`scripts/costs.json`): the length at which its
+/// computation takes about 5 µs. A shorter one is over before a release pays: on the GIL build, threads that released
+/// the GIL on every short call handed it back and forth, and ran up to five times slower than one thread.
+pub fn detached<T: Send>(
+    py: Python<'_>,
+    bars: usize,
+    from: usize,
+    work: impl FnOnce() -> T + Send,
+) -> T {
+    if bars < from { work() } else { py.detach(work) }
 }
 
 /// The inputs' common length, or a `ValueError` naming `function` when they differ.

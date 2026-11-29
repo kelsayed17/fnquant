@@ -27,6 +27,8 @@ of the locked dependencies (`uv audit`, `cargo audit`) and of the workflows (ziz
   a change to the API, so the pull request says why.
 - **No unsafe code.** The workspace lints forbid it.
 - **The crate is pinned exactly.** Upgrading it follows the README's "Upgrading TA-Lib" steps.
+- **`scripts/costs.json` is measured.** `scripts/costs.py` rewrites it; it sets where each function's calls release
+  the GIL, never what they compute.
 
 `scripts/talib_report.py` (numbers) and `scripts/bench.py` (speed) compare fnquant with Python ta-lib. Neither is a
 gate.
@@ -35,7 +37,9 @@ gate.
 
 Dependabot updates the dependencies and the actions, but not the tool versions passed to the actions, which are bumped
 by hand: uv (0.13.10 in `release.yml`, 0.13.8 for `uv audit` in `audit.yml`, and the `astral/uv:0.13.6-alpine` image
-in `ci.yml` and `release.yml`), maturin 1.15.0 and Rust 1.100.1 in `release.yml`, and zizmor 1.31.1 in `audit.yml`.
+in `ci.yml` and `release.yml`), maturin 1.15.0 and Rust 1.100.1 in `release.yml`, zizmor 1.31.1 in `audit.yml`, and
+Python ta-lib 0.8.3.post1, which the comparisons run against and which moves with the crate (README, "Upgrading
+TA-Lib"). The Linux build images are maturin-action's defaults.
 Rust 1.88.0 in `ci.yml`'s msrv job is the oldest Rust the crates build on, and moves only with a dependency that needs
 a newer one.
 

@@ -25,6 +25,7 @@ use crate::talib_error;
 pub fn open<S: Send>(
     py: Python<'_>,
     function: &'static str,
+    detach_from: usize,
     inputs: Vec<Vec<f64>>,
     settings: Settings,
     params: &[ParamDesc],
@@ -47,7 +48,8 @@ pub fn open<S: Send>(
         return Err(talib_error(py, function, short, message));
     }
     let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
-    let stream = call::detached(py, n - begin, || open(&core, &slices)).map_err(fail)?;
+    let stream =
+        call::detached(py, n - begin, detach_from, || open(&core, &slices)).map_err(fail)?;
     Ok((stream, begin))
 }
 

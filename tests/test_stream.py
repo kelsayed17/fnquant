@@ -21,7 +21,9 @@ from cases import (
     lookback,
     moving_case,
     oracle_lookback,
+    packed,
     param_cases,
+    unaligned,
 )
 from fnquant._inputs import candle_tuple
 from support import FUNCS, SPEC, expected, replayed, result_name
@@ -383,6 +385,16 @@ def test_matches_batch(stream: ModuleType, fn: dict[str, Any]) -> None:
         values = got if isinstance(got, tuple) else (got,)
         row = tuple(float(w[i]) if o["kind"] == "real" else int(w[i]) for w, o in zip(want, fn["outputs"], strict=True))
         assert bits(values) == bits(row), (i, params)
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_unaligned_history(stream: ModuleType, fn: dict[str, Any]) -> None:
+    """A stream opened on arrays numpy does not flag as aligned is the stream opened on their copies."""
+    history = inputs_for(fn, WALK)
+    want = open_stream(stream, fn, history, defaults(fn))
+    for view in (packed, unaligned):
+        got = open_stream(stream, fn, [view(x) for x in history], defaults(fn))
+        assert bits((raw(fn, got.value), tuple(got.out_range))) == bits((raw(fn, want.value), tuple(want.out_range)))
 
 
 def test_star_import_takes_only_the_streams(stream: ModuleType) -> None:

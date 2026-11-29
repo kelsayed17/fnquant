@@ -1,6 +1,5 @@
 """Exceptions raised by fnquant."""
 
-import sys
 from types import FunctionType
 from typing import TYPE_CHECKING, NoReturn, override
 
@@ -35,11 +34,13 @@ def missing_name(module: str, names: Mapping[str, object]) -> Callable[[str], No
     """
 
     def missing(name: str) -> NoReturn:
+        """ta-lib's name of a function (`SMA`) is an AttributeError that names this module's (`sma`)."""
         if name != name.lower() and isinstance(names.get(name.lower()), FunctionType):
             hint = f"its functions are lower case: {module}.{name.lower()}"
             msg = f"module {module!r} has no attribute {name!r}; {hint}"
             raise AttributeError(msg)
         msg = f"module {module!r} has no attribute {name!r}"
-        raise AttributeError(msg, name=name, obj=sys.modules[module])
+        raise AttributeError(msg)  # Python sets its `name` and `obj`, from which a traceback suggests a name
 
+    missing.__name__ = missing.__qualname__ = "__getattr__"  # as `help()` lists it
     return missing

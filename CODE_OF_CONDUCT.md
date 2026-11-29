@@ -8,5 +8,6 @@ space.
 
 Report unacceptable behavior privately to the maintainer through
 [GitHub's private vulnerability reporting](https://github.com/kelsayed17/fnquant/security/advisories/new), which
-reaches the maintainer only. If you cannot use it, open an issue asking the maintainer for a private contact, and leave
-the details out of it. Reports are handled confidentially, and the Covenant's enforcement guidelines apply.
+reaches the maintainer only. If you cannot use it, open a "Private contact" issue, which asks the maintainer for a
+private way to reach them and holds no details. Reports are handled confidentially, and the Covenant's enforcement
+guidelines apply.

@@ -358,6 +358,20 @@ def changed(fn: dict[str, Any], name: str | None = None) -> dict[str, Any]:
     return kw
 
 
+def packed(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """`x` as the float64 field of a packed record array: a byte stride of 12, no whole number of floats."""
+    records = np.zeros(len(x), dtype=[("t", "<i4"), ("value", "<f8")])
+    records["value"] = x
+    return records["value"]
+
+
+def unaligned(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """`x` in a contiguous float64 array that starts one byte past an aligned address."""
+    view = np.zeros(len(x) * 8 + 1, dtype=np.uint8)[1:].view(np.float64)
+    view[:] = x
+    return view
+
+
 def arrays(out: Any) -> list[Any]:  # noqa: ANN401
     """A call's outputs in crate order: a several-output function returns a NamedTuple."""
     return list(out) if isinstance(out, tuple) else [out]

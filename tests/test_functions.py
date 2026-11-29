@@ -8,7 +8,7 @@ import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
-from cases import WALK, arrays, changed, datasets, inputs_for, moving_case, ohlc, param_cases
+from cases import WALK, arrays, changed, datasets, inputs_for, moving_case, ohlc, packed, param_cases, unaligned
 from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
@@ -169,6 +169,22 @@ def test_shorter_than_lookback() -> None:
     assert out.shape == (10,)
     assert np.isnan(out).all()
     assert fq.ema([]).shape == (0,)
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_unaligned_inputs(fn: dict[str, Any]) -> None:
+    """An array numpy does not flag as aligned computes as its copy does.
+
+    Such as a field of a packed record, which `DataFrame.to_records()` gives with a bool column, and an array that
+    starts off an aligned address.
+    """
+    xs = inputs_for(fn, WALK)
+    want = arrays(call(fn, xs, []))
+    for view in (packed, unaligned):
+        views = [view(x) for x in xs]
+        assert not any(v.flags.aligned for v in views)
+        for got, wanted in zip(arrays(call(fn, views, [])), want, strict=True):
+            assert_same_bits(got, wanted)
 
 
 def test_foreign_inputs() -> None:

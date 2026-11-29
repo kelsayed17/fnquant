@@ -5,6 +5,7 @@ ruff (Python) and rustfmt (Rust) so `--check` is stable.
 """
 
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -231,6 +232,19 @@ def camel(fn: Spec) -> str:
     return "".join(part.capitalize() for part in str(fn["name"]).split("_"))
 
 
+# A call releases the GIL from the series length at which the crate's computation is expected to take this long. On the
+# GIL build, with the GIL released on every call, four threads ran SMA and KAMA at about one thread's speed at 4 to 5 µs
+# of computation, and slower on less; HT_PHASOR, MAMA and PERCENTRANK, at 50 to 200 µs, ran almost four times as fast.
+DETACH_NS = 5_000
+# Each function's nanoseconds of computation per bar, at its defaults: `scripts/costs.py` measures them.
+COSTS = json.loads((ROOT / "scripts" / "costs.json").read_text())
+
+
+def detach_from(fn: Spec) -> str:
+    """The bars from which `fn`'s calls release the GIL, as a Rust literal: `DETACH_NS` of its work, 32 to 100,000."""
+    return f"{min(max(math.ceil(DETACH_NS / COSTS[fn['name']]), 32), 100_000):_}"
+
+
 def stream_type(fn: Spec) -> str:
     """The crate's stream type, also the class's name: `MacdStream`, `HtDcperiodStream`."""
     return camel(fn) + "Stream"
@@ -277,11 +291,11 @@ def stream_rs(fn: Spec) -> str:
     bar = ", ".join(f"{s}.0" for s in series(fn))
     named = ", ".join(f'("{s}", {s}.0)' for s in series(fn))
     kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in fn["outputs"])
-    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args = [f"{s}: Bound<'_, PyArray1<f64>>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in fn["params"]]
     values = param_values_rs(fn)
     open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
-    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    owned_inputs = ", ".join(f"owned(&{s})?" for s in series(fn))
     doc = "\n".join(f"/// {line}".rstrip() for line in stream_doc(fn))
     # A static, not a const: it caches the output class, which a const would copy into each use.
     return f"""
@@ -338,6 +352,7 @@ fn {fn["py"]}_stream(
         let (inner, begin) = stream::open(
             py,
             "{name}",
+            {detach_from(fn)},
             vec![{owned_inputs}],
             Settings::new(unstable, candles)?,
             &[{param_descs_rs(fn)}],
@@ -354,7 +369,7 @@ def binding_rs(fn: Spec) -> str:
     """One `#[pyfunction]`: its arguments bound into `call::run` with two closures, the lookback and the call."""
     name, params, outputs = fn["name"], fn["params"], fn["outputs"]
     crate = name.lower()
-    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args = [f"{s}: Bound<'_, PyArray1<f64>>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in params]
     descs = param_descs_rs(fn)
     values = param_values_rs(fn)
@@ -366,7 +381,7 @@ def binding_rs(fn: Spec) -> str:
     single = len(outs) == 1
     returns = outs[0] if single else f"({', '.join(outs)})"
     ret_type = "Py<PyAny>" if single else f"({', '.join(['Py<PyAny>'] * len(outs))})"
-    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    owned_inputs = ", ".join(f"owned(&{s})?" for s in series(fn))
     return f"""
 /// `{name}`: {fn["hint"]}.
 #[pyfunction]
@@ -377,6 +392,7 @@ fn {fn["py"]}(
         let {pattern} = call::run(
             py,
             "{name}",
+            {detach_from(fn)},
             vec![{owned_inputs}],
             Settings::new(unstable, candles)?,
             &[{descs}],
@@ -416,7 +432,7 @@ def native_rs(spec: Spec) -> str:
     clippy::type_complexity
 )]
 
-use numpy::PyReadonlyArray1;
+use numpy::PyArray1;
 use pyo3::prelude::*;
 use ta_lib::{{CandleSettingType, FuncUnstId, MAType}};
 

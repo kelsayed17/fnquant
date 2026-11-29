@@ -9,7 +9,7 @@
     clippy::type_complexity
 )]
 
-use numpy::PyReadonlyArray1;
+use numpy::PyArray1;
 use pyo3::prelude::*;
 use ta_lib::{CandleSettingType, FuncUnstId, MAType};
 
@@ -92,8 +92,8 @@ pub fn rule(function: &str) -> Option<&'static str> {
 #[pyfunction]
 fn ac(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -104,7 +104,8 @@ fn ac(
         let [o0] = call::run(
             py,
             "AC",
-            vec![owned(high), owned(low)],
+            2_273,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -153,9 +154,9 @@ fn ac(
 #[pyfunction]
 fn accbands(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -164,7 +165,8 @@ fn accbands(
         let [o0, o1, o2] = call::run(
             py,
             "ACCBANDS",
-            vec![owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -202,7 +204,7 @@ fn accbands(
 #[pyfunction]
 fn acos(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -210,7 +212,8 @@ fn acos(
         let [o0] = call::run(
             py,
             "ACOS",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.acos_lookback(),
@@ -228,10 +231,10 @@ fn acos(
 #[pyfunction]
 fn ad(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -239,7 +242,8 @@ fn ad(
         let [o0] = call::run(
             py,
             "AD",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            5_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ad_lookback(),
@@ -265,8 +269,8 @@ fn ad(
 #[pyfunction]
 fn add(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -274,7 +278,8 @@ fn add(
         let [o0] = call::run(
             py,
             "ADD",
-            vec![owned(real0), owned(real1)],
+            18_519,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.add_lookback(),
@@ -292,10 +297,10 @@ fn add(
 #[pyfunction]
 fn adosc(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -305,7 +310,8 @@ fn adosc(
         let [o0] = call::run(
             py,
             "ADOSC",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            3_334,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -348,8 +354,8 @@ fn adosc(
 #[pyfunction]
 fn adr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -358,7 +364,8 @@ fn adr(
         let [o0] = call::run(
             py,
             "ADR",
-            vec![owned(high), owned(low)],
+            2_632,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -382,9 +389,9 @@ fn adr(
 #[pyfunction]
 fn adx(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -393,7 +400,8 @@ fn adx(
         let [o0] = call::run(
             py,
             "ADX",
-            vec![owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -425,9 +433,9 @@ fn adx(
 #[pyfunction]
 fn adxr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -436,7 +444,8 @@ fn adxr(
         let [o0] = call::run(
             py,
             "ADXR",
-            vec![owned(high), owned(low), owned(close)],
+            1_316,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -468,7 +477,7 @@ fn adxr(
 #[pyfunction]
 fn alma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     sigma: call::Real,
     offset: call::Real,
@@ -479,7 +488,8 @@ fn alma(
         let [o0] = call::run(
             py,
             "ALMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -527,8 +537,8 @@ fn alma(
 #[pyfunction]
 fn ao(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -538,7 +548,8 @@ fn ao(
         let [o0] = call::run(
             py,
             "AO",
-            vec![owned(high), owned(low)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -579,7 +590,7 @@ fn ao(
 #[pyfunction]
 fn apo(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -590,7 +601,8 @@ fn apo(
         let [o0] = call::run(
             py,
             "APO",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -644,8 +656,8 @@ fn apo(
 #[pyfunction]
 fn aroon(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -654,7 +666,8 @@ fn aroon(
         let [o0, o1] = call::run(
             py,
             "AROON",
-            vec![owned(high), owned(low)],
+            1_042,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -686,8 +699,8 @@ fn aroon(
 #[pyfunction]
 fn aroonosc(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -696,7 +709,8 @@ fn aroonosc(
         let [o0] = call::run(
             py,
             "AROONOSC",
-            vec![owned(high), owned(low)],
+            926,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -720,10 +734,10 @@ fn aroonosc(
 #[pyfunction]
 fn asi(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     limitmove: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -732,7 +746,8 @@ fn asi(
         let [o0] = call::run(
             py,
             "ASI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_924,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "limitmove",
@@ -765,7 +780,7 @@ fn asi(
 #[pyfunction]
 fn asin(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -773,7 +788,8 @@ fn asin(
         let [o0] = call::run(
             py,
             "ASIN",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.asin_lookback(),
@@ -791,7 +807,7 @@ fn asin(
 #[pyfunction]
 fn atan(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -799,7 +815,8 @@ fn atan(
         let [o0] = call::run(
             py,
             "ATAN",
-            vec![owned(real)],
+            1_516,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.atan_lookback(),
@@ -817,9 +834,9 @@ fn atan(
 #[pyfunction]
 fn atr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -828,7 +845,8 @@ fn atr(
         let [o0] = call::run(
             py,
             "ATR",
-            vec![owned(high), owned(low), owned(close)],
+            3_847,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -860,7 +878,7 @@ fn atr(
 #[pyfunction]
 fn avgdev(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -869,7 +887,8 @@ fn avgdev(
         let [o0] = call::run(
             py,
             "AVGDEV",
-            vec![owned(real)],
+            334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -893,10 +912,10 @@ fn avgdev(
 #[pyfunction]
 fn avgprice(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -904,7 +923,8 @@ fn avgprice(
         let [o0] = call::run(
             py,
             "AVGPRICE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            9_260,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.avgprice_lookback(),
@@ -930,7 +950,7 @@ fn avgprice(
 #[pyfunction]
 fn bbands(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -942,7 +962,8 @@ fn bbands(
         let [o0, o1, o2] = call::run(
             py,
             "BBANDS",
-            vec![owned(real)],
+            1_613,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -1011,7 +1032,7 @@ fn bbands(
 #[pyfunction]
 fn bbw(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -1023,7 +1044,8 @@ fn bbw(
         let [o0] = call::run(
             py,
             "BBW",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -1086,8 +1108,8 @@ fn bbw(
 #[pyfunction]
 fn beta(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1096,7 +1118,8 @@ fn beta(
         let [o0] = call::run(
             py,
             "BETA",
-            vec![owned(real0), owned(real1)],
+            1_000,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -1120,10 +1143,10 @@ fn beta(
 #[pyfunction]
 fn bop(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1131,7 +1154,8 @@ fn bop(
         let [o0] = call::run(
             py,
             "BOP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            6_250,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.bop_lookback(),
@@ -1157,9 +1181,9 @@ fn bop(
 #[pyfunction]
 fn cci(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1168,7 +1192,8 @@ fn cci(
         let [o0] = call::run(
             py,
             "CCI",
-            vec![owned(high), owned(low), owned(close)],
+            500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -1200,10 +1225,10 @@ fn cci(
 #[pyfunction]
 fn cdl2crows(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1211,7 +1236,8 @@ fn cdl2crows(
         let [o0] = call::run(
             py,
             "CDL2CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl2crows_lookback(),
@@ -1229,10 +1255,10 @@ fn cdl2crows(
 #[pyfunction]
 fn cdl3blackcrows(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1240,7 +1266,8 @@ fn cdl3blackcrows(
         let [o0] = call::run(
             py,
             "CDL3BLACKCROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_163,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3blackcrows_lookback(),
@@ -1258,10 +1285,10 @@ fn cdl3blackcrows(
 #[pyfunction]
 fn cdl3inside(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1269,7 +1296,8 @@ fn cdl3inside(
         let [o0] = call::run(
             py,
             "CDL3INSIDE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            820,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3inside_lookback(),
@@ -1287,10 +1315,10 @@ fn cdl3inside(
 #[pyfunction]
 fn cdl3linestrike(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1298,7 +1326,8 @@ fn cdl3linestrike(
         let [o0] = call::run(
             py,
             "CDL3LINESTRIKE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_064,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3linestrike_lookback(),
@@ -1316,10 +1345,10 @@ fn cdl3linestrike(
 #[pyfunction]
 fn cdl3outside(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1327,7 +1356,8 @@ fn cdl3outside(
         let [o0] = call::run(
             py,
             "CDL3OUTSIDE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_942,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3outside_lookback(),
@@ -1345,10 +1375,10 @@ fn cdl3outside(
 #[pyfunction]
 fn cdl3starsinsouth(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1356,7 +1386,8 @@ fn cdl3starsinsouth(
         let [o0] = call::run(
             py,
             "CDL3STARSINSOUTH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_042,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3starsinsouth_lookback(),
@@ -1374,10 +1405,10 @@ fn cdl3starsinsouth(
 #[pyfunction]
 fn cdl3whitesoldiers(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1385,7 +1416,8 @@ fn cdl3whitesoldiers(
         let [o0] = call::run(
             py,
             "CDL3WHITESOLDIERS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3whitesoldiers_lookback(),
@@ -1403,10 +1435,10 @@ fn cdl3whitesoldiers(
 #[pyfunction]
 fn cdlabandonedbaby(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1415,7 +1447,8 @@ fn cdlabandonedbaby(
         let [o0] = call::run(
             py,
             "CDLABANDONEDBABY",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            685,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -1448,10 +1481,10 @@ fn cdlabandonedbaby(
 #[pyfunction]
 fn cdladvanceblock(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1459,7 +1492,8 @@ fn cdladvanceblock(
         let [o0] = call::run(
             py,
             "CDLADVANCEBLOCK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            417,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdladvanceblock_lookback(),
@@ -1477,10 +1511,10 @@ fn cdladvanceblock(
 #[pyfunction]
 fn cdlbelthold(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1488,7 +1522,8 @@ fn cdlbelthold(
         let [o0] = call::run(
             py,
             "CDLBELTHOLD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            676,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlbelthold_lookback(),
@@ -1506,10 +1541,10 @@ fn cdlbelthold(
 #[pyfunction]
 fn cdlbreakaway(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1517,7 +1552,8 @@ fn cdlbreakaway(
         let [o0] = call::run(
             py,
             "CDLBREAKAWAY",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_316,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlbreakaway_lookback(),
@@ -1535,10 +1571,10 @@ fn cdlbreakaway(
 #[pyfunction]
 fn cdlclosingmarubozu(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1546,7 +1582,8 @@ fn cdlclosingmarubozu(
         let [o0] = call::run(
             py,
             "CDLCLOSINGMARUBOZU",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            676,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlclosingmarubozu_lookback(),
@@ -1572,10 +1609,10 @@ fn cdlclosingmarubozu(
 #[pyfunction]
 fn cdlconcealbabyswall(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1583,7 +1620,8 @@ fn cdlconcealbabyswall(
         let [o0] = call::run(
             py,
             "CDLCONCEALBABYSWALL",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_163,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlconcealbabyswall_lookback(),
@@ -1609,10 +1647,10 @@ fn cdlconcealbabyswall(
 #[pyfunction]
 fn cdlcounterattack(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1620,7 +1658,8 @@ fn cdlcounterattack(
         let [o0] = call::run(
             py,
             "CDLCOUNTERATTACK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            893,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlcounterattack_lookback(),
@@ -1638,10 +1677,10 @@ fn cdlcounterattack(
 #[pyfunction]
 fn cdldarkcloudcover(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1650,7 +1689,8 @@ fn cdldarkcloudcover(
         let [o0] = call::run(
             py,
             "CDLDARKCLOUDCOVER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_613,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -1683,10 +1723,10 @@ fn cdldarkcloudcover(
 #[pyfunction]
 fn cdldoji(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1694,7 +1734,8 @@ fn cdldoji(
         let [o0] = call::run(
             py,
             "CDLDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            4_167,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldoji_lookback(),
@@ -1712,10 +1753,10 @@ fn cdldoji(
 #[pyfunction]
 fn cdldojistar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1723,7 +1764,8 @@ fn cdldojistar(
         let [o0] = call::run(
             py,
             "CDLDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldojistar_lookback(),
@@ -1741,10 +1783,10 @@ fn cdldojistar(
 #[pyfunction]
 fn cdldragonflydoji(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1752,7 +1794,8 @@ fn cdldragonflydoji(
         let [o0] = call::run(
             py,
             "CDLDRAGONFLYDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            736,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldragonflydoji_lookback(),
@@ -1770,10 +1813,10 @@ fn cdldragonflydoji(
 #[pyfunction]
 fn cdlengulfing(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1781,7 +1824,8 @@ fn cdlengulfing(
         let [o0] = call::run(
             py,
             "CDLENGULFING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlengulfing_lookback(),
@@ -1799,10 +1843,10 @@ fn cdlengulfing(
 #[pyfunction]
 fn cdleveningdojistar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1811,7 +1855,8 @@ fn cdleveningdojistar(
         let [o0] = call::run(
             py,
             "CDLEVENINGDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -1844,10 +1889,10 @@ fn cdleveningdojistar(
 #[pyfunction]
 fn cdleveningstar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -1856,7 +1901,8 @@ fn cdleveningstar(
         let [o0] = call::run(
             py,
             "CDLEVENINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_429,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -1889,10 +1935,10 @@ fn cdleveningstar(
 #[pyfunction]
 fn cdlgapsidesidewhite(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1900,7 +1946,8 @@ fn cdlgapsidesidewhite(
         let [o0] = call::run(
             py,
             "CDLGAPSIDESIDEWHITE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlgapsidesidewhite_lookback(),
@@ -1926,10 +1973,10 @@ fn cdlgapsidesidewhite(
 #[pyfunction]
 fn cdlgravestonedoji(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1937,7 +1984,8 @@ fn cdlgravestonedoji(
         let [o0] = call::run(
             py,
             "CDLGRAVESTONEDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            715,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlgravestonedoji_lookback(),
@@ -1955,10 +2003,10 @@ fn cdlgravestonedoji(
 #[pyfunction]
 fn cdlhammer(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1966,7 +2014,8 @@ fn cdlhammer(
         let [o0] = call::run(
             py,
             "CDLHAMMER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            516,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhammer_lookback(),
@@ -1984,10 +2033,10 @@ fn cdlhammer(
 #[pyfunction]
 fn cdlhangingman(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -1995,7 +2044,8 @@ fn cdlhangingman(
         let [o0] = call::run(
             py,
             "CDLHANGINGMAN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            500,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhangingman_lookback(),
@@ -2013,10 +2063,10 @@ fn cdlhangingman(
 #[pyfunction]
 fn cdlharami(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2024,7 +2074,8 @@ fn cdlharami(
         let [o0] = call::run(
             py,
             "CDLHARAMI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            758,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlharami_lookback(),
@@ -2042,10 +2093,10 @@ fn cdlharami(
 #[pyfunction]
 fn cdlharamicross(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2053,7 +2104,8 @@ fn cdlharamicross(
         let [o0] = call::run(
             py,
             "CDLHARAMICROSS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            625,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlharamicross_lookback(),
@@ -2071,10 +2123,10 @@ fn cdlharamicross(
 #[pyfunction]
 fn cdlhighwave(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2082,7 +2134,8 @@ fn cdlhighwave(
         let [o0] = call::run(
             py,
             "CDLHIGHWAVE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhighwave_lookback(),
@@ -2100,10 +2153,10 @@ fn cdlhighwave(
 #[pyfunction]
 fn cdlhikkake(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2111,7 +2164,8 @@ fn cdlhikkake(
         let [o0] = call::run(
             py,
             "CDLHIKKAKE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_852,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhikkake_lookback(),
@@ -2129,10 +2183,10 @@ fn cdlhikkake(
 #[pyfunction]
 fn cdlhikkakemod(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2140,7 +2194,8 @@ fn cdlhikkakemod(
         let [o0] = call::run(
             py,
             "CDLHIKKAKEMOD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            863,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhikkakemod_lookback(),
@@ -2158,10 +2213,10 @@ fn cdlhikkakemod(
 #[pyfunction]
 fn cdlhomingpigeon(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2169,7 +2224,8 @@ fn cdlhomingpigeon(
         let [o0] = call::run(
             py,
             "CDLHOMINGPIGEON",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhomingpigeon_lookback(),
@@ -2187,10 +2243,10 @@ fn cdlhomingpigeon(
 #[pyfunction]
 fn cdlidentical3crows(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2198,7 +2254,8 @@ fn cdlidentical3crows(
         let [o0] = call::run(
             py,
             "CDLIDENTICAL3CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_112,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlidentical3crows_lookback(),
@@ -2224,10 +2281,10 @@ fn cdlidentical3crows(
 #[pyfunction]
 fn cdlinneck(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2235,7 +2292,8 @@ fn cdlinneck(
         let [o0] = call::run(
             py,
             "CDLINNECK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_273,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlinneck_lookback(),
@@ -2253,10 +2311,10 @@ fn cdlinneck(
 #[pyfunction]
 fn cdlinvertedhammer(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2264,7 +2322,8 @@ fn cdlinvertedhammer(
         let [o0] = call::run(
             py,
             "CDLINVERTEDHAMMER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlinvertedhammer_lookback(),
@@ -2282,10 +2341,10 @@ fn cdlinvertedhammer(
 #[pyfunction]
 fn cdlkicking(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2293,7 +2352,8 @@ fn cdlkicking(
         let [o0] = call::run(
             py,
             "CDLKICKING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            863,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlkicking_lookback(),
@@ -2311,10 +2371,10 @@ fn cdlkicking(
 #[pyfunction]
 fn cdlkickingbylength(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2322,7 +2382,8 @@ fn cdlkickingbylength(
         let [o0] = call::run(
             py,
             "CDLKICKINGBYLENGTH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            848,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlkickingbylength_lookback(),
@@ -2348,10 +2409,10 @@ fn cdlkickingbylength(
 #[pyfunction]
 fn cdlladderbottom(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2359,7 +2420,8 @@ fn cdlladderbottom(
         let [o0] = call::run(
             py,
             "CDLLADDERBOTTOM",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlladderbottom_lookback(),
@@ -2377,10 +2439,10 @@ fn cdlladderbottom(
 #[pyfunction]
 fn cdllongleggeddoji(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2388,7 +2450,8 @@ fn cdllongleggeddoji(
         let [o0] = call::run(
             py,
             "CDLLONGLEGGEDDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdllongleggeddoji_lookback(),
@@ -2406,10 +2469,10 @@ fn cdllongleggeddoji(
 #[pyfunction]
 fn cdllongline(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2417,7 +2480,8 @@ fn cdllongline(
         let [o0] = call::run(
             py,
             "CDLLONGLINE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            532,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdllongline_lookback(),
@@ -2435,10 +2499,10 @@ fn cdllongline(
 #[pyfunction]
 fn cdlmarubozu(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2446,7 +2510,8 @@ fn cdlmarubozu(
         let [o0] = call::run(
             py,
             "CDLMARUBOZU",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlmarubozu_lookback(),
@@ -2464,10 +2529,10 @@ fn cdlmarubozu(
 #[pyfunction]
 fn cdlmatchinglow(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2475,7 +2540,8 @@ fn cdlmatchinglow(
         let [o0] = call::run(
             py,
             "CDLMATCHINGLOW",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlmatchinglow_lookback(),
@@ -2493,10 +2559,10 @@ fn cdlmatchinglow(
 #[pyfunction]
 fn cdlmathold(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -2505,7 +2571,8 @@ fn cdlmathold(
         let [o0] = call::run(
             py,
             "CDLMATHOLD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_064,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -2538,10 +2605,10 @@ fn cdlmathold(
 #[pyfunction]
 fn cdlmorningdojistar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -2550,7 +2617,8 @@ fn cdlmorningdojistar(
         let [o0] = call::run(
             py,
             "CDLMORNINGDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_429,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -2583,10 +2651,10 @@ fn cdlmorningdojistar(
 #[pyfunction]
 fn cdlmorningstar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -2595,7 +2663,8 @@ fn cdlmorningstar(
         let [o0] = call::run(
             py,
             "CDLMORNINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -2628,10 +2697,10 @@ fn cdlmorningstar(
 #[pyfunction]
 fn cdlonneck(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2639,7 +2708,8 @@ fn cdlonneck(
         let [o0] = call::run(
             py,
             "CDLONNECK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_174,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlonneck_lookback(),
@@ -2657,10 +2727,10 @@ fn cdlonneck(
 #[pyfunction]
 fn cdlpiercing(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2668,7 +2738,8 @@ fn cdlpiercing(
         let [o0] = call::run(
             py,
             "CDLPIERCING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlpiercing_lookback(),
@@ -2686,10 +2757,10 @@ fn cdlpiercing(
 #[pyfunction]
 fn cdlrickshawman(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2697,7 +2768,8 @@ fn cdlrickshawman(
         let [o0] = call::run(
             py,
             "CDLRICKSHAWMAN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            538,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlrickshawman_lookback(),
@@ -2715,10 +2787,10 @@ fn cdlrickshawman(
 #[pyfunction]
 fn cdlrisefall3methods(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2726,7 +2798,8 @@ fn cdlrisefall3methods(
         let [o0] = call::run(
             py,
             "CDLRISEFALL3METHODS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlrisefall3methods_lookback(),
@@ -2752,10 +2825,10 @@ fn cdlrisefall3methods(
 #[pyfunction]
 fn cdlseparatinglines(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2763,7 +2836,8 @@ fn cdlseparatinglines(
         let [o0] = call::run(
             py,
             "CDLSEPARATINGLINES",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            944,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlseparatinglines_lookback(),
@@ -2789,10 +2863,10 @@ fn cdlseparatinglines(
 #[pyfunction]
 fn cdlshootingstar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2800,7 +2874,8 @@ fn cdlshootingstar(
         let [o0] = call::run(
             py,
             "CDLSHOOTINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_087,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlshootingstar_lookback(),
@@ -2818,10 +2893,10 @@ fn cdlshootingstar(
 #[pyfunction]
 fn cdlshortline(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2829,7 +2904,8 @@ fn cdlshortline(
         let [o0] = call::run(
             py,
             "CDLSHORTLINE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            633,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlshortline_lookback(),
@@ -2847,10 +2923,10 @@ fn cdlshortline(
 #[pyfunction]
 fn cdlspinningtop(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2858,7 +2934,8 @@ fn cdlspinningtop(
         let [o0] = call::run(
             py,
             "CDLSPINNINGTOP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlspinningtop_lookback(),
@@ -2876,10 +2953,10 @@ fn cdlspinningtop(
 #[pyfunction]
 fn cdlstalledpattern(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2887,7 +2964,8 @@ fn cdlstalledpattern(
         let [o0] = call::run(
             py,
             "CDLSTALLEDPATTERN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            658,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlstalledpattern_lookback(),
@@ -2905,10 +2983,10 @@ fn cdlstalledpattern(
 #[pyfunction]
 fn cdlsticksandwich(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2916,7 +2994,8 @@ fn cdlsticksandwich(
         let [o0] = call::run(
             py,
             "CDLSTICKSANDWICH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_516,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlsticksandwich_lookback(),
@@ -2934,10 +3013,10 @@ fn cdlsticksandwich(
 #[pyfunction]
 fn cdltakuri(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2945,7 +3024,8 @@ fn cdltakuri(
         let [o0] = call::run(
             py,
             "CDLTAKURI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltakuri_lookback(),
@@ -2963,10 +3043,10 @@ fn cdltakuri(
 #[pyfunction]
 fn cdltasukigap(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -2974,7 +3054,8 @@ fn cdltasukigap(
         let [o0] = call::run(
             py,
             "CDLTASUKIGAP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltasukigap_lookback(),
@@ -2992,10 +3073,10 @@ fn cdltasukigap(
 #[pyfunction]
 fn cdlthrusting(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3003,7 +3084,8 @@ fn cdlthrusting(
         let [o0] = call::run(
             py,
             "CDLTHRUSTING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlthrusting_lookback(),
@@ -3021,10 +3103,10 @@ fn cdlthrusting(
 #[pyfunction]
 fn cdltristar(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3032,7 +3114,8 @@ fn cdltristar(
         let [o0] = call::run(
             py,
             "CDLTRISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_283,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltristar_lookback(),
@@ -3050,10 +3133,10 @@ fn cdltristar(
 #[pyfunction]
 fn cdlunique3river(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3061,7 +3144,8 @@ fn cdlunique3river(
         let [o0] = call::run(
             py,
             "CDLUNIQUE3RIVER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_283,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlunique3river_lookback(),
@@ -3079,10 +3163,10 @@ fn cdlunique3river(
 #[pyfunction]
 fn cdlupsidegap2crows(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3090,7 +3174,8 @@ fn cdlupsidegap2crows(
         let [o0] = call::run(
             py,
             "CDLUPSIDEGAP2CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            794,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlupsidegap2crows_lookback(),
@@ -3116,10 +3201,10 @@ fn cdlupsidegap2crows(
 #[pyfunction]
 fn cdlxsidegap3methods(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3127,7 +3212,8 @@ fn cdlxsidegap3methods(
         let [o0] = call::run(
             py,
             "CDLXSIDEGAP3METHODS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_250,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlxsidegap3methods_lookback(),
@@ -3153,7 +3239,7 @@ fn cdlxsidegap3methods(
 #[pyfunction]
 fn ceil(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3161,7 +3247,8 @@ fn ceil(
         let [o0] = call::run(
             py,
             "CEIL",
-            vec![owned(real)],
+            22_728,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ceil_lookback(),
@@ -3179,7 +3266,7 @@ fn ceil(
 #[pyfunction]
 fn cg(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3188,7 +3275,8 @@ fn cg(
         let [o0] = call::run(
             py,
             "CG",
-            vec![owned(real)],
+            1_613,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3212,9 +3300,9 @@ fn cg(
 #[pyfunction]
 fn chop(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3223,7 +3311,8 @@ fn chop(
         let [o0] = call::run(
             py,
             "CHOP",
-            vec![owned(high), owned(low), owned(close)],
+            209,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3255,9 +3344,9 @@ fn chop(
 #[pyfunction]
 fn choptr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3266,7 +3355,8 @@ fn choptr(
         let [o0] = call::run(
             py,
             "CHOPTR",
-            vec![owned(high), owned(low), owned(close)],
+            209,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3298,9 +3388,9 @@ fn choptr(
 #[pyfunction]
 fn cksp(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     multiplier: call::Real,
     stopperiod: call::Int,
@@ -3311,7 +3401,8 @@ fn cksp(
         let [o0, o1] = call::run(
             py,
             "CKSP",
-            vec![owned(high), owned(low), owned(close)],
+            820,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -3362,10 +3453,10 @@ fn cksp(
 #[pyfunction]
 fn cmf(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3374,7 +3465,8 @@ fn cmf(
         let [o0] = call::run(
             py,
             "CMF",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3407,7 +3499,7 @@ fn cmf(
 #[pyfunction]
 fn cmo(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3416,7 +3508,8 @@ fn cmo(
         let [o0] = call::run(
             py,
             "CMO",
-            vec![owned(real)],
+            1_563,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3440,7 +3533,7 @@ fn cmo(
 #[pyfunction]
 fn cmou(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3449,7 +3542,8 @@ fn cmou(
         let [o0] = call::run(
             py,
             "CMOU",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3473,7 +3567,7 @@ fn cmou(
 #[pyfunction]
 fn coppock(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     wmaperiod: call::Int,
     roc1period: call::Int,
     roc2period: call::Int,
@@ -3484,7 +3578,8 @@ fn coppock(
         let [o0] = call::run(
             py,
             "COPPOCK",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -3532,8 +3627,8 @@ fn coppock(
 #[pyfunction]
 fn correl(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3542,7 +3637,8 @@ fn correl(
         let [o0] = call::run(
             py,
             "CORREL",
-            vec![owned(real0), owned(real1)],
+            1_021,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3566,7 +3662,7 @@ fn correl(
 #[pyfunction]
 fn cos(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3574,7 +3670,8 @@ fn cos(
         let [o0] = call::run(
             py,
             "COS",
-            vec![owned(real)],
+            1_021,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cos_lookback(),
@@ -3592,7 +3689,7 @@ fn cos(
 #[pyfunction]
 fn cosh(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3600,7 +3697,8 @@ fn cosh(
         let [o0] = call::run(
             py,
             "COSH",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cosh_lookback(),
@@ -3618,7 +3716,7 @@ fn cosh(
 #[pyfunction]
 fn crsi(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     streakperiod: call::Int,
     rankperiod: call::Int,
@@ -3629,7 +3727,8 @@ fn crsi(
         let [o0] = call::run(
             py,
             "CRSI",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -3677,7 +3776,7 @@ fn crsi(
 #[pyfunction]
 fn cti(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3686,7 +3785,8 @@ fn cti(
         let [o0] = call::run(
             py,
             "CTI",
-            vec![owned(real)],
+            1_516,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3710,7 +3810,7 @@ fn cti(
 #[pyfunction]
 fn cumsum(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3718,7 +3818,8 @@ fn cumsum(
         let [o0] = call::run(
             py,
             "CUMSUM",
-            vec![owned(real)],
+            5_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cumsum_lookback(),
@@ -3736,8 +3837,8 @@ fn cumsum(
 #[pyfunction]
 fn cvi(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     rocperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -3747,7 +3848,8 @@ fn cvi(
         let [o0] = call::run(
             py,
             "CVI",
-            vec![owned(high), owned(low)],
+            3_334,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -3788,7 +3890,7 @@ fn cvi(
 #[pyfunction]
 fn dema(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3797,7 +3899,8 @@ fn dema(
         let [o0] = call::run(
             py,
             "DEMA",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3821,8 +3924,8 @@ fn dema(
 #[pyfunction]
 fn div(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -3830,7 +3933,8 @@ fn div(
         let [o0] = call::run(
             py,
             "DIV",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.div_lookback(),
@@ -3848,8 +3952,8 @@ fn div(
 #[pyfunction]
 fn donchian(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3858,7 +3962,8 @@ fn donchian(
         let [o0, o1, o2] = call::run(
             py,
             "DONCHIAN",
-            vec![owned(high), owned(low)],
+            807,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -3895,7 +4000,7 @@ fn donchian(
 #[pyfunction]
 fn dosc(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     firstperiod: call::Int,
     secondperiod: call::Int,
@@ -3907,7 +4012,8 @@ fn dosc(
         let [o0] = call::run(
             py,
             "DOSC",
-            vec![owned(real)],
+            1_389,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -3970,7 +4076,7 @@ fn dosc(
 #[pyfunction]
 fn dpo(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -3979,7 +4085,8 @@ fn dpo(
         let [o0] = call::run(
             py,
             "DPO",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4003,9 +4110,9 @@ fn dpo(
 #[pyfunction]
 fn dx(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4014,7 +4121,8 @@ fn dx(
         let [o0] = call::run(
             py,
             "DX",
-            vec![owned(high), owned(low), owned(close)],
+            1_516,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4046,8 +4154,8 @@ fn dx(
 #[pyfunction]
 fn efi(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4056,7 +4164,8 @@ fn efi(
         let [o0] = call::run(
             py,
             "EFI",
-            vec![owned(close), owned(volume)],
+            3_847,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4080,7 +4189,7 @@ fn efi(
 #[pyfunction]
 fn ema(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4089,7 +4198,8 @@ fn ema(
         let [o0] = call::run(
             py,
             "EMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4113,9 +4223,9 @@ fn ema(
 #[pyfunction]
 fn emv(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     volumedivisor: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -4125,7 +4235,8 @@ fn emv(
         let [o0] = call::run(
             py,
             "EMV",
-            vec![owned(high), owned(low), owned(volume)],
+            2_381,
+            vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -4167,7 +4278,7 @@ fn emv(
 #[pyfunction]
 fn er(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4176,7 +4287,8 @@ fn er(
         let [o0] = call::run(
             py,
             "ER",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4200,9 +4312,9 @@ fn er(
 #[pyfunction]
 fn eri(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4211,7 +4323,8 @@ fn eri(
         let [o0, o1] = call::run(
             py,
             "ERI",
-            vec![owned(high), owned(low), owned(close)],
+            2_942,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4244,7 +4357,7 @@ fn eri(
 #[pyfunction]
 fn exp(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4252,7 +4365,8 @@ fn exp(
         let [o0] = call::run(
             py,
             "EXP",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.exp_lookback(),
@@ -4270,8 +4384,8 @@ fn exp(
 #[pyfunction]
 fn fisher(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4280,7 +4394,8 @@ fn fisher(
         let [o0, o1] = call::run(
             py,
             "FISHER",
-            vec![owned(high), owned(low)],
+            500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4312,7 +4427,7 @@ fn fisher(
 #[pyfunction]
 fn floor(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4320,7 +4435,8 @@ fn floor(
         let [o0] = call::run(
             py,
             "FLOOR",
-            vec![owned(real)],
+            23_810,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.floor_lookback(),
@@ -4338,7 +4454,7 @@ fn floor(
 #[pyfunction]
 fn fosc(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4347,7 +4463,8 @@ fn fosc(
         let [o0] = call::run(
             py,
             "FOSC",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4371,8 +4488,8 @@ fn fosc(
 #[pyfunction]
 fn fractal(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     leftbars: call::Int,
     rightbars: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -4382,7 +4499,8 @@ fn fractal(
         let [o0, o1] = call::run(
             py,
             "FRACTAL",
-            vec![owned(high), owned(low)],
+            944,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -4424,8 +4542,8 @@ fn fractal(
 #[pyfunction]
 fn frama(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4434,7 +4552,8 @@ fn frama(
         let [o0] = call::run(
             py,
             "FRAMA",
-            vec![owned(high), owned(low)],
+            358,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4458,10 +4577,10 @@ fn frama(
 #[pyfunction]
 fn ha(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>, Py<PyAny>, Py<PyAny>)> {
@@ -4469,7 +4588,8 @@ fn ha(
         let [o0, o1, o2, o3] = call::run(
             py,
             "HA",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_786,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ha_lookback(),
@@ -4503,7 +4623,7 @@ fn ha(
 #[pyfunction]
 fn hma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4512,7 +4632,8 @@ fn hma(
         let [o0] = call::run(
             py,
             "HMA",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4536,7 +4657,7 @@ fn hma(
 #[pyfunction]
 fn ht_dcperiod(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4544,7 +4665,8 @@ fn ht_dcperiod(
         let [o0] = call::run(
             py,
             "HT_DCPERIOD",
-            vec![owned(real)],
+            107,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_dcperiod_lookback(),
@@ -4562,7 +4684,7 @@ fn ht_dcperiod(
 #[pyfunction]
 fn ht_dcphase(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4570,7 +4692,8 @@ fn ht_dcphase(
         let [o0] = call::run(
             py,
             "HT_DCPHASE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_dcphase_lookback(),
@@ -4588,7 +4711,7 @@ fn ht_dcphase(
 #[pyfunction]
 fn ht_phasor(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4596,7 +4719,8 @@ fn ht_phasor(
         let [o0, o1] = call::run(
             py,
             "HT_PHASOR",
-            vec![owned(real)],
+            109,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_phasor_lookback(),
@@ -4614,7 +4738,7 @@ fn ht_phasor(
 #[pyfunction]
 fn ht_sine(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<(Py<PyAny>, Py<PyAny>)> {
@@ -4622,7 +4746,8 @@ fn ht_sine(
         let [o0, o1] = call::run(
             py,
             "HT_SINE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_sine_lookback(),
@@ -4640,7 +4765,7 @@ fn ht_sine(
 #[pyfunction]
 fn ht_trendline(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4648,7 +4773,8 @@ fn ht_trendline(
         let [o0] = call::run(
             py,
             "HT_TRENDLINE",
-            vec![owned(real)],
+            67,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_trendline_lookback(),
@@ -4666,7 +4792,7 @@ fn ht_trendline(
 #[pyfunction]
 fn ht_trendmode(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4674,7 +4800,8 @@ fn ht_trendmode(
         let [o0] = call::run(
             py,
             "HT_TRENDMODE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_trendmode_lookback(),
@@ -4692,9 +4819,9 @@ fn ht_trendmode(
 #[pyfunction]
 fn ibs(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -4702,7 +4829,8 @@ fn ibs(
         let [o0] = call::run(
             py,
             "IBS",
-            vec![owned(high), owned(low), owned(close)],
+            11_364,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ibs_lookback(),
@@ -4720,8 +4848,8 @@ fn ibs(
 #[pyfunction]
 fn ichimoku(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     tenkanperiod: call::Int,
     kijunperiod: call::Int,
     senkoubperiod: call::Int,
@@ -4732,7 +4860,8 @@ fn ichimoku(
         let [o0, o1, o2, o3] = call::run(
             py,
             "ICHIMOKU",
-            vec![owned(high), owned(low)],
+            725,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -4791,8 +4920,8 @@ fn ichimoku(
 #[pyfunction]
 fn imi(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4801,7 +4930,8 @@ fn imi(
         let [o0] = call::run(
             py,
             "IMI",
-            vec![owned(open), owned(close)],
+            685,
+            vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4825,7 +4955,7 @@ fn imi(
 #[pyfunction]
 fn kama(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -4834,7 +4964,8 @@ fn kama(
         let [o0] = call::run(
             py,
             "KAMA",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -4858,9 +4989,9 @@ fn kama(
 #[pyfunction]
 fn kc(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     atrperiod: call::Int,
     nbdev: call::Real,
@@ -4871,7 +5002,8 @@ fn kc(
         let [o0, o1, o2] = call::run(
             py,
             "KC",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -4927,9 +5059,9 @@ fn kc(
 #[pyfunction]
 fn kdj(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     slowk_period: call::Int,
     slowk_matype: call::Int,
@@ -4942,7 +5074,8 @@ fn kdj(
         let [o0, o1, o2] = call::run(
             py,
             "KDJ",
-            vec![owned(high), owned(low), owned(close)],
+            633,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5022,7 +5155,7 @@ fn kdj(
 #[pyfunction]
 fn kst(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     roc1period: call::Int,
     roc2period: call::Int,
     roc3period: call::Int,
@@ -5039,7 +5172,8 @@ fn kst(
         let [o0, o1] = call::run(
             py,
             "KST",
-            vec![owned(real)],
+            1_137,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5148,7 +5282,7 @@ fn kst(
 #[pyfunction]
 fn kstext(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     roc1period: call::Int,
     roc2period: call::Int,
     roc3period: call::Int,
@@ -5167,7 +5301,8 @@ fn kstext(
         let [o0, o1] = call::run(
             py,
             "KSTEXT",
-            vec![owned(real)],
+            385,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5294,7 +5429,7 @@ fn kstext(
 #[pyfunction]
 fn kurtosis(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5303,7 +5438,8 @@ fn kurtosis(
         let [o0] = call::run(
             py,
             "KURTOSIS",
-            vec![owned(real)],
+            1_064,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -5327,10 +5463,10 @@ fn kurtosis(
 #[pyfunction]
 fn kvo(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -5341,7 +5477,8 @@ fn kvo(
         let [o0, o1] = call::run(
             py,
             "KVO",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            1_667,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5393,7 +5530,7 @@ fn kvo(
 #[pyfunction]
 fn linearreg(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5402,7 +5539,8 @@ fn linearreg(
         let [o0] = call::run(
             py,
             "LINEARREG",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -5426,7 +5564,7 @@ fn linearreg(
 #[pyfunction]
 fn linearreg_angle(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5435,7 +5573,8 @@ fn linearreg_angle(
         let [o0] = call::run(
             py,
             "LINEARREG_ANGLE",
-            vec![owned(real)],
+            1_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -5459,7 +5598,7 @@ fn linearreg_angle(
 #[pyfunction]
 fn linearreg_intercept(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5468,7 +5607,8 @@ fn linearreg_intercept(
         let [o0] = call::run(
             py,
             "LINEARREG_INTERCEPT",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -5492,7 +5632,7 @@ fn linearreg_intercept(
 #[pyfunction]
 fn linearreg_slope(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5501,7 +5641,8 @@ fn linearreg_slope(
         let [o0] = call::run(
             py,
             "LINEARREG_SLOPE",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -5525,7 +5666,7 @@ fn linearreg_slope(
 #[pyfunction]
 fn ln(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5533,7 +5674,8 @@ fn ln(
         let [o0] = call::run(
             py,
             "LN",
-            vec![owned(real)],
+            1_852,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ln_lookback(),
@@ -5551,7 +5693,7 @@ fn ln(
 #[pyfunction]
 fn log10(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5559,7 +5701,8 @@ fn log10(
         let [o0] = call::run(
             py,
             "LOG10",
-            vec![owned(real)],
+            1_667,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.log10_lookback(),
@@ -5577,7 +5720,7 @@ fn log10(
 #[pyfunction]
 fn ma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     matype: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -5587,7 +5730,8 @@ fn ma(
         let [o0] = call::run(
             py,
             "MA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5627,7 +5771,7 @@ fn ma(
 #[pyfunction]
 fn macd(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -5638,7 +5782,8 @@ fn macd(
         let [o0, o1, o2] = call::run(
             py,
             "MACD",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5692,7 +5837,7 @@ fn macd(
 #[pyfunction]
 fn macdext(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     fastmatype: call::Int,
     slowperiod: call::Int,
@@ -5706,7 +5851,8 @@ fn macdext(
         let [o0, o1, o2] = call::run(
             py,
             "MACDEXT",
-            vec![owned(real)],
+            736,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5793,7 +5939,7 @@ fn macdext(
 #[pyfunction]
 fn macdfix(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -5802,7 +5948,8 @@ fn macdfix(
         let [o0, o1, o2] = call::run(
             py,
             "MACDFIX",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "signalperiod",
@@ -5838,7 +5985,7 @@ fn macdfix(
 #[pyfunction]
 fn mama(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastlimit: call::Real,
     slowlimit: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -5848,7 +5995,8 @@ fn mama(
         let [o0, o1] = call::run(
             py,
             "MAMA",
-            vec![owned(real)],
+            99,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5889,9 +6037,9 @@ fn mama(
 #[pyfunction]
 fn marketfi(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -5899,7 +6047,8 @@ fn marketfi(
         let [o0] = call::run(
             py,
             "MARKETFI",
-            vec![owned(high), owned(low), owned(volume)],
+            6_667,
+            vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.marketfi_lookback(),
@@ -5917,8 +6066,8 @@ fn marketfi(
 #[pyfunction]
 fn massi(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -5928,7 +6077,8 @@ fn massi(
         let [o0] = call::run(
             py,
             "MASSI",
-            vec![owned(high), owned(low)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -5969,8 +6119,8 @@ fn massi(
 #[pyfunction]
 fn mavp(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    periods: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    periods: Bound<'_, PyArray1<f64>>,
     minperiod: call::Int,
     maxperiod: call::Int,
     matype: call::Int,
@@ -5981,7 +6131,8 @@ fn mavp(
         let [o0] = call::run(
             py,
             "MAVP",
-            vec![owned(real), owned(periods)],
+            91,
+            vec![owned(&real)?, owned(&periods)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -6036,7 +6187,7 @@ fn mavp(
 #[pyfunction]
 fn max(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6045,7 +6196,8 @@ fn max(
         let [o0] = call::run(
             py,
             "MAX",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6069,7 +6221,7 @@ fn max(
 #[pyfunction]
 fn maxindex(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6078,7 +6230,8 @@ fn maxindex(
         let [o0] = call::run(
             py,
             "MAXINDEX",
-            vec![owned(real)],
+            1_191,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6102,7 +6255,7 @@ fn maxindex(
 #[pyfunction]
 fn mcgd(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6111,7 +6264,8 @@ fn mcgd(
         let [o0] = call::run(
             py,
             "MCGD",
-            vec![owned(real)],
+            358,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6135,7 +6289,7 @@ fn mcgd(
 #[pyfunction]
 fn median(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6144,7 +6298,8 @@ fn median(
         let [o0] = call::run(
             py,
             "MEDIAN",
-            vec![owned(real)],
+            173,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6168,8 +6323,8 @@ fn median(
 #[pyfunction]
 fn medprice(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6177,7 +6332,8 @@ fn medprice(
         let [o0] = call::run(
             py,
             "MEDPRICE",
-            vec![owned(high), owned(low)],
+            18_519,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.medprice_lookback(),
@@ -6195,10 +6351,10 @@ fn medprice(
 #[pyfunction]
 fn mfi(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6207,7 +6363,8 @@ fn mfi(
         let [o0] = call::run(
             py,
             "MFI",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6240,7 +6397,7 @@ fn mfi(
 #[pyfunction]
 fn midpoint(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6249,7 +6406,8 @@ fn midpoint(
         let [o0] = call::run(
             py,
             "MIDPOINT",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6273,8 +6431,8 @@ fn midpoint(
 #[pyfunction]
 fn midprice(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6283,7 +6441,8 @@ fn midprice(
         let [o0] = call::run(
             py,
             "MIDPRICE",
-            vec![owned(high), owned(low)],
+            2_632,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6307,7 +6466,7 @@ fn midprice(
 #[pyfunction]
 fn min(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6316,7 +6475,8 @@ fn min(
         let [o0] = call::run(
             py,
             "MIN",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6340,7 +6500,7 @@ fn min(
 #[pyfunction]
 fn minindex(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6349,7 +6509,8 @@ fn minindex(
         let [o0] = call::run(
             py,
             "MININDEX",
-            vec![owned(real)],
+            962,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6373,7 +6534,7 @@ fn minindex(
 #[pyfunction]
 fn minmax(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6382,7 +6543,8 @@ fn minmax(
         let [o0, o1] = call::run(
             py,
             "MINMAX",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6406,7 +6568,7 @@ fn minmax(
 #[pyfunction]
 fn minmaxindex(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6415,7 +6577,8 @@ fn minmaxindex(
         let [o0, o1] = call::run(
             py,
             "MINMAXINDEX",
-            vec![owned(real)],
+            642,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6439,9 +6602,9 @@ fn minmaxindex(
 #[pyfunction]
 fn minus_di(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6450,7 +6613,8 @@ fn minus_di(
         let [o0] = call::run(
             py,
             "MINUS_DI",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6482,8 +6646,8 @@ fn minus_di(
 #[pyfunction]
 fn minus_dm(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6492,7 +6656,8 @@ fn minus_dm(
         let [o0] = call::run(
             py,
             "MINUS_DM",
-            vec![owned(high), owned(low)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6516,7 +6681,7 @@ fn minus_dm(
 #[pyfunction]
 fn mom(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6525,7 +6690,8 @@ fn mom(
         let [o0] = call::run(
             py,
             "MOM",
-            vec![owned(real)],
+            20_834,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6549,8 +6715,8 @@ fn mom(
 #[pyfunction]
 fn mult(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6558,7 +6724,8 @@ fn mult(
         let [o0] = call::run(
             py,
             "MULT",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.mult_lookback(),
@@ -6576,9 +6743,9 @@ fn mult(
 #[pyfunction]
 fn natr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6587,7 +6754,8 @@ fn natr(
         let [o0] = call::run(
             py,
             "NATR",
-            vec![owned(high), owned(low), owned(close)],
+            3_125,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6619,8 +6787,8 @@ fn natr(
 #[pyfunction]
 fn nvi(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6628,7 +6796,8 @@ fn nvi(
         let [o0] = call::run(
             py,
             "NVI",
-            vec![owned(close), owned(volume)],
+            2_632,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.nvi_lookback(),
@@ -6646,8 +6815,8 @@ fn nvi(
 #[pyfunction]
 fn obv(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -6655,7 +6824,8 @@ fn obv(
         let [o0] = call::run(
             py,
             "OBV",
-            vec![owned(real), owned(volume)],
+            3_125,
+            vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.obv_lookback(),
@@ -6673,7 +6843,7 @@ fn obv(
 #[pyfunction]
 fn percentb(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -6685,7 +6855,8 @@ fn percentb(
         let [o0] = call::run(
             py,
             "PERCENTB",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -6748,7 +6919,7 @@ fn percentb(
 #[pyfunction]
 fn percentile(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     percentile: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -6758,7 +6929,8 @@ fn percentile(
         let [o0] = call::run(
             py,
             "PERCENTILE",
-            vec![owned(real)],
+            186,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -6791,7 +6963,7 @@ fn percentile(
 #[pyfunction]
 fn percentrank(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6800,7 +6972,8 @@ fn percentrank(
         let [o0] = call::run(
             py,
             "PERCENTRANK",
-            vec![owned(real)],
+            50,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6824,9 +6997,9 @@ fn percentrank(
 #[pyfunction]
 fn plus_di(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6835,7 +7008,8 @@ fn plus_di(
         let [o0] = call::run(
             py,
             "PLUS_DI",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6867,8 +7041,8 @@ fn plus_di(
 #[pyfunction]
 fn plus_dm(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -6877,7 +7051,8 @@ fn plus_dm(
         let [o0] = call::run(
             py,
             "PLUS_DM",
-            vec![owned(high), owned(low)],
+            1_163,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -6901,7 +7076,7 @@ fn plus_dm(
 #[pyfunction]
 fn ppo(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -6912,7 +7087,8 @@ fn ppo(
         let [o0] = call::run(
             py,
             "PPO",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -6966,9 +7142,9 @@ fn ppo(
 #[pyfunction]
 fn pso(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     emaperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -6978,7 +7154,8 @@ fn pso(
         let [o0] = call::run(
             py,
             "PSO",
-            vec![owned(high), owned(low), owned(close)],
+            618,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7020,8 +7197,8 @@ fn pso(
 #[pyfunction]
 fn pvi(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7029,7 +7206,8 @@ fn pvi(
         let [o0] = call::run(
             py,
             "PVI",
-            vec![owned(close), owned(volume)],
+            3_847,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.pvi_lookback(),
@@ -7047,7 +7225,7 @@ fn pvi(
 #[pyfunction]
 fn pvo(
     py: Python<'_>,
-    volume: PyReadonlyArray1<'_, f64>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -7058,7 +7236,8 @@ fn pvo(
         let [o0] = call::run(
             py,
             "PVO",
-            vec![owned(volume)],
+            3_334,
+            vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7112,8 +7291,8 @@ fn pvo(
 #[pyfunction]
 fn pvt(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7121,7 +7300,8 @@ fn pvt(
         let [o0] = call::run(
             py,
             "PVT",
-            vec![owned(close), owned(volume)],
+            4_546,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.pvt_lookback(),
@@ -7139,8 +7319,8 @@ fn pvt(
 #[pyfunction]
 fn qstick(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7149,7 +7329,8 @@ fn qstick(
         let [o0] = call::run(
             py,
             "QSTICK",
-            vec![owned(open), owned(close)],
+            2_500,
+            vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7173,7 +7354,7 @@ fn qstick(
 #[pyfunction]
 fn rma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7182,7 +7363,8 @@ fn rma(
         let [o0] = call::run(
             py,
             "RMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7206,7 +7388,7 @@ fn rma(
 #[pyfunction]
 fn roc(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7215,7 +7397,8 @@ fn roc(
         let [o0] = call::run(
             py,
             "ROC",
-            vec![owned(real)],
+            6_411,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7239,7 +7422,7 @@ fn roc(
 #[pyfunction]
 fn rocp(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7248,7 +7431,8 @@ fn rocp(
         let [o0] = call::run(
             py,
             "ROCP",
-            vec![owned(real)],
+            6_850,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7272,7 +7456,7 @@ fn rocp(
 #[pyfunction]
 fn rocr(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7281,7 +7465,8 @@ fn rocr(
         let [o0] = call::run(
             py,
             "ROCR",
-            vec![owned(real)],
+            6_850,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7305,7 +7490,7 @@ fn rocr(
 #[pyfunction]
 fn rocr100(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7314,7 +7499,8 @@ fn rocr100(
         let [o0] = call::run(
             py,
             "ROCR100",
-            vec![owned(real)],
+            6_945,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7338,10 +7524,10 @@ fn rocr100(
 #[pyfunction]
 fn rogerssatchell(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     annualization: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -7351,7 +7537,8 @@ fn rogerssatchell(
         let [o0] = call::run(
             py,
             "ROGERSSATCHELL",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            358,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7394,7 +7581,7 @@ fn rogerssatchell(
 #[pyfunction]
 fn rsi(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7403,7 +7590,8 @@ fn rsi(
         let [o0] = call::run(
             py,
             "RSI",
-            vec![owned(real)],
+            1_471,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7427,7 +7615,7 @@ fn rsi(
 #[pyfunction]
 fn rvi(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -7437,7 +7625,8 @@ fn rvi(
         let [o0] = call::run(
             py,
             "RVI",
-            vec![owned(real)],
+            1_725,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7477,8 +7666,8 @@ fn rvi(
 #[pyfunction]
 fn rvir(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -7488,7 +7677,8 @@ fn rvir(
         let [o0] = call::run(
             py,
             "RVIR",
-            vec![owned(high), owned(low)],
+            807,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7529,7 +7719,7 @@ fn rvir(
 #[pyfunction]
 fn rvol(
     py: Python<'_>,
-    volume: PyReadonlyArray1<'_, f64>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7538,7 +7728,8 @@ fn rvol(
         let [o0] = call::run(
             py,
             "RVOL",
-            vec![owned(volume)],
+            2_632,
+            vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7562,8 +7753,8 @@ fn rvol(
 #[pyfunction]
 fn sar(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     acceleration: call::Real,
     maximum: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -7573,7 +7764,8 @@ fn sar(
         let [o0] = call::run(
             py,
             "SAR",
-            vec![owned(high), owned(low)],
+            1_924,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7614,8 +7806,8 @@ fn sar(
 #[pyfunction]
 fn sarext(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     startvalue: call::Real,
     offsetonreverse: call::Real,
     accelerationinitlong: call::Real,
@@ -7631,7 +7823,8 @@ fn sarext(
         let [o0] = call::run(
             py,
             "SAREXT",
-            vec![owned(high), owned(low)],
+            1_852,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7731,10 +7924,10 @@ fn sarext(
 #[pyfunction]
 fn si(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     limitmove: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7743,7 +7936,8 @@ fn si(
         let [o0] = call::run(
             py,
             "SI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "limitmove",
@@ -7776,7 +7970,7 @@ fn si(
 #[pyfunction]
 fn sin(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7784,7 +7978,8 @@ fn sin(
         let [o0] = call::run(
             py,
             "SIN",
-            vec![owned(real)],
+            1_064,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sin_lookback(),
@@ -7802,7 +7997,7 @@ fn sin(
 #[pyfunction]
 fn sinh(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7810,7 +8005,8 @@ fn sinh(
         let [o0] = call::run(
             py,
             "SINH",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sinh_lookback(),
@@ -7828,7 +8024,7 @@ fn sinh(
 #[pyfunction]
 fn sma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -7837,7 +8033,8 @@ fn sma(
         let [o0] = call::run(
             py,
             "SMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -7861,9 +8058,9 @@ fn sma(
 #[pyfunction]
 fn smi(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     fastperiod: call::Int,
     slowperiod: call::Int,
@@ -7875,7 +8072,8 @@ fn smi(
         let [o0, o1] = call::run(
             py,
             "SMI",
-            vec![owned(high), owned(low), owned(close)],
+            1_021,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -7941,7 +8139,7 @@ fn smi(
 #[pyfunction]
 fn sqrt(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -7949,7 +8147,8 @@ fn sqrt(
         let [o0] = call::run(
             py,
             "SQRT",
-            vec![owned(real)],
+            10_870,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sqrt_lookback(),
@@ -7967,9 +8166,9 @@ fn sqrt(
 #[pyfunction]
 fn sqzmom(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     bbperiod: call::Int,
     nbdev: call::Real,
     kcperiod: call::Int,
@@ -7983,7 +8182,8 @@ fn sqzmom(
         let [o0, o1] = call::run(
             py,
             "SQZMOM",
-            vec![owned(high), owned(low), owned(close)],
+            334,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8067,7 +8267,7 @@ fn sqzmom(
 #[pyfunction]
 fn stc(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     cycleperiod: call::Int,
@@ -8078,7 +8278,8 @@ fn stc(
         let [o0] = call::run(
             py,
             "STC",
-            vec![owned(real)],
+            658,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8126,7 +8327,7 @@ fn stc(
 #[pyfunction]
 fn stddev(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdev: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -8136,7 +8337,8 @@ fn stddev(
         let [o0] = call::run(
             py,
             "STDDEV",
-            vec![owned(real)],
+            1_924,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8169,9 +8371,9 @@ fn stddev(
 #[pyfunction]
 fn stoch(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     slowk_period: call::Int,
     slowk_matype: call::Int,
@@ -8184,7 +8386,8 @@ fn stoch(
         let [o0, o1] = call::run(
             py,
             "STOCH",
-            vec![owned(high), owned(low), owned(close)],
+            550,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8259,9 +8462,9 @@ fn stoch(
 #[pyfunction]
 fn stochf(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     fastd_period: call::Int,
     fastd_matype: call::Int,
@@ -8272,7 +8475,8 @@ fn stochf(
         let [o0, o1] = call::run(
             py,
             "STOCHF",
-            vec![owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8329,7 +8533,7 @@ fn stochf(
 #[pyfunction]
 fn stochrsi(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     fastk_period: call::Int,
     fastd_period: call::Int,
@@ -8341,7 +8545,8 @@ fn stochrsi(
         let [o0, o1] = call::run(
             py,
             "STOCHRSI",
-            vec![owned(real)],
+            569,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8405,8 +8610,8 @@ fn stochrsi(
 #[pyfunction]
 fn sub(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8414,7 +8619,8 @@ fn sub(
         let [o0] = call::run(
             py,
             "SUB",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sub_lookback(),
@@ -8432,7 +8638,7 @@ fn sub(
 #[pyfunction]
 fn sum(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8441,7 +8647,8 @@ fn sum(
         let [o0] = call::run(
             py,
             "SUM",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8465,9 +8672,9 @@ fn sum(
 #[pyfunction]
 fn supertrend(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     multiplier: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -8477,7 +8684,8 @@ fn supertrend(
         let [o0, o1] = call::run(
             py,
             "SUPERTREND",
-            vec![owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8520,7 +8728,7 @@ fn supertrend(
 #[pyfunction]
 fn swak_2php(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8529,7 +8737,8 @@ fn swak_2php(
         let [o0] = call::run(
             py,
             "SWAK_2PHP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8553,7 +8762,7 @@ fn swak_2php(
 #[pyfunction]
 fn swak_bp(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     delta: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -8563,7 +8772,8 @@ fn swak_bp(
         let [o0] = call::run(
             py,
             "SWAK_BP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8596,7 +8806,7 @@ fn swak_bp(
 #[pyfunction]
 fn swak_butter(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8605,7 +8815,8 @@ fn swak_butter(
         let [o0] = call::run(
             py,
             "SWAK_BUTTER",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8629,7 +8840,7 @@ fn swak_butter(
 #[pyfunction]
 fn swak_gauss(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8638,7 +8849,8 @@ fn swak_gauss(
         let [o0] = call::run(
             py,
             "SWAK_GAUSS",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8662,7 +8874,7 @@ fn swak_gauss(
 #[pyfunction]
 fn swak_hp(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8671,7 +8883,8 @@ fn swak_hp(
         let [o0] = call::run(
             py,
             "SWAK_HP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8695,7 +8908,7 @@ fn swak_hp(
 #[pyfunction]
 fn t3(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     vfactor: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -8705,7 +8918,8 @@ fn t3(
         let [o0] = call::run(
             py,
             "T3",
-            vec![owned(real)],
+            2_778,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -8738,7 +8952,7 @@ fn t3(
 #[pyfunction]
 fn tan(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8746,7 +8960,8 @@ fn tan(
         let [o0] = call::run(
             py,
             "TAN",
-            vec![owned(real)],
+            1_191,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.tan_lookback(),
@@ -8764,7 +8979,7 @@ fn tan(
 #[pyfunction]
 fn tanh(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8772,7 +8987,8 @@ fn tanh(
         let [o0] = call::run(
             py,
             "TANH",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.tanh_lookback(),
@@ -8790,7 +9006,7 @@ fn tanh(
 #[pyfunction]
 fn tema(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8799,7 +9015,8 @@ fn tema(
         let [o0] = call::run(
             py,
             "TEMA",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8823,9 +9040,9 @@ fn tema(
 #[pyfunction]
 fn trange(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -8833,7 +9050,8 @@ fn trange(
         let [o0] = call::run(
             py,
             "TRANGE",
-            vec![owned(high), owned(low), owned(close)],
+            10_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.trange_lookback(),
@@ -8851,7 +9069,7 @@ fn trange(
 #[pyfunction]
 fn trima(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8860,7 +9078,8 @@ fn trima(
         let [o0] = call::run(
             py,
             "TRIMA",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8884,7 +9103,7 @@ fn trima(
 #[pyfunction]
 fn trix(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8893,7 +9112,8 @@ fn trix(
         let [o0] = call::run(
             py,
             "TRIX",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8917,7 +9137,7 @@ fn trix(
 #[pyfunction]
 fn tsf(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -8926,7 +9146,8 @@ fn tsf(
         let [o0] = call::run(
             py,
             "TSF",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -8950,7 +9171,7 @@ fn tsf(
 #[pyfunction]
 fn tsi(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     firstperiod: call::Int,
     secondperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -8960,7 +9181,8 @@ fn tsi(
         let [o0] = call::run(
             py,
             "TSI",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9000,9 +9222,9 @@ fn tsi(
 #[pyfunction]
 fn typprice(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9010,7 +9232,8 @@ fn typprice(
         let [o0] = call::run(
             py,
             "TYPPRICE",
-            vec![owned(high), owned(low), owned(close)],
+            12_500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.typprice_lookback(),
@@ -9028,9 +9251,9 @@ fn typprice(
 #[pyfunction]
 fn ultosc(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod1: call::Int,
     timeperiod2: call::Int,
     timeperiod3: call::Int,
@@ -9041,7 +9264,8 @@ fn ultosc(
         let [o0] = call::run(
             py,
             "ULTOSC",
-            vec![owned(high), owned(low), owned(close)],
+            1_137,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9091,7 +9315,7 @@ fn ultosc(
 #[pyfunction]
 fn var(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdev: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -9101,7 +9325,8 @@ fn var(
         let [o0] = call::run(
             py,
             "VAR",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9134,7 +9359,7 @@ fn var(
 #[pyfunction]
 fn vhf(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9143,7 +9368,8 @@ fn vhf(
         let [o0] = call::run(
             py,
             "VHF",
-            vec![owned(real)],
+            228,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9167,7 +9393,7 @@ fn vhf(
 #[pyfunction]
 fn vidya(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     cmoperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -9177,7 +9403,8 @@ fn vidya(
         let [o0] = call::run(
             py,
             "VIDYA",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9217,9 +9444,9 @@ fn vidya(
 #[pyfunction]
 fn vortex(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9228,7 +9455,8 @@ fn vortex(
         let [o0, o1] = call::run(
             py,
             "VORTEX",
-            vec![owned(high), owned(low), owned(close)],
+            1_352,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9261,10 +9489,10 @@ fn vortex(
 #[pyfunction]
 fn vwap(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9272,7 +9500,8 @@ fn vwap(
         let [o0] = call::run(
             py,
             "VWAP",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            2_942,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.vwap_lookback(),
@@ -9298,8 +9527,8 @@ fn vwap(
 #[pyfunction]
 fn vwma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9308,7 +9537,8 @@ fn vwma(
         let [o0] = call::run(
             py,
             "VWMA",
-            vec![owned(real), owned(volume)],
+            2_632,
+            vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9332,9 +9562,9 @@ fn vwma(
 #[pyfunction]
 fn wad(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9342,7 +9572,8 @@ fn wad(
         let [o0] = call::run(
             py,
             "WAD",
-            vec![owned(high), owned(low), owned(close)],
+            5_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.wad_lookback(),
@@ -9360,9 +9591,9 @@ fn wad(
 #[pyfunction]
 fn wavetrend(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     channelperiod: call::Int,
     averageperiod: call::Int,
     signalperiod: call::Int,
@@ -9373,7 +9604,8 @@ fn wavetrend(
         let [o0, o1] = call::run(
             py,
             "WAVETREND",
-            vec![owned(high), owned(low), owned(close)],
+            1_667,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9430,9 +9662,9 @@ fn wavetrend(
 #[pyfunction]
 fn wclprice(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Py<PyAny>> {
@@ -9440,7 +9672,8 @@ fn wclprice(
         let [o0] = call::run(
             py,
             "WCLPRICE",
-            vec![owned(high), owned(low), owned(close)],
+            13_158,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.wclprice_lookback(),
@@ -9458,9 +9691,9 @@ fn wclprice(
 #[pyfunction]
 fn willr(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9469,7 +9702,8 @@ fn willr(
         let [o0] = call::run(
             py,
             "WILLR",
-            vec![owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9501,7 +9735,7 @@ fn willr(
 #[pyfunction]
 fn wma(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9510,7 +9744,8 @@ fn wma(
         let [o0] = call::run(
             py,
             "WMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9534,8 +9769,8 @@ fn wma(
 #[pyfunction]
 fn zigzag(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     sensitivity: call::Real,
     mintrendlength: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -9545,7 +9780,8 @@ fn zigzag(
         let [o0, o1, o2] = call::run(
             py,
             "ZIGZAG",
-            vec![owned(high), owned(low)],
+            2_084,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9592,7 +9828,7 @@ fn zigzag(
 #[pyfunction]
 fn zlema(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9601,7 +9837,8 @@ fn zlema(
         let [o0] = call::run(
             py,
             "ZLEMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9694,8 +9931,8 @@ impl AcStream {
 #[pyfunction]
 fn ac_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -9706,7 +9943,8 @@ fn ac_stream(
         let (inner, begin) = stream::open(
             py,
             "AC",
-            vec![owned(high), owned(low)],
+            2_273,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -9840,9 +10078,9 @@ impl AccbandsStream {
 #[pyfunction]
 fn accbands_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -9851,7 +10089,8 @@ fn accbands_stream(
         let (inner, begin) = stream::open(
             py,
             "ACCBANDS",
-            vec![owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -9943,7 +10182,7 @@ impl AcosStream {
 #[pyfunction]
 fn acos_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AcosStream> {
@@ -9951,7 +10190,8 @@ fn acos_stream(
         let (inner, begin) = stream::open(
             py,
             "ACOS",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.acos_lookback(),
@@ -10058,10 +10298,10 @@ impl AdStream {
 #[pyfunction]
 fn ad_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AdStream> {
@@ -10069,7 +10309,8 @@ fn ad_stream(
         let (inner, begin) = stream::open(
             py,
             "AD",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            5_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ad_lookback(),
@@ -10160,8 +10401,8 @@ impl AddStream {
 #[pyfunction]
 fn add_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AddStream> {
@@ -10169,7 +10410,8 @@ fn add_stream(
         let (inner, begin) = stream::open(
             py,
             "ADD",
-            vec![owned(real0), owned(real1)],
+            18_519,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.add_lookback(),
@@ -10283,10 +10525,10 @@ impl AdoscStream {
 #[pyfunction]
 fn adosc_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -10296,7 +10538,8 @@ fn adosc_stream(
         let (inner, begin) = stream::open(
             py,
             "ADOSC",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            3_334,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -10404,8 +10647,8 @@ impl AdrStream {
 #[pyfunction]
 fn adr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -10414,7 +10657,8 @@ fn adr_stream(
         let (inner, begin) = stream::open(
             py,
             "ADR",
-            vec![owned(high), owned(low)],
+            2_632,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -10518,9 +10762,9 @@ impl AdxStream {
 #[pyfunction]
 fn adx_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -10529,7 +10773,8 @@ fn adx_stream(
         let (inner, begin) = stream::open(
             py,
             "ADX",
-            vec![owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -10633,9 +10878,9 @@ impl AdxrStream {
 #[pyfunction]
 fn adxr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -10644,7 +10889,8 @@ fn adxr_stream(
         let (inner, begin) = stream::open(
             py,
             "ADXR",
-            vec![owned(high), owned(low), owned(close)],
+            1_316,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -10736,7 +10982,7 @@ impl AlmaStream {
 #[pyfunction]
 fn alma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     sigma: call::Real,
     offset: call::Real,
@@ -10747,7 +10993,8 @@ fn alma_stream(
         let (inner, begin) = stream::open(
             py,
             "ALMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -10855,8 +11102,8 @@ impl AoStream {
 #[pyfunction]
 fn ao_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -10866,7 +11113,8 @@ fn ao_stream(
         let (inner, begin) = stream::open(
             py,
             "AO",
-            vec![owned(high), owned(low)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -10967,7 +11215,7 @@ impl ApoStream {
 #[pyfunction]
 fn apo_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -10978,7 +11226,8 @@ fn apo_stream(
         let (inner, begin) = stream::open(
             py,
             "APO",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -11101,8 +11350,8 @@ impl AroonStream {
 #[pyfunction]
 fn aroon_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -11111,7 +11360,8 @@ fn aroon_stream(
         let (inner, begin) = stream::open(
             py,
             "AROON",
-            vec![owned(high), owned(low)],
+            1_042,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -11207,8 +11457,8 @@ impl AroonoscStream {
 #[pyfunction]
 fn aroonosc_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -11217,7 +11467,8 @@ fn aroonosc_stream(
         let (inner, begin) = stream::open(
             py,
             "AROONOSC",
-            vec![owned(high), owned(low)],
+            926,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -11333,10 +11584,10 @@ impl AsiStream {
 #[pyfunction]
 fn asi_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     limitmove: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -11345,7 +11596,8 @@ fn asi_stream(
         let (inner, begin) = stream::open(
             py,
             "ASI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_924,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "limitmove",
@@ -11437,7 +11689,7 @@ impl AsinStream {
 #[pyfunction]
 fn asin_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AsinStream> {
@@ -11445,7 +11697,8 @@ fn asin_stream(
         let (inner, begin) = stream::open(
             py,
             "ASIN",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.asin_lookback(),
@@ -11528,7 +11781,7 @@ impl AtanStream {
 #[pyfunction]
 fn atan_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AtanStream> {
@@ -11536,7 +11789,8 @@ fn atan_stream(
         let (inner, begin) = stream::open(
             py,
             "ATAN",
-            vec![owned(real)],
+            1_516,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.atan_lookback(),
@@ -11631,9 +11885,9 @@ impl AtrStream {
 #[pyfunction]
 fn atr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -11642,7 +11896,8 @@ fn atr_stream(
         let (inner, begin) = stream::open(
             py,
             "ATR",
-            vec![owned(high), owned(low), owned(close)],
+            3_847,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -11738,7 +11993,7 @@ impl AvgdevStream {
 #[pyfunction]
 fn avgdev_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -11747,7 +12002,8 @@ fn avgdev_stream(
         let (inner, begin) = stream::open(
             py,
             "AVGDEV",
-            vec![owned(real)],
+            334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -11867,10 +12123,10 @@ impl AvgpriceStream {
 #[pyfunction]
 fn avgprice_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<AvgpriceStream> {
@@ -11878,7 +12134,8 @@ fn avgprice_stream(
         let (inner, begin) = stream::open(
             py,
             "AVGPRICE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            9_260,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.avgprice_lookback(),
@@ -11972,7 +12229,7 @@ impl BbandsStream {
 #[pyfunction]
 fn bbands_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -11984,7 +12241,8 @@ fn bbands_stream(
         let (inner, begin) = stream::open(
             py,
             "BBANDS",
-            vec![owned(real)],
+            1_613,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -12112,7 +12370,7 @@ impl BbwStream {
 #[pyfunction]
 fn bbw_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -12124,7 +12382,8 @@ fn bbw_stream(
         let (inner, begin) = stream::open(
             py,
             "BBW",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -12257,8 +12516,8 @@ impl BetaStream {
 #[pyfunction]
 fn beta_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -12267,7 +12526,8 @@ fn beta_stream(
         let (inner, begin) = stream::open(
             py,
             "BETA",
-            vec![owned(real0), owned(real1)],
+            1_000,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -12383,10 +12643,10 @@ impl BopStream {
 #[pyfunction]
 fn bop_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<BopStream> {
@@ -12394,7 +12654,8 @@ fn bop_stream(
         let (inner, begin) = stream::open(
             py,
             "BOP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            6_250,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.bop_lookback(),
@@ -12492,9 +12753,9 @@ impl CciStream {
 #[pyfunction]
 fn cci_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -12503,7 +12764,8 @@ fn cci_stream(
         let (inner, begin) = stream::open(
             py,
             "CCI",
-            vec![owned(high), owned(low), owned(close)],
+            500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -12623,10 +12885,10 @@ impl Cdl2crowsStream {
 #[pyfunction]
 fn cdl2crows_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl2crowsStream> {
@@ -12634,7 +12896,8 @@ fn cdl2crows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL2CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl2crows_lookback(),
@@ -12750,10 +13013,10 @@ impl Cdl3blackcrowsStream {
 #[pyfunction]
 fn cdl3blackcrows_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3blackcrowsStream> {
@@ -12761,7 +13024,8 @@ fn cdl3blackcrows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3BLACKCROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_163,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3blackcrows_lookback(),
@@ -12875,10 +13139,10 @@ impl Cdl3insideStream {
 #[pyfunction]
 fn cdl3inside_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3insideStream> {
@@ -12886,7 +13150,8 @@ fn cdl3inside_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3INSIDE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            820,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3inside_lookback(),
@@ -13002,10 +13267,10 @@ impl Cdl3linestrikeStream {
 #[pyfunction]
 fn cdl3linestrike_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3linestrikeStream> {
@@ -13013,7 +13278,8 @@ fn cdl3linestrike_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3LINESTRIKE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_064,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3linestrike_lookback(),
@@ -13127,10 +13393,10 @@ impl Cdl3outsideStream {
 #[pyfunction]
 fn cdl3outside_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3outsideStream> {
@@ -13138,7 +13404,8 @@ fn cdl3outside_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3OUTSIDE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_942,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3outside_lookback(),
@@ -13254,10 +13521,10 @@ impl Cdl3starsinsouthStream {
 #[pyfunction]
 fn cdl3starsinsouth_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3starsinsouthStream> {
@@ -13265,7 +13532,8 @@ fn cdl3starsinsouth_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3STARSINSOUTH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_042,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3starsinsouth_lookback(),
@@ -13381,10 +13649,10 @@ impl Cdl3whitesoldiersStream {
 #[pyfunction]
 fn cdl3whitesoldiers_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdl3whitesoldiersStream> {
@@ -13392,7 +13660,8 @@ fn cdl3whitesoldiers_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3WHITESOLDIERS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdl3whitesoldiers_lookback(),
@@ -13508,10 +13777,10 @@ impl CdlabandonedbabyStream {
 #[pyfunction]
 fn cdlabandonedbaby_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -13520,7 +13789,8 @@ fn cdlabandonedbaby_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLABANDONEDBABY",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            685,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -13648,10 +13918,10 @@ impl CdladvanceblockStream {
 #[pyfunction]
 fn cdladvanceblock_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdladvanceblockStream> {
@@ -13659,7 +13929,8 @@ fn cdladvanceblock_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLADVANCEBLOCK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            417,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdladvanceblock_lookback(),
@@ -13773,10 +14044,10 @@ impl CdlbeltholdStream {
 #[pyfunction]
 fn cdlbelthold_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlbeltholdStream> {
@@ -13784,7 +14055,8 @@ fn cdlbelthold_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLBELTHOLD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            676,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlbelthold_lookback(),
@@ -13900,10 +14172,10 @@ impl CdlbreakawayStream {
 #[pyfunction]
 fn cdlbreakaway_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlbreakawayStream> {
@@ -13911,7 +14183,8 @@ fn cdlbreakaway_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLBREAKAWAY",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_316,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlbreakaway_lookback(),
@@ -14027,10 +14300,10 @@ impl CdlclosingmarubozuStream {
 #[pyfunction]
 fn cdlclosingmarubozu_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlclosingmarubozuStream> {
@@ -14038,7 +14311,8 @@ fn cdlclosingmarubozu_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLCLOSINGMARUBOZU",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            676,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlclosingmarubozu_lookback(),
@@ -14154,10 +14428,10 @@ impl CdlconcealbabyswallStream {
 #[pyfunction]
 fn cdlconcealbabyswall_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlconcealbabyswallStream> {
@@ -14165,7 +14439,8 @@ fn cdlconcealbabyswall_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLCONCEALBABYSWALL",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_163,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlconcealbabyswall_lookback(),
@@ -14281,10 +14556,10 @@ impl CdlcounterattackStream {
 #[pyfunction]
 fn cdlcounterattack_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlcounterattackStream> {
@@ -14292,7 +14567,8 @@ fn cdlcounterattack_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLCOUNTERATTACK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            893,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlcounterattack_lookback(),
@@ -14408,10 +14684,10 @@ impl CdldarkcloudcoverStream {
 #[pyfunction]
 fn cdldarkcloudcover_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -14420,7 +14696,8 @@ fn cdldarkcloudcover_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDARKCLOUDCOVER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_613,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -14546,10 +14823,10 @@ impl CdldojiStream {
 #[pyfunction]
 fn cdldoji_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdldojiStream> {
@@ -14557,7 +14834,8 @@ fn cdldoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            4_167,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldoji_lookback(),
@@ -14671,10 +14949,10 @@ impl CdldojistarStream {
 #[pyfunction]
 fn cdldojistar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdldojistarStream> {
@@ -14682,7 +14960,8 @@ fn cdldojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldojistar_lookback(),
@@ -14798,10 +15077,10 @@ impl CdldragonflydojiStream {
 #[pyfunction]
 fn cdldragonflydoji_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdldragonflydojiStream> {
@@ -14809,7 +15088,8 @@ fn cdldragonflydoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDRAGONFLYDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            736,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdldragonflydoji_lookback(),
@@ -14925,10 +15205,10 @@ impl CdlengulfingStream {
 #[pyfunction]
 fn cdlengulfing_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlengulfingStream> {
@@ -14936,7 +15216,8 @@ fn cdlengulfing_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLENGULFING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlengulfing_lookback(),
@@ -15052,10 +15333,10 @@ impl CdleveningdojistarStream {
 #[pyfunction]
 fn cdleveningdojistar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -15064,7 +15345,8 @@ fn cdleveningdojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLEVENINGDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -15192,10 +15474,10 @@ impl CdleveningstarStream {
 #[pyfunction]
 fn cdleveningstar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -15204,7 +15486,8 @@ fn cdleveningstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLEVENINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_429,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -15326,10 +15609,10 @@ impl CdlgapsidesidewhiteStream {
 #[pyfunction]
 fn cdlgapsidesidewhite_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlgapsidesidewhiteStream> {
@@ -15337,7 +15620,8 @@ fn cdlgapsidesidewhite_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLGAPSIDESIDEWHITE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlgapsidesidewhite_lookback(),
@@ -15453,10 +15737,10 @@ impl CdlgravestonedojiStream {
 #[pyfunction]
 fn cdlgravestonedoji_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlgravestonedojiStream> {
@@ -15464,7 +15748,8 @@ fn cdlgravestonedoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLGRAVESTONEDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            715,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlgravestonedoji_lookback(),
@@ -15578,10 +15863,10 @@ impl CdlhammerStream {
 #[pyfunction]
 fn cdlhammer_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhammerStream> {
@@ -15589,7 +15874,8 @@ fn cdlhammer_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHAMMER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            516,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhammer_lookback(),
@@ -15705,10 +15991,10 @@ impl CdlhangingmanStream {
 #[pyfunction]
 fn cdlhangingman_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhangingmanStream> {
@@ -15716,7 +16002,8 @@ fn cdlhangingman_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHANGINGMAN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            500,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhangingman_lookback(),
@@ -15830,10 +16117,10 @@ impl CdlharamiStream {
 #[pyfunction]
 fn cdlharami_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlharamiStream> {
@@ -15841,7 +16128,8 @@ fn cdlharami_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHARAMI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            758,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlharami_lookback(),
@@ -15957,10 +16245,10 @@ impl CdlharamicrossStream {
 #[pyfunction]
 fn cdlharamicross_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlharamicrossStream> {
@@ -15968,7 +16256,8 @@ fn cdlharamicross_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHARAMICROSS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            625,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlharamicross_lookback(),
@@ -16082,10 +16371,10 @@ impl CdlhighwaveStream {
 #[pyfunction]
 fn cdlhighwave_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhighwaveStream> {
@@ -16093,7 +16382,8 @@ fn cdlhighwave_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHIGHWAVE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhighwave_lookback(),
@@ -16207,10 +16497,10 @@ impl CdlhikkakeStream {
 #[pyfunction]
 fn cdlhikkake_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhikkakeStream> {
@@ -16218,7 +16508,8 @@ fn cdlhikkake_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHIKKAKE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_852,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhikkake_lookback(),
@@ -16334,10 +16625,10 @@ impl CdlhikkakemodStream {
 #[pyfunction]
 fn cdlhikkakemod_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhikkakemodStream> {
@@ -16345,7 +16636,8 @@ fn cdlhikkakemod_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHIKKAKEMOD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            863,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhikkakemod_lookback(),
@@ -16461,10 +16753,10 @@ impl CdlhomingpigeonStream {
 #[pyfunction]
 fn cdlhomingpigeon_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlhomingpigeonStream> {
@@ -16472,7 +16764,8 @@ fn cdlhomingpigeon_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHOMINGPIGEON",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlhomingpigeon_lookback(),
@@ -16588,10 +16881,10 @@ impl Cdlidentical3crowsStream {
 #[pyfunction]
 fn cdlidentical3crows_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdlidentical3crowsStream> {
@@ -16599,7 +16892,8 @@ fn cdlidentical3crows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLIDENTICAL3CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_112,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlidentical3crows_lookback(),
@@ -16713,10 +17007,10 @@ impl CdlinneckStream {
 #[pyfunction]
 fn cdlinneck_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlinneckStream> {
@@ -16724,7 +17018,8 @@ fn cdlinneck_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLINNECK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_273,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlinneck_lookback(),
@@ -16840,10 +17135,10 @@ impl CdlinvertedhammerStream {
 #[pyfunction]
 fn cdlinvertedhammer_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlinvertedhammerStream> {
@@ -16851,7 +17146,8 @@ fn cdlinvertedhammer_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLINVERTEDHAMMER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlinvertedhammer_lookback(),
@@ -16965,10 +17261,10 @@ impl CdlkickingStream {
 #[pyfunction]
 fn cdlkicking_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlkickingStream> {
@@ -16976,7 +17272,8 @@ fn cdlkicking_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLKICKING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            863,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlkicking_lookback(),
@@ -17092,10 +17389,10 @@ impl CdlkickingbylengthStream {
 #[pyfunction]
 fn cdlkickingbylength_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlkickingbylengthStream> {
@@ -17103,7 +17400,8 @@ fn cdlkickingbylength_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLKICKINGBYLENGTH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            848,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlkickingbylength_lookback(),
@@ -17219,10 +17517,10 @@ impl CdlladderbottomStream {
 #[pyfunction]
 fn cdlladderbottom_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlladderbottomStream> {
@@ -17230,7 +17528,8 @@ fn cdlladderbottom_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLADDERBOTTOM",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlladderbottom_lookback(),
@@ -17346,10 +17645,10 @@ impl CdllongleggeddojiStream {
 #[pyfunction]
 fn cdllongleggeddoji_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdllongleggeddojiStream> {
@@ -17357,7 +17656,8 @@ fn cdllongleggeddoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLONGLEGGEDDOJI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdllongleggeddoji_lookback(),
@@ -17471,10 +17771,10 @@ impl CdllonglineStream {
 #[pyfunction]
 fn cdllongline_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdllonglineStream> {
@@ -17482,7 +17782,8 @@ fn cdllongline_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLONGLINE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            532,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdllongline_lookback(),
@@ -17596,10 +17897,10 @@ impl CdlmarubozuStream {
 #[pyfunction]
 fn cdlmarubozu_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlmarubozuStream> {
@@ -17607,7 +17908,8 @@ fn cdlmarubozu_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMARUBOZU",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            747,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlmarubozu_lookback(),
@@ -17723,10 +18025,10 @@ impl CdlmatchinglowStream {
 #[pyfunction]
 fn cdlmatchinglow_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlmatchinglowStream> {
@@ -17734,7 +18036,8 @@ fn cdlmatchinglow_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMATCHINGLOW",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_389,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlmatchinglow_lookback(),
@@ -17848,10 +18151,10 @@ impl CdlmatholdStream {
 #[pyfunction]
 fn cdlmathold_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -17860,7 +18163,8 @@ fn cdlmathold_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMATHOLD",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_064,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -17982,10 +18286,10 @@ impl CdlmorningdojistarStream {
 #[pyfunction]
 fn cdlmorningdojistar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -17994,7 +18298,8 @@ fn cdlmorningdojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMORNINGDOJISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_429,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -18122,10 +18427,10 @@ impl CdlmorningstarStream {
 #[pyfunction]
 fn cdlmorningstar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     penetration: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -18134,7 +18439,8 @@ fn cdlmorningstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMORNINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "penetration",
@@ -18254,10 +18560,10 @@ impl CdlonneckStream {
 #[pyfunction]
 fn cdlonneck_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlonneckStream> {
@@ -18265,7 +18571,8 @@ fn cdlonneck_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLONNECK",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_174,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlonneck_lookback(),
@@ -18379,10 +18686,10 @@ impl CdlpiercingStream {
 #[pyfunction]
 fn cdlpiercing_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlpiercingStream> {
@@ -18390,7 +18697,8 @@ fn cdlpiercing_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLPIERCING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlpiercing_lookback(),
@@ -18506,10 +18814,10 @@ impl CdlrickshawmanStream {
 #[pyfunction]
 fn cdlrickshawman_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlrickshawmanStream> {
@@ -18517,7 +18825,8 @@ fn cdlrickshawman_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLRICKSHAWMAN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            538,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlrickshawman_lookback(),
@@ -18633,10 +18942,10 @@ impl Cdlrisefall3methodsStream {
 #[pyfunction]
 fn cdlrisefall3methods_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdlrisefall3methodsStream> {
@@ -18644,7 +18953,8 @@ fn cdlrisefall3methods_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLRISEFALL3METHODS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            834,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlrisefall3methods_lookback(),
@@ -18760,10 +19070,10 @@ impl CdlseparatinglinesStream {
 #[pyfunction]
 fn cdlseparatinglines_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlseparatinglinesStream> {
@@ -18771,7 +19081,8 @@ fn cdlseparatinglines_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSEPARATINGLINES",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            944,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlseparatinglines_lookback(),
@@ -18887,10 +19198,10 @@ impl CdlshootingstarStream {
 #[pyfunction]
 fn cdlshootingstar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlshootingstarStream> {
@@ -18898,7 +19209,8 @@ fn cdlshootingstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSHOOTINGSTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_087,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlshootingstar_lookback(),
@@ -19014,10 +19326,10 @@ impl CdlshortlineStream {
 #[pyfunction]
 fn cdlshortline_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlshortlineStream> {
@@ -19025,7 +19337,8 @@ fn cdlshortline_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSHORTLINE",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            633,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlshortline_lookback(),
@@ -19141,10 +19454,10 @@ impl CdlspinningtopStream {
 #[pyfunction]
 fn cdlspinningtop_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlspinningtopStream> {
@@ -19152,7 +19465,8 @@ fn cdlspinningtop_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSPINNINGTOP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlspinningtop_lookback(),
@@ -19268,10 +19582,10 @@ impl CdlstalledpatternStream {
 #[pyfunction]
 fn cdlstalledpattern_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlstalledpatternStream> {
@@ -19279,7 +19593,8 @@ fn cdlstalledpattern_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSTALLEDPATTERN",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            658,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlstalledpattern_lookback(),
@@ -19395,10 +19710,10 @@ impl CdlsticksandwichStream {
 #[pyfunction]
 fn cdlsticksandwich_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlsticksandwichStream> {
@@ -19406,7 +19721,8 @@ fn cdlsticksandwich_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSTICKSANDWICH",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_516,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlsticksandwich_lookback(),
@@ -19520,10 +19836,10 @@ impl CdltakuriStream {
 #[pyfunction]
 fn cdltakuri_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdltakuriStream> {
@@ -19531,7 +19847,8 @@ fn cdltakuri_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTAKURI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltakuri_lookback(),
@@ -19647,10 +19964,10 @@ impl CdltasukigapStream {
 #[pyfunction]
 fn cdltasukigap_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdltasukigapStream> {
@@ -19658,7 +19975,8 @@ fn cdltasukigap_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTASUKIGAP",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltasukigap_lookback(),
@@ -19774,10 +20092,10 @@ impl CdlthrustingStream {
 #[pyfunction]
 fn cdlthrusting_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdlthrustingStream> {
@@ -19785,7 +20103,8 @@ fn cdlthrusting_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTHRUSTING",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            2_000,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlthrusting_lookback(),
@@ -19899,10 +20218,10 @@ impl CdltristarStream {
 #[pyfunction]
 fn cdltristar_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CdltristarStream> {
@@ -19910,7 +20229,8 @@ fn cdltristar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTRISTAR",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_283,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdltristar_lookback(),
@@ -20026,10 +20346,10 @@ impl Cdlunique3riverStream {
 #[pyfunction]
 fn cdlunique3river_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdlunique3riverStream> {
@@ -20037,7 +20357,8 @@ fn cdlunique3river_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLUNIQUE3RIVER",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_283,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlunique3river_lookback(),
@@ -20153,10 +20474,10 @@ impl Cdlupsidegap2crowsStream {
 #[pyfunction]
 fn cdlupsidegap2crows_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdlupsidegap2crowsStream> {
@@ -20164,7 +20485,8 @@ fn cdlupsidegap2crows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLUPSIDEGAP2CROWS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            794,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlupsidegap2crows_lookback(),
@@ -20280,10 +20602,10 @@ impl Cdlxsidegap3methodsStream {
 #[pyfunction]
 fn cdlxsidegap3methods_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Cdlxsidegap3methodsStream> {
@@ -20291,7 +20613,8 @@ fn cdlxsidegap3methods_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLXSIDEGAP3METHODS",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_250,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cdlxsidegap3methods_lookback(),
@@ -20377,7 +20700,7 @@ impl CeilStream {
 #[pyfunction]
 fn ceil_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CeilStream> {
@@ -20385,7 +20708,8 @@ fn ceil_stream(
         let (inner, begin) = stream::open(
             py,
             "CEIL",
-            vec![owned(real)],
+            22_728,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ceil_lookback(),
@@ -20468,7 +20792,7 @@ impl CgStream {
 #[pyfunction]
 fn cg_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -20477,7 +20801,8 @@ fn cg_stream(
         let (inner, begin) = stream::open(
             py,
             "CG",
-            vec![owned(real)],
+            1_613,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -20581,9 +20906,9 @@ impl ChopStream {
 #[pyfunction]
 fn chop_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -20592,7 +20917,8 @@ fn chop_stream(
         let (inner, begin) = stream::open(
             py,
             "CHOP",
-            vec![owned(high), owned(low), owned(close)],
+            209,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -20700,9 +21026,9 @@ impl ChoptrStream {
 #[pyfunction]
 fn choptr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -20711,7 +21037,8 @@ fn choptr_stream(
         let (inner, begin) = stream::open(
             py,
             "CHOPTR",
-            vec![owned(high), owned(low), owned(close)],
+            209,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -20819,9 +21146,9 @@ impl CkspStream {
 #[pyfunction]
 fn cksp_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     multiplier: call::Real,
     stopperiod: call::Int,
@@ -20832,7 +21159,8 @@ fn cksp_stream(
         let (inner, begin) = stream::open(
             py,
             "CKSP",
-            vec![owned(high), owned(low), owned(close)],
+            820,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -20971,10 +21299,10 @@ impl CmfStream {
 #[pyfunction]
 fn cmf_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -20983,7 +21311,8 @@ fn cmf_stream(
         let (inner, begin) = stream::open(
             py,
             "CMF",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -21075,7 +21404,7 @@ impl CmoStream {
 #[pyfunction]
 fn cmo_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -21084,7 +21413,8 @@ fn cmo_stream(
         let (inner, begin) = stream::open(
             py,
             "CMO",
-            vec![owned(real)],
+            1_563,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -21176,7 +21506,7 @@ impl CmouStream {
 #[pyfunction]
 fn cmou_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -21185,7 +21515,8 @@ fn cmou_stream(
         let (inner, begin) = stream::open(
             py,
             "CMOU",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -21281,7 +21612,7 @@ impl CoppockStream {
 #[pyfunction]
 fn coppock_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     wmaperiod: call::Int,
     roc1period: call::Int,
     roc2period: call::Int,
@@ -21292,7 +21623,8 @@ fn coppock_stream(
         let (inner, begin) = stream::open(
             py,
             "COPPOCK",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -21414,8 +21746,8 @@ impl CorrelStream {
 #[pyfunction]
 fn correl_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -21424,7 +21756,8 @@ fn correl_stream(
         let (inner, begin) = stream::open(
             py,
             "CORREL",
-            vec![owned(real0), owned(real1)],
+            1_021,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -21516,7 +21849,7 @@ impl CosStream {
 #[pyfunction]
 fn cos_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CosStream> {
@@ -21524,7 +21857,8 @@ fn cos_stream(
         let (inner, begin) = stream::open(
             py,
             "COS",
-            vec![owned(real)],
+            1_021,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cos_lookback(),
@@ -21607,7 +21941,7 @@ impl CoshStream {
 #[pyfunction]
 fn cosh_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CoshStream> {
@@ -21615,7 +21949,8 @@ fn cosh_stream(
         let (inner, begin) = stream::open(
             py,
             "COSH",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cosh_lookback(),
@@ -21698,7 +22033,7 @@ impl CrsiStream {
 #[pyfunction]
 fn crsi_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     streakperiod: call::Int,
     rankperiod: call::Int,
@@ -21709,7 +22044,8 @@ fn crsi_stream(
         let (inner, begin) = stream::open(
             py,
             "CRSI",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -21822,7 +22158,7 @@ impl CtiStream {
 #[pyfunction]
 fn cti_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -21831,7 +22167,8 @@ fn cti_stream(
         let (inner, begin) = stream::open(
             py,
             "CTI",
-            vec![owned(real)],
+            1_516,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -21927,7 +22264,7 @@ impl CumsumStream {
 #[pyfunction]
 fn cumsum_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<CumsumStream> {
@@ -21935,7 +22272,8 @@ fn cumsum_stream(
         let (inner, begin) = stream::open(
             py,
             "CUMSUM",
-            vec![owned(real)],
+            5_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.cumsum_lookback(),
@@ -22018,8 +22356,8 @@ impl CviStream {
 #[pyfunction]
 fn cvi_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     rocperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -22029,7 +22367,8 @@ fn cvi_stream(
         let (inner, begin) = stream::open(
             py,
             "CVI",
-            vec![owned(high), owned(low)],
+            3_334,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -22130,7 +22469,7 @@ impl DemaStream {
 #[pyfunction]
 fn dema_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22139,7 +22478,8 @@ fn dema_stream(
         let (inner, begin) = stream::open(
             py,
             "DEMA",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -22236,8 +22576,8 @@ impl DivStream {
 #[pyfunction]
 fn div_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<DivStream> {
@@ -22245,7 +22585,8 @@ fn div_stream(
         let (inner, begin) = stream::open(
             py,
             "DIV",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.div_lookback(),
@@ -22339,8 +22680,8 @@ impl DonchianStream {
 #[pyfunction]
 fn donchian_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22349,7 +22690,8 @@ fn donchian_stream(
         let (inner, begin) = stream::open(
             py,
             "DONCHIAN",
-            vec![owned(high), owned(low)],
+            807,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -22441,7 +22783,7 @@ impl DoscStream {
 #[pyfunction]
 fn dosc_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     firstperiod: call::Int,
     secondperiod: call::Int,
@@ -22453,7 +22795,8 @@ fn dosc_stream(
         let (inner, begin) = stream::open(
             py,
             "DOSC",
-            vec![owned(real)],
+            1_389,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -22581,7 +22924,7 @@ impl DpoStream {
 #[pyfunction]
 fn dpo_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22590,7 +22933,8 @@ fn dpo_stream(
         let (inner, begin) = stream::open(
             py,
             "DPO",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -22694,9 +23038,9 @@ impl DxStream {
 #[pyfunction]
 fn dx_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22705,7 +23049,8 @@ fn dx_stream(
         let (inner, begin) = stream::open(
             py,
             "DX",
-            vec![owned(high), owned(low), owned(close)],
+            1_516,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -22802,8 +23147,8 @@ impl EfiStream {
 #[pyfunction]
 fn efi_stream(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22812,7 +23157,8 @@ fn efi_stream(
         let (inner, begin) = stream::open(
             py,
             "EFI",
-            vec![owned(close), owned(volume)],
+            3_847,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -22904,7 +23250,7 @@ impl EmaStream {
 #[pyfunction]
 fn ema_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -22913,7 +23259,8 @@ fn ema_stream(
         let (inner, begin) = stream::open(
             py,
             "EMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -23017,9 +23364,9 @@ impl EmvStream {
 #[pyfunction]
 fn emv_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     volumedivisor: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -23029,7 +23376,8 @@ fn emv_stream(
         let (inner, begin) = stream::open(
             py,
             "EMV",
-            vec![owned(high), owned(low), owned(volume)],
+            2_381,
+            vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -23136,7 +23484,7 @@ impl ErStream {
 #[pyfunction]
 fn er_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -23145,7 +23493,8 @@ fn er_stream(
         let (inner, begin) = stream::open(
             py,
             "ER",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -23253,9 +23602,9 @@ impl EriStream {
 #[pyfunction]
 fn eri_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -23264,7 +23613,8 @@ fn eri_stream(
         let (inner, begin) = stream::open(
             py,
             "ERI",
-            vec![owned(high), owned(low), owned(close)],
+            2_942,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -23356,7 +23706,7 @@ impl ExpStream {
 #[pyfunction]
 fn exp_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<ExpStream> {
@@ -23364,7 +23714,8 @@ fn exp_stream(
         let (inner, begin) = stream::open(
             py,
             "EXP",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.exp_lookback(),
@@ -23451,8 +23802,8 @@ impl FisherStream {
 #[pyfunction]
 fn fisher_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -23461,7 +23812,8 @@ fn fisher_stream(
         let (inner, begin) = stream::open(
             py,
             "FISHER",
-            vec![owned(high), owned(low)],
+            500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -23557,7 +23909,7 @@ impl FloorStream {
 #[pyfunction]
 fn floor_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<FloorStream> {
@@ -23565,7 +23917,8 @@ fn floor_stream(
         let (inner, begin) = stream::open(
             py,
             "FLOOR",
-            vec![owned(real)],
+            23_810,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.floor_lookback(),
@@ -23648,7 +24001,7 @@ impl FoscStream {
 #[pyfunction]
 fn fosc_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -23657,7 +24010,8 @@ fn fosc_stream(
         let (inner, begin) = stream::open(
             py,
             "FOSC",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -23753,8 +24107,8 @@ impl FractalStream {
 #[pyfunction]
 fn fractal_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     leftbars: call::Int,
     rightbars: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -23764,7 +24118,8 @@ fn fractal_stream(
         let (inner, begin) = stream::open(
             py,
             "FRACTAL",
-            vec![owned(high), owned(low)],
+            944,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -23869,8 +24224,8 @@ impl FramaStream {
 #[pyfunction]
 fn frama_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -23879,7 +24234,8 @@ fn frama_stream(
         let (inner, begin) = stream::open(
             py,
             "FRAMA",
-            vec![owned(high), owned(low)],
+            358,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -24004,10 +24360,10 @@ impl HaStream {
 #[pyfunction]
 fn ha_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HaStream> {
@@ -24015,7 +24371,8 @@ fn ha_stream(
         let (inner, begin) = stream::open(
             py,
             "HA",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            1_786,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ha_lookback(),
@@ -24101,7 +24458,7 @@ impl HmaStream {
 #[pyfunction]
 fn hma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -24110,7 +24467,8 @@ fn hma_stream(
         let (inner, begin) = stream::open(
             py,
             "HMA",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -24206,7 +24564,7 @@ impl HtDcperiodStream {
 #[pyfunction]
 fn ht_dcperiod_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtDcperiodStream> {
@@ -24214,7 +24572,8 @@ fn ht_dcperiod_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_DCPERIOD",
-            vec![owned(real)],
+            107,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_dcperiod_lookback(),
@@ -24301,7 +24660,7 @@ impl HtDcphaseStream {
 #[pyfunction]
 fn ht_dcphase_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtDcphaseStream> {
@@ -24309,7 +24668,8 @@ fn ht_dcphase_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_DCPHASE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_dcphase_lookback(),
@@ -24396,7 +24756,7 @@ impl HtPhasorStream {
 #[pyfunction]
 fn ht_phasor_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtPhasorStream> {
@@ -24404,7 +24764,8 @@ fn ht_phasor_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_PHASOR",
-            vec![owned(real)],
+            109,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_phasor_lookback(),
@@ -24491,7 +24852,7 @@ impl HtSineStream {
 #[pyfunction]
 fn ht_sine_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtSineStream> {
@@ -24499,7 +24860,8 @@ fn ht_sine_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_SINE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_sine_lookback(),
@@ -24588,7 +24950,7 @@ impl HtTrendlineStream {
 #[pyfunction]
 fn ht_trendline_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtTrendlineStream> {
@@ -24596,7 +24958,8 @@ fn ht_trendline_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_TRENDLINE",
-            vec![owned(real)],
+            67,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_trendline_lookback(),
@@ -24685,7 +25048,7 @@ impl HtTrendmodeStream {
 #[pyfunction]
 fn ht_trendmode_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<HtTrendmodeStream> {
@@ -24693,7 +25056,8 @@ fn ht_trendmode_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_TRENDMODE",
-            vec![owned(real)],
+            32,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ht_trendmode_lookback(),
@@ -24788,9 +25152,9 @@ impl IbsStream {
 #[pyfunction]
 fn ibs_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<IbsStream> {
@@ -24798,7 +25162,8 @@ fn ibs_stream(
         let (inner, begin) = stream::open(
             py,
             "IBS",
-            vec![owned(high), owned(low), owned(close)],
+            11_364,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ibs_lookback(),
@@ -24893,8 +25258,8 @@ impl IchimokuStream {
 #[pyfunction]
 fn ichimoku_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     tenkanperiod: call::Int,
     kijunperiod: call::Int,
     senkoubperiod: call::Int,
@@ -24905,7 +25270,8 @@ fn ichimoku_stream(
         let (inner, begin) = stream::open(
             py,
             "ICHIMOKU",
-            vec![owned(high), owned(low)],
+            725,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -25026,8 +25392,8 @@ impl ImiStream {
 #[pyfunction]
 fn imi_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -25036,7 +25402,8 @@ fn imi_stream(
         let (inner, begin) = stream::open(
             py,
             "IMI",
-            vec![owned(open), owned(close)],
+            685,
+            vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -25128,7 +25495,7 @@ impl KamaStream {
 #[pyfunction]
 fn kama_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -25137,7 +25504,8 @@ fn kama_stream(
         let (inner, begin) = stream::open(
             py,
             "KAMA",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -25249,9 +25617,9 @@ impl KcStream {
 #[pyfunction]
 fn kc_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     atrperiod: call::Int,
     nbdev: call::Real,
@@ -25262,7 +25630,8 @@ fn kc_stream(
         let (inner, begin) = stream::open(
             py,
             "KC",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -25397,9 +25766,9 @@ impl KdjStream {
 #[pyfunction]
 fn kdj_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     slowk_period: call::Int,
     slowk_matype: call::Int,
@@ -25412,7 +25781,8 @@ fn kdj_stream(
         let (inner, begin) = stream::open(
             py,
             "KDJ",
-            vec![owned(high), owned(low), owned(close)],
+            633,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -25555,7 +25925,7 @@ impl KstStream {
 #[pyfunction]
 fn kst_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     roc1period: call::Int,
     roc2period: call::Int,
     roc3period: call::Int,
@@ -25572,7 +25942,8 @@ fn kst_stream(
         let (inner, begin) = stream::open(
             py,
             "KST",
-            vec![owned(real)],
+            1_137,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -25749,7 +26120,7 @@ impl KstextStream {
 #[pyfunction]
 fn kstext_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     roc1period: call::Int,
     roc2period: call::Int,
     roc3period: call::Int,
@@ -25768,7 +26139,8 @@ fn kstext_stream(
         let (inner, begin) = stream::open(
             py,
             "KSTEXT",
-            vec![owned(real)],
+            385,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -25963,7 +26335,7 @@ impl KurtosisStream {
 #[pyfunction]
 fn kurtosis_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -25972,7 +26344,8 @@ fn kurtosis_stream(
         let (inner, begin) = stream::open(
             py,
             "KURTOSIS",
-            vec![owned(real)],
+            1_064,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -26092,10 +26465,10 @@ impl KvoStream {
 #[pyfunction]
 fn kvo_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -26106,7 +26479,8 @@ fn kvo_stream(
         let (inner, begin) = stream::open(
             py,
             "KVO",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            1_667,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -26226,7 +26600,7 @@ impl LinearregStream {
 #[pyfunction]
 fn linearreg_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -26235,7 +26609,8 @@ fn linearreg_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG",
-            vec![owned(real)],
+            2_273,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -26333,7 +26708,7 @@ impl LinearregAngleStream {
 #[pyfunction]
 fn linearreg_angle_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -26342,7 +26717,8 @@ fn linearreg_angle_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG_ANGLE",
-            vec![owned(real)],
+            1_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -26440,7 +26816,7 @@ impl LinearregInterceptStream {
 #[pyfunction]
 fn linearreg_intercept_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -26449,7 +26825,8 @@ fn linearreg_intercept_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG_INTERCEPT",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -26547,7 +26924,7 @@ impl LinearregSlopeStream {
 #[pyfunction]
 fn linearreg_slope_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -26556,7 +26933,8 @@ fn linearreg_slope_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG_SLOPE",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -26648,7 +27026,7 @@ impl LnStream {
 #[pyfunction]
 fn ln_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<LnStream> {
@@ -26656,7 +27034,8 @@ fn ln_stream(
         let (inner, begin) = stream::open(
             py,
             "LN",
-            vec![owned(real)],
+            1_852,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.ln_lookback(),
@@ -26743,7 +27122,7 @@ impl Log10Stream {
 #[pyfunction]
 fn log10_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<Log10Stream> {
@@ -26751,7 +27130,8 @@ fn log10_stream(
         let (inner, begin) = stream::open(
             py,
             "LOG10",
-            vec![owned(real)],
+            1_667,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.log10_lookback(),
@@ -26834,7 +27214,7 @@ impl MaStream {
 #[pyfunction]
 fn ma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     matype: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -26844,7 +27224,8 @@ fn ma_stream(
         let (inner, begin) = stream::open(
             py,
             "MA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -26953,7 +27334,7 @@ impl MacdStream {
 #[pyfunction]
 fn macd_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     signalperiod: call::Int,
@@ -26964,7 +27345,8 @@ fn macd_stream(
         let (inner, begin) = stream::open(
             py,
             "MACD",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -27085,7 +27467,7 @@ impl MacdextStream {
 #[pyfunction]
 fn macdext_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     fastmatype: call::Int,
     slowperiod: call::Int,
@@ -27099,7 +27481,8 @@ fn macdext_stream(
         let (inner, begin) = stream::open(
             py,
             "MACDEXT",
-            vec![owned(real)],
+            736,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -27253,7 +27636,7 @@ impl MacdfixStream {
 #[pyfunction]
 fn macdfix_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     signalperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -27262,7 +27645,8 @@ fn macdfix_stream(
         let (inner, begin) = stream::open(
             py,
             "MACDFIX",
-            vec![owned(real)],
+            2_000,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "signalperiod",
@@ -27358,7 +27742,7 @@ impl MamaStream {
 #[pyfunction]
 fn mama_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastlimit: call::Real,
     slowlimit: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -27368,7 +27752,8 @@ fn mama_stream(
         let (inner, begin) = stream::open(
             py,
             "MAMA",
-            vec![owned(real)],
+            99,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -27485,9 +27870,9 @@ impl MarketfiStream {
 #[pyfunction]
 fn marketfi_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<MarketfiStream> {
@@ -27495,7 +27880,8 @@ fn marketfi_stream(
         let (inner, begin) = stream::open(
             py,
             "MARKETFI",
-            vec![owned(high), owned(low), owned(volume)],
+            6_667,
+            vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.marketfi_lookback(),
@@ -27585,8 +27971,8 @@ impl MassiStream {
 #[pyfunction]
 fn massi_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -27596,7 +27982,8 @@ fn massi_stream(
         let (inner, begin) = stream::open(
             py,
             "MASSI",
-            vec![owned(high), owned(low)],
+            2_500,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -27702,8 +28089,8 @@ impl MavpStream {
 #[pyfunction]
 fn mavp_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    periods: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    periods: Bound<'_, PyArray1<f64>>,
     minperiod: call::Int,
     maxperiod: call::Int,
     matype: call::Int,
@@ -27714,7 +28101,8 @@ fn mavp_stream(
         let (inner, begin) = stream::open(
             py,
             "MAVP",
-            vec![owned(real), owned(periods)],
+            91,
+            vec![owned(&real)?, owned(&periods)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -27834,7 +28222,7 @@ impl MaxStream {
 #[pyfunction]
 fn max_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -27843,7 +28231,8 @@ fn max_stream(
         let (inner, begin) = stream::open(
             py,
             "MAX",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -27939,7 +28328,7 @@ impl MaxindexStream {
 #[pyfunction]
 fn maxindex_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -27948,7 +28337,8 @@ fn maxindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MAXINDEX",
-            vec![owned(real)],
+            1_191,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28040,7 +28430,7 @@ impl McgdStream {
 #[pyfunction]
 fn mcgd_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28049,7 +28439,8 @@ fn mcgd_stream(
         let (inner, begin) = stream::open(
             py,
             "MCGD",
-            vec![owned(real)],
+            358,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28145,7 +28536,7 @@ impl MedianStream {
 #[pyfunction]
 fn median_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28154,7 +28545,8 @@ fn median_stream(
         let (inner, begin) = stream::open(
             py,
             "MEDIAN",
-            vec![owned(real)],
+            173,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28250,8 +28642,8 @@ impl MedpriceStream {
 #[pyfunction]
 fn medprice_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<MedpriceStream> {
@@ -28259,7 +28651,8 @@ fn medprice_stream(
         let (inner, begin) = stream::open(
             py,
             "MEDPRICE",
-            vec![owned(high), owned(low)],
+            18_519,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.medprice_lookback(),
@@ -28369,10 +28762,10 @@ impl MfiStream {
 #[pyfunction]
 fn mfi_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28381,7 +28774,8 @@ fn mfi_stream(
         let (inner, begin) = stream::open(
             py,
             "MFI",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28477,7 +28871,7 @@ impl MidpointStream {
 #[pyfunction]
 fn midpoint_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28486,7 +28880,8 @@ fn midpoint_stream(
         let (inner, begin) = stream::open(
             py,
             "MIDPOINT",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28582,8 +28977,8 @@ impl MidpriceStream {
 #[pyfunction]
 fn midprice_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28592,7 +28987,8 @@ fn midprice_stream(
         let (inner, begin) = stream::open(
             py,
             "MIDPRICE",
-            vec![owned(high), owned(low)],
+            2_632,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28684,7 +29080,7 @@ impl MinStream {
 #[pyfunction]
 fn min_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28693,7 +29089,8 @@ fn min_stream(
         let (inner, begin) = stream::open(
             py,
             "MIN",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28789,7 +29186,7 @@ impl MinindexStream {
 #[pyfunction]
 fn minindex_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28798,7 +29195,8 @@ fn minindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MININDEX",
-            vec![owned(real)],
+            962,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28894,7 +29292,7 @@ impl MinmaxStream {
 #[pyfunction]
 fn minmax_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -28903,7 +29301,8 @@ fn minmax_stream(
         let (inner, begin) = stream::open(
             py,
             "MINMAX",
-            vec![owned(real)],
+            2_381,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -28999,7 +29398,7 @@ impl MinmaxindexStream {
 #[pyfunction]
 fn minmaxindex_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -29008,7 +29407,8 @@ fn minmaxindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MINMAXINDEX",
-            vec![owned(real)],
+            642,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -29116,9 +29516,9 @@ impl MinusDiStream {
 #[pyfunction]
 fn minus_di_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -29127,7 +29527,8 @@ fn minus_di_stream(
         let (inner, begin) = stream::open(
             py,
             "MINUS_DI",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -29223,8 +29624,8 @@ impl MinusDmStream {
 #[pyfunction]
 fn minus_dm_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -29233,7 +29634,8 @@ fn minus_dm_stream(
         let (inner, begin) = stream::open(
             py,
             "MINUS_DM",
-            vec![owned(high), owned(low)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -29325,7 +29727,7 @@ impl MomStream {
 #[pyfunction]
 fn mom_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -29334,7 +29736,8 @@ fn mom_stream(
         let (inner, begin) = stream::open(
             py,
             "MOM",
-            vec![owned(real)],
+            20_834,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -29431,8 +29834,8 @@ impl MultStream {
 #[pyfunction]
 fn mult_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<MultStream> {
@@ -29440,7 +29843,8 @@ fn mult_stream(
         let (inner, begin) = stream::open(
             py,
             "MULT",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.mult_lookback(),
@@ -29538,9 +29942,9 @@ impl NatrStream {
 #[pyfunction]
 fn natr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -29549,7 +29953,8 @@ fn natr_stream(
         let (inner, begin) = stream::open(
             py,
             "NATR",
-            vec![owned(high), owned(low), owned(close)],
+            3_125,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -29646,8 +30051,8 @@ impl NviStream {
 #[pyfunction]
 fn nvi_stream(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<NviStream> {
@@ -29655,7 +30060,8 @@ fn nvi_stream(
         let (inner, begin) = stream::open(
             py,
             "NVI",
-            vec![owned(close), owned(volume)],
+            2_632,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.nvi_lookback(),
@@ -29746,8 +30152,8 @@ impl ObvStream {
 #[pyfunction]
 fn obv_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<ObvStream> {
@@ -29755,7 +30161,8 @@ fn obv_stream(
         let (inner, begin) = stream::open(
             py,
             "OBV",
-            vec![owned(real), owned(volume)],
+            3_125,
+            vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.obv_lookback(),
@@ -29845,7 +30252,7 @@ impl PercentbStream {
 #[pyfunction]
 fn percentb_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdevup: call::Real,
     nbdevdn: call::Real,
@@ -29857,7 +30264,8 @@ fn percentb_stream(
         let (inner, begin) = stream::open(
             py,
             "PERCENTB",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -29989,7 +30397,7 @@ impl PercentileStream {
 #[pyfunction]
 fn percentile_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     percentile: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -29999,7 +30407,8 @@ fn percentile_stream(
         let (inner, begin) = stream::open(
             py,
             "PERCENTILE",
-            vec![owned(real)],
+            186,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -30104,7 +30513,7 @@ impl PercentrankStream {
 #[pyfunction]
 fn percentrank_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -30113,7 +30522,8 @@ fn percentrank_stream(
         let (inner, begin) = stream::open(
             py,
             "PERCENTRANK",
-            vec![owned(real)],
+            50,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -30221,9 +30631,9 @@ impl PlusDiStream {
 #[pyfunction]
 fn plus_di_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -30232,7 +30642,8 @@ fn plus_di_stream(
         let (inner, begin) = stream::open(
             py,
             "PLUS_DI",
-            vec![owned(high), owned(low), owned(close)],
+            1_191,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -30328,8 +30739,8 @@ impl PlusDmStream {
 #[pyfunction]
 fn plus_dm_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -30338,7 +30749,8 @@ fn plus_dm_stream(
         let (inner, begin) = stream::open(
             py,
             "PLUS_DM",
-            vec![owned(high), owned(low)],
+            1_163,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -30430,7 +30842,7 @@ impl PpoStream {
 #[pyfunction]
 fn ppo_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -30441,7 +30853,8 @@ fn ppo_stream(
         let (inner, begin) = stream::open(
             py,
             "PPO",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -30572,9 +30985,9 @@ impl PsoStream {
 #[pyfunction]
 fn pso_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     emaperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -30584,7 +30997,8 @@ fn pso_stream(
         let (inner, begin) = stream::open(
             py,
             "PSO",
-            vec![owned(high), owned(low), owned(close)],
+            618,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -30696,8 +31110,8 @@ impl PviStream {
 #[pyfunction]
 fn pvi_stream(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<PviStream> {
@@ -30705,7 +31119,8 @@ fn pvi_stream(
         let (inner, begin) = stream::open(
             py,
             "PVI",
-            vec![owned(close), owned(volume)],
+            3_847,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.pvi_lookback(),
@@ -30791,7 +31206,7 @@ impl PvoStream {
 #[pyfunction]
 fn pvo_stream(
     py: Python<'_>,
-    volume: PyReadonlyArray1<'_, f64>,
+    volume: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     matype: call::Int,
@@ -30802,7 +31217,8 @@ fn pvo_stream(
         let (inner, begin) = stream::open(
             py,
             "PVO",
-            vec![owned(volume)],
+            3_334,
+            vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -30926,8 +31342,8 @@ impl PvtStream {
 #[pyfunction]
 fn pvt_stream(
     py: Python<'_>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<PvtStream> {
@@ -30935,7 +31351,8 @@ fn pvt_stream(
         let (inner, begin) = stream::open(
             py,
             "PVT",
-            vec![owned(close), owned(volume)],
+            4_546,
+            vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.pvt_lookback(),
@@ -31030,8 +31447,8 @@ impl QstickStream {
 #[pyfunction]
 fn qstick_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31040,7 +31457,8 @@ fn qstick_stream(
         let (inner, begin) = stream::open(
             py,
             "QSTICK",
-            vec![owned(open), owned(close)],
+            2_500,
+            vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31132,7 +31550,7 @@ impl RmaStream {
 #[pyfunction]
 fn rma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31141,7 +31559,8 @@ fn rma_stream(
         let (inner, begin) = stream::open(
             py,
             "RMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31233,7 +31652,7 @@ impl RocStream {
 #[pyfunction]
 fn roc_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31242,7 +31661,8 @@ fn roc_stream(
         let (inner, begin) = stream::open(
             py,
             "ROC",
-            vec![owned(real)],
+            6_411,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31334,7 +31754,7 @@ impl RocpStream {
 #[pyfunction]
 fn rocp_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31343,7 +31763,8 @@ fn rocp_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCP",
-            vec![owned(real)],
+            6_850,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31435,7 +31856,7 @@ impl RocrStream {
 #[pyfunction]
 fn rocr_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31444,7 +31865,8 @@ fn rocr_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCR",
-            vec![owned(real)],
+            6_850,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31540,7 +31962,7 @@ impl Rocr100Stream {
 #[pyfunction]
 fn rocr100_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31549,7 +31971,8 @@ fn rocr100_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCR100",
-            vec![owned(real)],
+            6_945,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31671,10 +32094,10 @@ impl RogerssatchellStream {
 #[pyfunction]
 fn rogerssatchell_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     annualization: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -31684,7 +32107,8 @@ fn rogerssatchell_stream(
         let (inner, begin) = stream::open(
             py,
             "ROGERSSATCHELL",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            358,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -31792,7 +32216,7 @@ impl RsiStream {
 #[pyfunction]
 fn rsi_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -31801,7 +32225,8 @@ fn rsi_stream(
         let (inner, begin) = stream::open(
             py,
             "RSI",
-            vec![owned(real)],
+            1_471,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -31893,7 +32318,7 @@ impl RviStream {
 #[pyfunction]
 fn rvi_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -31903,7 +32328,8 @@ fn rvi_stream(
         let (inner, begin) = stream::open(
             py,
             "RVI",
-            vec![owned(real)],
+            1_725,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -32004,8 +32430,8 @@ impl RvirStream {
 #[pyfunction]
 fn rvir_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     stddevperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -32015,7 +32441,8 @@ fn rvir_stream(
         let (inner, begin) = stream::open(
             py,
             "RVIR",
-            vec![owned(high), owned(low)],
+            807,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -32116,7 +32543,7 @@ impl RvolStream {
 #[pyfunction]
 fn rvol_stream(
     py: Python<'_>,
-    volume: PyReadonlyArray1<'_, f64>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -32125,7 +32552,8 @@ fn rvol_stream(
         let (inner, begin) = stream::open(
             py,
             "RVOL",
-            vec![owned(volume)],
+            2_632,
+            vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -32217,8 +32645,8 @@ impl SarStream {
 #[pyfunction]
 fn sar_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     acceleration: call::Real,
     maximum: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -32228,7 +32656,8 @@ fn sar_stream(
         let (inner, begin) = stream::open(
             py,
             "SAR",
-            vec![owned(high), owned(low)],
+            1_924,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -32333,8 +32762,8 @@ impl SarextStream {
 #[pyfunction]
 fn sarext_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     startvalue: call::Real,
     offsetonreverse: call::Real,
     accelerationinitlong: call::Real,
@@ -32350,7 +32779,8 @@ fn sarext_stream(
         let (inner, begin) = stream::open(
             py,
             "SAREXT",
-            vec![owned(high), owned(low)],
+            1_852,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -32539,10 +32969,10 @@ impl SiStream {
 #[pyfunction]
 fn si_stream(
     py: Python<'_>,
-    open: PyReadonlyArray1<'_, f64>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    open: Bound<'_, PyArray1<f64>>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     limitmove: call::Real,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -32551,7 +32981,8 @@ fn si_stream(
         let (inner, begin) = stream::open(
             py,
             "SI",
-            vec![owned(open), owned(high), owned(low), owned(close)],
+            3_334,
+            vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "limitmove",
@@ -32643,7 +33074,7 @@ impl SinStream {
 #[pyfunction]
 fn sin_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<SinStream> {
@@ -32651,7 +33082,8 @@ fn sin_stream(
         let (inner, begin) = stream::open(
             py,
             "SIN",
-            vec![owned(real)],
+            1_064,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sin_lookback(),
@@ -32734,7 +33166,7 @@ impl SinhStream {
 #[pyfunction]
 fn sinh_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<SinhStream> {
@@ -32742,7 +33174,8 @@ fn sinh_stream(
         let (inner, begin) = stream::open(
             py,
             "SINH",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sinh_lookback(),
@@ -32825,7 +33258,7 @@ impl SmaStream {
 #[pyfunction]
 fn sma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -32834,7 +33267,8 @@ fn sma_stream(
         let (inner, begin) = stream::open(
             py,
             "SMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -32942,9 +33376,9 @@ impl SmiStream {
 #[pyfunction]
 fn smi_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     fastperiod: call::Int,
     slowperiod: call::Int,
@@ -32956,7 +33390,8 @@ fn smi_stream(
         let (inner, begin) = stream::open(
             py,
             "SMI",
-            vec![owned(high), owned(low), owned(close)],
+            1_021,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33086,7 +33521,7 @@ impl SqrtStream {
 #[pyfunction]
 fn sqrt_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<SqrtStream> {
@@ -33094,7 +33529,8 @@ fn sqrt_stream(
         let (inner, begin) = stream::open(
             py,
             "SQRT",
-            vec![owned(real)],
+            10_870,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sqrt_lookback(),
@@ -33193,9 +33629,9 @@ impl SqzmomStream {
 #[pyfunction]
 fn sqzmom_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     bbperiod: call::Int,
     nbdev: call::Real,
     kcperiod: call::Int,
@@ -33209,7 +33645,8 @@ fn sqzmom_stream(
         let (inner, begin) = stream::open(
             py,
             "SQZMOM",
-            vec![owned(high), owned(low), owned(close)],
+            334,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33357,7 +33794,7 @@ impl StcStream {
 #[pyfunction]
 fn stc_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     fastperiod: call::Int,
     slowperiod: call::Int,
     cycleperiod: call::Int,
@@ -33368,7 +33805,8 @@ fn stc_stream(
         let (inner, begin) = stream::open(
             py,
             "STC",
-            vec![owned(real)],
+            658,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33485,7 +33923,7 @@ impl StddevStream {
 #[pyfunction]
 fn stddev_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdev: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -33495,7 +33933,8 @@ fn stddev_stream(
         let (inner, begin) = stream::open(
             py,
             "STDDEV",
-            vec![owned(real)],
+            1_924,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33612,9 +34051,9 @@ impl StochStream {
 #[pyfunction]
 fn stoch_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     slowk_period: call::Int,
     slowk_matype: call::Int,
@@ -33627,7 +34066,8 @@ fn stoch_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCH",
-            vec![owned(high), owned(low), owned(close)],
+            550,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33782,9 +34222,9 @@ impl StochfStream {
 #[pyfunction]
 fn stochf_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     fastk_period: call::Int,
     fastd_period: call::Int,
     fastd_matype: call::Int,
@@ -33795,7 +34235,8 @@ fn stochf_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCHF",
-            vec![owned(high), owned(low), owned(close)],
+            807,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -33920,7 +34361,7 @@ impl StochrsiStream {
 #[pyfunction]
 fn stochrsi_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     fastk_period: call::Int,
     fastd_period: call::Int,
@@ -33932,7 +34373,8 @@ fn stochrsi_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCHRSI",
-            vec![owned(real)],
+            569,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -34065,8 +34507,8 @@ impl SubStream {
 #[pyfunction]
 fn sub_stream(
     py: Python<'_>,
-    real0: PyReadonlyArray1<'_, f64>,
-    real1: PyReadonlyArray1<'_, f64>,
+    real0: Bound<'_, PyArray1<f64>>,
+    real1: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<SubStream> {
@@ -34074,7 +34516,8 @@ fn sub_stream(
         let (inner, begin) = stream::open(
             py,
             "SUB",
-            vec![owned(real0), owned(real1)],
+            16_667,
+            vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.sub_lookback(),
@@ -34160,7 +34603,7 @@ impl SumStream {
 #[pyfunction]
 fn sum_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -34169,7 +34612,8 @@ fn sum_stream(
         let (inner, begin) = stream::open(
             py,
             "SUM",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -34277,9 +34721,9 @@ impl SupertrendStream {
 #[pyfunction]
 fn supertrend_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     multiplier: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -34289,7 +34733,8 @@ fn supertrend_stream(
         let (inner, begin) = stream::open(
             py,
             "SUPERTREND",
-            vec![owned(high), owned(low), owned(close)],
+            1_563,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -34400,7 +34845,7 @@ impl Swak2phpStream {
 #[pyfunction]
 fn swak_2php_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -34409,7 +34854,8 @@ fn swak_2php_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_2PHP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -34505,7 +34951,7 @@ impl SwakBpStream {
 #[pyfunction]
 fn swak_bp_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     delta: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -34515,7 +34961,8 @@ fn swak_bp_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_BP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -34620,7 +35067,7 @@ impl SwakButterStream {
 #[pyfunction]
 fn swak_butter_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -34629,7 +35076,8 @@ fn swak_butter_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_BUTTER",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -34725,7 +35173,7 @@ impl SwakGaussStream {
 #[pyfunction]
 fn swak_gauss_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -34734,7 +35182,8 @@ fn swak_gauss_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_GAUSS",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -34830,7 +35279,7 @@ impl SwakHpStream {
 #[pyfunction]
 fn swak_hp_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -34839,7 +35288,8 @@ fn swak_hp_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_HP",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -34931,7 +35381,7 @@ impl T3Stream {
 #[pyfunction]
 fn t3_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     vfactor: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -34941,7 +35391,8 @@ fn t3_stream(
         let (inner, begin) = stream::open(
             py,
             "T3",
-            vec![owned(real)],
+            2_778,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -35042,7 +35493,7 @@ impl TanStream {
 #[pyfunction]
 fn tan_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<TanStream> {
@@ -35050,7 +35501,8 @@ fn tan_stream(
         let (inner, begin) = stream::open(
             py,
             "TAN",
-            vec![owned(real)],
+            1_191,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.tan_lookback(),
@@ -35133,7 +35585,7 @@ impl TanhStream {
 #[pyfunction]
 fn tanh_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<TanhStream> {
@@ -35141,7 +35593,8 @@ fn tanh_stream(
         let (inner, begin) = stream::open(
             py,
             "TANH",
-            vec![owned(real)],
+            3_572,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.tanh_lookback(),
@@ -35224,7 +35677,7 @@ impl TemaStream {
 #[pyfunction]
 fn tema_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -35233,7 +35686,8 @@ fn tema_stream(
         let (inner, begin) = stream::open(
             py,
             "TEMA",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -35341,9 +35795,9 @@ impl TrangeStream {
 #[pyfunction]
 fn trange_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<TrangeStream> {
@@ -35351,7 +35805,8 @@ fn trange_stream(
         let (inner, begin) = stream::open(
             py,
             "TRANGE",
-            vec![owned(high), owned(low), owned(close)],
+            10_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.trange_lookback(),
@@ -35441,7 +35896,7 @@ impl TrimaStream {
 #[pyfunction]
 fn trima_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -35450,7 +35905,8 @@ fn trima_stream(
         let (inner, begin) = stream::open(
             py,
             "TRIMA",
-            vec![owned(real)],
+            1_786,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -35542,7 +35998,7 @@ impl TrixStream {
 #[pyfunction]
 fn trix_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -35551,7 +36007,8 @@ fn trix_stream(
         let (inner, begin) = stream::open(
             py,
             "TRIX",
-            vec![owned(real)],
+            3_334,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -35643,7 +36100,7 @@ impl TsfStream {
 #[pyfunction]
 fn tsf_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -35652,7 +36109,8 @@ fn tsf_stream(
         let (inner, begin) = stream::open(
             py,
             "TSF",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -35744,7 +36202,7 @@ impl TsiStream {
 #[pyfunction]
 fn tsi_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     firstperiod: call::Int,
     secondperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -35754,7 +36212,8 @@ fn tsi_stream(
         let (inner, begin) = stream::open(
             py,
             "TSI",
-            vec![owned(real)],
+            3_125,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -35871,9 +36330,9 @@ impl TyppriceStream {
 #[pyfunction]
 fn typprice_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<TyppriceStream> {
@@ -35881,7 +36340,8 @@ fn typprice_stream(
         let (inner, begin) = stream::open(
             py,
             "TYPPRICE",
-            vec![owned(high), owned(low), owned(close)],
+            12_500,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.typprice_lookback(),
@@ -35983,9 +36443,9 @@ impl UltoscStream {
 #[pyfunction]
 fn ultosc_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod1: call::Int,
     timeperiod2: call::Int,
     timeperiod3: call::Int,
@@ -35996,7 +36456,8 @@ fn ultosc_stream(
         let (inner, begin) = stream::open(
             py,
             "ULTOSC",
-            vec![owned(high), owned(low), owned(close)],
+            1_137,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -36111,7 +36572,7 @@ impl VarStream {
 #[pyfunction]
 fn var_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     nbdev: call::Real,
     unstable: Vec<(u32, u32)>,
@@ -36121,7 +36582,8 @@ fn var_stream(
         let (inner, begin) = stream::open(
             py,
             "VAR",
-            vec![owned(real)],
+            2_174,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -36222,7 +36684,7 @@ impl VhfStream {
 #[pyfunction]
 fn vhf_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -36231,7 +36693,8 @@ fn vhf_stream(
         let (inner, begin) = stream::open(
             py,
             "VHF",
-            vec![owned(real)],
+            228,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -36327,7 +36790,7 @@ impl VidyaStream {
 #[pyfunction]
 fn vidya_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     cmoperiod: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -36337,7 +36800,8 @@ fn vidya_stream(
         let (inner, begin) = stream::open(
             py,
             "VIDYA",
-            vec![owned(real)],
+            2_084,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -36454,9 +36918,9 @@ impl VortexStream {
 #[pyfunction]
 fn vortex_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -36465,7 +36929,8 @@ fn vortex_stream(
         let (inner, begin) = stream::open(
             py,
             "VORTEX",
-            vec![owned(high), owned(low), owned(close)],
+            1_352,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -36581,10 +37046,10 @@ impl VwapStream {
 #[pyfunction]
 fn vwap_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<VwapStream> {
@@ -36592,7 +37057,8 @@ fn vwap_stream(
         let (inner, begin) = stream::open(
             py,
             "VWAP",
-            vec![owned(high), owned(low), owned(close), owned(volume)],
+            2_942,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.vwap_lookback(),
@@ -36683,8 +37149,8 @@ impl VwmaStream {
 #[pyfunction]
 fn vwma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
-    volume: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
+    volume: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -36693,7 +37159,8 @@ fn vwma_stream(
         let (inner, begin) = stream::open(
             py,
             "VWMA",
-            vec![owned(real), owned(volume)],
+            2_632,
+            vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -36797,9 +37264,9 @@ impl WadStream {
 #[pyfunction]
 fn wad_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<WadStream> {
@@ -36807,7 +37274,8 @@ fn wad_stream(
         let (inner, begin) = stream::open(
             py,
             "WAD",
-            vec![owned(high), owned(low), owned(close)],
+            5_000,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.wad_lookback(),
@@ -36909,9 +37377,9 @@ impl WavetrendStream {
 #[pyfunction]
 fn wavetrend_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     channelperiod: call::Int,
     averageperiod: call::Int,
     signalperiod: call::Int,
@@ -36922,7 +37390,8 @@ fn wavetrend_stream(
         let (inner, begin) = stream::open(
             py,
             "WAVETREND",
-            vec![owned(high), owned(low), owned(close)],
+            1_667,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -37059,9 +37528,9 @@ impl WclpriceStream {
 #[pyfunction]
 fn wclprice_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
 ) -> PyResult<WclpriceStream> {
@@ -37069,7 +37538,8 @@ fn wclprice_stream(
         let (inner, begin) = stream::open(
             py,
             "WCLPRICE",
-            vec![owned(high), owned(low), owned(close)],
+            13_158,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
             |core| core.wclprice_lookback(),
@@ -37171,9 +37641,9 @@ impl WillrStream {
 #[pyfunction]
 fn willr_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
-    close: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
+    close: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -37182,7 +37652,8 @@ fn willr_stream(
         let (inner, begin) = stream::open(
             py,
             "WILLR",
-            vec![owned(high), owned(low), owned(close)],
+            1_471,
+            vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -37274,7 +37745,7 @@ impl WmaStream {
 #[pyfunction]
 fn wma_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -37283,7 +37754,8 @@ fn wma_stream(
         let (inner, begin) = stream::open(
             py,
             "WMA",
-            vec![owned(real)],
+            2_632,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
@@ -37383,8 +37855,8 @@ impl ZigzagStream {
 #[pyfunction]
 fn zigzag_stream(
     py: Python<'_>,
-    high: PyReadonlyArray1<'_, f64>,
-    low: PyReadonlyArray1<'_, f64>,
+    high: Bound<'_, PyArray1<f64>>,
+    low: Bound<'_, PyArray1<f64>>,
     sensitivity: call::Real,
     mintrendlength: call::Int,
     unstable: Vec<(u32, u32)>,
@@ -37394,7 +37866,8 @@ fn zigzag_stream(
         let (inner, begin) = stream::open(
             py,
             "ZIGZAG",
-            vec![owned(high), owned(low)],
+            2_084,
+            vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
                 call::ParamDesc {
@@ -37499,7 +37972,7 @@ impl ZlemaStream {
 #[pyfunction]
 fn zlema_stream(
     py: Python<'_>,
-    real: PyReadonlyArray1<'_, f64>,
+    real: Bound<'_, PyArray1<f64>>,
     timeperiod: call::Int,
     unstable: Vec<(u32, u32)>,
     candles: Option<Vec<f64>>,
@@ -37508,7 +37981,8 @@ fn zlema_stream(
         let (inner, begin) = stream::open(
             py,
             "ZLEMA",
-            vec![owned(real)],
+            3_847,
+            vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
                 name: "timeperiod",
