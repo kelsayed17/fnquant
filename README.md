@@ -258,9 +258,9 @@ rust-numpy, BSD-2-Clause; PyO3 and others, MIT) are linked into every wheel; the
 For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspace `Cargo.toml`).
 
 1. Bump the pin and run `cargo update -p ta-lib`. Then bump the `ta_lib` version string in
-   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`) and the expectation in `tests/test_module.py`, and run
-   `python scripts/notice.py` to regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is
-   stale).
+   `crates/dump-spec/src/main.rs` (it becomes `TA_LIB_VERSION`), the expectation in `tests/test_module.py` and the
+   version in this README's first line and at the top of this section, and run `python scripts/notice.py` to
+   regenerate `NOTICE` (any linked crate's licence; `scripts/check.sh` fails while it is stale).
 2. `dump-spec` carries a hand list of the crate's 33 unstable ids, because `FuncUnstId` is not iterable. Check it
    against `FuncUnstId` in the new version.
 3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
@@ -270,7 +270,8 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
    staged). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
    sets where its calls release the GIL), and `python scripts/gen.py` again.
-5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
-   README's Speed section) to the Python ta-lib of the same TA-Lib version.
-6. Review the diff (new or changed functions, parameters, `reads`), stage the regenerated files (`git add`), and run
-   `scripts/check.sh`.
+5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, this
+   README's Speed section and CONTRIBUTING's pinned tools) to the Python ta-lib of the same TA-Lib version.
+6. Rewrite the public API snapshot, which holds `TA_LIB_VERSION` and every signature:
+   `FNQUANT_UPDATE_API=1 pytest tests/test_public_api.py`. Review the diff (new or changed functions, parameters,
+   `reads`, the snapshot), stage the regenerated files (`git add`), and run `scripts/check.sh`.

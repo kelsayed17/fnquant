@@ -1,7 +1,8 @@
 # fnquant: TA-Lib's Rust crate for Python, as plain functions, streams and an fnloom graph
 
-Status: design, awaiting approval. Date: 2026-11-27. This replaces the 2026-11-23 "talib graph mirror" design in
-fnquant-kernels, which is abandoned. Once approved, this document becomes the first commit of the new repo.
+Status: the design that 0.1.0 and 0.2.0 were built from, written on 2026-11-27. It is not kept up to date: the README
+describes what shipped, and where the two differ, the README is right. This design replaced the 2026-11-23 "talib
+graph mirror" design in fnquant-kernels, which is abandoned.
 
 ## Intent
 
