@@ -301,9 +301,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 
 ### Platforms and releases
 
-- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64, each for 3.14,
-  3.14t, 3.15 and 3.15t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the fidelity suite
-  where it is built.
+- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64 and arm64, each
+  for 3.14, 3.14t, 3.15 and 3.15t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the
+  fidelity suite where it is built.
 - `fnquant`'s version is its own. `TA_LIB_VERSION` names the crate. A crate upgrade is a minor bump before 1.0 and its
   release notes list what the crate changed.
 - The version lives in `Cargo.toml` only.

@@ -18,8 +18,8 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 ```
 
 Python 3.14 and 3.15, each with its free-threaded build (3.14t, 3.15t). Wheels cover Linux (glibc and musl) on x86_64
-and arm64, macOS on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust
-toolchain.
+and arm64, macOS on arm64 and x86_64, and Windows on x86_64 and arm64; elsewhere pip builds from source, which needs
+a Rust toolchain.
 
 Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when that is long enough to
 repay it, so threads run them in parallel on long series; the free-threaded builds run every call in parallel. The
