@@ -6,6 +6,13 @@ SPEC = json.loads((Path(__file__).parent.parent / "scripts" / "spec.json").read_
 FUNCS = {f["py"]: f for f in SPEC["functions"]}
 
 
+def test_costs_cover_every_function() -> None:
+    """`scripts/costs.json` has each function's cost per bar, from which gen.py sets where its calls release the GIL."""
+    costs = json.loads((Path(__file__).parent.parent / "scripts" / "costs.json").read_text())
+    assert set(costs) == {f["name"] for f in SPEC["functions"]}
+    assert all(cost > 0 for cost in costs.values())
+
+
 def test_count() -> None:
     assert len(SPEC["functions"]) == 237
     assert len(FUNCS) == 237

@@ -2,7 +2,7 @@
 
 import operator
 from collections.abc import Mapping
-from dataclasses import astuple
+from dataclasses import fields
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -14,8 +14,14 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 
+# numpy's float64 dtype, in native byte order: an array of it has this very object as its dtype.
+FLOAT64 = np.dtype(np.float64)
+
+
 def doubles(x: object, function: str, name: str) -> NDArray[np.float64]:
     """`x` as a 1-D float64 array; numpy's refusal of it, or a shape that is not 1-D, names `function` and `name`."""
+    if type(x) is np.ndarray and x.dtype is FLOAT64 and x.ndim == 1:  # already one: what most calls pass
+        return x  # ty: ignore[invalid-explicit-return]  # its dtype is checked: a cast would cost a call
     if x is None:
         msg = f"{function}: {name} must be a 1-D array of numbers, got None"
         raise TypeError(msg)
@@ -30,7 +36,7 @@ def doubles(x: object, function: str, name: str) -> NDArray[np.float64]:
     return a
 
 
-def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> list[tuple[int, int]]:
+def unstable_pairs(function: str, reads: tuple[str, ...], unstable: object) -> list[tuple[int, int]]:
     """The `(crate id, period)` pairs of an `unstable` mapping, checked as the integer parameters are.
 
     `None` is no settings, and anything but a mapping a `TypeError`. A key the function does not read, or an id given
@@ -68,6 +74,11 @@ def unstable_pairs(function: str, reads: frozenset[str], unstable: object) -> li
     return [(UnstableId[name].value, period) for name, period in pairs.items()]
 
 
+# The settings' names in field order. `dataclasses.astuple` would deep-copy each setting first, which took ten times
+# as long as the call it configures.
+CANDLE_FIELDS = tuple(field.name for field in fields(CandleSettings))
+
+
 def candle_tuple(function: str, candles: CandleSettings | None) -> tuple[float, ...] | None:
     """The 33 numbers (range type, average period, factor per setting) in crate order, or None for the defaults."""
     if candles is None:
@@ -76,6 +87,7 @@ def candle_tuple(function: str, candles: CandleSettings | None) -> tuple[float, 
         msg = f"{function}: candles must be a CandleSettings, got {type(candles).__name__}"
         raise TypeError(msg)
     numbers: list[float] = []
-    for range_type, avg_period, factor in astuple(candles):  # in field order, which is the crate's
+    for name in CANDLE_FIELDS:  # in field order, which is the crate's
+        range_type, avg_period, factor = getattr(candles, name)
         numbers += (int(range_type), avg_period, factor)
     return tuple(numbers)

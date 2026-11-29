@@ -1,5 +1,5 @@
 //! The batch driver every generated function goes through: leading-NaN skip, full-length outputs, the GIL released
-//! for the computation, and the crate's refusals raised as `TALibError`.
+//! for a computation long enough to repay it, and the crate's refusals raised as `TALibError`.
 
 use std::fmt::Write;
 
@@ -131,10 +131,11 @@ enum Buffer {
 ///
 /// Computation starts at `begin`, the first bar where no input is NaN; outputs are full length, NaN (real) or 0
 /// (integer) before `begin + lookback`. `compute` gets the core, the last index of the slices, the inputs from
-/// `begin`, and the outputs from `begin + lookback`.
+/// `begin`, and the outputs from `begin + lookback`; it runs with the GIL released from `detach_from` bars on.
 pub fn run<const N: usize>(
     py: Python<'_>,
     function: &'static str,
+    detach_from: usize,
     inputs: Vec<Vec<f64>>,
     settings: Settings,
     params: &[ParamDesc],
@@ -143,39 +144,44 @@ pub fn run<const N: usize>(
     kinds: [OutKind; N],
 ) -> PyResult<[Py<PyAny>; N]> {
     let n = equal_lengths(function, &inputs)?;
-    let mut buffers = kinds.map(|kind| match kind {
-        OutKind::Real => Buffer::Real(vec![f64::NAN; n]),
-        OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
-    });
     // Settings and parameters are checked before the data, so whether a call errors never depends on its inputs.
     let fail = |code| talib_error(py, function, code, message(function, code, params));
     let core = settings.core().map_err(|(code, setting)| {
         talib_error(py, function, code, format!("{function}: {code}; {setting}"))
     })?;
     let lookback = lookback(&core).map_err(fail)?;
-    if let Some(begin) = first_clean(&inputs) {
+    // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
+    let begin = first_clean(&inputs).filter(|&begin| lookback < n - begin);
+    // The crate writes every output from `from` on (its range is checked below), so only the bars before are filled.
+    let from = begin.map_or(n, |begin| begin + lookback);
+    let mut buffers = kinds.map(|kind| match kind {
+        OutKind::Real => {
+            let mut values = vec![0.0; n];
+            values[..from].fill(f64::NAN);
+            Buffer::Real(values)
+        }
+        OutKind::Integer | OutKind::Index => Buffer::Int(vec![0; n]),
+    });
+    if let Some(begin) = begin {
         let len = n - begin;
-        // A slice no longer than the lookback has no output; the crate would refuse the empty output slice.
-        if lookback < len {
-            let from = begin + lookback;
-            let mut outs = buffers.each_mut().map(|buffer| match buffer {
-                Buffer::Real(values) => Out::Real(&mut values[from..]),
-                Buffer::Int(values) => Out::Int(&mut values[from..]),
-            });
-            let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
-            let range = py
-                .detach(|| compute(&core, len - 1, &slices, &mut outs))
-                .map_err(fail)?;
-            assert_eq!(
-                (range.beg_idx, range.count),
-                (lookback, len - lookback),
-                "{function}: the crate's output range disagrees with its lookback"
-            );
-            for (kind, buffer) in kinds.iter().zip(&mut buffers) {
-                if let (OutKind::Index, Buffer::Int(values)) = (kind, buffer) {
-                    for value in &mut values[from..] {
-                        *value += begin as i32;
-                    }
+        let mut outs = buffers.each_mut().map(|buffer| match buffer {
+            Buffer::Real(values) => Out::Real(&mut values[from..]),
+            Buffer::Int(values) => Out::Int(&mut values[from..]),
+        });
+        let slices: Vec<&[f64]> = inputs.iter().map(|series| &series[begin..]).collect();
+        let range = detached(py, len, detach_from, || {
+            compute(&core, len - 1, &slices, &mut outs)
+        })
+        .map_err(fail)?;
+        assert_eq!(
+            (range.beg_idx, range.count),
+            (lookback, len - lookback),
+            "{function}: the crate's output range disagrees with its lookback"
+        );
+        for (kind, buffer) in kinds.iter().zip(&mut buffers) {
+            if let (OutKind::Index, Buffer::Int(values)) = (kind, buffer) {
+                for value in &mut values[from..] {
+                    *value += begin as i32;
                 }
             }
         }
@@ -184,6 +190,22 @@ pub fn run<const N: usize>(
         Buffer::Real(values) => PyArray1::from_vec(py, values).into_any().unbind(),
         Buffer::Int(values) => PyArray1::from_vec(py, values).into_any().unbind(),
     }))
+}
+
+/// `work` on `bars` bars, with the GIL released (on a free-threaded build, the thread detached) from `from` bars on.
+///
+/// Each function's `from` is generated from its cost per bar at its defaults (`scripts/costs.json`): the length at which
+/// its computation outlasts by about 5 µs the copies a call makes with the GIL held, or 100,000 bars for a function
+/// whose computation takes no longer than its copies.
+/// A shorter one is over before a release pays: on the GIL build, threads that released the GIL on every short call
+/// handed it back and forth, and ran up to five times slower than one thread.
+pub fn detached<T: Send>(
+    py: Python<'_>,
+    bars: usize,
+    from: usize,
+    work: impl FnOnce() -> T + Send,
+) -> T {
+    if bars < from { work() } else { py.detach(work) }
 }
 
 /// The inputs' common length, or a `ValueError` naming `function` when they differ.

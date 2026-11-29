@@ -20,11 +20,14 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
 on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
 
-Plain functions, graph nodes and opening a stream release the GIL while the crate computes, so threads run them in
-parallel on long series; on the GIL build, threads slow short series down. A stream's `update`, `peek` and `value`
-keep the GIL, so on the GIL build streams in threads take turns.
+Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when that is long enough to
+repay it, so threads run them in parallel on long series; the free-threaded 3.14t runs every call in parallel. The
+Threads section says when, and what threads gain.
 
 ## Plain functions
+
+Each function has Python ta-lib's name in lower case: `fq.sma` for `talib.SMA`. `fq.SMA` raises an `AttributeError`
+that names `fnquant.sma`; `from fnquant import SMA` raises Python's own `ImportError`.
 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
@@ -32,8 +35,8 @@ input's. Outputs are NaN (integer outputs: 0) before the first value, over the f
 starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes
 to the crate as it is, and what follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0
 from there on, which hides the gap. Fill or drop gaps first. A function with several outputs returns a NamedTuple
-named for it, in the crate's order, so `macd, macdsignal, macdhist = fq.macd(close)` unpacks it and
-`fq.macd(close).macdhist` reads one.
+of them in the crate's order (`fq.MacdResult` for `fq.macd`), so `macd, macdsignal, macdhist = fq.macd(close)` unpacks
+it and `fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np
@@ -44,7 +47,7 @@ close = 100 + np.cumsum(rng.standard_normal(300))
 open_, high, low = close * 0.999, close * 1.004, close * 0.996
 
 sma = fq.sma(close, timeperiod=20)  # NDArray[float64]
-macd = fq.macd(close)  # fq.MACD, a NamedTuple: macd, macdsignal, macdhist
+macd = fq.macd(close)  # fq.MacdResult, a NamedTuple: macd, macdsignal, macdhist
 top = fq.maxindex(close, 30)  # NDArray[int32], indices into `close`
 assert len(sma) == len(close) and macd._fields == ("macd", "macdsignal", "macdhist")
 assert close[top[-1]] == close[-30:].max()
@@ -98,7 +101,7 @@ assert s.update(close[-1]) == forming == fq.sma(close, 20)[-1]  # takes the bar,
 assert s.out_range == (19, len(close) - 19)  # OutRange(begidx, nbelement), begidx into the history
 
 m = fq.stream.macd(close[:-1])
-line, signal, hist = m.update(close[-1])  # fq.stream.MACD, a NamedTuple of floats
+line, signal, hist = m.update(close[-1])  # fq.stream.MacdResult, a NamedTuple of floats
 fork = copy.copy(m)  # an independent stream in the same state; copy.deepcopy too
 doji = fq.stream.cdldoji(open_[:-1], high[:-1], low[:-1], close[:-1])
 doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separate arguments, in input order
@@ -173,10 +176,61 @@ Every function matches the crate's own call bit for bit, on tables of edge cases
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
 Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
 gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
-to: a nightly job publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the
-maths functions; on Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN
-inside it (not only leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN
-differently. fnquant gives the crate's answer.
+to: a nightly job compares every function at its defaults on the test datasets, and publishes the differences, on
+Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows. On x86_64 Linux and on Windows it finds none. On Apple
+Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last bits, because
+`ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series with a NaN inside
+it (not only leading). fnquant gives the crate's answer.
+
+## Threads
+
+- Plain functions, graph nodes and opening a stream release the GIL while the crate computes when the computation is
+  expected to outlast, by 5 µs or more, the copies the call makes with the GIL held. The estimate comes from each
+  function's cost per bar at its default parameters, measured once (`scripts/costs.json`). That is from 32 to 110 bars
+  for the slowest functions, such as the Hilbert transforms, MAMA and PERCENTRANK, about 1,650 bars for RSI and 3,250
+  for SMA. The 14 cheapest, such as ADD, DIV and the price transforms, whose computation takes no longer than their
+  copies, release it only from 100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value`
+  do.
+- On the GIL build, threads run the calls that release it in parallel: with four threads, each on its own series,
+  HT_PHASOR and MAMA run about 3.3 times as fast as with one at 200 bars, and SMA, RSI and KAMA about 3.5 times at
+  10,000 bars. Just past its threshold a call is near the break-even: with a new series on every call, a sixth of the
+  functions run slower on four threads than on one at their thresholds, and at a fifth past them most run 1.2 to 1.6
+  times as fast. On a series repeated call after call, as in a benchmark, a function whose branches follow the prices
+  (the candle patterns, OBV, WAD, SAR, SIN) computes in a third to a half of the time its cost says, and on four
+  threads runs at a half to three quarters of one thread's speed just past its threshold. Threads take turns at the
+  calls that keep the GIL. Each call copies its inputs and makes its outputs with the GIL held, so the 14 cheapest
+  gain little from threads at any length: from 100,000 bars, four threads ran them at 0.7 to 1.7 times one thread's
+  speed.
+- The threshold is an estimate, at the defaults and on typical prices. Parameters that move a call's cost move the
+  length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76
+  times dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period,
+  and MAVP's periods, while short ones make it cheaper. A candlestick pattern's cost follows how often the prices form
+  it. So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs
+  computation, where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps
+  it for about 0.3 ms a call at 3,000 bars.
+- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two
+  to three times as fast as with one, each thread on its own arrays.
+
+## Speed
+
+`scripts/bench.py` times every function, and a few streams, against Python ta-lib on your machine (in a dev
+environment, `uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/bench.py`). It times ta-lib's own functions:
+with pandas or polars installed, ta-lib wraps each in Python, which adds about 0.4 µs a call. On an Apple Silicon Mac
+with Python 3.14:
+
+- A plain function's median time is 1.1 to 1.2 times ta-lib's at 10,000 and 1,000,000 bars, and 1.5 times at 100
+  bars. Each input costs a call about 0.12 µs more than in ta-lib, to check and copy it, which shows on short series:
+  the cheap functions of four price inputs, such as AVGPRICE, take up to two and a half times ta-lib's time at 100
+  bars.
+- The copy lets a call release the GIL safely. On long series it takes about as long as the cheapest functions
+  compute, so ADD and DIV take two and a half to three times ta-lib's time at a million bars.
+- PERCENTRANK, and CRSI, which calls it, take about ten times ta-lib's time. fnquant builds the crate with integer
+  overflow checks, and those two slow down most under them.
+- On Apple Silicon ta-lib's maths functions use vForce, so they run several times faster there (SIN about five times).
+- A stream's `update` takes about half ta-lib's time with one output (about 30 ns), and about 1.5 times with several
+  (130 to 145 ns), which build a NamedTuple.
+- On the free-threaded 3.14t the same holds from 10,000 bars. At 100 bars the median is 2 times, and a stream's
+  `update` takes about ta-lib's time with one output and about 1.9 times with several.
 
 ## Known limits
 
@@ -209,5 +263,11 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
 3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
    combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
    against the new version.
-4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`.
-5. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
+4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`. Rebuild the dev environment
+   with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
+   staged). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
+   sets where its calls release the GIL), and `python scripts/gen.py` again.
+5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
+   README's Speed section) to the Python ta-lib of the same TA-Lib version.
+6. Review the diff (new or changed functions, parameters, `reads`), stage the regenerated files (`git add`), and run
+   `scripts/check.sh`.

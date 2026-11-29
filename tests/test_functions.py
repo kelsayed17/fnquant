@@ -8,7 +8,21 @@ import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
-from cases import WALK, arrays, changed, datasets, inputs_for, moving_case, ohlc, param_cases
+from cases import (
+    LAYOUTS,
+    WALK,
+    arrays,
+    backwards,
+    changed,
+    datasets,
+    inputs_for,
+    moving_case,
+    ohlc,
+    packed,
+    param_cases,
+    strided,
+    unaligned,
+)
 from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
@@ -171,6 +185,29 @@ def test_shorter_than_lookback() -> None:
     assert fq.ema([]).shape == (0,)
 
 
+def test_layouts() -> None:
+    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided."""
+    assert (packed(WALK).strides, packed(WALK).flags.aligned) == ((12,), False)
+    assert (unaligned(WALK).flags.c_contiguous, unaligned(WALK).flags.aligned) == (True, False)
+    assert (backwards(WALK).strides, strided(WALK).strides) == ((-8,), (16,))
+    for layout in LAYOUTS:
+        assert (layout(WALK) == WALK).all()
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_unaligned_inputs(fn: dict[str, Any]) -> None:
+    """An array numpy does not flag as aligned, or a strided one, computes as its copy does.
+
+    Such as a field of a packed record, which `DataFrame.to_records()` gives with a bool column, an array that starts
+    off an aligned address, a reversed one and a column of a 2-D array.
+    """
+    xs = inputs_for(fn, WALK)
+    want = arrays(call(fn, xs, []))
+    for layout in LAYOUTS:
+        for got, wanted in zip(arrays(call(fn, [layout(x) for x in xs], [])), want, strict=True):
+            assert_same_bits(got, wanted)
+
+
 def test_foreign_inputs() -> None:
     reference = fq.ema(WALK[::2], 10)
     assert_same_bits(fq.ema(WALK[::2].copy(), 10), reference)  # strided view vs contiguous copy
@@ -223,7 +260,7 @@ def test_several_outputs_unpack_in_crate_order() -> None:
     """A function with several outputs returns a NamedTuple: it unpacks to the arrays, in the crate's order."""
     got = fq.macd(WALK)
     macd, macdsignal, macdhist = got
-    assert isinstance(got, tuple)
+    assert type(got) is fq.MacdResult
     assert got._fields == ("macd", "macdsignal", "macdhist")
     for g, w in zip((macd, macdsignal, macdhist), expected("MACD", [WALK], [12, 26, 9]), strict=True):
         assert_same_bits(g, w)
@@ -310,7 +347,7 @@ def test_signature_and_docstring() -> None:
 
 
 def test_exports() -> None:
-    names = {"ema", "sin", "cdldoji", "maxindex", "macd", "MACD", "TALibError", "CandleSettings"}
+    names = {"ema", "sin", "cdldoji", "maxindex", "macd", "MacdResult", "TALibError", "CandleSettings"}
     assert names | {"TA_LIB_VERSION", "__version__"} <= set(fq.__all__)
     assert "_native" not in fq.__all__
     assert fq.__all__ == sorted(fq.__all__, key=lambda n: (not n.isupper(), not n[:1].isupper(), n))

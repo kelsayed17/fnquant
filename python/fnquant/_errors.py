@@ -1,6 +1,10 @@
 """Exceptions raised by fnquant."""
 
-from typing import override
+from types import FunctionType
+from typing import TYPE_CHECKING, NoReturn, override
+
+if TYPE_CHECKING:
+    from collections.abc import Callable, Mapping
 
 
 class TALibError(ValueError):
@@ -20,3 +24,23 @@ class TALibError(ValueError):
 
 class KernelPanic(RuntimeError):
     """A panic inside the native extension: a bug in fnquant, never an input error."""
+
+
+def missing_name(module: str, names: Mapping[str, object]) -> Callable[[str], NoReturn]:
+    """A `__getattr__` for `module`, whose globals are `names`: ta-lib's upper-case name of a function says so.
+
+    `fnquant.SMA` is an AttributeError that names `fnquant.sma`; any other missing name is Python's own error, with its
+    suggestions.
+    """
+
+    def missing(name: str) -> NoReturn:
+        """ta-lib's name of a function (`SMA`) is an AttributeError that names this module's (`sma`)."""
+        if name != name.lower() and isinstance(names.get(name.lower()), FunctionType):
+            hint = f"its functions are lower case: {module}.{name.lower()}"
+            msg = f"module {module!r} has no attribute {name!r}; {hint}"
+            raise AttributeError(msg)
+        msg = f"module {module!r} has no attribute {name!r}"
+        raise AttributeError(msg)  # Python sets its `name` and `obj`, from which a traceback suggests a name
+
+    missing.__name__ = missing.__qualname__ = "__getattr__"  # as `help()` lists it
+    return missing

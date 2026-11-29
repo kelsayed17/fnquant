@@ -7,39 +7,39 @@ import numpy as np
 from numpy.typing import NDArray
 
 from fnquant.stream import (
-    ACCBANDS,
-    AROON,
-    BBANDS,
-    CKSP,
-    DONCHIAN,
-    ERI,
-    FISHER,
-    FRACTAL,
-    HA,
-    HT_PHASOR,
-    HT_SINE,
-    ICHIMOKU,
-    KC,
-    KDJ,
-    KST,
-    KSTEXT,
-    KVO,
-    MACD,
-    MACDEXT,
-    MACDFIX,
-    MAMA,
-    MINMAX,
-    MINMAXINDEX,
-    SMI,
-    SQZMOM,
-    STOCH,
-    STOCHF,
-    STOCHRSI,
-    SUPERTREND,
-    VORTEX,
-    WAVETREND,
-    ZIGZAG,
+    AccbandsResult,
+    AroonResult,
+    BbandsResult,
+    CkspResult,
+    DonchianResult,
+    EriResult,
+    FisherResult,
+    FractalResult,
+    HaResult,
+    HtPhasorResult,
+    HtSineResult,
+    IchimokuResult,
+    KcResult,
+    KdjResult,
+    KstextResult,
+    KstResult,
+    KvoResult,
+    MacdextResult,
+    MacdfixResult,
+    MacdResult,
+    MamaResult,
+    MinmaxindexResult,
+    MinmaxResult,
     OutRange,
+    SmiResult,
+    SqzmomResult,
+    StochfResult,
+    StochResult,
+    StochrsiResult,
+    SupertrendResult,
+    VortexResult,
+    WavetrendResult,
+    ZigzagResult,
 )
 
 def _panic() -> None: ...
@@ -1798,7 +1798,7 @@ class AccbandsStream:
     """`ACCBANDS` as a stream: Acceleration Bands.
 
     Open one with `fnquant.stream.accbands`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.ACCBANDS`.
+    `update`, `peek` and `value` give a `fnquant.stream.AccbandsResult`.
     """
 
     def update(
@@ -1806,17 +1806,17 @@ class AccbandsStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> ACCBANDS:
+    ) -> AccbandsResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> ACCBANDS:
+    ) -> AccbandsResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> ACCBANDS:
+    def value(self) -> AccbandsResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -2176,15 +2176,15 @@ class AroonStream:
     """`AROON` as a stream: Aroon.
 
     Open one with `fnquant.stream.aroon`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.AROON`.
+    `update`, `peek` and `value` give a `fnquant.stream.AroonResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AROON:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AroonResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AROON:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> AroonResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> AROON:
+    def value(self) -> AroonResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -2437,15 +2437,15 @@ class BbandsStream:
     """`BBANDS` as a stream: Bollinger Bands.
 
     Open one with `fnquant.stream.bbands`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.BBANDS`.
+    `update`, `peek` and `value` give a `fnquant.stream.BbandsResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> BBANDS:
+    def update(self, real: float | np.floating | np.integer) -> BbandsResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> BBANDS:
+    def peek(self, real: float | np.floating | np.integer) -> BbandsResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> BBANDS:
+    def value(self) -> BbandsResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -5312,7 +5312,7 @@ class CkspStream:
     """`CKSP` as a stream: Chande Kroll Stop.
 
     Open one with `fnquant.stream.cksp`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.CKSP`.
+    `update`, `peek` and `value` give a `fnquant.stream.CkspResult`.
     """
 
     def update(
@@ -5320,17 +5320,17 @@ class CkspStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> CKSP:
+    ) -> CkspResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> CKSP:
+    ) -> CkspResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> CKSP:
+    def value(self) -> CkspResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -5731,15 +5731,15 @@ class DonchianStream:
     """`DONCHIAN` as a stream: Donchian Channels.
 
     Open one with `fnquant.stream.donchian`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.DONCHIAN`.
+    `update`, `peek` and `value` give a `fnquant.stream.DonchianResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DONCHIAN:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DonchianResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DONCHIAN:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> DonchianResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> DONCHIAN:
+    def value(self) -> DonchianResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -5985,7 +5985,7 @@ class EriStream:
     """`ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
 
     Open one with `fnquant.stream.eri`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.ERI`.
+    `update`, `peek` and `value` give a `fnquant.stream.EriResult`.
     """
 
     def update(
@@ -5993,17 +5993,17 @@ class EriStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> ERI:
+    ) -> EriResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> ERI:
+    ) -> EriResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> ERI:
+    def value(self) -> EriResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6050,15 +6050,15 @@ class FisherStream:
     """`FISHER` as a stream: Fisher Transform.
 
     Open one with `fnquant.stream.fisher`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.FISHER`.
+    `update`, `peek` and `value` give a `fnquant.stream.FisherResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FISHER:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FisherResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FISHER:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FisherResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> FISHER:
+    def value(self) -> FisherResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6132,15 +6132,15 @@ class FractalStream:
     """`FRACTAL` as a stream: Williams Fractal.
 
     Open one with `fnquant.stream.fractal`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.FRACTAL`.
+    `update`, `peek` and `value` give a `fnquant.stream.FractalResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FRACTAL:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FractalResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FRACTAL:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> FractalResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> FRACTAL:
+    def value(self) -> FractalResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6191,7 +6191,7 @@ class HaStream:
     """`HA` as a stream: Heikin-Ashi Candles.
 
     Open one with `fnquant.stream.ha`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.HA`.
+    `update`, `peek` and `value` give a `fnquant.stream.HaResult`.
     """
 
     def update(
@@ -6200,7 +6200,7 @@ class HaStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> HA:
+    ) -> HaResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
@@ -6208,10 +6208,10 @@ class HaStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> HA:
+    ) -> HaResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> HA:
+    def value(self) -> HaResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6311,15 +6311,15 @@ class HtPhasorStream:
     """`HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
 
     Open one with `fnquant.stream.ht_phasor`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.HT_PHASOR`.
+    `update`, `peek` and `value` give a `fnquant.stream.HtPhasorResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> HT_PHASOR:
+    def update(self, real: float | np.floating | np.integer) -> HtPhasorResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> HT_PHASOR:
+    def peek(self, real: float | np.floating | np.integer) -> HtPhasorResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> HT_PHASOR:
+    def value(self) -> HtPhasorResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6336,15 +6336,15 @@ class HtSineStream:
     """`HT_SINE` as a stream: Hilbert Transform - SineWave.
 
     Open one with `fnquant.stream.ht_sine`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.HT_SINE`.
+    `update`, `peek` and `value` give a `fnquant.stream.HtSineResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> HT_SINE:
+    def update(self, real: float | np.floating | np.integer) -> HtSineResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> HT_SINE:
+    def peek(self, real: float | np.floating | np.integer) -> HtSineResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> HT_SINE:
+    def value(self) -> HtSineResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6450,15 +6450,15 @@ class IchimokuStream:
     """`ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
 
     Open one with `fnquant.stream.ichimoku`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.ICHIMOKU`.
+    `update`, `peek` and `value` give a `fnquant.stream.IchimokuResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ICHIMOKU:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> IchimokuResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ICHIMOKU:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> IchimokuResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> ICHIMOKU:
+    def value(self) -> IchimokuResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6538,7 +6538,7 @@ class KcStream:
     """`KC` as a stream: Keltner Channels.
 
     Open one with `fnquant.stream.kc`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.KC`.
+    `update`, `peek` and `value` give a `fnquant.stream.KcResult`.
     """
 
     def update(
@@ -6546,17 +6546,17 @@ class KcStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> KC:
+    ) -> KcResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> KC:
+    ) -> KcResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> KC:
+    def value(self) -> KcResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6580,7 +6580,7 @@ class KdjStream:
     """`KDJ` as a stream: KDJ Stochastic.
 
     Open one with `fnquant.stream.kdj`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.KDJ`.
+    `update`, `peek` and `value` give a `fnquant.stream.KdjResult`.
     """
 
     def update(
@@ -6588,17 +6588,17 @@ class KdjStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> KDJ:
+    ) -> KdjResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> KDJ:
+    ) -> KdjResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> KDJ:
+    def value(self) -> KdjResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6624,15 +6624,15 @@ class KstStream:
     """`KST` as a stream: Know Sure Thing (Pring).
 
     Open one with `fnquant.stream.kst`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.KST`.
+    `update`, `peek` and `value` give a `fnquant.stream.KstResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> KST:
+    def update(self, real: float | np.floating | np.integer) -> KstResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> KST:
+    def peek(self, real: float | np.floating | np.integer) -> KstResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> KST:
+    def value(self) -> KstResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6660,15 +6660,15 @@ class KstextStream:
     """`KSTEXT` as a stream: Know Sure Thing with controllable MA type.
 
     Open one with `fnquant.stream.kstext`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.KSTEXT`.
+    `update`, `peek` and `value` give a `fnquant.stream.KstextResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> KSTEXT:
+    def update(self, real: float | np.floating | np.integer) -> KstextResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> KSTEXT:
+    def peek(self, real: float | np.floating | np.integer) -> KstextResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> KSTEXT:
+    def value(self) -> KstextResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6726,7 +6726,7 @@ class KvoStream:
     """`KVO` as a stream: Klinger Volume Oscillator.
 
     Open one with `fnquant.stream.kvo`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.KVO`.
+    `update`, `peek` and `value` give a `fnquant.stream.KvoResult`.
     """
 
     def update(
@@ -6735,7 +6735,7 @@ class KvoStream:
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
         volume: float | np.floating | np.integer,
-    ) -> KVO:
+    ) -> KvoResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
@@ -6743,10 +6743,10 @@ class KvoStream:
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
         volume: float | np.floating | np.integer,
-    ) -> KVO:
+    ) -> KvoResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> KVO:
+    def value(self) -> KvoResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6962,15 +6962,15 @@ class MacdStream:
     """`MACD` as a stream: Moving Average Convergence/Divergence.
 
     Open one with `fnquant.stream.macd`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MACD`.
+    `update`, `peek` and `value` give a `fnquant.stream.MacdResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MACD:
+    def update(self, real: float | np.floating | np.integer) -> MacdResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MACD:
+    def peek(self, real: float | np.floating | np.integer) -> MacdResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MACD:
+    def value(self) -> MacdResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -6992,15 +6992,15 @@ class MacdextStream:
     """`MACDEXT` as a stream: MACD with controllable MA type.
 
     Open one with `fnquant.stream.macdext`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MACDEXT`.
+    `update`, `peek` and `value` give a `fnquant.stream.MacdextResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MACDEXT:
+    def update(self, real: float | np.floating | np.integer) -> MacdextResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MACDEXT:
+    def peek(self, real: float | np.floating | np.integer) -> MacdextResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MACDEXT:
+    def value(self) -> MacdextResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -7025,15 +7025,15 @@ class MacdfixStream:
     """`MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
 
     Open one with `fnquant.stream.macdfix`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MACDFIX`.
+    `update`, `peek` and `value` give a `fnquant.stream.MacdfixResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MACDFIX:
+    def update(self, real: float | np.floating | np.integer) -> MacdfixResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MACDFIX:
+    def peek(self, real: float | np.floating | np.integer) -> MacdfixResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MACDFIX:
+    def value(self) -> MacdfixResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -7053,15 +7053,15 @@ class MamaStream:
     """`MAMA` as a stream: MESA Adaptive Moving Average.
 
     Open one with `fnquant.stream.mama`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MAMA`.
+    `update`, `peek` and `value` give a `fnquant.stream.MamaResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MAMA:
+    def update(self, real: float | np.floating | np.integer) -> MamaResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MAMA:
+    def peek(self, real: float | np.floating | np.integer) -> MamaResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MAMA:
+    def value(self) -> MamaResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -7478,15 +7478,15 @@ class MinmaxStream:
     """`MINMAX` as a stream: Lowest and highest values over a specified period.
 
     Open one with `fnquant.stream.minmax`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MINMAX`.
+    `update`, `peek` and `value` give a `fnquant.stream.MinmaxResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MINMAX:
+    def update(self, real: float | np.floating | np.integer) -> MinmaxResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MINMAX:
+    def peek(self, real: float | np.floating | np.integer) -> MinmaxResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MINMAX:
+    def value(self) -> MinmaxResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -7506,15 +7506,15 @@ class MinmaxindexStream:
     """`MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
 
     Open one with `fnquant.stream.minmaxindex`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.MINMAXINDEX`.
+    `update`, `peek` and `value` give a `fnquant.stream.MinmaxindexResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> MINMAXINDEX:
+    def update(self, real: float | np.floating | np.integer) -> MinmaxindexResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> MINMAXINDEX:
+    def peek(self, real: float | np.floating | np.integer) -> MinmaxindexResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> MINMAXINDEX:
+    def value(self) -> MinmaxindexResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8584,7 +8584,7 @@ class SmiStream:
     """`SMI` as a stream: Stochastic Momentum Index.
 
     Open one with `fnquant.stream.smi`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.SMI`.
+    `update`, `peek` and `value` give a `fnquant.stream.SmiResult`.
     """
 
     def update(
@@ -8592,17 +8592,17 @@ class SmiStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SMI:
+    ) -> SmiResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SMI:
+    ) -> SmiResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> SMI:
+    def value(self) -> SmiResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8652,7 +8652,7 @@ class SqzmomStream:
     """`SQZMOM` as a stream: Squeeze Momentum and Level.
 
     Open one with `fnquant.stream.sqzmom`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.SQZMOM`.
+    `update`, `peek` and `value` give a `fnquant.stream.SqzmomResult`.
     """
 
     def update(
@@ -8660,17 +8660,17 @@ class SqzmomStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SQZMOM:
+    ) -> SqzmomResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SQZMOM:
+    ) -> SqzmomResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> SQZMOM:
+    def value(self) -> SqzmomResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8756,7 +8756,7 @@ class StochStream:
     """`STOCH` as a stream: Stochastic.
 
     Open one with `fnquant.stream.stoch`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.STOCH`.
+    `update`, `peek` and `value` give a `fnquant.stream.StochResult`.
     """
 
     def update(
@@ -8764,17 +8764,17 @@ class StochStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> STOCH:
+    ) -> StochResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> STOCH:
+    ) -> StochResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> STOCH:
+    def value(self) -> StochResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8800,7 +8800,7 @@ class StochfStream:
     """`STOCHF` as a stream: Stochastic Fast.
 
     Open one with `fnquant.stream.stochf`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.STOCHF`.
+    `update`, `peek` and `value` give a `fnquant.stream.StochfResult`.
     """
 
     def update(
@@ -8808,17 +8808,17 @@ class StochfStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> STOCHF:
+    ) -> StochfResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> STOCHF:
+    ) -> StochfResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> STOCHF:
+    def value(self) -> StochfResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8842,15 +8842,15 @@ class StochrsiStream:
     """`STOCHRSI` as a stream: Stochastic Relative Strength Index.
 
     Open one with `fnquant.stream.stochrsi`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.STOCHRSI`.
+    `update`, `peek` and `value` give a `fnquant.stream.StochrsiResult`.
     """
 
-    def update(self, real: float | np.floating | np.integer) -> STOCHRSI:
+    def update(self, real: float | np.floating | np.integer) -> StochrsiResult:
         """Takes the bar; returns the new output."""
-    def peek(self, real: float | np.floating | np.integer) -> STOCHRSI:
+    def peek(self, real: float | np.floating | np.integer) -> StochrsiResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> STOCHRSI:
+    def value(self) -> StochrsiResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -8929,7 +8929,7 @@ class SupertrendStream:
     """`SUPERTREND` as a stream: SuperTrend.
 
     Open one with `fnquant.stream.supertrend`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.SUPERTREND`.
+    `update`, `peek` and `value` give a `fnquant.stream.SupertrendResult`.
     """
 
     def update(
@@ -8937,17 +8937,17 @@ class SupertrendStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SUPERTREND:
+    ) -> SupertrendResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> SUPERTREND:
+    ) -> SupertrendResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> SUPERTREND:
+    def value(self) -> SupertrendResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -9537,7 +9537,7 @@ class VortexStream:
     """`VORTEX` as a stream: Vortex Indicator.
 
     Open one with `fnquant.stream.vortex`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.VORTEX`.
+    `update`, `peek` and `value` give a `fnquant.stream.VortexResult`.
     """
 
     def update(
@@ -9545,17 +9545,17 @@ class VortexStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> VORTEX:
+    ) -> VortexResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> VORTEX:
+    ) -> VortexResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> VORTEX:
+    def value(self) -> VortexResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -9687,7 +9687,7 @@ class WavetrendStream:
     """`WAVETREND` as a stream: WaveTrend Oscillator.
 
     Open one with `fnquant.stream.wavetrend`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.WAVETREND`.
+    `update`, `peek` and `value` give a `fnquant.stream.WavetrendResult`.
     """
 
     def update(
@@ -9695,17 +9695,17 @@ class WavetrendStream:
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> WAVETREND:
+    ) -> WavetrendResult:
         """Takes the bar; returns the new output."""
     def peek(
         self,
         high: float | np.floating | np.integer,
         low: float | np.floating | np.integer,
         close: float | np.floating | np.integer,
-    ) -> WAVETREND:
+    ) -> WavetrendResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> WAVETREND:
+    def value(self) -> WavetrendResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:
@@ -9836,15 +9836,15 @@ class ZigzagStream:
     """`ZIGZAG` as a stream: Zig Zag.
 
     Open one with `fnquant.stream.zigzag`; the class itself has no constructor.
-    `update`, `peek` and `value` give a `fnquant.stream.ZIGZAG`.
+    `update`, `peek` and `value` give a `fnquant.stream.ZigzagResult`.
     """
 
-    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZIGZAG:
+    def update(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZigzagResult:
         """Takes the bar; returns the new output."""
-    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZIGZAG:
+    def peek(self, high: float | np.floating | np.integer, low: float | np.floating | np.integer) -> ZigzagResult:
         """What the next bar would give; the stream is unchanged."""
     @property
-    def value(self) -> ZIGZAG:
+    def value(self) -> ZigzagResult:
         """The latest output."""
     @property
     def out_range(self) -> OutRange:

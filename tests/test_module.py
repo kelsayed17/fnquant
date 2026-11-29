@@ -10,8 +10,10 @@ import typing
 from concurrent.futures import ProcessPoolExecutor
 
 import fnquant
+import fnquant.stream
 import numpy as np
 import pytest
+from support import SPEC
 
 
 def test_versions() -> None:
@@ -55,6 +57,42 @@ def test_native_error_is_talib_error() -> None:
     assert (caught.value.function, caught.value.code) == ("TEST", "BadParam")
 
 
+@pytest.mark.parametrize("module", [fnquant, fnquant.stream], ids=lambda m: m.__name__)
+def test_talib_names_say_the_lower_case_function(module: object) -> None:
+    """ta-lib's name of each function, `SMA`, is an error naming fnquant's, `sma`, and no class answers to it.
+
+    A function with several outputs gives a `MacdResult`, so ta-lib's call, `fq.ACCBANDS(high, low, close)`, cannot
+    build a tuple of the inputs.
+    """
+    name = getattr(module, "__name__", "")
+    for fn in SPEC["functions"]:
+        hint = f"module '{name}' has no attribute '{fn['name']}'; its functions are lower case: {name}.{fn['py']}"
+        with pytest.raises(AttributeError, match=f"^{re.escape(hint)}$"):
+            getattr(module, fn["name"])
+        assert not hasattr(module, fn["name"])
+
+
+def test_other_missing_names_keep_pythons_error() -> None:
+    """A misspelt name is Python's own AttributeError, which tracebacks complete with a suggestion."""
+    with pytest.raises(AttributeError) as caught:
+        fnquant.smaa  # noqa: B018  # ty: ignore[missing-attribute]  # as type checkers still say
+    assert str(caught.value) == "module 'fnquant' has no attribute 'smaa'"
+    assert (caught.value.name, caught.value.obj) == ("smaa", fnquant)
+    with pytest.raises(AttributeError, match=r"^module 'fnquant\.stream' has no attribute 'Sma_Stream'$"):
+        fnquant.stream.Sma_Stream  # noqa: B018  # ty: ignore[missing-attribute]
+    assert fnquant.stream.SmaStream.__name__ == "SmaStream"
+
+
+def test_missing_names_outside_sys_modules() -> None:
+    """A module that has left `sys.modules`, as a re-import leaves one, still answers `hasattr` and `getattr`."""
+    saved = sys.modules.pop("fnquant")
+    try:
+        assert not hasattr(saved, "smaa")
+        assert getattr(saved, "SMA", None) is None
+    finally:
+        sys.modules["fnquant"] = saved
+
+
 @pytest.mark.skipif(not sysconfig.get_config_var("Py_GIL_DISABLED"), reason="needs a free-threaded build")
 def test_free_threading_declared() -> None:
     assert not sys._is_gil_enabled()
@@ -94,7 +132,7 @@ def test_public_classes_keep_their_source() -> None:
     ]
     back = pickle.loads(pickle.dumps(things))  # noqa: S301  # our own bytes
     assert back[1:3] == things[1:3]
-    assert (type(back[0]), type(back[3])) == (fnquant.MACD, fnquant.TALibError)
+    assert (type(back[0]), type(back[3])) == (fnquant.MacdResult, fnquant.TALibError)
 
 
 def test_star_import_leaves_the_builtins() -> None:

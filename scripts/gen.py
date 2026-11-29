@@ -5,6 +5,7 @@ ruff (Python) and rustfmt (Rust) so `--check` is stable.
 """
 
 import json
+import math
 import shutil
 import subprocess
 import sys
@@ -226,9 +227,52 @@ def param_values_rs(fn: Spec) -> list[str]:
     return [value[p["kind"]].format(p["name"]) for p in fn["params"]]
 
 
+def camel(fn: Spec) -> str:
+    """The function's name as the crate's stream types spell it: `MACD` is `Macd`, `HT_DCPERIOD` `HtDcperiod`."""
+    return "".join(part.capitalize() for part in str(fn["name"]).split("_"))
+
+
+# A call releases the GIL from the series length at which the crate's computation is expected to take this long. On the
+# GIL build, with the GIL released on every call, four threads ran SMA and KAMA at about one thread's speed at 4 to 5 µs
+# of computation, and slower on less; HT_PHASOR, MAMA and PERCENTRANK, at 50 to 200 µs, ran almost four times as fast.
+DETACH_NS = 5_000
+# Each function's nanoseconds of computation per bar, at its defaults: `scripts/costs.py` measures them. One it has not
+# measured yet, such as a function a crate upgrade adds, counts `DEFAULT_COST` until it has.
+COSTS = json.loads((ROOT / "scripts" / "costs.json").read_text())
+DEFAULT_COST = 1.0
+
+
+# A call copies each input, and makes each output, with the GIL held: about 0.13 ns a bar apiece. A call releases the
+# GIL once its computation is expected to outlast them by `DETACH_NS`. Counting the computation alone, four threads ran
+# ADD and AVGPRICE up to 28% slower than one just past their lengths, and ROC, SI and PVT up to a quarter slower.
+HELD_NS = 0.13
+DETACH_MAX = 100_000
+
+
+def detach_from(fn: Spec) -> str:
+    """The bars from which `fn`'s calls release the GIL, as a Rust literal, 32 to 100,000.
+
+    The length at which its computation is expected to outlast the copies made with the GIL held by `DETACH_NS`; a
+    function whose computation takes no longer than its copies releases it from 100,000 bars only.
+    """
+    work = COSTS.get(fn["name"], DEFAULT_COST) - HELD_NS * (len(series(fn)) + len(fn["outputs"]))
+    if work <= 0:
+        return f"{DETACH_MAX:_}"
+    return f"{min(max(math.ceil(DETACH_NS / work), 32), DETACH_MAX):_}"
+
+
 def stream_type(fn: Spec) -> str:
-    """The crate's stream type, also the class's name: `MACD` is `MacdStream`, `HT_DCPERIOD` `HtDcperiodStream`."""
-    return "".join(part.capitalize() for part in str(fn["name"]).split("_")) + "Stream"
+    """The crate's stream type, also the class's name: `MacdStream`, `HtDcperiodStream`."""
+    return camel(fn) + "Stream"
+
+
+def result_type(fn: Spec) -> str:
+    """The NamedTuple of a function with several outputs, in `fnquant` and in the stream module: `MacdResult`.
+
+    Not ta-lib's `MACD`, which would make ta-lib's own call, `fq.ACCBANDS(high, low, close)`, build a tuple of the
+    inputs without an error.
+    """
+    return camel(fn) + "Result"
 
 
 # What a stream class and its members are, for the native class's doc comments and the stub's docstrings alike.
@@ -243,7 +287,7 @@ STREAM_DOCS = {
 def stream_doc(fn: Spec) -> list[str]:
     """A stream class's docstring, by line: what it is, then how to open one and what it gives."""
     if len(fn["outputs"]) > 1:
-        gives = f"a `{STREAM_MODULE}.{fn['name']}`"
+        gives = f"a `{STREAM_MODULE}.{result_type(fn)}`"
     else:
         gives = {"float": "a float", "int": "an int"}[scalar_py(fn["outputs"][0])]
     return [
@@ -256,23 +300,22 @@ def stream_doc(fn: Spec) -> list[str]:
 
 def stream_rs(fn: Spec) -> str:
     """One stream class over the crate's stream type, and the `#[pyfunction]` that opens it through `stream::open`."""
-    name, cls, crate = fn["name"], stream_type(fn), fn["name"].lower()
+    name, cls, result, crate = fn["name"], stream_type(fn), result_type(fn), fn["name"].lower()
     outputs = f"{name}_OUTPUTS"
     # A bar's number arrives as a `call::Real`: one too big for a float is an infinity, refused as not finite.
     bar_args = ", ".join(f"{s}: call::Real" for s in series(fn))
     bar = ", ".join(f"{s}.0" for s in series(fn))
     named = ", ".join(f'("{s}", {s}.0)' for s in series(fn))
     kinds = ", ".join(f"call::OutKind::{out_kind(o)}" for o in fn["outputs"])
-    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args = [f"{s}: Bound<'_, PyArray1<f64>>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in fn["params"]]
     values = param_values_rs(fn)
     open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
-    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    owned_inputs = ", ".join(f"owned(&{s})?" for s in series(fn))
     doc = "\n".join(f"/// {line}".rstrip() for line in stream_doc(fn))
+    # A static, not a const: it caches the output class, which a const would copy into each use.
     return f"""
-const {outputs}: stream::Outputs = stream::Outputs {{
-    function: "{name}", class: "{cls}", kinds: &[{kinds}],
-}};
+static {outputs}: stream::Outputs = stream::Outputs::new("{name}", "{cls}", "{result}", &[{kinds}]);
 
 {doc}
 #[pyclass(name = "{cls}", module = "{STREAM_MODULE}")]
@@ -325,6 +368,7 @@ fn {fn["py"]}_stream(
         let (inner, begin) = stream::open(
             py,
             "{name}",
+            {detach_from(fn)},
             vec![{owned_inputs}],
             Settings::new(unstable, candles)?,
             &[{param_descs_rs(fn)}],
@@ -341,7 +385,7 @@ def binding_rs(fn: Spec) -> str:
     """One `#[pyfunction]`: its arguments bound into `call::run` with two closures, the lookback and the call."""
     name, params, outputs = fn["name"], fn["params"], fn["outputs"]
     crate = name.lower()
-    args = [f"{s}: PyReadonlyArray1<'_, f64>" for s in series(fn)]
+    args = [f"{s}: Bound<'_, PyArray1<f64>>" for s in series(fn)]
     args += [f"{p['name']}: {RUST_PARAM[p['kind']]}" for p in params]
     descs = param_descs_rs(fn)
     values = param_values_rs(fn)
@@ -353,7 +397,7 @@ def binding_rs(fn: Spec) -> str:
     single = len(outs) == 1
     returns = outs[0] if single else f"({', '.join(outs)})"
     ret_type = "Py<PyAny>" if single else f"({', '.join(['Py<PyAny>'] * len(outs))})"
-    owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
+    owned_inputs = ", ".join(f"owned(&{s})?" for s in series(fn))
     return f"""
 /// `{name}`: {fn["hint"]}.
 #[pyfunction]
@@ -364,6 +408,7 @@ fn {fn["py"]}(
         let {pattern} = call::run(
             py,
             "{name}",
+            {detach_from(fn)},
             vec![{owned_inputs}],
             Settings::new(unstable, candles)?,
             &[{descs}],
@@ -403,7 +448,7 @@ def native_rs(spec: Spec) -> str:
     clippy::type_complexity
 )]
 
-use numpy::PyReadonlyArray1;
+use numpy::PyArray1;
 use pyo3::prelude::*;
 use ta_lib::{{CandleSettingType, FuncUnstId, MAType}};
 
@@ -452,8 +497,8 @@ def array_type(output: Spec) -> str:
 
 
 def returns_py(fn: Spec) -> str:
-    """The plain function's return annotation: the array, or the NamedTuple named for the function."""
-    return array_type(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
+    """The plain function's return annotation: the array, or the function's NamedTuple."""
+    return array_type(fn["outputs"][0]) if len(fn["outputs"]) == 1 else result_type(fn)
 
 
 def native_returns_py(fn: Spec) -> str:
@@ -467,8 +512,8 @@ def namedtuple_py(fn: Spec) -> str:
     fields = "\n".join(f"    {o['name']}: {array_type(o)}" for o in fn["outputs"])
     return f'''
 
-class {fn["name"]}(NamedTuple):
-    """`{fn["py"]}`'s outputs, in crate order."""
+class {result_type(fn)}(NamedTuple):
+    """What `{fn["py"]}` returns: its outputs, in crate order."""
 
 {fields}
 '''
@@ -540,7 +585,8 @@ def values_py(fn: Spec) -> str:
     values: list[str] = [f'_inputs.doubles({s}, "{fn["name"]}", "{s}")' for s in series(fn)]
     values += [p["name"] for p in fn["params"]]
     ids = ", ".join(f'"{u}"' for u in reads["unstable"])
-    unstable = f'_inputs.unstable_pairs("{fn["name"]}", frozenset({{{ids}}}), unstable)'
+    ids = f"({ids},)" if len(reads["unstable"]) == 1 else f"({ids})"  # a constant tuple, folded at compile time
+    unstable = f'_inputs.unstable_pairs("{fn["name"]}", {ids}, unstable)'
     values.append(unstable if reads["unstable"] else "[]")
     values.append(f'_inputs.candle_tuple("{fn["name"]}", candles)' if reads["candles"] else "None")
     return ", ".join(values)
@@ -551,7 +597,8 @@ def function_py(fn: Spec) -> str:
     args = args_py(fn)
     doc = docstring_py(fn, f"{', '.join(o['name'] for o in fn['outputs'])}, at the input's length.")
     call = f"_native.{fn['py']}({values_py(fn)})"
-    result = f"return {call}" if len(fn["outputs"]) == 1 else f"return {fn['name']}(*{call})"
+    # `tuple.__new__` builds the NamedTuple from the binding's tuple as the class's own `__new__` would, minus a call.
+    result = f"return {call}" if len(fn["outputs"]) == 1 else f"return tuple.__new__({result_type(fn)}, {call})"
     return f"""
 
 def {fn["py"]}({", ".join(args)}) -> {returns_py(fn)}:
@@ -582,9 +629,8 @@ def functions_py(spec: Spec) -> str:
     body += "".join(function_py(fn) for fn in fns)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them; `open` is the
-# crate's input name and the argument's; `max`, `min` and `sum` are the crate's names; NamedTuples keep the crate's
-# upper-case names (`HT_SINE`).
-# ruff: noqa: A001, A002, N801, TC001, TC002, TC003
+# crate's input name and the argument's; `max`, `min` and `sum` are the crate's names.
+# ruff: noqa: A001, A002, TC001, TC002, TC003
 \"\"\"The plain functions: numpy in, numpy out, the crate's numbers.\"\"\"
 
 {mapping}{typing}
@@ -601,8 +647,8 @@ def scalar_py(output: Spec) -> str:
 
 
 def stream_value_py(fn: Spec) -> str:
-    """A stream's output type: `float`, `int`, or the NamedTuple named for the function in the stream module."""
-    return scalar_py(fn["outputs"][0]) if len(fn["outputs"]) == 1 else str(fn["name"])
+    """A stream's output type: `float`, `int`, or the function's NamedTuple in the stream module."""
+    return scalar_py(fn["outputs"][0]) if len(fn["outputs"]) == 1 else result_type(fn)
 
 
 def stream_py(fn: Spec) -> str:
@@ -629,22 +675,21 @@ def streams_py(spec: Spec) -> str:
     body = "".join(
         f'''
 
-class {fn["name"]}(NamedTuple):
-    """`{fn["py"]}`'s stream outputs, in crate order."""
+class {result_type(fn)}(NamedTuple):
+    """What a `{stream_type(fn)}` gives: its outputs, in crate order."""
 
 {"\n".join(f"    {o['name']}: {scalar_py(o)}" for o in fn["outputs"])}
 '''
         for fn in dicts
     )
     body += "".join(stream_py(fn) for fn in fns)
-    public = [*(fn["py"] for fn in fns), *(stream_type(fn) for fn in fns), *(fn["name"] for fn in dicts), "OutRange"]
+    public = [*(fn["py"] for fn in fns), *(stream_type(fn) for fn in fns), *map(result_type, dicts), "OutRange"]
     exports = "\n".join(f'    "{name}",' for name in sorted(public, key=export_key) if name not in BUILTIN_NAMES)
     return f"""# {HEADER}
 # The annotations' types are imported at runtime, so `inspect.signature` and `help` can resolve them, and the classes
 # are imported so they are found where their `__module__` says; `open` is the crate's input name and the argument's,
-# `max`, `min` and `sum` the crate's names (kept out of `__all__`, as in `fnquant`), and `HT_SINE` and the like name
-# the output NamedTuples as `fnquant` does.
-# ruff: noqa: A001, A002, N801, TC001, TC002, TC003
+# and `max`, `min` and `sum` the crate's names (kept out of `__all__`, as in `fnquant`).
+# ruff: noqa: A001, A002, TC001, TC002, TC003
 \"\"\"Streams: the crate's stream types, each opened on a history (leading NaN skipped) and fed one bar at a time.
 
 Parameters and settings are fixed at open. A stream is not for two threads at once: a clash raises `RuntimeError`.
@@ -656,6 +701,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from fnquant import _inputs, _native
+from fnquant._errors import missing_name as _missing_name
 from fnquant._native import {classes}
 {settings_import}
 # The constructors, the classes they return and their output types: a star-import takes nothing else.
@@ -669,7 +715,7 @@ class OutRange(NamedTuple):
 
     begidx: int
     nbelement: int
-{body}"""
+{body}{MISSING_NAME}"""
 
 
 def export_key(name: str) -> tuple[bool, bool, str]:
@@ -677,14 +723,27 @@ def export_key(name: str) -> tuple[bool, bool, str]:
     return (not name.isupper(), not name[:1].isupper(), name)
 
 
+def import_key(name: str) -> tuple[bool, bool, str]:
+    """The order isort gives imported names: constants, then classes, then the rest, each ignoring case."""
+    return (not name.isupper(), not name[:1].isupper(), name.lower())
+
+
 # The crate's names that are Python builtins: public, but kept out of a `__all__` that a star-import would take.
 BUILTIN_NAMES = {"max", "min", "sum"}
+
+
+# The end of `fnquant` and of the stream module.
+MISSING_NAME = """
+# ta-lib's spelling of a function (`SMA`) is an AttributeError naming this module's (`sma`). Set through `globals()`, so
+# type checkers, which take a module `__getattr__` to allow any name, still flag it.
+globals()["__getattr__"] = _missing_name(__name__, globals())
+"""
 
 
 def init_py(spec: Spec) -> str:
     """python/fnquant/__init__.py: every function, the settings types, the errors and the versions."""
     functions = sorted(fn["py"] for fn in spec["functions"])
-    dicts = [fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1]
+    dicts = [result_type(fn) for fn in spec["functions"] if len(fn["outputs"]) > 1]
     names = [
         *functions,
         *dicts,
@@ -696,7 +755,7 @@ def init_py(spec: Spec) -> str:
         "stream",
     ]
     exports = "\n".join(f'    "{name}",' for name in sorted(names, key=export_key) if name not in BUILTIN_NAMES)
-    imports = ", ".join(n for n in sorted([*functions, *dicts], key=export_key) if n not in BUILTIN_NAMES)
+    imports = ", ".join(n for n in sorted([*functions, *dicts], key=import_key) if n not in BUILTIN_NAMES)
     builtin_imports = "".join(f"from fnquant._functions import {n} as {n}\n" for n in sorted(BUILTIN_NAMES))
     return f"""# {HEADER}
 # `max`, `min` and `sum` are the crate's names: imported as themselves, so type checkers see them as public, and left
@@ -712,6 +771,7 @@ from importlib.metadata import version as _version
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
+from fnquant._errors import missing_name as _missing_name
 from fnquant._functions import {imports}
 {builtin_imports}from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
 
@@ -724,13 +784,13 @@ __all__ = [
 
 # Each public function names this module as its own, so pickles and `help` show `fnquant.sma`, not the private module
 # that defines it. A class keeps its defining module: `inspect.getsource` finds a class's file through it, where a
-# function's code object holds its own. So a pickled result names `fnquant._functions.MACD`, and the private modules
-# keep their names.
+# function's code object holds its own. So a pickled result names `fnquant._functions.MacdResult`, and the private
+# modules keep their names.
 for _public in [*map(globals().get, __all__), max, min, sum]:
     if callable(_public) and not isinstance(_public, type):
         _public.__module__ = __name__
 del _public
-"""
+{MISSING_NAME}"""
 
 
 def node_py(fn: Spec) -> str:
@@ -758,17 +818,17 @@ def {py}({", ".join(args)}) -> {array_type(fn["outputs"][0])}:
     keys = ", ".join(f"{py}_{o['name']}=out.{o['name']}" for o in fn["outputs"])
     return f'''
 
-class {fn["name"]}Fields(TypedDict):
+class {camel(fn)}Fields(TypedDict):
     """`{py}`'s outputs, keyed as the graph's field nodes."""
 
 {fields}
 
 
 @fnloom.extract_fields()
-def {py}({", ".join(args)}) -> {fn["name"]}Fields:
+def {py}({", ".join(args)}) -> {camel(fn)}Fields:
     {doc}
     out = {call}
-    return {fn["name"]}Fields({keys})
+    return {camel(fn)}Fields({keys})
 '''
 
 
@@ -784,8 +844,8 @@ def ta_py(spec: Spec) -> str:
     return f"""# {HEADER}
 # Annotations are imported at runtime, since fnloom reads them at build; `open` is the price column's name.
 # A `CandleSettings()` default is safe: the dataclass is frozen. `max`, `min` and `sum` are nodes, so code here that
-# needs a built-in writes `builtins.max`; `HT_SINEFields` keeps the crate's name.
-# ruff: noqa: A001, A002, B008, N801, TC002
+# needs a built-in writes `builtins.max`.
+# ruff: noqa: A001, A002, B008, TC002
 \"\"\"The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
@@ -847,7 +907,7 @@ def {fn["py"]}_stream(
 
 def native_pyi(spec: Spec) -> str:
     """python/fnquant/_native.pyi: the native module's stubs."""
-    dicts = sorted(fn["name"] for fn in spec["functions"] if len(fn["outputs"]) > 1)
+    dicts = sorted(result_type(fn) for fn in spec["functions"] if len(fn["outputs"]) > 1)
     streams = "".join(stream_pyi(fn) for fn in spec["functions"])
     stubs = "\n".join(
         f"def {fn['py']}("
@@ -864,7 +924,7 @@ from typing import Self, final
 import numpy as np
 from numpy.typing import NDArray
 
-from fnquant.stream import {", ".join([*dicts, "OutRange"])}
+from fnquant.stream import {", ".join(sorted([*dicts, "OutRange"], key=import_key))}
 
 def _panic() -> None: ...
 def _bad_param() -> None: ...

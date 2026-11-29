@@ -25,6 +25,11 @@ SPEC = json.loads((Path(__file__).parent.parent / "scripts" / "spec.json").read_
 FUNCS = {f["name"]: f for f in SPEC["functions"]}
 
 
+def result_name(fn: dict[str, Any]) -> str:
+    """The NamedTuple a function with several outputs gives, in `fnquant` and in `fnquant.stream`: `MacdResult`."""
+    return "".join(part.capitalize() for part in str(fn["name"]).split("_")) + "Result"
+
+
 def assert_same_bits(a: NDArray, b: NDArray) -> None:
     assert a.dtype == b.dtype
     assert a.shape == b.shape

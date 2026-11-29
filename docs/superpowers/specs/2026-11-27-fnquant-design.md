@@ -58,7 +58,7 @@ graphs and for live per-bar use.
   numpy's code is.
 - The crate is pinned exactly (`ta-lib = "=0.8.3"`), because it is the reference.
 - Python 3.14 and free-threaded 3.14t. pyo3 0.30, numpy 0.30 (as in fnquant-kernels).
-- Secrets live in Infisical; publishing uses a PyPI trusted publisher, set up by the maintainer.
+- No secrets in the repo; publishing uses a PyPI trusted publisher, set up by the maintainer.
 
 ## Approaches
 

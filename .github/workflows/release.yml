@@ -74,6 +74,9 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
+          # uv, maturin and Rust are pinned for the release, so a tag builds as its pull request did, but for the
+          # Linux build images, maturin-action's defaults. ci.yml runs the latest uv.
+          version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
       # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (3.14t
       # included) and find one by name. macOS and Windows build on the runner, against a uv-managed interpreter.
@@ -86,26 +89,29 @@ jobs:
             uv python install "$PYTHON"
             echo "interpreter=$(uv python find --managed-python "$PYTHON")" >> "$GITHUB_OUTPUT"
           fi
-      # The test build: the same wheel plus the `_testkit` hook the fidelity suite drives.
+      # The test build: the same wheel plus the `_testkit` hook the fidelity suite drives. Both builds use a pinned
+      # Rust, so the shipped wheels compile as on the pull request; ci.yml's msrv job keeps every dependency building
+      # on 1.88, so no dependency update can outgrow the pin.
       - name: Build the test wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0
+          rust-toolchain: "1.100.1"
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || 'off' }}
           args: --release --locked --features testkit --out dist-test --interpreter ${{ steps.interpreter.outputs.interpreter }}
+      # The suite's tools at the versions uv.lock pins, the ones CI tests with, so a new release of one cannot fail a
+      # tag. fnloom is among them, and may build from source: the GitHub-hosted runners ship git and a Rust toolchain.
+      - name: Export the test tools from uv.lock
+        run: uv export --frozen --only-group test --no-emit-project --no-hashes --output-file test-requirements.txt
       # The runner is glibc, so a musllinux wheel is tested in Alpine.
-      # fnloom builds from source here; the GitHub-hosted runners ship git and a Rust toolchain.
-      # shortcut: fnloom 0.6.0 is not on PyPI yet; install fnloom>=0.6 from PyPI once it is published
       - name: Run the fidelity suite against the test wheel
         if: ${{ !startsWith(matrix.platform.name, 'musllinux') }}
         run: >
           uv run --no-project --isolated --managed-python --python "$PYTHON" --with dist-test/*.whl
-          --with pytest --with pytest-timeout --with hypothesis --with pandas
-          --with "fnloom @ git+https://github.com/kelsayed17/fnloom@v0.6.0"
+          --with-requirements test-requirements.txt
           pytest -q -p no:cacheprovider
       # The Alpine image has no git or Rust, which building fnloom from source needs.
-      # shortcut: fnloom 0.6.0 is not on PyPI yet; install fnloom>=0.6 from PyPI once it is published
       - name: Run the fidelity suite in Alpine
         if: ${{ startsWith(matrix.platform.name, 'musllinux') }}
         run: >
@@ -115,14 +121,14 @@ jobs:
           rustup-init -y --profile minimal --default-toolchain stable &&
           . "$HOME/.cargo/env" &&
           uv run --no-project --isolated --managed-python --python "$PYTHON" --with dist-test/*.whl
-          --with pytest --with pytest-timeout --with hypothesis --with pandas
-          --with "fnloom @ git+https://github.com/kelsayed17/fnloom@v0.6.0"
+          --with-requirements test-requirements.txt
           pytest -q -p no:cacheprovider'
       # The wheel that ships: no testkit.
       - name: Build the release wheel
         uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
         with:
           maturin-version: v1.15.0
+          rust-toolchain: "1.100.1"
           target: ${{ matrix.platform.target }}
           manylinux: ${{ matrix.platform.manylinux || 'off' }}
           args: --release --locked --out dist --interpreter ${{ steps.interpreter.outputs.interpreter }}
@@ -155,6 +161,7 @@ jobs:
           fetch-depth: 0 # the main-branch check below needs history
       - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
         with:
+          version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
       # A tag pushed on a side branch would otherwise publish unreviewed code.
       - name: Check the tag is on main
@@ -207,7 +214,8 @@ jobs:
     needs: [wheels, sdist]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    # The trusted publisher on PyPI names this environment; its protection rules gate the upload.
+    # The trusted publisher on PyPI names this environment, so no other job can upload. Protection rules on it, set in
+    # the repository's settings (a required reviewer, `v*` tags only), make each upload wait for approval.
     environment:
       name: pypi
       url: https://pypi.org/project/fnquant/
@@ -218,4 +226,6 @@ jobs:
         with:
           path: dist
           merge-multiple: true
+      # A re-run finishes an upload that stopped part-way: PyPI accepts again a file it already has, and refuses a
+      # different file under the same name, which a re-run that rebuilt the wheels would send.
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

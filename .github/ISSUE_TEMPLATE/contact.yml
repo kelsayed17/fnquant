@@ -1,0 +1,12 @@
+name: Private contact
+description: Ask the maintainer for a private way to reach them, for a conduct report or anything not for a public issue.
+title: "Private contact"
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        This issue is public, so leave the details out. The maintainer will reply with a private way to send them.
+  - type: textarea
+    attributes:
+      label: Anything else
+      description: Optional, and nothing private.
