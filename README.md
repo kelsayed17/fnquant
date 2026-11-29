@@ -120,8 +120,9 @@ doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separat
 - A stream counts at most 100,000,001 bars, its history included. Past that, every `update` is refused with code
   `OutOfRangeEndIndex`: open a new stream on recent bars.
 - A gap (or an infinity) in the history goes to the crate as it is, and a stream can then part from the plain function,
-  as Python ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or
-  drop gaps first.
+  as Python ta-lib's stream handles do. So can a value that overflows inside a stream, such as CRSI's on bars hundreds
+  of orders of magnitude apart. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or drop
+  gaps first.
 - A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph
@@ -183,12 +184,12 @@ def macd_lines(close: np.ndarray) -> dict[str, np.ndarray]:  # needs another nam
 Every function matches the crate's own call bit for bit, on tables of edge cases (NaN, infinities, signed zeros, flat
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
 Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
-gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
-to: a nightly job compares every function at its defaults on the test datasets, and publishes the differences, on
-Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows (x86_64). On x86_64 Linux and x86_64 Windows it finds
-none. On Apple Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last
-bits, because `ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series
-with a NaN inside it (not only leading). fnquant gives the crate's answer.
+gives the plain function's values, overflows inside it aside. The crate is the reference, so Python `ta-lib` is only
+compared against, not held to: a nightly job compares every function at its defaults on the test datasets, and publishes
+the differences, on Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows (x86_64). On x86_64 Linux and x86_64
+Windows it finds none. On Apple Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in
+their last bits, because `ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a
+series with a NaN inside it (not only leading). fnquant gives the crate's answer.
 
 ## Threads
 
