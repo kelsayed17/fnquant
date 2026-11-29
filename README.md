@@ -173,10 +173,28 @@ Every function matches the crate's own call bit for bit, on tables of edge cases
 and tiny and huge series, the lookback edge, every parameter's limits and every list value) and under a nightly
 Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
 gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
-to: a nightly job publishes the differences on Linux, macOS (Apple Silicon) and Windows. Most are tiny and in the
-maths functions; on Apple Silicon `ta-lib` uses vForce, whose last bits differ. One is not: on a series with a NaN
-inside it (not only leading), `ZIGZAG` can differ by `inf`, because the crate and the C library treat that NaN
-differently. fnquant gives the crate's answer.
+to: a nightly job compares every function at its defaults on the test datasets, and publishes the differences, on
+Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows. On x86_64 Linux and on Windows it finds none. On Apple
+Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last bits, because
+`ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series with a NaN inside
+it (not only leading). fnquant gives the crate's answer.
+
+## Speed
+
+`scripts/bench.py` times every function, and a few streams, against Python ta-lib on your machine (in a dev
+environment, `uv run --no-sync --with ta-lib==0.8.3.post1 python scripts/bench.py`). On an Apple Silicon Mac with
+Python 3.14:
+
+- A plain function's median time is 1.1 to 1.2 times ta-lib's, at 100, 10,000 and 1,000,000 bars. Each call copies its
+  inputs so that it can release the GIL safely; on long series the copy about doubles the time of the cheapest
+  functions, such as DIV.
+- PERCENTRANK, and CRSI, which calls it, take about ten times ta-lib's time. fnquant builds the crate with integer
+  overflow checks, and those two slow down most under them.
+- On Apple Silicon ta-lib's maths functions use vForce, so they run several times faster there (SIN about five times).
+- A stream's `update` takes about 0.6 times ta-lib's time with one output (about 30 ns), and about 1.6 times with
+  several (about 140 ns), which build a NamedTuple.
+- On the free-threaded 3.14t the same holds from 10,000 bars. At 100 bars the median is 1.3 times, and a stream's
+  `update` takes about ta-lib's time with one output and about 1.9 times with several.
 
 ## Known limits
 

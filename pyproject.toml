@@ -47,14 +47,18 @@ strip = true
 profile = "release"
 
 [dependency-groups]
-dev = [
+# What the test suite imports. release.yml tests each wheel with these at the versions uv.lock pins.
+test = [
     "pytest>=9.0.3",
     "pytest-timeout>=2.3",
     "hypothesis>=6.140",
-    "ruff>=0.16.7",
-    "ty>=0.0.86",
     "fnloom>=0.6",
     "pandas>=2.3",
+]
+dev = [
+    { include-group = "test" },
+    "ruff>=0.16.7",
+    "ty>=0.0.86",
     "maturin>=1.9,<2",
 ]
 

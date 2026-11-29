@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Every gate CI runs, in order, except the minimum-Rust check (ci.yml's msrv job). PYTHONS lists the interpreters to
-# test under (default: both CI runs); each gets its own environment, built from this checkout, and the lint gates run
-# in the first.
+# Every gate CI runs, in order, except ci.yml's msrv (the minimum Rust), audit and zizmor jobs. PYTHONS lists the
+# interpreters to test under (default: both CI runs); each gets its own environment, built from this checkout, and the
+# lint gates run in the first.
 set -euo pipefail
 cargo fmt --check
 cargo clippy --workspace --all-targets --locked --release --features fnquant-native/testkit -- -D warnings

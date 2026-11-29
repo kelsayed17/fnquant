@@ -1,0 +1,34 @@
+name: Bug report
+description: An output differs from TA-Lib's Rust crate, or fnquant raises where it should not.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Thanks for reporting. For a security problem (a crash or memory corruption reachable from Python), do not open
+        an issue: use private vulnerability reporting instead (see SECURITY.md). A difference from Python ta-lib alone
+        is expected in some functions; the README's Correctness section says which.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: The call and the smallest input that shows it.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: >
+        Output of `python -c "import sys, numpy, fnquant; print(fnquant.__version__, numpy.__version__, sys.version)"`,
+        and your OS and CPU.
+      render: text
+    validations:
+      required: true

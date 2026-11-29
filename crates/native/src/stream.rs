@@ -10,6 +10,7 @@ use std::fmt::Write as _;
 use pyo3::IntoPyObjectExt;
 use pyo3::prelude::*;
 use pyo3::sync::PyOnceLock;
+use pyo3::types::PyTuple;
 use ta_lib::{Core, OutRange, RetCode};
 
 use crate::call::{self, OutKind, ParamDesc};
@@ -52,10 +53,12 @@ pub fn open<S: Send>(
 
 /// A function's outputs, to turn the crate's values into Python's.
 pub struct Outputs {
-    pub function: &'static str,
+    function: &'static str,
     /// The stream class's name, for refusals.
-    pub class: &'static str,
-    pub kinds: &'static [OutKind],
+    class: &'static str,
+    kinds: &'static [OutKind],
+    /// The function's `NamedTuple` in the stream module, for several outputs: looked up once, not on every bar.
+    named: PyOnceLock<Py<PyAny>>,
 }
 
 /// A `BadParam` on a bar whose every input is finite: the crate refused a value computed inside the stream.
@@ -65,6 +68,20 @@ const INSIDE: &str = concat!(
 );
 
 impl Outputs {
+    #[must_use]
+    pub const fn new(
+        function: &'static str,
+        class: &'static str,
+        kinds: &'static [OutKind],
+    ) -> Self {
+        Self {
+            function,
+            class,
+            kinds,
+            named: PyOnceLock::new(),
+        }
+    }
+
     /// The crate's value as Python's output (index outputs moved past the `begin` bars skipped at open), or its
     /// refusal of `method` on `bar` (each input's name and number) as `TALibError`.
     pub fn output<T: Value>(
@@ -128,14 +145,18 @@ impl<T: Scalar> Value for T {
     }
 }
 
-/// Several outputs, `$v` the `$i`th of `$t`, as the function's `NamedTuple` in the stream module.
+/// Several outputs, `$v` the `$i`th of `$t`, as the function's `NamedTuple` in the stream module. `tuple.__new__`
+/// builds it as the class's own `__new__` does, without that Python-level call on every bar.
 macro_rules! tuple_value {
     ($($t:ident $v:ident $i:tt),+) => {
         impl<$($t: Scalar),+> Value for ($($t,)+) {
             fn output(self, py: Python<'_>, outputs: &Outputs, begin: usize) -> PyResult<Py<PyAny>> {
                 let ($($v,)+) = self;
-                let values = ($($v.scalar(py, outputs.kinds[$i], begin)?,)+);
-                module(py)?.getattr(outputs.function)?.call1(values).map(Bound::unbind)
+                let values = PyTuple::new(py, [$($v.scalar(py, outputs.kinds[$i], begin)?,)+])?;
+                let class = outputs
+                    .named
+                    .get_or_try_init(py, || module(py)?.getattr(outputs.function).map(Bound::unbind))?;
+                tuple_new(py)?.call1((class, values)).map(Bound::unbind)
             }
         }
     };
@@ -144,6 +165,18 @@ macro_rules! tuple_value {
 tuple_value!(A a 0, B b 1);
 tuple_value!(A a 0, B b 1, C c 2);
 tuple_value!(A a 0, B b 1, C c 2, D d 3);
+
+/// `tuple.__new__`.
+fn tuple_new(py: Python<'_>) -> PyResult<&Bound<'_, PyAny>> {
+    static NEW: PyOnceLock<Py<PyAny>> = PyOnceLock::new();
+    Ok(NEW
+        .get_or_try_init(py, || {
+            py.get_type::<PyTuple>()
+                .getattr("__new__")
+                .map(Bound::unbind)
+        })?
+        .bind(py))
+}
 
 /// The stream module, where the output classes live.
 fn module(py: Python<'_>) -> PyResult<&Bound<'_, PyModule>> {

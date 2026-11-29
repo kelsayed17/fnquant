@@ -269,10 +269,9 @@ def stream_rs(fn: Spec) -> str:
     open_args = [f"inputs[{k}]" for k in range(len(series(fn)))] + values
     owned_inputs = ", ".join(f"owned({s})" for s in series(fn))
     doc = "\n".join(f"/// {line}".rstrip() for line in stream_doc(fn))
+    # A static, not a const: it caches the output class, which a const would copy into each use.
     return f"""
-const {outputs}: stream::Outputs = stream::Outputs {{
-    function: "{name}", class: "{cls}", kinds: &[{kinds}],
-}};
+static {outputs}: stream::Outputs = stream::Outputs::new("{name}", "{cls}", &[{kinds}]);
 
 {doc}
 #[pyclass(name = "{cls}", module = "{STREAM_MODULE}")]

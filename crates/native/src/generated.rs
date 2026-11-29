@@ -9621,11 +9621,7 @@ fn zlema(
     })
 }
 
-const AC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AC",
-    class: "AcStream",
-    kinds: &[call::OutKind::Real],
-};
+static AC_OUTPUTS: stream::Outputs = stream::Outputs::new("AC", "AcStream", &[call::OutKind::Real]);
 
 /// `AC` as a stream: Accelerator/Decelerator Oscillator.
 ///
@@ -9750,15 +9746,15 @@ fn ac_stream(
     })
 }
 
-const ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ACCBANDS",
-    class: "AccbandsStream",
-    kinds: &[
+static ACCBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ACCBANDS",
+    "AccbandsStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `ACCBANDS` as a stream: Acceleration Bands.
 ///
@@ -9872,11 +9868,8 @@ fn accbands_stream(
     })
 }
 
-const ACOS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ACOS",
-    class: "AcosStream",
-    kinds: &[call::OutKind::Real],
-};
+static ACOS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ACOS", "AcosStream", &[call::OutKind::Real]);
 
 /// `ACOS` as a stream: Vector Trigonometric ACos.
 ///
@@ -9966,11 +9959,7 @@ fn acos_stream(
     })
 }
 
-const AD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AD",
-    class: "AdStream",
-    kinds: &[call::OutKind::Real],
-};
+static AD_OUTPUTS: stream::Outputs = stream::Outputs::new("AD", "AdStream", &[call::OutKind::Real]);
 
 /// `AD` as a stream: Chaikin A/D Line.
 ///
@@ -10090,11 +10079,8 @@ fn ad_stream(
     })
 }
 
-const ADD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ADD",
-    class: "AddStream",
-    kinds: &[call::OutKind::Real],
-};
+static ADD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ADD", "AddStream", &[call::OutKind::Real]);
 
 /// `ADD` as a stream: Vector Arithmetic Add.
 ///
@@ -10193,11 +10179,8 @@ fn add_stream(
     })
 }
 
-const ADOSC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ADOSC",
-    class: "AdoscStream",
-    kinds: &[call::OutKind::Real],
-};
+static ADOSC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ADOSC", "AdoscStream", &[call::OutKind::Real]);
 
 /// `ADOSC` as a stream: Chaikin A/D Oscillator.
 ///
@@ -10341,11 +10324,8 @@ fn adosc_stream(
     })
 }
 
-const ADR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ADR",
-    class: "AdrStream",
-    kinds: &[call::OutKind::Real],
-};
+static ADR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ADR", "AdrStream", &[call::OutKind::Real]);
 
 /// `ADR` as a stream: Average Day Range.
 ///
@@ -10446,11 +10426,8 @@ fn adr_stream(
     })
 }
 
-const ADX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ADX",
-    class: "AdxStream",
-    kinds: &[call::OutKind::Real],
-};
+static ADX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ADX", "AdxStream", &[call::OutKind::Real]);
 
 /// `ADX` as a stream: Average Directional Movement Index.
 ///
@@ -10564,11 +10541,8 @@ fn adx_stream(
     })
 }
 
-const ADXR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ADXR",
-    class: "AdxrStream",
-    kinds: &[call::OutKind::Real],
-};
+static ADXR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ADXR", "AdxrStream", &[call::OutKind::Real]);
 
 /// `ADXR` as a stream: Average Directional Movement Index Rating.
 ///
@@ -10682,11 +10656,8 @@ fn adxr_stream(
     })
 }
 
-const ALMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ALMA",
-    class: "AlmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static ALMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ALMA", "AlmaStream", &[call::OutKind::Real]);
 
 /// `ALMA` as a stream: Arnaud Legoux Moving Average.
 ///
@@ -10804,11 +10775,7 @@ fn alma_stream(
     })
 }
 
-const AO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AO",
-    class: "AoStream",
-    kinds: &[call::OutKind::Real],
-};
+static AO_OUTPUTS: stream::Outputs = stream::Outputs::new("AO", "AoStream", &[call::OutKind::Real]);
 
 /// `AO` as a stream: Awesome Oscillator.
 ///
@@ -10919,11 +10886,8 @@ fn ao_stream(
     })
 }
 
-const APO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "APO",
-    class: "ApoStream",
-    kinds: &[call::OutKind::Real],
-};
+static APO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("APO", "ApoStream", &[call::OutKind::Real]);
 
 /// `APO` as a stream: Absolute Price Oscillator.
 ///
@@ -11052,11 +11016,11 @@ fn apo_stream(
     })
 }
 
-const AROON_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AROON",
-    class: "AroonStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static AROON_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "AROON",
+    "AroonStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `AROON` as a stream: Aroon.
 ///
@@ -11157,11 +11121,8 @@ fn aroon_stream(
     })
 }
 
-const AROONOSC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AROONOSC",
-    class: "AroonoscStream",
-    kinds: &[call::OutKind::Real],
-};
+static AROONOSC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AROONOSC", "AroonoscStream", &[call::OutKind::Real]);
 
 /// `AROONOSC` as a stream: Aroon Oscillator.
 ///
@@ -11262,11 +11223,8 @@ fn aroonosc_stream(
     })
 }
 
-const ASI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ASI",
-    class: "AsiStream",
-    kinds: &[call::OutKind::Real],
-};
+static ASI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ASI", "AsiStream", &[call::OutKind::Real]);
 
 /// `ASI` as a stream: Wilder Accumulative Swing Index.
 ///
@@ -11393,11 +11351,8 @@ fn asi_stream(
     })
 }
 
-const ASIN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ASIN",
-    class: "AsinStream",
-    kinds: &[call::OutKind::Real],
-};
+static ASIN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ASIN", "AsinStream", &[call::OutKind::Real]);
 
 /// `ASIN` as a stream: Vector Trigonometric ASin.
 ///
@@ -11487,11 +11442,8 @@ fn asin_stream(
     })
 }
 
-const ATAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ATAN",
-    class: "AtanStream",
-    kinds: &[call::OutKind::Real],
-};
+static ATAN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ATAN", "AtanStream", &[call::OutKind::Real]);
 
 /// `ATAN` as a stream: Vector Trigonometric ATan.
 ///
@@ -11581,11 +11533,8 @@ fn atan_stream(
     })
 }
 
-const ATR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ATR",
-    class: "AtrStream",
-    kinds: &[call::OutKind::Real],
-};
+static ATR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ATR", "AtrStream", &[call::OutKind::Real]);
 
 /// `ATR` as a stream: Average True Range.
 ///
@@ -11699,11 +11648,8 @@ fn atr_stream(
     })
 }
 
-const AVGDEV_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AVGDEV",
-    class: "AvgdevStream",
-    kinds: &[call::OutKind::Real],
-};
+static AVGDEV_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AVGDEV", "AvgdevStream", &[call::OutKind::Real]);
 
 /// `AVGDEV` as a stream: Average Deviation.
 ///
@@ -11803,11 +11749,8 @@ fn avgdev_stream(
     })
 }
 
-const AVGPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "AVGPRICE",
-    class: "AvgpriceStream",
-    kinds: &[call::OutKind::Real],
-};
+static AVGPRICE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("AVGPRICE", "AvgpriceStream", &[call::OutKind::Real]);
 
 /// `AVGPRICE` as a stream: Average Price.
 ///
@@ -11927,15 +11870,15 @@ fn avgprice_stream(
     })
 }
 
-const BBANDS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "BBANDS",
-    class: "BbandsStream",
-    kinds: &[
+static BBANDS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "BBANDS",
+    "BbandsStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `BBANDS` as a stream: Bollinger Bands.
 ///
@@ -12074,11 +12017,8 @@ fn bbands_stream(
     })
 }
 
-const BBW_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "BBW",
-    class: "BbwStream",
-    kinds: &[call::OutKind::Real],
-};
+static BBW_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("BBW", "BbwStream", &[call::OutKind::Real]);
 
 /// `BBW` as a stream: Bollinger BandWidth.
 ///
@@ -12217,11 +12157,8 @@ fn bbw_stream(
     })
 }
 
-const BETA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "BETA",
-    class: "BetaStream",
-    kinds: &[call::OutKind::Real],
-};
+static BETA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("BETA", "BetaStream", &[call::OutKind::Real]);
 
 /// `BETA` as a stream: Beta.
 ///
@@ -12327,11 +12264,8 @@ fn beta_stream(
     })
 }
 
-const BOP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "BOP",
-    class: "BopStream",
-    kinds: &[call::OutKind::Real],
-};
+static BOP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("BOP", "BopStream", &[call::OutKind::Real]);
 
 /// `BOP` as a stream: Balance Of Power.
 ///
@@ -12451,11 +12385,8 @@ fn bop_stream(
     })
 }
 
-const CCI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CCI",
-    class: "CciStream",
-    kinds: &[call::OutKind::Real],
-};
+static CCI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CCI", "CciStream", &[call::OutKind::Real]);
 
 /// `CCI` as a stream: Commodity Channel Index.
 ///
@@ -12569,11 +12500,8 @@ fn cci_stream(
     })
 }
 
-const CDL2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL2CROWS",
-    class: "Cdl2crowsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL2CROWS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDL2CROWS", "Cdl2crowsStream", &[call::OutKind::Integer]);
 
 /// `CDL2CROWS` as a stream: Two Crows.
 ///
@@ -12693,11 +12621,11 @@ fn cdl2crows_stream(
     })
 }
 
-const CDL3BLACKCROWS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3BLACKCROWS",
-    class: "Cdl3blackcrowsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3BLACKCROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3BLACKCROWS",
+    "Cdl3blackcrowsStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3BLACKCROWS` as a stream: Three Black Crows.
 ///
@@ -12819,11 +12747,8 @@ fn cdl3blackcrows_stream(
     })
 }
 
-const CDL3INSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3INSIDE",
-    class: "Cdl3insideStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3INSIDE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDL3INSIDE", "Cdl3insideStream", &[call::OutKind::Integer]);
 
 /// `CDL3INSIDE` as a stream: Three Inside Up/Down.
 ///
@@ -12943,11 +12868,11 @@ fn cdl3inside_stream(
     })
 }
 
-const CDL3LINESTRIKE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3LINESTRIKE",
-    class: "Cdl3linestrikeStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3LINESTRIKE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3LINESTRIKE",
+    "Cdl3linestrikeStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3LINESTRIKE` as a stream: Three-Line Strike.
 ///
@@ -13069,11 +12994,11 @@ fn cdl3linestrike_stream(
     })
 }
 
-const CDL3OUTSIDE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3OUTSIDE",
-    class: "Cdl3outsideStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3OUTSIDE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3OUTSIDE",
+    "Cdl3outsideStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3OUTSIDE` as a stream: Three Outside Up/Down.
 ///
@@ -13193,11 +13118,11 @@ fn cdl3outside_stream(
     })
 }
 
-const CDL3STARSINSOUTH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3STARSINSOUTH",
-    class: "Cdl3starsinsouthStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3STARSINSOUTH_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3STARSINSOUTH",
+    "Cdl3starsinsouthStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3STARSINSOUTH` as a stream: Three Stars In The South.
 ///
@@ -13319,11 +13244,11 @@ fn cdl3starsinsouth_stream(
     })
 }
 
-const CDL3WHITESOLDIERS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDL3WHITESOLDIERS",
-    class: "Cdl3whitesoldiersStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDL3WHITESOLDIERS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDL3WHITESOLDIERS",
+    "Cdl3whitesoldiersStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDL3WHITESOLDIERS` as a stream: Three Advancing White Soldiers.
 ///
@@ -13445,11 +13370,11 @@ fn cdl3whitesoldiers_stream(
     })
 }
 
-const CDLABANDONEDBABY_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLABANDONEDBABY",
-    class: "CdlabandonedbabyStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLABANDONEDBABY_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLABANDONEDBABY",
+    "CdlabandonedbabyStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLABANDONEDBABY` as a stream: Abandoned Baby.
 ///
@@ -13584,11 +13509,11 @@ fn cdlabandonedbaby_stream(
     })
 }
 
-const CDLADVANCEBLOCK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLADVANCEBLOCK",
-    class: "CdladvanceblockStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLADVANCEBLOCK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLADVANCEBLOCK",
+    "CdladvanceblockStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLADVANCEBLOCK` as a stream: Advance Block.
 ///
@@ -13710,11 +13635,11 @@ fn cdladvanceblock_stream(
     })
 }
 
-const CDLBELTHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLBELTHOLD",
-    class: "CdlbeltholdStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLBELTHOLD_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLBELTHOLD",
+    "CdlbeltholdStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLBELTHOLD` as a stream: Belt-hold.
 ///
@@ -13834,11 +13759,11 @@ fn cdlbelthold_stream(
     })
 }
 
-const CDLBREAKAWAY_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLBREAKAWAY",
-    class: "CdlbreakawayStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLBREAKAWAY_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLBREAKAWAY",
+    "CdlbreakawayStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLBREAKAWAY` as a stream: Breakaway.
 ///
@@ -13960,11 +13885,11 @@ fn cdlbreakaway_stream(
     })
 }
 
-const CDLCLOSINGMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLCLOSINGMARUBOZU",
-    class: "CdlclosingmarubozuStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLCLOSINGMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLCLOSINGMARUBOZU",
+    "CdlclosingmarubozuStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLCLOSINGMARUBOZU` as a stream: Closing Marubozu.
 ///
@@ -14086,11 +14011,11 @@ fn cdlclosingmarubozu_stream(
     })
 }
 
-const CDLCONCEALBABYSWALL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLCONCEALBABYSWALL",
-    class: "CdlconcealbabyswallStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLCONCEALBABYSWALL_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLCONCEALBABYSWALL",
+    "CdlconcealbabyswallStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLCONCEALBABYSWALL` as a stream: Concealing Baby Swallow.
 ///
@@ -14212,11 +14137,11 @@ fn cdlconcealbabyswall_stream(
     })
 }
 
-const CDLCOUNTERATTACK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLCOUNTERATTACK",
-    class: "CdlcounterattackStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLCOUNTERATTACK_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLCOUNTERATTACK",
+    "CdlcounterattackStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLCOUNTERATTACK` as a stream: Counterattack.
 ///
@@ -14338,11 +14263,11 @@ fn cdlcounterattack_stream(
     })
 }
 
-const CDLDARKCLOUDCOVER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLDARKCLOUDCOVER",
-    class: "CdldarkcloudcoverStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLDARKCLOUDCOVER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLDARKCLOUDCOVER",
+    "CdldarkcloudcoverStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLDARKCLOUDCOVER` as a stream: Dark Cloud Cover.
 ///
@@ -14477,11 +14402,8 @@ fn cdldarkcloudcover_stream(
     })
 }
 
-const CDLDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLDOJI",
-    class: "CdldojiStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLDOJI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLDOJI", "CdldojiStream", &[call::OutKind::Integer]);
 
 /// `CDLDOJI` as a stream: Doji.
 ///
@@ -14601,11 +14523,11 @@ fn cdldoji_stream(
     })
 }
 
-const CDLDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLDOJISTAR",
-    class: "CdldojistarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLDOJISTAR",
+    "CdldojistarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLDOJISTAR` as a stream: Doji Star.
 ///
@@ -14725,11 +14647,11 @@ fn cdldojistar_stream(
     })
 }
 
-const CDLDRAGONFLYDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLDRAGONFLYDOJI",
-    class: "CdldragonflydojiStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLDRAGONFLYDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLDRAGONFLYDOJI",
+    "CdldragonflydojiStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLDRAGONFLYDOJI` as a stream: Dragonfly Doji.
 ///
@@ -14851,11 +14773,11 @@ fn cdldragonflydoji_stream(
     })
 }
 
-const CDLENGULFING_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLENGULFING",
-    class: "CdlengulfingStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLENGULFING_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLENGULFING",
+    "CdlengulfingStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLENGULFING` as a stream: Engulfing Pattern.
 ///
@@ -14977,11 +14899,11 @@ fn cdlengulfing_stream(
     })
 }
 
-const CDLEVENINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLEVENINGDOJISTAR",
-    class: "CdleveningdojistarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLEVENINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLEVENINGDOJISTAR",
+    "CdleveningdojistarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLEVENINGDOJISTAR` as a stream: Evening Doji Star.
 ///
@@ -15116,11 +15038,11 @@ fn cdleveningdojistar_stream(
     })
 }
 
-const CDLEVENINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLEVENINGSTAR",
-    class: "CdleveningstarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLEVENINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLEVENINGSTAR",
+    "CdleveningstarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLEVENINGSTAR` as a stream: Evening Star.
 ///
@@ -15249,11 +15171,11 @@ fn cdleveningstar_stream(
     })
 }
 
-const CDLGAPSIDESIDEWHITE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLGAPSIDESIDEWHITE",
-    class: "CdlgapsidesidewhiteStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLGAPSIDESIDEWHITE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLGAPSIDESIDEWHITE",
+    "CdlgapsidesidewhiteStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLGAPSIDESIDEWHITE` as a stream: Up/Down-gap side-by-side white lines.
 ///
@@ -15375,11 +15297,11 @@ fn cdlgapsidesidewhite_stream(
     })
 }
 
-const CDLGRAVESTONEDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLGRAVESTONEDOJI",
-    class: "CdlgravestonedojiStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLGRAVESTONEDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLGRAVESTONEDOJI",
+    "CdlgravestonedojiStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLGRAVESTONEDOJI` as a stream: Gravestone Doji.
 ///
@@ -15501,11 +15423,8 @@ fn cdlgravestonedoji_stream(
     })
 }
 
-const CDLHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHAMMER",
-    class: "CdlhammerStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHAMMER_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLHAMMER", "CdlhammerStream", &[call::OutKind::Integer]);
 
 /// `CDLHAMMER` as a stream: Hammer.
 ///
@@ -15625,11 +15544,11 @@ fn cdlhammer_stream(
     })
 }
 
-const CDLHANGINGMAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHANGINGMAN",
-    class: "CdlhangingmanStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHANGINGMAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHANGINGMAN",
+    "CdlhangingmanStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHANGINGMAN` as a stream: Hanging Man.
 ///
@@ -15751,11 +15670,8 @@ fn cdlhangingman_stream(
     })
 }
 
-const CDLHARAMI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHARAMI",
-    class: "CdlharamiStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHARAMI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLHARAMI", "CdlharamiStream", &[call::OutKind::Integer]);
 
 /// `CDLHARAMI` as a stream: Harami Pattern.
 ///
@@ -15875,11 +15791,11 @@ fn cdlharami_stream(
     })
 }
 
-const CDLHARAMICROSS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHARAMICROSS",
-    class: "CdlharamicrossStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHARAMICROSS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHARAMICROSS",
+    "CdlharamicrossStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHARAMICROSS` as a stream: Harami Cross Pattern.
 ///
@@ -16001,11 +15917,11 @@ fn cdlharamicross_stream(
     })
 }
 
-const CDLHIGHWAVE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHIGHWAVE",
-    class: "CdlhighwaveStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHIGHWAVE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHIGHWAVE",
+    "CdlhighwaveStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHIGHWAVE` as a stream: High-Wave Candle.
 ///
@@ -16125,11 +16041,8 @@ fn cdlhighwave_stream(
     })
 }
 
-const CDLHIKKAKE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHIKKAKE",
-    class: "CdlhikkakeStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHIKKAKE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLHIKKAKE", "CdlhikkakeStream", &[call::OutKind::Integer]);
 
 /// `CDLHIKKAKE` as a stream: Hikkake Pattern.
 ///
@@ -16249,11 +16162,11 @@ fn cdlhikkake_stream(
     })
 }
 
-const CDLHIKKAKEMOD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHIKKAKEMOD",
-    class: "CdlhikkakemodStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHIKKAKEMOD_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHIKKAKEMOD",
+    "CdlhikkakemodStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHIKKAKEMOD` as a stream: Modified Hikkake Pattern.
 ///
@@ -16375,11 +16288,11 @@ fn cdlhikkakemod_stream(
     })
 }
 
-const CDLHOMINGPIGEON_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLHOMINGPIGEON",
-    class: "CdlhomingpigeonStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLHOMINGPIGEON_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLHOMINGPIGEON",
+    "CdlhomingpigeonStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLHOMINGPIGEON` as a stream: Homing Pigeon.
 ///
@@ -16501,11 +16414,11 @@ fn cdlhomingpigeon_stream(
     })
 }
 
-const CDLIDENTICAL3CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLIDENTICAL3CROWS",
-    class: "Cdlidentical3crowsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLIDENTICAL3CROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLIDENTICAL3CROWS",
+    "Cdlidentical3crowsStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLIDENTICAL3CROWS` as a stream: Identical Three Crows.
 ///
@@ -16627,11 +16540,8 @@ fn cdlidentical3crows_stream(
     })
 }
 
-const CDLINNECK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLINNECK",
-    class: "CdlinneckStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLINNECK_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLINNECK", "CdlinneckStream", &[call::OutKind::Integer]);
 
 /// `CDLINNECK` as a stream: In-Neck Pattern.
 ///
@@ -16751,11 +16661,11 @@ fn cdlinneck_stream(
     })
 }
 
-const CDLINVERTEDHAMMER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLINVERTEDHAMMER",
-    class: "CdlinvertedhammerStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLINVERTEDHAMMER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLINVERTEDHAMMER",
+    "CdlinvertedhammerStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLINVERTEDHAMMER` as a stream: Inverted Hammer.
 ///
@@ -16877,11 +16787,8 @@ fn cdlinvertedhammer_stream(
     })
 }
 
-const CDLKICKING_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLKICKING",
-    class: "CdlkickingStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLKICKING_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLKICKING", "CdlkickingStream", &[call::OutKind::Integer]);
 
 /// `CDLKICKING` as a stream: Kicking.
 ///
@@ -17001,11 +16908,11 @@ fn cdlkicking_stream(
     })
 }
 
-const CDLKICKINGBYLENGTH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLKICKINGBYLENGTH",
-    class: "CdlkickingbylengthStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLKICKINGBYLENGTH_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLKICKINGBYLENGTH",
+    "CdlkickingbylengthStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLKICKINGBYLENGTH` as a stream: Kicking - bull/bear determined by the longer marubozu.
 ///
@@ -17127,11 +17034,11 @@ fn cdlkickingbylength_stream(
     })
 }
 
-const CDLLADDERBOTTOM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLLADDERBOTTOM",
-    class: "CdlladderbottomStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLLADDERBOTTOM_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLLADDERBOTTOM",
+    "CdlladderbottomStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLLADDERBOTTOM` as a stream: Ladder Bottom.
 ///
@@ -17253,11 +17160,11 @@ fn cdlladderbottom_stream(
     })
 }
 
-const CDLLONGLEGGEDDOJI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLLONGLEGGEDDOJI",
-    class: "CdllongleggeddojiStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLLONGLEGGEDDOJI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLLONGLEGGEDDOJI",
+    "CdllongleggeddojiStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLLONGLEGGEDDOJI` as a stream: Long Legged Doji.
 ///
@@ -17379,11 +17286,11 @@ fn cdllongleggeddoji_stream(
     })
 }
 
-const CDLLONGLINE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLLONGLINE",
-    class: "CdllonglineStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLLONGLINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLLONGLINE",
+    "CdllonglineStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLLONGLINE` as a stream: Long Line Candle.
 ///
@@ -17503,11 +17410,11 @@ fn cdllongline_stream(
     })
 }
 
-const CDLMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLMARUBOZU",
-    class: "CdlmarubozuStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLMARUBOZU_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLMARUBOZU",
+    "CdlmarubozuStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLMARUBOZU` as a stream: Marubozu.
 ///
@@ -17627,11 +17534,11 @@ fn cdlmarubozu_stream(
     })
 }
 
-const CDLMATCHINGLOW_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLMATCHINGLOW",
-    class: "CdlmatchinglowStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLMATCHINGLOW_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLMATCHINGLOW",
+    "CdlmatchinglowStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLMATCHINGLOW` as a stream: Matching Low.
 ///
@@ -17753,11 +17660,8 @@ fn cdlmatchinglow_stream(
     })
 }
 
-const CDLMATHOLD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLMATHOLD",
-    class: "CdlmatholdStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLMATHOLD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLMATHOLD", "CdlmatholdStream", &[call::OutKind::Integer]);
 
 /// `CDLMATHOLD` as a stream: Mat Hold.
 ///
@@ -17884,11 +17788,11 @@ fn cdlmathold_stream(
     })
 }
 
-const CDLMORNINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLMORNINGDOJISTAR",
-    class: "CdlmorningdojistarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLMORNINGDOJISTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLMORNINGDOJISTAR",
+    "CdlmorningdojistarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLMORNINGDOJISTAR` as a stream: Morning Doji Star.
 ///
@@ -18023,11 +17927,11 @@ fn cdlmorningdojistar_stream(
     })
 }
 
-const CDLMORNINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLMORNINGSTAR",
-    class: "CdlmorningstarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLMORNINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLMORNINGSTAR",
+    "CdlmorningstarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLMORNINGSTAR` as a stream: Morning Star.
 ///
@@ -18156,11 +18060,8 @@ fn cdlmorningstar_stream(
     })
 }
 
-const CDLONNECK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLONNECK",
-    class: "CdlonneckStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLONNECK_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLONNECK", "CdlonneckStream", &[call::OutKind::Integer]);
 
 /// `CDLONNECK` as a stream: On-Neck Pattern.
 ///
@@ -18280,11 +18181,11 @@ fn cdlonneck_stream(
     })
 }
 
-const CDLPIERCING_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLPIERCING",
-    class: "CdlpiercingStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLPIERCING_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLPIERCING",
+    "CdlpiercingStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLPIERCING` as a stream: Piercing Pattern.
 ///
@@ -18404,11 +18305,11 @@ fn cdlpiercing_stream(
     })
 }
 
-const CDLRICKSHAWMAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLRICKSHAWMAN",
-    class: "CdlrickshawmanStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLRICKSHAWMAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLRICKSHAWMAN",
+    "CdlrickshawmanStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLRICKSHAWMAN` as a stream: Rickshaw Man.
 ///
@@ -18530,11 +18431,11 @@ fn cdlrickshawman_stream(
     })
 }
 
-const CDLRISEFALL3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLRISEFALL3METHODS",
-    class: "Cdlrisefall3methodsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLRISEFALL3METHODS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLRISEFALL3METHODS",
+    "Cdlrisefall3methodsStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLRISEFALL3METHODS` as a stream: Rising/Falling Three Methods.
 ///
@@ -18656,11 +18557,11 @@ fn cdlrisefall3methods_stream(
     })
 }
 
-const CDLSEPARATINGLINES_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSEPARATINGLINES",
-    class: "CdlseparatinglinesStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSEPARATINGLINES_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSEPARATINGLINES",
+    "CdlseparatinglinesStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSEPARATINGLINES` as a stream: Separating Lines.
 ///
@@ -18782,11 +18683,11 @@ fn cdlseparatinglines_stream(
     })
 }
 
-const CDLSHOOTINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSHOOTINGSTAR",
-    class: "CdlshootingstarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSHOOTINGSTAR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSHOOTINGSTAR",
+    "CdlshootingstarStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSHOOTINGSTAR` as a stream: Shooting Star.
 ///
@@ -18908,11 +18809,11 @@ fn cdlshootingstar_stream(
     })
 }
 
-const CDLSHORTLINE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSHORTLINE",
-    class: "CdlshortlineStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSHORTLINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSHORTLINE",
+    "CdlshortlineStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSHORTLINE` as a stream: Short Line Candle.
 ///
@@ -19034,11 +18935,11 @@ fn cdlshortline_stream(
     })
 }
 
-const CDLSPINNINGTOP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSPINNINGTOP",
-    class: "CdlspinningtopStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSPINNINGTOP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSPINNINGTOP",
+    "CdlspinningtopStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSPINNINGTOP` as a stream: Spinning Top.
 ///
@@ -19160,11 +19061,11 @@ fn cdlspinningtop_stream(
     })
 }
 
-const CDLSTALLEDPATTERN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSTALLEDPATTERN",
-    class: "CdlstalledpatternStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSTALLEDPATTERN_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSTALLEDPATTERN",
+    "CdlstalledpatternStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSTALLEDPATTERN` as a stream: Stalled Pattern.
 ///
@@ -19286,11 +19187,11 @@ fn cdlstalledpattern_stream(
     })
 }
 
-const CDLSTICKSANDWICH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLSTICKSANDWICH",
-    class: "CdlsticksandwichStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLSTICKSANDWICH_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLSTICKSANDWICH",
+    "CdlsticksandwichStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLSTICKSANDWICH` as a stream: Stick Sandwich.
 ///
@@ -19412,11 +19313,8 @@ fn cdlsticksandwich_stream(
     })
 }
 
-const CDLTAKURI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLTAKURI",
-    class: "CdltakuriStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLTAKURI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLTAKURI", "CdltakuriStream", &[call::OutKind::Integer]);
 
 /// `CDLTAKURI` as a stream: Takuri (Dragonfly Doji with very long lower shadow).
 ///
@@ -19536,11 +19434,11 @@ fn cdltakuri_stream(
     })
 }
 
-const CDLTASUKIGAP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLTASUKIGAP",
-    class: "CdltasukigapStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLTASUKIGAP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLTASUKIGAP",
+    "CdltasukigapStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLTASUKIGAP` as a stream: Tasuki Gap.
 ///
@@ -19662,11 +19560,11 @@ fn cdltasukigap_stream(
     })
 }
 
-const CDLTHRUSTING_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLTHRUSTING",
-    class: "CdlthrustingStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLTHRUSTING_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLTHRUSTING",
+    "CdlthrustingStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLTHRUSTING` as a stream: Thrusting Pattern.
 ///
@@ -19788,11 +19686,8 @@ fn cdlthrusting_stream(
     })
 }
 
-const CDLTRISTAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLTRISTAR",
-    class: "CdltristarStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLTRISTAR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CDLTRISTAR", "CdltristarStream", &[call::OutKind::Integer]);
 
 /// `CDLTRISTAR` as a stream: Tristar Pattern.
 ///
@@ -19912,11 +19807,11 @@ fn cdltristar_stream(
     })
 }
 
-const CDLUNIQUE3RIVER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLUNIQUE3RIVER",
-    class: "Cdlunique3riverStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLUNIQUE3RIVER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLUNIQUE3RIVER",
+    "Cdlunique3riverStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLUNIQUE3RIVER` as a stream: Unique 3 River.
 ///
@@ -20038,11 +19933,11 @@ fn cdlunique3river_stream(
     })
 }
 
-const CDLUPSIDEGAP2CROWS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLUPSIDEGAP2CROWS",
-    class: "Cdlupsidegap2crowsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLUPSIDEGAP2CROWS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLUPSIDEGAP2CROWS",
+    "Cdlupsidegap2crowsStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLUPSIDEGAP2CROWS` as a stream: Upside Gap Two Crows.
 ///
@@ -20164,11 +20059,11 @@ fn cdlupsidegap2crows_stream(
     })
 }
 
-const CDLXSIDEGAP3METHODS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CDLXSIDEGAP3METHODS",
-    class: "Cdlxsidegap3methodsStream",
-    kinds: &[call::OutKind::Integer],
-};
+static CDLXSIDEGAP3METHODS_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CDLXSIDEGAP3METHODS",
+    "Cdlxsidegap3methodsStream",
+    &[call::OutKind::Integer],
+);
 
 /// `CDLXSIDEGAP3METHODS` as a stream: Upside/Downside Gap Three Methods.
 ///
@@ -20290,11 +20185,8 @@ fn cdlxsidegap3methods_stream(
     })
 }
 
-const CEIL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CEIL",
-    class: "CeilStream",
-    kinds: &[call::OutKind::Real],
-};
+static CEIL_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CEIL", "CeilStream", &[call::OutKind::Real]);
 
 /// `CEIL` as a stream: Vector Ceil.
 ///
@@ -20384,11 +20276,7 @@ fn ceil_stream(
     })
 }
 
-const CG_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CG",
-    class: "CgStream",
-    kinds: &[call::OutKind::Real],
-};
+static CG_OUTPUTS: stream::Outputs = stream::Outputs::new("CG", "CgStream", &[call::OutKind::Real]);
 
 /// `CG` as a stream: Center of Gravity Oscillator.
 ///
@@ -20488,11 +20376,8 @@ fn cg_stream(
     })
 }
 
-const CHOP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CHOP",
-    class: "ChopStream",
-    kinds: &[call::OutKind::Real],
-};
+static CHOP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CHOP", "ChopStream", &[call::OutKind::Real]);
 
 /// `CHOP` as a stream: Choppiness Index.
 ///
@@ -20606,11 +20491,8 @@ fn chop_stream(
     })
 }
 
-const CHOPTR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CHOPTR",
-    class: "ChoptrStream",
-    kinds: &[call::OutKind::Real],
-};
+static CHOPTR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CHOPTR", "ChoptrStream", &[call::OutKind::Real]);
 
 /// `CHOPTR` as a stream: Choppiness Index (True Range Box).
 ///
@@ -20724,11 +20606,11 @@ fn choptr_stream(
     })
 }
 
-const CKSP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CKSP",
-    class: "CkspStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static CKSP_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "CKSP",
+    "CkspStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `CKSP` as a stream: Chande Kroll Stop.
 ///
@@ -20867,11 +20749,8 @@ fn cksp_stream(
     })
 }
 
-const CMF_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CMF",
-    class: "CmfStream",
-    kinds: &[call::OutKind::Real],
-};
+static CMF_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CMF", "CmfStream", &[call::OutKind::Real]);
 
 /// `CMF` as a stream: Chaikin Money Flow.
 ///
@@ -20998,11 +20877,8 @@ fn cmf_stream(
     })
 }
 
-const CMO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CMO",
-    class: "CmoStream",
-    kinds: &[call::OutKind::Real],
-};
+static CMO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CMO", "CmoStream", &[call::OutKind::Real]);
 
 /// `CMO` as a stream: Chande Momentum Oscillator.
 ///
@@ -21102,11 +20978,8 @@ fn cmo_stream(
     })
 }
 
-const CMOU_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CMOU",
-    class: "CmouStream",
-    kinds: &[call::OutKind::Real],
-};
+static CMOU_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CMOU", "CmouStream", &[call::OutKind::Real]);
 
 /// `CMOU` as a stream: Chande Momentum Oscillator (Unsmoothed).
 ///
@@ -21206,11 +21079,8 @@ fn cmou_stream(
     })
 }
 
-const COPPOCK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "COPPOCK",
-    class: "CoppockStream",
-    kinds: &[call::OutKind::Real],
-};
+static COPPOCK_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("COPPOCK", "CoppockStream", &[call::OutKind::Real]);
 
 /// `COPPOCK` as a stream: Coppock Curve.
 ///
@@ -21333,11 +21203,8 @@ fn coppock_stream(
     })
 }
 
-const CORREL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CORREL",
-    class: "CorrelStream",
-    kinds: &[call::OutKind::Real],
-};
+static CORREL_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CORREL", "CorrelStream", &[call::OutKind::Real]);
 
 /// `CORREL` as a stream: Pearson's Correlation Coefficient (r).
 ///
@@ -21443,11 +21310,8 @@ fn correl_stream(
     })
 }
 
-const COS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "COS",
-    class: "CosStream",
-    kinds: &[call::OutKind::Real],
-};
+static COS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("COS", "CosStream", &[call::OutKind::Real]);
 
 /// `COS` as a stream: Vector Trigonometric Cos.
 ///
@@ -21537,11 +21401,8 @@ fn cos_stream(
     })
 }
 
-const COSH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "COSH",
-    class: "CoshStream",
-    kinds: &[call::OutKind::Real],
-};
+static COSH_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("COSH", "CoshStream", &[call::OutKind::Real]);
 
 /// `COSH` as a stream: Vector Trigonometric Cosh.
 ///
@@ -21631,11 +21492,8 @@ fn cosh_stream(
     })
 }
 
-const CRSI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CRSI",
-    class: "CrsiStream",
-    kinds: &[call::OutKind::Real],
-};
+static CRSI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CRSI", "CrsiStream", &[call::OutKind::Real]);
 
 /// `CRSI` as a stream: Connors Relative Strength Index.
 ///
@@ -21758,11 +21616,8 @@ fn crsi_stream(
     })
 }
 
-const CTI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CTI",
-    class: "CtiStream",
-    kinds: &[call::OutKind::Real],
-};
+static CTI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CTI", "CtiStream", &[call::OutKind::Real]);
 
 /// `CTI` as a stream: Correlation Trend Indicator.
 ///
@@ -21862,11 +21717,8 @@ fn cti_stream(
     })
 }
 
-const CUMSUM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CUMSUM",
-    class: "CumsumStream",
-    kinds: &[call::OutKind::Real],
-};
+static CUMSUM_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CUMSUM", "CumsumStream", &[call::OutKind::Real]);
 
 /// `CUMSUM` as a stream: Cumulative Sum.
 ///
@@ -21956,11 +21808,8 @@ fn cumsum_stream(
     })
 }
 
-const CVI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "CVI",
-    class: "CviStream",
-    kinds: &[call::OutKind::Real],
-};
+static CVI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("CVI", "CviStream", &[call::OutKind::Real]);
 
 /// `CVI` as a stream: Chaikin's Volatility.
 ///
@@ -22071,11 +21920,8 @@ fn cvi_stream(
     })
 }
 
-const DEMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DEMA",
-    class: "DemaStream",
-    kinds: &[call::OutKind::Real],
-};
+static DEMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("DEMA", "DemaStream", &[call::OutKind::Real]);
 
 /// `DEMA` as a stream: Double Exponential Moving Average.
 ///
@@ -22175,11 +22021,8 @@ fn dema_stream(
     })
 }
 
-const DIV_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DIV",
-    class: "DivStream",
-    kinds: &[call::OutKind::Real],
-};
+static DIV_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("DIV", "DivStream", &[call::OutKind::Real]);
 
 /// `DIV` as a stream: Vector Arithmetic Div.
 ///
@@ -22278,15 +22121,15 @@ fn div_stream(
     })
 }
 
-const DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DONCHIAN",
-    class: "DonchianStream",
-    kinds: &[
+static DONCHIAN_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "DONCHIAN",
+    "DonchianStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `DONCHIAN` as a stream: Donchian Channels.
 ///
@@ -22387,11 +22230,8 @@ fn donchian_stream(
     })
 }
 
-const DOSC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DOSC",
-    class: "DoscStream",
-    kinds: &[call::OutKind::Real],
-};
+static DOSC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("DOSC", "DoscStream", &[call::OutKind::Real]);
 
 /// `DOSC` as a stream: Derivative Oscillator.
 ///
@@ -22530,11 +22370,8 @@ fn dosc_stream(
     })
 }
 
-const DPO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DPO",
-    class: "DpoStream",
-    kinds: &[call::OutKind::Real],
-};
+static DPO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("DPO", "DpoStream", &[call::OutKind::Real]);
 
 /// `DPO` as a stream: Detrended Price Oscillator.
 ///
@@ -22634,11 +22471,7 @@ fn dpo_stream(
     })
 }
 
-const DX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "DX",
-    class: "DxStream",
-    kinds: &[call::OutKind::Real],
-};
+static DX_OUTPUTS: stream::Outputs = stream::Outputs::new("DX", "DxStream", &[call::OutKind::Real]);
 
 /// `DX` as a stream: Directional Movement Index.
 ///
@@ -22752,11 +22585,8 @@ fn dx_stream(
     })
 }
 
-const EFI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "EFI",
-    class: "EfiStream",
-    kinds: &[call::OutKind::Real],
-};
+static EFI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("EFI", "EfiStream", &[call::OutKind::Real]);
 
 /// `EFI` as a stream: Elder's Force Index.
 ///
@@ -22862,11 +22692,8 @@ fn efi_stream(
     })
 }
 
-const EMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "EMA",
-    class: "EmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static EMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("EMA", "EmaStream", &[call::OutKind::Real]);
 
 /// `EMA` as a stream: Exponential Moving Average.
 ///
@@ -22966,11 +22793,8 @@ fn ema_stream(
     })
 }
 
-const EMV_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "EMV",
-    class: "EmvStream",
-    kinds: &[call::OutKind::Real],
-};
+static EMV_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("EMV", "EmvStream", &[call::OutKind::Real]);
 
 /// `EMV` as a stream: Arms Ease of Movement.
 ///
@@ -23100,11 +22924,7 @@ fn emv_stream(
     })
 }
 
-const ER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ER",
-    class: "ErStream",
-    kinds: &[call::OutKind::Real],
-};
+static ER_OUTPUTS: stream::Outputs = stream::Outputs::new("ER", "ErStream", &[call::OutKind::Real]);
 
 /// `ER` as a stream: Kaufman Efficiency Ratio.
 ///
@@ -23204,11 +23024,11 @@ fn er_stream(
     })
 }
 
-const ERI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ERI",
-    class: "EriStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static ERI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ERI",
+    "EriStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `ERI` as a stream: Elder Ray Index (Bull Power / Bear Power).
 ///
@@ -23322,11 +23142,8 @@ fn eri_stream(
     })
 }
 
-const EXP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "EXP",
-    class: "ExpStream",
-    kinds: &[call::OutKind::Real],
-};
+static EXP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("EXP", "ExpStream", &[call::OutKind::Real]);
 
 /// `EXP` as a stream: Vector Arithmetic Exp.
 ///
@@ -23416,11 +23233,11 @@ fn exp_stream(
     })
 }
 
-const FISHER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "FISHER",
-    class: "FisherStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static FISHER_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "FISHER",
+    "FisherStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `FISHER` as a stream: Fisher Transform.
 ///
@@ -23521,11 +23338,8 @@ fn fisher_stream(
     })
 }
 
-const FLOOR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "FLOOR",
-    class: "FloorStream",
-    kinds: &[call::OutKind::Real],
-};
+static FLOOR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("FLOOR", "FloorStream", &[call::OutKind::Real]);
 
 /// `FLOOR` as a stream: Vector Floor.
 ///
@@ -23615,11 +23429,8 @@ fn floor_stream(
     })
 }
 
-const FOSC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "FOSC",
-    class: "FoscStream",
-    kinds: &[call::OutKind::Real],
-};
+static FOSC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("FOSC", "FoscStream", &[call::OutKind::Real]);
 
 /// `FOSC` as a stream: Forecast Oscillator.
 ///
@@ -23719,11 +23530,11 @@ fn fosc_stream(
     })
 }
 
-const FRACTAL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "FRACTAL",
-    class: "FractalStream",
-    kinds: &[call::OutKind::Integer, call::OutKind::Integer],
-};
+static FRACTAL_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "FRACTAL",
+    "FractalStream",
+    &[call::OutKind::Integer, call::OutKind::Integer],
+);
 
 /// `FRACTAL` as a stream: Williams Fractal.
 ///
@@ -23834,11 +23645,8 @@ fn fractal_stream(
     })
 }
 
-const FRAMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "FRAMA",
-    class: "FramaStream",
-    kinds: &[call::OutKind::Real],
-};
+static FRAMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("FRAMA", "FramaStream", &[call::OutKind::Real]);
 
 /// `FRAMA` as a stream: Fractal Adaptive Moving Average.
 ///
@@ -23939,16 +23747,16 @@ fn frama_stream(
     })
 }
 
-const HA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HA",
-    class: "HaStream",
-    kinds: &[
+static HA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HA",
+    "HaStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `HA` as a stream: Heikin-Ashi Candles.
 ///
@@ -24068,11 +23876,8 @@ fn ha_stream(
     })
 }
 
-const HMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HMA",
-    class: "HmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static HMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("HMA", "HmaStream", &[call::OutKind::Real]);
 
 /// `HMA` as a stream: Hull Moving Average.
 ///
@@ -24172,11 +23977,8 @@ fn hma_stream(
     })
 }
 
-const HT_DCPERIOD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_DCPERIOD",
-    class: "HtDcperiodStream",
-    kinds: &[call::OutKind::Real],
-};
+static HT_DCPERIOD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("HT_DCPERIOD", "HtDcperiodStream", &[call::OutKind::Real]);
 
 /// `HT_DCPERIOD` as a stream: Hilbert Transform - Dominant Cycle Period.
 ///
@@ -24266,11 +24068,8 @@ fn ht_dcperiod_stream(
     })
 }
 
-const HT_DCPHASE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_DCPHASE",
-    class: "HtDcphaseStream",
-    kinds: &[call::OutKind::Real],
-};
+static HT_DCPHASE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("HT_DCPHASE", "HtDcphaseStream", &[call::OutKind::Real]);
 
 /// `HT_DCPHASE` as a stream: Hilbert Transform - Dominant Cycle Phase.
 ///
@@ -24360,11 +24159,11 @@ fn ht_dcphase_stream(
     })
 }
 
-const HT_PHASOR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_PHASOR",
-    class: "HtPhasorStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static HT_PHASOR_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_PHASOR",
+    "HtPhasorStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `HT_PHASOR` as a stream: Hilbert Transform - Phasor Components.
 ///
@@ -24454,11 +24253,11 @@ fn ht_phasor_stream(
     })
 }
 
-const HT_SINE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_SINE",
-    class: "HtSineStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static HT_SINE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_SINE",
+    "HtSineStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `HT_SINE` as a stream: Hilbert Transform - SineWave.
 ///
@@ -24548,11 +24347,8 @@ fn ht_sine_stream(
     })
 }
 
-const HT_TRENDLINE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_TRENDLINE",
-    class: "HtTrendlineStream",
-    kinds: &[call::OutKind::Real],
-};
+static HT_TRENDLINE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("HT_TRENDLINE", "HtTrendlineStream", &[call::OutKind::Real]);
 
 /// `HT_TRENDLINE` as a stream: Hilbert Transform - Instantaneous Trendline.
 ///
@@ -24644,11 +24440,11 @@ fn ht_trendline_stream(
     })
 }
 
-const HT_TRENDMODE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "HT_TRENDMODE",
-    class: "HtTrendmodeStream",
-    kinds: &[call::OutKind::Integer],
-};
+static HT_TRENDMODE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "HT_TRENDMODE",
+    "HtTrendmodeStream",
+    &[call::OutKind::Integer],
+);
 
 /// `HT_TRENDMODE` as a stream: Hilbert Transform - Trend vs Cycle Mode.
 ///
@@ -24740,11 +24536,8 @@ fn ht_trendmode_stream(
     })
 }
 
-const IBS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "IBS",
-    class: "IbsStream",
-    kinds: &[call::OutKind::Real],
-};
+static IBS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("IBS", "IbsStream", &[call::OutKind::Real]);
 
 /// `IBS` as a stream: Internal Bar Strength.
 ///
@@ -24851,16 +24644,16 @@ fn ibs_stream(
     })
 }
 
-const ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ICHIMOKU",
-    class: "IchimokuStream",
-    kinds: &[
+static ICHIMOKU_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ICHIMOKU",
+    "IchimokuStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `ICHIMOKU` as a stream: Ichimoku Kinko Hyo.
 ///
@@ -24987,11 +24780,8 @@ fn ichimoku_stream(
     })
 }
 
-const IMI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "IMI",
-    class: "ImiStream",
-    kinds: &[call::OutKind::Real],
-};
+static IMI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("IMI", "ImiStream", &[call::OutKind::Real]);
 
 /// `IMI` as a stream: Intraday Momentum Index.
 ///
@@ -25097,11 +24887,8 @@ fn imi_stream(
     })
 }
 
-const KAMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KAMA",
-    class: "KamaStream",
-    kinds: &[call::OutKind::Real],
-};
+static KAMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("KAMA", "KamaStream", &[call::OutKind::Real]);
 
 /// `KAMA` as a stream: Kaufman Adaptive Moving Average.
 ///
@@ -25201,15 +24988,15 @@ fn kama_stream(
     })
 }
 
-const KC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KC",
-    class: "KcStream",
-    kinds: &[
+static KC_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KC",
+    "KcStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `KC` as a stream: Keltner Channels.
 ///
@@ -25348,15 +25135,15 @@ fn kc_stream(
     })
 }
 
-const KDJ_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KDJ",
-    class: "KdjStream",
-    kinds: &[
+static KDJ_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KDJ",
+    "KdjStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `KDJ` as a stream: KDJ Stochastic.
 ///
@@ -25521,11 +25308,11 @@ fn kdj_stream(
     })
 }
 
-const KST_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KST",
-    class: "KstStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static KST_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KST",
+    "KstStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `KST` as a stream: Know Sure Thing (Pring).
 ///
@@ -25714,11 +25501,11 @@ fn kst_stream(
     })
 }
 
-const KSTEXT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KSTEXT",
-    class: "KstextStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static KSTEXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KSTEXT",
+    "KstextStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `KSTEXT` as a stream: Know Sure Thing with controllable MA type.
 ///
@@ -25927,11 +25714,8 @@ fn kstext_stream(
     })
 }
 
-const KURTOSIS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KURTOSIS",
-    class: "KurtosisStream",
-    kinds: &[call::OutKind::Real],
-};
+static KURTOSIS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("KURTOSIS", "KurtosisStream", &[call::OutKind::Real]);
 
 /// `KURTOSIS` as a stream: Rolling Excess Kurtosis.
 ///
@@ -26031,11 +25815,11 @@ fn kurtosis_stream(
     })
 }
 
-const KVO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "KVO",
-    class: "KvoStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static KVO_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "KVO",
+    "KvoStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `KVO` as a stream: Klinger Volume Oscillator.
 ///
@@ -26188,11 +25972,8 @@ fn kvo_stream(
     })
 }
 
-const LINEARREG_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LINEARREG",
-    class: "LinearregStream",
-    kinds: &[call::OutKind::Real],
-};
+static LINEARREG_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("LINEARREG", "LinearregStream", &[call::OutKind::Real]);
 
 /// `LINEARREG` as a stream: Linear Regression.
 ///
@@ -26292,11 +26073,11 @@ fn linearreg_stream(
     })
 }
 
-const LINEARREG_ANGLE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LINEARREG_ANGLE",
-    class: "LinearregAngleStream",
-    kinds: &[call::OutKind::Real],
-};
+static LINEARREG_ANGLE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "LINEARREG_ANGLE",
+    "LinearregAngleStream",
+    &[call::OutKind::Real],
+);
 
 /// `LINEARREG_ANGLE` as a stream: Linear Regression Angle.
 ///
@@ -26398,11 +26179,11 @@ fn linearreg_angle_stream(
     })
 }
 
-const LINEARREG_INTERCEPT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LINEARREG_INTERCEPT",
-    class: "LinearregInterceptStream",
-    kinds: &[call::OutKind::Real],
-};
+static LINEARREG_INTERCEPT_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "LINEARREG_INTERCEPT",
+    "LinearregInterceptStream",
+    &[call::OutKind::Real],
+);
 
 /// `LINEARREG_INTERCEPT` as a stream: Linear Regression Intercept.
 ///
@@ -26504,11 +26285,11 @@ fn linearreg_intercept_stream(
     })
 }
 
-const LINEARREG_SLOPE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LINEARREG_SLOPE",
-    class: "LinearregSlopeStream",
-    kinds: &[call::OutKind::Real],
-};
+static LINEARREG_SLOPE_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "LINEARREG_SLOPE",
+    "LinearregSlopeStream",
+    &[call::OutKind::Real],
+);
 
 /// `LINEARREG_SLOPE` as a stream: Linear Regression Slope.
 ///
@@ -26610,11 +26391,7 @@ fn linearreg_slope_stream(
     })
 }
 
-const LN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LN",
-    class: "LnStream",
-    kinds: &[call::OutKind::Real],
-};
+static LN_OUTPUTS: stream::Outputs = stream::Outputs::new("LN", "LnStream", &[call::OutKind::Real]);
 
 /// `LN` as a stream: Vector Log Natural.
 ///
@@ -26704,11 +26481,8 @@ fn ln_stream(
     })
 }
 
-const LOG10_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "LOG10",
-    class: "Log10Stream",
-    kinds: &[call::OutKind::Real],
-};
+static LOG10_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("LOG10", "Log10Stream", &[call::OutKind::Real]);
 
 /// `LOG10` as a stream: Vector Log10.
 ///
@@ -26798,11 +26572,7 @@ fn log10_stream(
     })
 }
 
-const MA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MA",
-    class: "MaStream",
-    kinds: &[call::OutKind::Real],
-};
+static MA_OUTPUTS: stream::Outputs = stream::Outputs::new("MA", "MaStream", &[call::OutKind::Real]);
 
 /// `MA` as a stream: Moving average.
 ///
@@ -26912,15 +26682,15 @@ fn ma_stream(
     })
 }
 
-const MACD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MACD",
-    class: "MacdStream",
-    kinds: &[
+static MACD_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MACD",
+    "MacdStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `MACD` as a stream: Moving Average Convergence/Divergence.
 ///
@@ -27043,15 +26813,15 @@ fn macd_stream(
     })
 }
 
-const MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MACDEXT",
-    class: "MacdextStream",
-    kinds: &[
+static MACDEXT_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MACDEXT",
+    "MacdextStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `MACDEXT` as a stream: MACD with controllable MA type.
 ///
@@ -27210,15 +26980,15 @@ fn macdext_stream(
     })
 }
 
-const MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MACDFIX",
-    class: "MacdfixStream",
-    kinds: &[
+static MACDFIX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MACDFIX",
+    "MacdfixStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Real,
         call::OutKind::Real,
     ],
-};
+);
 
 /// `MACDFIX` as a stream: Moving Average Convergence/Divergence Fix 12/26.
 ///
@@ -27318,11 +27088,11 @@ fn macdfix_stream(
     })
 }
 
-const MAMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MAMA",
-    class: "MamaStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static MAMA_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MAMA",
+    "MamaStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `MAMA` as a stream: MESA Adaptive Moving Average.
 ///
@@ -27432,11 +27202,8 @@ fn mama_stream(
     })
 }
 
-const MARKETFI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MARKETFI",
-    class: "MarketfiStream",
-    kinds: &[call::OutKind::Real],
-};
+static MARKETFI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MARKETFI", "MarketfiStream", &[call::OutKind::Real]);
 
 /// `MARKETFI` as a stream: Market Facilitation Index.
 ///
@@ -27543,11 +27310,8 @@ fn marketfi_stream(
     })
 }
 
-const MASSI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MASSI",
-    class: "MassiStream",
-    kinds: &[call::OutKind::Real],
-};
+static MASSI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MASSI", "MassiStream", &[call::OutKind::Real]);
 
 /// `MASSI` as a stream: Mass Index.
 ///
@@ -27658,11 +27422,8 @@ fn massi_stream(
     })
 }
 
-const MAVP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MAVP",
-    class: "MavpStream",
-    kinds: &[call::OutKind::Real],
-};
+static MAVP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MAVP", "MavpStream", &[call::OutKind::Real]);
 
 /// `MAVP` as a stream: Moving average with variable period.
 ///
@@ -27798,11 +27559,8 @@ fn mavp_stream(
     })
 }
 
-const MAX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MAX",
-    class: "MaxStream",
-    kinds: &[call::OutKind::Real],
-};
+static MAX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MAX", "MaxStream", &[call::OutKind::Real]);
 
 /// `MAX` as a stream: Highest value over a specified period.
 ///
@@ -27902,11 +27660,8 @@ fn max_stream(
     })
 }
 
-const MAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MAXINDEX",
-    class: "MaxindexStream",
-    kinds: &[call::OutKind::Index],
-};
+static MAXINDEX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MAXINDEX", "MaxindexStream", &[call::OutKind::Index]);
 
 /// `MAXINDEX` as a stream: Index of highest value over a specified period.
 ///
@@ -28006,11 +27761,8 @@ fn maxindex_stream(
     })
 }
 
-const MCGD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MCGD",
-    class: "McgdStream",
-    kinds: &[call::OutKind::Real],
-};
+static MCGD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MCGD", "McgdStream", &[call::OutKind::Real]);
 
 /// `MCGD` as a stream: McGinley Dynamic.
 ///
@@ -28110,11 +27862,8 @@ fn mcgd_stream(
     })
 }
 
-const MEDIAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MEDIAN",
-    class: "MedianStream",
-    kinds: &[call::OutKind::Real],
-};
+static MEDIAN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MEDIAN", "MedianStream", &[call::OutKind::Real]);
 
 /// `MEDIAN` as a stream: Rolling Median.
 ///
@@ -28214,11 +27963,8 @@ fn median_stream(
     })
 }
 
-const MEDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MEDPRICE",
-    class: "MedpriceStream",
-    kinds: &[call::OutKind::Real],
-};
+static MEDPRICE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MEDPRICE", "MedpriceStream", &[call::OutKind::Real]);
 
 /// `MEDPRICE` as a stream: Median Price.
 ///
@@ -28312,11 +28058,8 @@ fn medprice_stream(
     })
 }
 
-const MFI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MFI",
-    class: "MfiStream",
-    kinds: &[call::OutKind::Real],
-};
+static MFI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MFI", "MfiStream", &[call::OutKind::Real]);
 
 /// `MFI` as a stream: Money Flow Index.
 ///
@@ -28443,11 +28186,8 @@ fn mfi_stream(
     })
 }
 
-const MIDPOINT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MIDPOINT",
-    class: "MidpointStream",
-    kinds: &[call::OutKind::Real],
-};
+static MIDPOINT_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MIDPOINT", "MidpointStream", &[call::OutKind::Real]);
 
 /// `MIDPOINT` as a stream: MidPoint over period.
 ///
@@ -28547,11 +28287,8 @@ fn midpoint_stream(
     })
 }
 
-const MIDPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MIDPRICE",
-    class: "MidpriceStream",
-    kinds: &[call::OutKind::Real],
-};
+static MIDPRICE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MIDPRICE", "MidpriceStream", &[call::OutKind::Real]);
 
 /// `MIDPRICE` as a stream: Midpoint Price over period.
 ///
@@ -28652,11 +28389,8 @@ fn midprice_stream(
     })
 }
 
-const MIN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MIN",
-    class: "MinStream",
-    kinds: &[call::OutKind::Real],
-};
+static MIN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MIN", "MinStream", &[call::OutKind::Real]);
 
 /// `MIN` as a stream: Lowest value over a specified period.
 ///
@@ -28756,11 +28490,8 @@ fn min_stream(
     })
 }
 
-const MININDEX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MININDEX",
-    class: "MinindexStream",
-    kinds: &[call::OutKind::Index],
-};
+static MININDEX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MININDEX", "MinindexStream", &[call::OutKind::Index]);
 
 /// `MININDEX` as a stream: Index of lowest value over a specified period.
 ///
@@ -28860,11 +28591,11 @@ fn minindex_stream(
     })
 }
 
-const MINMAX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MINMAX",
-    class: "MinmaxStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static MINMAX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MINMAX",
+    "MinmaxStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `MINMAX` as a stream: Lowest and highest values over a specified period.
 ///
@@ -28964,11 +28695,11 @@ fn minmax_stream(
     })
 }
 
-const MINMAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MINMAXINDEX",
-    class: "MinmaxindexStream",
-    kinds: &[call::OutKind::Index, call::OutKind::Index],
-};
+static MINMAXINDEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "MINMAXINDEX",
+    "MinmaxindexStream",
+    &[call::OutKind::Index, call::OutKind::Index],
+);
 
 /// `MINMAXINDEX` as a stream: Indexes of lowest and highest values over a specified period.
 ///
@@ -29068,11 +28799,8 @@ fn minmaxindex_stream(
     })
 }
 
-const MINUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MINUS_DI",
-    class: "MinusDiStream",
-    kinds: &[call::OutKind::Real],
-};
+static MINUS_DI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MINUS_DI", "MinusDiStream", &[call::OutKind::Real]);
 
 /// `MINUS_DI` as a stream: Minus Directional Indicator.
 ///
@@ -29186,11 +28914,8 @@ fn minus_di_stream(
     })
 }
 
-const MINUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MINUS_DM",
-    class: "MinusDmStream",
-    kinds: &[call::OutKind::Real],
-};
+static MINUS_DM_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MINUS_DM", "MinusDmStream", &[call::OutKind::Real]);
 
 /// `MINUS_DM` as a stream: Minus Directional Movement.
 ///
@@ -29291,11 +29016,8 @@ fn minus_dm_stream(
     })
 }
 
-const MOM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MOM",
-    class: "MomStream",
-    kinds: &[call::OutKind::Real],
-};
+static MOM_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MOM", "MomStream", &[call::OutKind::Real]);
 
 /// `MOM` as a stream: Momentum.
 ///
@@ -29395,11 +29117,8 @@ fn mom_stream(
     })
 }
 
-const MULT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "MULT",
-    class: "MultStream",
-    kinds: &[call::OutKind::Real],
-};
+static MULT_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("MULT", "MultStream", &[call::OutKind::Real]);
 
 /// `MULT` as a stream: Vector Arithmetic Mult.
 ///
@@ -29498,11 +29217,8 @@ fn mult_stream(
     })
 }
 
-const NATR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "NATR",
-    class: "NatrStream",
-    kinds: &[call::OutKind::Real],
-};
+static NATR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("NATR", "NatrStream", &[call::OutKind::Real]);
 
 /// `NATR` as a stream: Normalized Average True Range.
 ///
@@ -29616,11 +29332,8 @@ fn natr_stream(
     })
 }
 
-const NVI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "NVI",
-    class: "NviStream",
-    kinds: &[call::OutKind::Real],
-};
+static NVI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("NVI", "NviStream", &[call::OutKind::Real]);
 
 /// `NVI` as a stream: Negative Volume Index.
 ///
@@ -29719,11 +29432,8 @@ fn nvi_stream(
     })
 }
 
-const OBV_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "OBV",
-    class: "ObvStream",
-    kinds: &[call::OutKind::Real],
-};
+static OBV_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("OBV", "ObvStream", &[call::OutKind::Real]);
 
 /// `OBV` as a stream: On Balance Volume.
 ///
@@ -29822,11 +29532,8 @@ fn obv_stream(
     })
 }
 
-const PERCENTB_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PERCENTB",
-    class: "PercentbStream",
-    kinds: &[call::OutKind::Real],
-};
+static PERCENTB_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PERCENTB", "PercentbStream", &[call::OutKind::Real]);
 
 /// `PERCENTB` as a stream: Bollinger Bands %B.
 ///
@@ -29965,11 +29672,8 @@ fn percentb_stream(
     })
 }
 
-const PERCENTILE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PERCENTILE",
-    class: "PercentileStream",
-    kinds: &[call::OutKind::Real],
-};
+static PERCENTILE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PERCENTILE", "PercentileStream", &[call::OutKind::Real]);
 
 /// `PERCENTILE` as a stream: Percentile (nearest rank).
 ///
@@ -30079,11 +29783,8 @@ fn percentile_stream(
     })
 }
 
-const PERCENTRANK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PERCENTRANK",
-    class: "PercentrankStream",
-    kinds: &[call::OutKind::Real],
-};
+static PERCENTRANK_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PERCENTRANK", "PercentrankStream", &[call::OutKind::Real]);
 
 /// `PERCENTRANK` as a stream: Percent Rank.
 ///
@@ -30183,11 +29884,8 @@ fn percentrank_stream(
     })
 }
 
-const PLUS_DI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PLUS_DI",
-    class: "PlusDiStream",
-    kinds: &[call::OutKind::Real],
-};
+static PLUS_DI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PLUS_DI", "PlusDiStream", &[call::OutKind::Real]);
 
 /// `PLUS_DI` as a stream: Plus Directional Indicator.
 ///
@@ -30301,11 +29999,8 @@ fn plus_di_stream(
     })
 }
 
-const PLUS_DM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PLUS_DM",
-    class: "PlusDmStream",
-    kinds: &[call::OutKind::Real],
-};
+static PLUS_DM_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PLUS_DM", "PlusDmStream", &[call::OutKind::Real]);
 
 /// `PLUS_DM` as a stream: Plus Directional Movement.
 ///
@@ -30406,11 +30101,8 @@ fn plus_dm_stream(
     })
 }
 
-const PPO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PPO",
-    class: "PpoStream",
-    kinds: &[call::OutKind::Real],
-};
+static PPO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PPO", "PpoStream", &[call::OutKind::Real]);
 
 /// `PPO` as a stream: Percentage Price Oscillator.
 ///
@@ -30539,11 +30231,8 @@ fn ppo_stream(
     })
 }
 
-const PSO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PSO",
-    class: "PsoStream",
-    kinds: &[call::OutKind::Real],
-};
+static PSO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PSO", "PsoStream", &[call::OutKind::Real]);
 
 /// `PSO` as a stream: Premier Stochastic Oscillator.
 ///
@@ -30673,11 +30362,8 @@ fn pso_stream(
     })
 }
 
-const PVI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PVI",
-    class: "PviStream",
-    kinds: &[call::OutKind::Real],
-};
+static PVI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PVI", "PviStream", &[call::OutKind::Real]);
 
 /// `PVI` as a stream: Positive Volume Index.
 ///
@@ -30776,11 +30462,8 @@ fn pvi_stream(
     })
 }
 
-const PVO_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PVO",
-    class: "PvoStream",
-    kinds: &[call::OutKind::Real],
-};
+static PVO_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PVO", "PvoStream", &[call::OutKind::Real]);
 
 /// `PVO` as a stream: Percentage Volume Oscillator.
 ///
@@ -30909,11 +30592,8 @@ fn pvo_stream(
     })
 }
 
-const PVT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "PVT",
-    class: "PvtStream",
-    kinds: &[call::OutKind::Real],
-};
+static PVT_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("PVT", "PvtStream", &[call::OutKind::Real]);
 
 /// `PVT` as a stream: Price Volume Trend.
 ///
@@ -31012,11 +30692,8 @@ fn pvt_stream(
     })
 }
 
-const QSTICK_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "QSTICK",
-    class: "QstickStream",
-    kinds: &[call::OutKind::Real],
-};
+static QSTICK_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("QSTICK", "QstickStream", &[call::OutKind::Real]);
 
 /// `QSTICK` as a stream: Qstick.
 ///
@@ -31122,11 +30799,8 @@ fn qstick_stream(
     })
 }
 
-const RMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "RMA",
-    class: "RmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static RMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("RMA", "RmaStream", &[call::OutKind::Real]);
 
 /// `RMA` as a stream: Wilder's Smoothed Moving Average.
 ///
@@ -31226,11 +30900,8 @@ fn rma_stream(
     })
 }
 
-const ROC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ROC",
-    class: "RocStream",
-    kinds: &[call::OutKind::Real],
-};
+static ROC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ROC", "RocStream", &[call::OutKind::Real]);
 
 /// `ROC` as a stream: Rate of change : ((price/prevPrice)-1)*100.
 ///
@@ -31330,11 +31001,8 @@ fn roc_stream(
     })
 }
 
-const ROCP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ROCP",
-    class: "RocpStream",
-    kinds: &[call::OutKind::Real],
-};
+static ROCP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ROCP", "RocpStream", &[call::OutKind::Real]);
 
 /// `ROCP` as a stream: Rate of change Percentage: (price-prevPrice)/prevPrice.
 ///
@@ -31434,11 +31102,8 @@ fn rocp_stream(
     })
 }
 
-const ROCR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ROCR",
-    class: "RocrStream",
-    kinds: &[call::OutKind::Real],
-};
+static ROCR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ROCR", "RocrStream", &[call::OutKind::Real]);
 
 /// `ROCR` as a stream: Rate of change ratio: (price/prevPrice).
 ///
@@ -31538,11 +31203,8 @@ fn rocr_stream(
     })
 }
 
-const ROCR100_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ROCR100",
-    class: "Rocr100Stream",
-    kinds: &[call::OutKind::Real],
-};
+static ROCR100_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ROCR100", "Rocr100Stream", &[call::OutKind::Real]);
 
 /// `ROCR100` as a stream: Rate of change ratio 100 scale: (price/prevPrice)*100.
 ///
@@ -31642,11 +31304,11 @@ fn rocr100_stream(
     })
 }
 
-const ROGERSSATCHELL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ROGERSSATCHELL",
-    class: "RogerssatchellStream",
-    kinds: &[call::OutKind::Real],
-};
+static ROGERSSATCHELL_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ROGERSSATCHELL",
+    "RogerssatchellStream",
+    &[call::OutKind::Real],
+);
 
 /// `ROGERSSATCHELL` as a stream: Rogers-Satchell Volatility.
 ///
@@ -31792,11 +31454,8 @@ fn rogerssatchell_stream(
     })
 }
 
-const RSI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "RSI",
-    class: "RsiStream",
-    kinds: &[call::OutKind::Real],
-};
+static RSI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("RSI", "RsiStream", &[call::OutKind::Real]);
 
 /// `RSI` as a stream: Relative Strength Index.
 ///
@@ -31896,11 +31555,8 @@ fn rsi_stream(
     })
 }
 
-const RVI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "RVI",
-    class: "RviStream",
-    kinds: &[call::OutKind::Real],
-};
+static RVI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("RVI", "RviStream", &[call::OutKind::Real]);
 
 /// `RVI` as a stream: Relative Volatility Index.
 ///
@@ -32010,11 +31666,8 @@ fn rvi_stream(
     })
 }
 
-const RVIR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "RVIR",
-    class: "RvirStream",
-    kinds: &[call::OutKind::Real],
-};
+static RVIR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("RVIR", "RvirStream", &[call::OutKind::Real]);
 
 /// `RVIR` as a stream: Relative Volatility Index, refined high/low form.
 ///
@@ -32125,11 +31778,8 @@ fn rvir_stream(
     })
 }
 
-const RVOL_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "RVOL",
-    class: "RvolStream",
-    kinds: &[call::OutKind::Real],
-};
+static RVOL_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("RVOL", "RvolStream", &[call::OutKind::Real]);
 
 /// `RVOL` as a stream: Relative Volume.
 ///
@@ -32229,11 +31879,8 @@ fn rvol_stream(
     })
 }
 
-const SAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SAR",
-    class: "SarStream",
-    kinds: &[call::OutKind::Real],
-};
+static SAR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SAR", "SarStream", &[call::OutKind::Real]);
 
 /// `SAR` as a stream: Parabolic SAR.
 ///
@@ -32344,11 +31991,8 @@ fn sar_stream(
     })
 }
 
-const SAREXT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SAREXT",
-    class: "SarextStream",
-    kinds: &[call::OutKind::Real],
-};
+static SAREXT_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SAREXT", "SarextStream", &[call::OutKind::Real]);
 
 /// `SAREXT` as a stream: Parabolic SAR - Extended.
 ///
@@ -32529,11 +32173,7 @@ fn sarext_stream(
     })
 }
 
-const SI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SI",
-    class: "SiStream",
-    kinds: &[call::OutKind::Real],
-};
+static SI_OUTPUTS: stream::Outputs = stream::Outputs::new("SI", "SiStream", &[call::OutKind::Real]);
 
 /// `SI` as a stream: Wilder Swing Index.
 ///
@@ -32660,11 +32300,8 @@ fn si_stream(
     })
 }
 
-const SIN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SIN",
-    class: "SinStream",
-    kinds: &[call::OutKind::Real],
-};
+static SIN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SIN", "SinStream", &[call::OutKind::Real]);
 
 /// `SIN` as a stream: Vector Trigonometric Sin.
 ///
@@ -32754,11 +32391,8 @@ fn sin_stream(
     })
 }
 
-const SINH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SINH",
-    class: "SinhStream",
-    kinds: &[call::OutKind::Real],
-};
+static SINH_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SINH", "SinhStream", &[call::OutKind::Real]);
 
 /// `SINH` as a stream: Vector Trigonometric Sinh.
 ///
@@ -32848,11 +32482,8 @@ fn sinh_stream(
     })
 }
 
-const SMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SMA",
-    class: "SmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static SMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SMA", "SmaStream", &[call::OutKind::Real]);
 
 /// `SMA` as a stream: Simple Moving Average.
 ///
@@ -32952,11 +32583,11 @@ fn sma_stream(
     })
 }
 
-const SMI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SMI",
-    class: "SmiStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static SMI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SMI",
+    "SmiStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `SMI` as a stream: Stochastic Momentum Index.
 ///
@@ -33111,11 +32742,8 @@ fn smi_stream(
     })
 }
 
-const SQRT_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SQRT",
-    class: "SqrtStream",
-    kinds: &[call::OutKind::Real],
-};
+static SQRT_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SQRT", "SqrtStream", &[call::OutKind::Real]);
 
 /// `SQRT` as a stream: Vector Square Root.
 ///
@@ -33205,11 +32833,11 @@ fn sqrt_stream(
     })
 }
 
-const SQZMOM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SQZMOM",
-    class: "SqzmomStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Integer],
-};
+static SQZMOM_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SQZMOM",
+    "SqzmomStream",
+    &[call::OutKind::Real, call::OutKind::Integer],
+);
 
 /// `SQZMOM` as a stream: Squeeze Momentum and Level.
 ///
@@ -33384,11 +33012,8 @@ fn sqzmom_stream(
     })
 }
 
-const STC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "STC",
-    class: "StcStream",
-    kinds: &[call::OutKind::Real],
-};
+static STC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("STC", "StcStream", &[call::OutKind::Real]);
 
 /// `STC` as a stream: Schaff Trend Cycle.
 ///
@@ -33511,11 +33136,8 @@ fn stc_stream(
     })
 }
 
-const STDDEV_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "STDDEV",
-    class: "StddevStream",
-    kinds: &[call::OutKind::Real],
-};
+static STDDEV_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("STDDEV", "StddevStream", &[call::OutKind::Real]);
 
 /// `STDDEV` as a stream: Standard Deviation.
 ///
@@ -33625,11 +33247,11 @@ fn stddev_stream(
     })
 }
 
-const STOCH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "STOCH",
-    class: "StochStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static STOCH_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "STOCH",
+    "StochStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `STOCH` as a stream: Stochastic.
 ///
@@ -33794,11 +33416,11 @@ fn stoch_stream(
     })
 }
 
-const STOCHF_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "STOCHF",
-    class: "StochfStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static STOCHF_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "STOCHF",
+    "StochfStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `STOCHF` as a stream: Stochastic Fast.
 ///
@@ -33943,11 +33565,11 @@ fn stochf_stream(
     })
 }
 
-const STOCHRSI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "STOCHRSI",
-    class: "StochrsiStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static STOCHRSI_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "STOCHRSI",
+    "StochrsiStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `STOCHRSI` as a stream: Stochastic Relative Strength Index.
 ///
@@ -34086,11 +33708,8 @@ fn stochrsi_stream(
     })
 }
 
-const SUB_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SUB",
-    class: "SubStream",
-    kinds: &[call::OutKind::Real],
-};
+static SUB_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SUB", "SubStream", &[call::OutKind::Real]);
 
 /// `SUB` as a stream: Vector Arithmetic Subtraction.
 ///
@@ -34189,11 +33808,8 @@ fn sub_stream(
     })
 }
 
-const SUM_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SUM",
-    class: "SumStream",
-    kinds: &[call::OutKind::Real],
-};
+static SUM_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SUM", "SumStream", &[call::OutKind::Real]);
 
 /// `SUM` as a stream: Summation.
 ///
@@ -34293,11 +33909,11 @@ fn sum_stream(
     })
 }
 
-const SUPERTREND_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SUPERTREND",
-    class: "SupertrendStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Integer],
-};
+static SUPERTREND_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "SUPERTREND",
+    "SupertrendStream",
+    &[call::OutKind::Real, call::OutKind::Integer],
+);
 
 /// `SUPERTREND` as a stream: SuperTrend.
 ///
@@ -34427,11 +34043,8 @@ fn supertrend_stream(
     })
 }
 
-const SWAK_2PHP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SWAK_2PHP",
-    class: "Swak2phpStream",
-    kinds: &[call::OutKind::Real],
-};
+static SWAK_2PHP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SWAK_2PHP", "Swak2phpStream", &[call::OutKind::Real]);
 
 /// `SWAK_2PHP` as a stream: Swiss Army Knife - Two-Pole High-Pass Filter.
 ///
@@ -34531,11 +34144,8 @@ fn swak_2php_stream(
     })
 }
 
-const SWAK_BP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SWAK_BP",
-    class: "SwakBpStream",
-    kinds: &[call::OutKind::Real],
-};
+static SWAK_BP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SWAK_BP", "SwakBpStream", &[call::OutKind::Real]);
 
 /// `SWAK_BP` as a stream: Swiss Army Knife - Band-Pass Filter.
 ///
@@ -34645,11 +34255,8 @@ fn swak_bp_stream(
     })
 }
 
-const SWAK_BUTTER_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SWAK_BUTTER",
-    class: "SwakButterStream",
-    kinds: &[call::OutKind::Real],
-};
+static SWAK_BUTTER_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SWAK_BUTTER", "SwakButterStream", &[call::OutKind::Real]);
 
 /// `SWAK_BUTTER` as a stream: Swiss Army Knife - Butterworth Filter.
 ///
@@ -34749,11 +34356,8 @@ fn swak_butter_stream(
     })
 }
 
-const SWAK_GAUSS_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SWAK_GAUSS",
-    class: "SwakGaussStream",
-    kinds: &[call::OutKind::Real],
-};
+static SWAK_GAUSS_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SWAK_GAUSS", "SwakGaussStream", &[call::OutKind::Real]);
 
 /// `SWAK_GAUSS` as a stream: Swiss Army Knife - Gaussian Filter.
 ///
@@ -34853,11 +34457,8 @@ fn swak_gauss_stream(
     })
 }
 
-const SWAK_HP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "SWAK_HP",
-    class: "SwakHpStream",
-    kinds: &[call::OutKind::Real],
-};
+static SWAK_HP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("SWAK_HP", "SwakHpStream", &[call::OutKind::Real]);
 
 /// `SWAK_HP` as a stream: Swiss Army Knife - High-Pass Filter.
 ///
@@ -34957,11 +34558,7 @@ fn swak_hp_stream(
     })
 }
 
-const T3_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "T3",
-    class: "T3Stream",
-    kinds: &[call::OutKind::Real],
-};
+static T3_OUTPUTS: stream::Outputs = stream::Outputs::new("T3", "T3Stream", &[call::OutKind::Real]);
 
 /// `T3` as a stream: Triple Exponential Moving Average (T3).
 ///
@@ -35071,11 +34668,8 @@ fn t3_stream(
     })
 }
 
-const TAN_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TAN",
-    class: "TanStream",
-    kinds: &[call::OutKind::Real],
-};
+static TAN_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TAN", "TanStream", &[call::OutKind::Real]);
 
 /// `TAN` as a stream: Vector Trigonometric Tan.
 ///
@@ -35165,11 +34759,8 @@ fn tan_stream(
     })
 }
 
-const TANH_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TANH",
-    class: "TanhStream",
-    kinds: &[call::OutKind::Real],
-};
+static TANH_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TANH", "TanhStream", &[call::OutKind::Real]);
 
 /// `TANH` as a stream: Vector Trigonometric Tanh.
 ///
@@ -35259,11 +34850,8 @@ fn tanh_stream(
     })
 }
 
-const TEMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TEMA",
-    class: "TemaStream",
-    kinds: &[call::OutKind::Real],
-};
+static TEMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TEMA", "TemaStream", &[call::OutKind::Real]);
 
 /// `TEMA` as a stream: Triple Exponential Moving Average.
 ///
@@ -35363,11 +34951,8 @@ fn tema_stream(
     })
 }
 
-const TRANGE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TRANGE",
-    class: "TrangeStream",
-    kinds: &[call::OutKind::Real],
-};
+static TRANGE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TRANGE", "TrangeStream", &[call::OutKind::Real]);
 
 /// `TRANGE` as a stream: True Range.
 ///
@@ -35474,11 +35059,8 @@ fn trange_stream(
     })
 }
 
-const TRIMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TRIMA",
-    class: "TrimaStream",
-    kinds: &[call::OutKind::Real],
-};
+static TRIMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TRIMA", "TrimaStream", &[call::OutKind::Real]);
 
 /// `TRIMA` as a stream: Triangular Moving Average.
 ///
@@ -35578,11 +35160,8 @@ fn trima_stream(
     })
 }
 
-const TRIX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TRIX",
-    class: "TrixStream",
-    kinds: &[call::OutKind::Real],
-};
+static TRIX_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TRIX", "TrixStream", &[call::OutKind::Real]);
 
 /// `TRIX` as a stream: 1-day Rate-Of-Change (ROC) of a Triple Smooth EMA.
 ///
@@ -35682,11 +35261,8 @@ fn trix_stream(
     })
 }
 
-const TSF_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TSF",
-    class: "TsfStream",
-    kinds: &[call::OutKind::Real],
-};
+static TSF_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TSF", "TsfStream", &[call::OutKind::Real]);
 
 /// `TSF` as a stream: Time Series Forecast.
 ///
@@ -35786,11 +35362,8 @@ fn tsf_stream(
     })
 }
 
-const TSI_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TSI",
-    class: "TsiStream",
-    kinds: &[call::OutKind::Real],
-};
+static TSI_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TSI", "TsiStream", &[call::OutKind::Real]);
 
 /// `TSI` as a stream: True Strength Index.
 ///
@@ -35900,11 +35473,8 @@ fn tsi_stream(
     })
 }
 
-const TYPPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "TYPPRICE",
-    class: "TyppriceStream",
-    kinds: &[call::OutKind::Real],
-};
+static TYPPRICE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("TYPPRICE", "TyppriceStream", &[call::OutKind::Real]);
 
 /// `TYPPRICE` as a stream: Typical Price.
 ///
@@ -36011,11 +35581,8 @@ fn typprice_stream(
     })
 }
 
-const ULTOSC_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ULTOSC",
-    class: "UltoscStream",
-    kinds: &[call::OutKind::Real],
-};
+static ULTOSC_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ULTOSC", "UltoscStream", &[call::OutKind::Real]);
 
 /// `ULTOSC` as a stream: Ultimate Oscillator.
 ///
@@ -36154,11 +35721,8 @@ fn ultosc_stream(
     })
 }
 
-const VAR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VAR",
-    class: "VarStream",
-    kinds: &[call::OutKind::Real],
-};
+static VAR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("VAR", "VarStream", &[call::OutKind::Real]);
 
 /// `VAR` as a stream: Variance.
 ///
@@ -36268,11 +35832,8 @@ fn var_stream(
     })
 }
 
-const VHF_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VHF",
-    class: "VhfStream",
-    kinds: &[call::OutKind::Real],
-};
+static VHF_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("VHF", "VhfStream", &[call::OutKind::Real]);
 
 /// `VHF` as a stream: Vertical Horizontal Filter.
 ///
@@ -36372,11 +35933,8 @@ fn vhf_stream(
     })
 }
 
-const VIDYA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VIDYA",
-    class: "VidyaStream",
-    kinds: &[call::OutKind::Real],
-};
+static VIDYA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("VIDYA", "VidyaStream", &[call::OutKind::Real]);
 
 /// `VIDYA` as a stream: Variable Index Dynamic Average.
 ///
@@ -36486,11 +36044,11 @@ fn vidya_stream(
     })
 }
 
-const VORTEX_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VORTEX",
-    class: "VortexStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static VORTEX_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "VORTEX",
+    "VortexStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `VORTEX` as a stream: Vortex Indicator.
 ///
@@ -36604,11 +36162,8 @@ fn vortex_stream(
     })
 }
 
-const VWAP_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VWAP",
-    class: "VwapStream",
-    kinds: &[call::OutKind::Real],
-};
+static VWAP_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("VWAP", "VwapStream", &[call::OutKind::Real]);
 
 /// `VWAP` as a stream: Volume Weighted Average Price.
 ///
@@ -36728,11 +36283,8 @@ fn vwap_stream(
     })
 }
 
-const VWMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "VWMA",
-    class: "VwmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static VWMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("VWMA", "VwmaStream", &[call::OutKind::Real]);
 
 /// `VWMA` as a stream: Volume Weighted Moving Average.
 ///
@@ -36838,11 +36390,8 @@ fn vwma_stream(
     })
 }
 
-const WAD_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "WAD",
-    class: "WadStream",
-    kinds: &[call::OutKind::Real],
-};
+static WAD_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("WAD", "WadStream", &[call::OutKind::Real]);
 
 /// `WAD` as a stream: Williams' Accumulation/Distribution.
 ///
@@ -36949,11 +36498,11 @@ fn wad_stream(
     })
 }
 
-const WAVETREND_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "WAVETREND",
-    class: "WavetrendStream",
-    kinds: &[call::OutKind::Real, call::OutKind::Real],
-};
+static WAVETREND_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "WAVETREND",
+    "WavetrendStream",
+    &[call::OutKind::Real, call::OutKind::Real],
+);
 
 /// `WAVETREND` as a stream: WaveTrend Oscillator.
 ///
@@ -37098,11 +36647,8 @@ fn wavetrend_stream(
     })
 }
 
-const WCLPRICE_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "WCLPRICE",
-    class: "WclpriceStream",
-    kinds: &[call::OutKind::Real],
-};
+static WCLPRICE_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("WCLPRICE", "WclpriceStream", &[call::OutKind::Real]);
 
 /// `WCLPRICE` as a stream: Weighted Close Price.
 ///
@@ -37209,11 +36755,8 @@ fn wclprice_stream(
     })
 }
 
-const WILLR_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "WILLR",
-    class: "WillrStream",
-    kinds: &[call::OutKind::Real],
-};
+static WILLR_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("WILLR", "WillrStream", &[call::OutKind::Real]);
 
 /// `WILLR` as a stream: Williams' %R.
 ///
@@ -37327,11 +36870,8 @@ fn willr_stream(
     })
 }
 
-const WMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "WMA",
-    class: "WmaStream",
-    kinds: &[call::OutKind::Real],
-};
+static WMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("WMA", "WmaStream", &[call::OutKind::Real]);
 
 /// `WMA` as a stream: Weighted Moving Average.
 ///
@@ -37431,15 +36971,15 @@ fn wma_stream(
     })
 }
 
-const ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ZIGZAG",
-    class: "ZigzagStream",
-    kinds: &[
+static ZIGZAG_OUTPUTS: stream::Outputs = stream::Outputs::new(
+    "ZIGZAG",
+    "ZigzagStream",
+    &[
         call::OutKind::Real,
         call::OutKind::Integer,
         call::OutKind::Index,
     ],
-};
+);
 
 /// `ZIGZAG` as a stream: Zig Zag.
 ///
@@ -37550,11 +37090,8 @@ fn zigzag_stream(
     })
 }
 
-const ZLEMA_OUTPUTS: stream::Outputs = stream::Outputs {
-    function: "ZLEMA",
-    class: "ZlemaStream",
-    kinds: &[call::OutKind::Real],
-};
+static ZLEMA_OUTPUTS: stream::Outputs =
+    stream::Outputs::new("ZLEMA", "ZlemaStream", &[call::OutKind::Real]);
 
 /// `ZLEMA` as a stream: Zero-Lag Exponential Moving Average.
 ///
