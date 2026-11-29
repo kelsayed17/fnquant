@@ -532,12 +532,22 @@ RULES = {
     "SQZMOM": "factorwide >= factornormal >= factornarrow",
 }
 
+# The outputs that describe another bar than the one they are written at, as the crate's `<function>_display_shift`
+# says and `spec.json` flags (`display_shift`); `main` refuses a spec whose flags name other functions.
+SHIFTS = {
+    "DPO": "real at a bar belongs to the bar timeperiod // 2 + 1 back, whose price it detrends",
+    "FRACTAL": "swinghigh and swinglow at a bar flag the bar rightbars back, the pivot",
+    "ICHIMOKU": "senkouspana and senkouspanb at a bar are drawn kijunperiod bars ahead, as the cloud for that bar",
+}
+
 
 def docstring_py(fn: Spec, returns: str) -> str:
     """Hint, group, any rule the parameters keep together, each argument's range and default, and what it returns."""
     lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", ""]
     if fn["name"] in RULES:
         lines += [f"Beyond each range: {RULES[fn['name']]}.", ""]
+    if fn["name"] in SHIFTS:
+        lines += [f"Shifted: {SHIFTS[fn['name']]}.", ""]
     lines.append("Args:")
     lines += [f"    {s}: input series." for s in series(fn)]
     # The settings types are named `fnquant.X`: the stream module, which lacks them, has these docstrings too.
@@ -1011,6 +1021,9 @@ FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
 def main() -> None:
     """Write or check every generated file."""
     spec = json.loads((ROOT / "scripts" / "spec.json").read_text())
+    shifted = {fn["name"] for fn in spec["functions"] if any("display_shift" in o["flags"] for o in fn["outputs"])}
+    if shifted != set(SHIFTS):
+        sys.exit(f"SHIFTS must name the functions whose outputs spec.json flags display_shift: {sorted(shifted)}")
     stale = []
     for path, render, fmt in FILES:
         text = fmt(path, render(spec))

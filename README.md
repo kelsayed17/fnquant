@@ -32,12 +32,14 @@ that names `fnquant.sma`; `from fnquant import SMA` raises Python's own `ImportE
 
 Inputs are anything numpy turns into a 1-D float64 array (lists, int arrays, pandas Series). Outputs are always numpy
 arrays of the input's length, a pandas Series' too: its index is not kept, and output positions line up with the
-input's. Outputs are NaN (integer outputs: 0) before the first value, over the function's lookback, and computation
-starts at the first bar where no input is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes
-to the crate as it is, and what follows depends on the function: SMA gives NaN from there on, while RSI gives 50.0
-from there on, which hides the gap. Fill or drop gaps first. A function with several outputs returns a NamedTuple
-of them in the crate's order (`fq.MacdResult` for `fq.macd`), so `macd, macdsignal, macdhist = fq.macd(close)` unpacks
-it and `fq.macd(close).macdhist` reads one.
+input's. Five outputs describe another bar than the one they are written at, as the crate documents: FRACTAL's
+`swinghigh` and `swinglow` flag the bar `rightbars` back, ICHIMOKU's `senkouspana` and `senkouspanb` are drawn
+`kijunperiod` bars ahead, and DPO's value belongs to the bar `timeperiod // 2 + 1` back. Outputs are NaN (integer
+outputs: 0) before the first value, over the function's lookback, and computation starts at the first bar where no input
+is NaN. A NaN later on (a gap, such as one `pd.NA` in a nullable column) goes to the crate as it is, and what follows
+depends on the function: SMA gives NaN from there on, while RSI gives 50.0 from there on, which hides the gap. Fill or
+drop gaps first. A function with several outputs returns a NamedTuple of them in the crate's order (`fq.MacdResult` for
+`fq.macd`), so `macd, macdsignal, macdhist = fq.macd(close)` unpacks it and `fq.macd(close).macdhist` reads one.
 
 ```python
 import numpy as np
@@ -117,9 +119,9 @@ doji.update(open_[-1], high[-1], low[-1], close[-1])  # price inputs are separat
   than the lookback is `InsufficientHistory`.
 - A stream counts at most 100,000,001 bars, its history included. Past that, every `update` is refused with code
   `OutOfRangeEndIndex`: open a new stream on recent bars.
-- A gap in the history goes to the crate as it is, and a stream can then part from the plain function, as Python
-  ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or drop
-  gaps first.
+- A gap (or an infinity) in the history goes to the crate as it is, and a stream can then part from the plain function,
+  as Python ta-lib's stream handles do. Some, such as STOCH and MACDEXT, refuse every later bar with `BadParam`. Fill or
+  drop gaps first.
 - A stream is not for two threads at once: a clash raises `RuntimeError`. Streams do not pickle.
 
 ## The graph
@@ -256,7 +258,8 @@ a star-import leaves the builtins alone; `fnquant.ta` lists them, since fnloom b
 
 Apache-2.0. The crate (BSD-3-Clause) and the crates it and the bindings depend on (ta-lib-dispatch, BSD-3-Clause;
 rust-numpy, BSD-2-Clause; PyO3 and others, MIT) are linked into every wheel; their notices are in
-[`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE).
+[`NOTICE`](https://github.com/kelsayed17/fnquant/blob/main/NOTICE). The musllinux wheels also carry GCC's
+`libgcc_s.so.1`, under GPL-3.0-or-later with the GCC Runtime Library Exception.
 
 ## Upgrading TA-Lib
 

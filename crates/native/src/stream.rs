@@ -68,7 +68,7 @@ pub struct Outputs {
 /// A `BadParam` on a bar whose every input is finite: the crate refused a value computed inside the stream.
 const INSIDE: &str = concat!(
     "; every input is finite, but a value inside the stream is not",
-    " (a NaN in its history, or an overflow)"
+    " (a NaN or an infinity in its history, or an overflow)"
 );
 
 impl Outputs {

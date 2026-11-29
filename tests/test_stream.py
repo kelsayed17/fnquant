@@ -230,7 +230,7 @@ def test_gap_in_the_history(stream: ModuleType, name: str) -> None:
             assert caught.value.code == "BadParam"
             assert str(caught.value) == (
                 f"{type(s).__name__}.{method}: bad parameter; every input is finite, but a value inside the stream is"
-                " not (a NaN in its history, or an overflow)"
+                " not (a NaN or an infinity in its history, or an overflow)"
             )
 
 
