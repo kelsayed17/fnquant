@@ -41,7 +41,7 @@ def walk(n: int, seed: int) -> np.ndarray:
 
 def seconds(fn: dict[str, Any], n: int) -> float:
     """The crate's time for one call of `fn` at its defaults on `n` bars, over `INPUTS` different inputs."""
-    inputs = [cases.inputs_for(fn, walk(n, seed)) for seed in range(INPUTS)]
+    inputs = [cases.inputs_for(fn, walk(n, seed), seed + 1) for seed in range(INPUTS)]  # walk and noise both differ
     params = cases.defaults(fn)
     testkit = fq._native._testkit  # noqa: SLF001  # the oracle, built into dev environments only
 

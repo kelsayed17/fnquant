@@ -189,21 +189,27 @@ it (not only leading). fnquant gives the crate's answer.
   function's cost per bar at its default parameters, measured once (`scripts/costs.json`). That is from 32 to 110 bars
   for the slowest functions, such as the Hilbert transforms, MAMA and PERCENTRANK, about 1,650 bars for RSI and 3,250
   for SMA. The 14 cheapest, such as ADD, DIV and the price transforms, whose computation takes no longer than their
-  copies, release it only from 100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value` do.
+  copies, release it only from 100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value`
+  do.
 - On the GIL build, threads run the calls that release it in parallel: with four threads, each on its own series,
-  HT_PHASOR and MAMA run about 3.3 times as fast as with one at 200 bars, SMA, RSI and KAMA about 3.5 times at 10,000
-  bars, and calls just past their thresholds 1.2 to 1.6 times. Threads take turns at the calls that keep it. Each call
-  copies its inputs and makes its outputs with the GIL held, so the 14 cheapest gain little from threads at any length:
-  from 100,000 bars, four threads ran them at 0.7 to 1.7 times one thread's speed.
+  HT_PHASOR and MAMA run about 3.3 times as fast as with one at 200 bars, and SMA, RSI and KAMA about 3.5 times at
+  10,000 bars. Just past its threshold a call is near the break-even: with a new series on every call, a sixth of the
+  functions run slower on four threads than on one at their thresholds, and at a fifth past them most run 1.2 to 1.6
+  times as fast. On a series repeated call after call, as in a benchmark, a function whose branches follow the prices
+  (the candle patterns, OBV, WAD, SAR, SIN) computes in a third to a half of the time its cost says, and on four
+  threads runs at a half to three quarters of one thread's speed just past its threshold. Threads take turns at the
+  calls that keep the GIL. Each call copies its inputs and makes its outputs with the GIL held, so the 14 cheapest
+  gain little from threads at any length: from 100,000 bars, four threads ran them at 0.7 to 1.7 times one thread's
+  speed.
 - The threshold is an estimate, at the defaults and on typical prices. Parameters that move a call's cost move the
-  length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76 times
-  dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period, and
-  MAVP's periods, while short ones make it cheaper. A candlestick pattern's cost follows how often the prices form it.
-  So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs computation,
-  where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps it for about 0.3
-  ms a call at 3,000 bars.
-- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two to
-  three times as fast as with one, each thread on its own arrays.
+  length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76
+  times dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period,
+  and MAVP's periods, while short ones make it cheaper. A candlestick pattern's cost follows how often the prices form
+  it. So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs
+  computation, where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps
+  it for about 0.3 ms a call at 3,000 bars.
+- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two
+  to three times as fast as with one, each thread on its own arrays.
 
 ## Speed
 
@@ -259,8 +265,9 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    against the new version.
 4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`. Rebuild the dev environment
    with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
-   committed). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
+   staged). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
    sets where its calls release the GIL), and `python scripts/gen.py` again.
 5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
    README's Speed section) to the Python ta-lib of the same TA-Lib version.
-6. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.
+6. Review the diff (new or changed functions, parameters, `reads`), stage the regenerated files (`git add`), and run
+   `scripts/check.sh`.

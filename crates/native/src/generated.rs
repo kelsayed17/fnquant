@@ -2934,7 +2934,7 @@ fn cdlspinningtop(
         let [o0] = call::run(
             py,
             "CDLSPINNINGTOP",
-            1_076,
+            827,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19465,7 +19465,7 @@ fn cdlspinningtop_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSPINNINGTOP",
-            1_076,
+            827,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],

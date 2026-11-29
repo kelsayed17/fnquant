@@ -30,25 +30,27 @@ def columns(fn: dict[str, Any]) -> list[str]:
     return [c for i in fn["inputs"] for c in (i["columns"] or [i["name"]])]
 
 
-def ohlc(x: NDArray[np.float64]) -> list[NDArray[np.float64]]:
+def ohlc(x: NDArray[np.float64], seed: int = 0) -> list[NDArray[np.float64]]:
     """Open, high, low and close derived from `x` (the close): high >= max(open, close), low <= min(open, close).
 
-    NaN and infinite bars stay where `x` has them. Some bars have open == close, so dojis occur.
+    NaN and infinite bars stay where `x` has them. Some bars have open == close, so dojis occur. The noise is seeded
+    with `x`'s length and `seed`, which `scripts/costs.py` varies.
     """
-    rng = np.random.default_rng(len(x))
+    rng = np.random.default_rng((len(x), seed) if seed else len(x))
     opened = x * (1 + 0.01 * rng.choice([-1.0, 0.0, 0.0, 1.0], len(x)))
     spread = np.where(np.isfinite(x), np.abs(x) * 0.005 * (1 + rng.random(len(x))), 0.0)
     return [opened, np.maximum(opened, x) + spread, np.minimum(opened, x) - spread, x]
 
 
-def inputs_for(fn: dict[str, Any], x: NDArray[np.float64]) -> list[NDArray[np.float64]]:
+def inputs_for(fn: dict[str, Any], x: NDArray[np.float64], seed: int = 0) -> list[NDArray[np.float64]]:
     """The function's input series built from `x`, all of its length.
 
     `real` and `real0` are `x`, `real1` is `x` with noise, open/high/low/close are `ohlc(x)`, `volume` is positive and
-    NaN or infinite where `x` is, and MAVP's `periods` are whole periods in 2..=30.
+    NaN or infinite where `x` is, and MAVP's `periods` are whole periods in 2..=30. `seed`, with the length, seeds the
+    noise.
     """
-    rng = np.random.default_rng(len(x) + 1)
-    opened, high, low, close = ohlc(x)
+    rng = np.random.default_rng((len(x) + 1, seed) if seed else len(x) + 1)
+    opened, high, low, close = ohlc(x, seed)
     series = {
         "real": x,
         "real0": x,
