@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from fnquant._errors import TALibError
-from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, INDEX_MAX, CandleSettings, UnstableId
+from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, DEFAULT_CANDLES, INDEX_MAX, CandleSettings, UnstableId
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
@@ -80,8 +80,11 @@ CANDLE_FIELDS = tuple(field.name for field in fields(CandleSettings))
 
 
 def candle_tuple(function: str, candles: CandleSettings | None) -> tuple[float, ...] | None:
-    """The 33 numbers (range type, average period, factor per setting) in crate order, or None for the defaults."""
-    if candles is None:
+    """The 33 numbers (range type, average period, factor per setting) in crate order.
+
+    None for the defaults: none given, or the shared `DEFAULT_CANDLES` that every graph node defaults to.
+    """
+    if candles is None or candles is DEFAULT_CANDLES:
         return None
     if not isinstance(candles, CandleSettings):
         msg = f"{function}: candles must be a CandleSettings, got {type(candles).__name__}"

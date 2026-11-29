@@ -25,6 +25,8 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   short series. Calls cost about 0.1 µs less per input, and about 9 µs less with `candles=`. The inputs' copy no
   longer takes rust-numpy's borrow, whose process-wide lock made four threads on 3.14t run short calls slower than
   one; they now run them two to three times as fast.
+- A graph node at its default settings no longer checks them on every call: at 100 bars `ta.cdldoji` takes 0.9 µs,
+  as `fq.cdldoji` does, where it took 2.7, and `ta.ema` 0.8 µs, where it took 1.2.
 
 ### Fixed
 

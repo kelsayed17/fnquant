@@ -67,6 +67,7 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 timeout = 120
+filterwarnings = ["error"]
 
 [tool.ruff]
 target-version = "py314"

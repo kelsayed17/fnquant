@@ -123,6 +123,11 @@ class CandleSettings:
                 msg = f"{{field.name}}.factor must be finite and not negative, got {{factor}}"
                 raise ValueError(msg)
             object.__setattr__(self, field.name, CandleSetting(RangeType(range_type), avg_period, factor))
+
+
+# The default table, shared: `candle_tuple` passes it as no settings, so a graph node at its default, this object,
+# skips checking and converting them.
+DEFAULT_CANDLES = CandleSettings()
 '''
 
 
@@ -801,9 +806,10 @@ def node_py(fn: Spec) -> str:
     args += [f"ta_unstable_{u.lower()}: int = 0" for u in reads["unstable"]]
     values = [*series(fn), *(f"{p['name']}={py}_{p['name']}" for p in fn["params"])]
     if reads["unstable"]:
-        values.append(f"unstable={{{', '.join(f'"{u}": ta_unstable_{u.lower()}' for u in reads['unstable'])}}}")
+        periods = ", ".join(f'"{u}": ta_unstable_{u.lower()}' for u in reads["unstable"])
+        values.append(f"unstable=_unstable({{{periods}}})")
     if reads["candles"]:
-        args.append("ta_candles: fq.CandleSettings = fq.CandleSettings()")
+        args.append("ta_candles: fq.CandleSettings = _CANDLES")
         values.append("candles=ta_candles")
     call = f"fq.{py}({', '.join(values)})"
     doc = f'"""{fn["hint"].rstrip(".")}: `fnquant.{py}` as a node."""'
@@ -843,9 +849,9 @@ def ta_py(spec: Spec) -> str:
     exports = "\n".join(f'    "{fn["py"]}",' for fn in sorted(fns, key=lambda f: f["py"]))
     return f"""# {HEADER}
 # Annotations are imported at runtime, since fnloom reads them at build; `open` is the price column's name.
-# A `CandleSettings()` default is safe: the dataclass is frozen. `max`, `min` and `sum` are nodes, so code here that
+# The shared `_CANDLES` default is safe: the dataclass is frozen. `max`, `min` and `sum` are nodes, so code here that
 # needs a built-in writes `builtins.max`.
-# ruff: noqa: A001, A002, B008, TC002
+# ruff: noqa: A001, A002, TC002
 \"\"\"The graph module: every plain function as an fnloom node, wired by name.
 
 A node's name is its function's, its series keep the plain names (`real`, `open`, ...), its parameters are
@@ -857,6 +863,7 @@ A node's name is its function's, its series keep the plain names (`real`, `open`
 from numpy.typing import NDArray
 
 import fnquant as fq
+from fnquant._settings import DEFAULT_CANDLES as _CANDLES
 
 try:
     import fnloom
@@ -869,6 +876,15 @@ except ImportError as _error:
 __all__ = [
 {exports}
 ]
+
+# A node at its default settings has its plain call skip checking them: every candle node defaults to `_CANDLES`,
+# which `candle_tuple` passes as no settings, and `_unstable` drops periods that are each the int 0, the default.
+# A node reads no other global, which would keep fnloom from caching it.
+
+
+def _unstable(periods: dict[str, int]) -> dict[str, int] | None:
+    \"\"\"A node's unstable periods for its plain call: None when each is the int 0, the crate's default.\"\"\"
+    return None if all(type(period) is int and period == 0 for period in periods.values()) else periods
 {"".join(node_py(fn) for fn in fns)}"""
 
 

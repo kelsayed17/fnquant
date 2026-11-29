@@ -174,8 +174,8 @@ fq.maxindex(close, 30)  # -> NDArray[int32], indices into `close`
   crate's builder refused). It pickles and copies, so it crosses a process pool. `KernelPanic(RuntimeError)` is a bug
   in the extension.
 - **Threads.** Inputs are copied into owned buffers and the GIL is released for the computation, so calls run in
-  parallel on 3.14 and 3.14t. The copy is what makes releasing the GIL safe without `unsafe`; dropping it is an
-  optimisation for later, if a benchmark asks for it.
+  parallel on the GIL and free-threaded builds alike. The copy is what makes releasing the GIL safe without
+  `unsafe`; dropping it is an optimisation for later, if a benchmark asks for it.
 
 ### Streams
 
@@ -323,7 +323,7 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 - numpy only, with anything `numpy.asarray` turns into float64 accepted; a float integer parameter is refused, not
   truncated.
 - Leading NaN skipped, as Python `talib` does.
-- Inputs copied so the GIL can be released safely; 3.14t wheels.
+- Inputs copied so the GIL can be released safely; free-threaded wheels.
 - `TALibError` subclasses `ValueError`.
 - A function's `reads` is the union over its `matype` values; `candles=` is taken whole.
 - Index outputs found from the crate's docs plus a probe.

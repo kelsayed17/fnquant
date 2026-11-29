@@ -178,10 +178,10 @@ and tiny and huge series, the lookback edge, every parameter's limits and every 
 Hypothesis run. Every stream matches the crate's own stream type bit for bit, bar by bar, and on a gap-free history
 gives the plain function's values. The crate is the reference, so Python `ta-lib` is only compared against, not held
 to: a nightly job compares every function at its defaults on the test datasets, and publishes the differences, on
-Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows. On x86_64 Linux and on Windows it finds none. On Apple
-Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last bits, because
-`ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series with a NaN inside
-it (not only leading). fnquant gives the crate's answer.
+Linux (x86_64 and arm64), macOS (Apple Silicon) and Windows (x86_64). On x86_64 Linux and x86_64 Windows it finds
+none. On Apple Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) differ in their last
+bits, because `ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series
+with a NaN inside it (not only leading). fnquant gives the crate's answer.
 
 ## Threads
 
@@ -209,8 +209,10 @@ it (not only leading). fnquant gives the crate's answer.
   it. So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs
   computation, where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps
   it for about 0.3 ms a call at 3,000 bars.
-- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two
-  to three times as fast as with one, each thread on its own arrays.
+- On the free-threaded builds, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run
+  two to three times as fast as with one, each thread on its own arrays.
+- A call copies its inputs before it computes. If another thread writes to an input during the copy, the call can
+  see a mix of old and new values, as numpy's own copy would; later writes do not reach it.
 
 ## Speed
 
