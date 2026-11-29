@@ -195,7 +195,8 @@ pub fn run<const N: usize>(
 /// `work` on `bars` bars, with the GIL released (on a free-threaded build, the thread detached) from `from` bars on.
 ///
 /// Each function's `from` is generated from its cost per bar at its defaults (`scripts/costs.json`): the length at which
-/// its computation takes about 5 µs, or 100,000 bars for a function whose computation takes less than twice its copies.
+/// its computation outlasts by about 5 µs the copies a call makes with the GIL held, or 100,000 bars for a function
+/// whose computation takes no longer than its copies.
 /// A shorter one is over before a release pays: on the GIL build, threads that released the GIL on every short call
 /// handed it back and forth, and ran up to five times slower than one thread.
 pub fn detached<T: Send>(

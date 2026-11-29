@@ -185,17 +185,16 @@ it (not only leading). fnquant gives the crate's answer.
 ## Threads
 
 - Plain functions, graph nodes and opening a stream release the GIL while the crate computes when the computation is
-  expected to take 5 µs or more, from each function's cost per bar at its default parameters, measured once
-  (`scripts/costs.json`). That is from 32 to 110 bars for the slowest functions, such as the Hilbert transforms, MAMA
-  and PERCENTRANK, about 1,500 bars for RSI and 2,800 for SMA. The cheapest, such as ADD, DIV and the price transforms,
-  whose computation takes less than twice as long as copying their inputs and making their outputs, release it only from
-  100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value` do.
-- On the GIL build, threads run the calls that release it in parallel: with four threads, HT_PHASOR and MAMA run about
-  3.5 times as fast as with one at 200 bars, and SMA, RSI and KAMA three to four times as fast at 10,000 bars. Threads
-  take turns at the calls that keep it. A call copies its inputs and makes its outputs with the GIL held, so the
-  cheapest functions do not gain from threads at any length (four threads run them at 0.75 to 1.2 times one thread's
-  speed), and just past its threshold a function of several inputs or outputs can run slower on four threads than on
-  one: BBANDS at 0.9 times.
+  expected to outlast, by 5 µs or more, the copies the call makes with the GIL held. The estimate comes from each
+  function's cost per bar at its default parameters, measured once (`scripts/costs.json`). That is from 32 to 110 bars
+  for the slowest functions, such as the Hilbert transforms, MAMA and PERCENTRANK, about 1,650 bars for RSI and 3,250
+  for SMA. The 14 cheapest, such as ADD, DIV and the price transforms, whose computation takes no longer than their
+  copies, release it only from 100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value` do.
+- On the GIL build, threads run the calls that release it in parallel: with four threads, each on its own series,
+  HT_PHASOR and MAMA run about 3.3 times as fast as with one at 200 bars, SMA, RSI and KAMA about 3.5 times at 10,000
+  bars, and calls just past their thresholds 1.2 to 1.6 times. Threads take turns at the calls that keep it. Each call
+  copies its inputs and makes its outputs with the GIL held, so the 14 cheapest gain little from threads at any length:
+  from 100,000 bars, four threads ran them at 0.7 to 1.7 times one thread's speed.
 - The threshold is an estimate, at the defaults and on typical prices. Parameters that move a call's cost move the
   length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76 times
   dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period, and
@@ -259,8 +258,9 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
    combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
    against the new version.
 4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`. Rebuild the dev environment
-   (`scripts/check.sh` does), then run `python scripts/costs.py`, which measures each function's cost per bar (from
-   which `gen.py` sets where its calls release the GIL), and `python scripts/gen.py` again.
+   with the two `uv sync` commands of `scripts/check.sh` (check.sh itself stops at the new `spec.json` until it is
+   committed). Then run `python scripts/costs.py`, which measures each function's cost per bar (from which `gen.py`
+   sets where its calls release the GIL), and `python scripts/gen.py` again.
 5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
    README's Speed section) to the Python ta-lib of the same TA-Lib version.
 6. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.

@@ -242,22 +242,23 @@ COSTS = json.loads((ROOT / "scripts" / "costs.json").read_text())
 DEFAULT_COST = 1.0
 
 
-# A call copies each input, and makes each output, with the GIL held: about 0.13 ns a bar apiece. A function whose
-# computation takes less than twice as long gains nothing from releasing the GIL short of a long series: four threads
-# ran ADD and AVGPRICE up to 28% slower than one just past their `DETACH_NS` lengths.
+# A call copies each input, and makes each output, with the GIL held: about 0.13 ns a bar apiece. A call releases the
+# GIL once its computation is expected to outlast them by `DETACH_NS`. Counting the computation alone, four threads ran
+# ADD and AVGPRICE up to 28% slower than one just past their lengths, and ROC, SI and PVT up to a quarter slower.
 HELD_NS = 0.13
 DETACH_MAX = 100_000
 
 
 def detach_from(fn: Spec) -> str:
-    """The bars from which `fn`'s calls release the GIL, as a Rust literal: `DETACH_NS` of its work, 32 to 100,000.
+    """The bars from which `fn`'s calls release the GIL, as a Rust literal, 32 to 100,000.
 
-    A function whose work is under twice its copying releases it from 100,000 bars only.
+    The length at which its computation is expected to outlast the copies made with the GIL held by `DETACH_NS`; a
+    function whose computation takes no longer than its copies releases it from 100,000 bars only.
     """
-    cost = COSTS.get(fn["name"], DEFAULT_COST)
-    if cost < 2 * HELD_NS * (len(series(fn)) + len(fn["outputs"])):
+    work = COSTS.get(fn["name"], DEFAULT_COST) - HELD_NS * (len(series(fn)) + len(fn["outputs"]))
+    if work <= 0:
         return f"{DETACH_MAX:_}"
-    return f"{min(max(math.ceil(DETACH_NS / cost), 32), DETACH_MAX):_}"
+    return f"{min(max(math.ceil(DETACH_NS / work), 32), DETACH_MAX):_}"
 
 
 def stream_type(fn: Spec) -> str:

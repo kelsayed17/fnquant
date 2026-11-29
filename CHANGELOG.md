@@ -18,12 +18,12 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   function names, so ta-lib's own call, `fq.ACCBANDS(high, low, close)`, built a tuple of its inputs without an error.
   Each of ta-lib's names now raises an `AttributeError` that names fnquant's function: `fq.SMA` names `fnquant.sma`
   (`from fnquant import SMA` raises Python's own `ImportError`).
-- A call releases the GIL only when its computation is expected to take 5 µs or more, from each function's measured
-  cost per bar at its defaults, and the cheapest functions, such as ADD, only from 100,000 bars (the README's Threads
-  section). Releasing it on every call made four threads up to five times slower than one on short series. Calls cost
-  about 0.1 µs less per input, and about 9 µs less with `candles=`. The inputs' copy no longer takes rust-numpy's
-  borrow, whose process-wide lock made four threads on 3.14t run short calls slower than one; they now run them two
-  to three times as fast.
+- A call releases the GIL only when its computation is expected to outlast its copies by 5 µs or more, from each
+  function's measured cost per bar at its defaults, and the 14 cheapest functions, such as ADD, only from 100,000 bars
+  (the README's Threads section). Releasing it on every call made four threads up to five times slower than one on
+  short series. Calls cost about 0.1 µs less per input, and about 9 µs less with `candles=`. The inputs' copy no
+  longer takes rust-numpy's borrow, whose process-wide lock made four threads on 3.14t run short calls slower than
+  one; they now run them two to three times as fast.
 
 ### Fixed
 
