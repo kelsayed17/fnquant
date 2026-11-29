@@ -57,7 +57,7 @@ graphs and for live per-bar use.
   `unsafe` (a hardware-FMA call behind `is_x86_feature_detected!("fma")`); it is outside our `forbid`, as pyo3's and
   numpy's code is.
 - The crate is pinned exactly (`ta-lib = "=0.8.3"`), because it is the reference.
-- Python 3.14 and free-threaded 3.14t. pyo3 0.30, numpy 0.30 (as in fnquant-kernels).
+- Python 3.14 and 3.15, each also free-threaded (3.14t, 3.15t). pyo3 0.30, numpy 0.30 (as in fnquant-kernels).
 - No secrets in the repo; publishing uses a PyPI trusted publisher, set up by the maintainer.
 
 ## Approaches
@@ -301,8 +301,9 @@ def macd_lines(close: np.ndarray) -> fq.MACD:  # so the producer needs another n
 
 ### Platforms and releases
 
-- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64, each for 3.14 and
-  3.14t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the fidelity suite where it is built.
+- Wheels for Linux x86_64 and aarch64 (glibc and musl), macOS arm64 and x86_64, and Windows x86_64, each for 3.14,
+  3.14t, 3.15 and 3.15t; the release workflow is adapted from fnquant-kernels'. Every wheel runs the fidelity suite
+  where it is built.
 - `fnquant`'s version is its own. `TA_LIB_VERSION` names the crate. A crate upgrade is a minor bump before 1.0 and its
   release notes list what the crate changed.
 - The version lives in `Cargo.toml` only.

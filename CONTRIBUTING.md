@@ -2,15 +2,15 @@
 
 ## Setup
 
-fnquant needs Python 3.14 and the free-threaded 3.14t, a stable Rust toolchain (the minimum is 1.88) and
-[uv](https://docs.astral.sh/uv/).
+fnquant needs Python 3.14 and 3.15 with their free-threaded builds (3.14t, 3.15t), a stable Rust toolchain (the minimum
+is 1.88) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 bash scripts/check.sh
 ```
 
 `scripts/check.sh` runs rustfmt and clippy and regenerates the spec from the crate. Then, for each Python, it builds
-an environment from this checkout with the test oracle compiled in (`.venv-3.14`, `.venv-3.14t`) and runs pytest; in
+an environment from this checkout with the test oracle compiled in (`.venv-3.14` and so on) and runs pytest; in
 the first one, it also checks the generated files and `NOTICE` and runs ruff and ty. `PYTHONS=3.14 bash
 scripts/check.sh` runs one Python. CI runs all of it, and three jobs besides: the build on the minimum Rust, and audits
 of the locked dependencies (`uv audit`, `cargo audit`) and of the workflows (zizmor), which also run daily.

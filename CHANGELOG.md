@@ -10,6 +10,7 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
 - `fnquant.stream`: a stream for each of the 237 functions, over the crate's own stream types. A stream opens on a
   history with the plain function's arguments, then takes one bar at a time (`update`, `peek`, `value`, `out_range`);
   `copy.copy` and `copy.deepcopy` fork it.
+- Wheels for Python 3.15 and the free-threaded 3.15t, on the same seven platforms as for 3.14.
 
 ### Changed
 

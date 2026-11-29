@@ -37,8 +37,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # The module is declared free-threaded safe (gil_used = false), so 3.14t gets its own wheel.
-        python: ["3.14", "3.14t"]
+        # The module is declared free-threaded safe (gil_used = false), so each free-threaded build gets its own wheel.
+        python: ["3.14", "3.14t", "3.15", "3.15t"]
         # Every runner is native to its target, so each wheel is tested where it was built.
         platform:
           - name: manylinux-x86_64
@@ -78,7 +78,7 @@ jobs:
           # Linux build images, maturin-action's defaults. ci.yml runs the latest uv.
           version: "0.13.10"
           enable-cache: false # no cache in a workflow that publishes
-      # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (3.14t
+      # Linux wheels build in the PyPA manylinux and musllinux images, which ship every CPython (free-threaded
       # included) and find one by name. macOS and Windows build on the runner, against a uv-managed interpreter.
       - name: Pick the interpreter
         id: interpreter
