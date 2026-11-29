@@ -20,15 +20,9 @@ pip install "fnquant[graph]"     # adds fnquant.ta, which needs fnloom >= 0.6
 Python 3.14, including the free-threaded 3.14t build. Wheels cover Linux (glibc and musl) on x86_64 and arm64, macOS
 on arm64 and x86_64, and Windows on x86_64; elsewhere pip builds from source, which needs a Rust toolchain.
 
-Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when its computation is
-expected to take 5 µs or more, from each function's measured cost per bar: from 32 to 110 bars for the slowest, such as
-the Hilbert transforms, MAMA and PERCENTRANK, from about 1,500 bars for RSI and 2,600 for SMA, and from about 18,000 for
-ADD. On the GIL build, threads run such calls in parallel: with four threads, HT_PHASOR and MAMA run about 3.5 times as
-fast as with one at 200 bars, and SMA, RSI and KAMA three to four times as fast at 10,000 bars. A call copies its inputs
-with the GIL held, so the cheapest functions, such as ADD, DIV and the price transforms, gain little from threads.
-Shorter calls keep the GIL, as a stream's `update`, `peek` and `value` do, and on the GIL build threads take turns at
-those. On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run
-about three times as fast as with one, each thread on its own arrays.
+Plain functions, graph nodes and opening a stream release the GIL while the crate computes, when that is long enough to
+repay it, so threads run them in parallel on long series; the free-threaded 3.14t runs every call in parallel. The
+Threads section says when, and what threads gain.
 
 ## Plain functions
 
@@ -188,6 +182,30 @@ Silicon nine maths functions (ATAN, COS, COSH, EXP, LN, LOG10, SIN, SINH, TAN) d
 `ta-lib` uses vForce there. On arm64, Linux and macOS alike, `ZIGZAG` can differ by `inf` on a series with a NaN inside
 it (not only leading). fnquant gives the crate's answer.
 
+## Threads
+
+- Plain functions, graph nodes and opening a stream release the GIL while the crate computes when the computation is
+  expected to take 5 µs or more, from each function's cost per bar at its default parameters, measured once
+  (`scripts/costs.json`). That is from 32 to 110 bars for the slowest functions, such as the Hilbert transforms, MAMA
+  and PERCENTRANK, about 1,500 bars for RSI and 2,800 for SMA. The cheapest, such as ADD, DIV and the price transforms,
+  whose computation takes less than twice as long as copying their inputs and making their outputs, release it only from
+  100,000 bars. Shorter calls keep the GIL, as a stream's `update`, `peek` and `value` do.
+- On the GIL build, threads run the calls that release it in parallel: with four threads, HT_PHASOR and MAMA run about
+  3.5 times as fast as with one at 200 bars, and SMA, RSI and KAMA three to four times as fast at 10,000 bars. Threads
+  take turns at the calls that keep it. A call copies its inputs and makes its outputs with the GIL held, so the
+  cheapest functions do not gain from threads at any length (four threads run them at 0.75 to 1.2 times one thread's
+  speed), and just past its threshold a function of several inputs or outputs can run slower on four threads than on
+  one: BBANDS at 0.9 times.
+- The threshold is an estimate, at the defaults and on typical prices. Parameters that move a call's cost move the
+  length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76 times
+  dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period, and
+  MAVP's periods, while short ones make it cheaper. A candlestick pattern's cost follows how often the prices form it.
+  So `fq.percentrank(x, 2)`, 30 times cheaper than at its default period, releases the GIL on a 0.2 µs computation,
+  where four threads run at a fifth of one thread's speed, and `fq.apo(x, matype=fq.MAType.MAMA)` keeps it for about 0.3
+  ms a call at 3,000 bars.
+- On the free-threaded 3.14t, threads run every call in parallel: with four threads at 100 bars, SMA and ADD run two to
+  three times as fast as with one, each thread on its own arrays.
+
 ## Speed
 
 `scripts/bench.py` times every function, and a few streams, against Python ta-lib on your machine (in a dev
@@ -204,8 +222,8 @@ with Python 3.14:
 - PERCENTRANK, and CRSI, which calls it, take about ten times ta-lib's time. fnquant builds the crate with integer
   overflow checks, and those two slow down most under them.
 - On Apple Silicon ta-lib's maths functions use vForce, so they run several times faster there (SIN about five times).
-- A stream's `update` takes about half ta-lib's time with one output (about 30 ns), and about 1.4 times with several
-  (about 130 ns), which build a NamedTuple.
+- A stream's `update` takes about half ta-lib's time with one output (about 30 ns), and about 1.5 times with several
+  (130 to 145 ns), which build a NamedTuple.
 - On the free-threaded 3.14t the same holds from 10,000 bars. At 100 bars the median is 2 times, and a stream's
   `update` takes about ta-lib's time with one output and about 1.9 times with several.
 
@@ -240,8 +258,9 @@ For maintainers. The crate is pinned exactly (`ta-lib = "=0.8.3"` in the workspa
 3. `scripts/gen.py` carries a hand list, `RULES`, of the functions whose in-range parameters the crate refuses in
    combination (FRAMA, MAVP, SQZMOM); the crate's source marks each such check "a call that cannot run". Check it
    against the new version.
-4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/costs.py` (each function's cost per
-   bar, from which `gen.py` sets where its calls release the GIL), then `python scripts/gen.py`.
-5. Move the `ta-lib==` pin of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`) to the
-   Python ta-lib of the same TA-Lib version.
+4. `cargo run -p dump-spec --release -- scripts/spec.json`, then `python scripts/gen.py`. Rebuild the dev environment
+   (`scripts/check.sh` does), then run `python scripts/costs.py`, which measures each function's cost per bar (from
+   which `gen.py` sets where its calls release the GIL), and `python scripts/gen.py` again.
+5. Move the `ta-lib==` pins of the comparisons (`scripts/bench.py`, `scripts/talib_report.py`, `nightly.yml`, and this
+   README's Speed section) to the Python ta-lib of the same TA-Lib version.
 6. Review the diff (new or changed functions, parameters, `reads`), and run `scripts/check.sh`.

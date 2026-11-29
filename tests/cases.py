@@ -372,6 +372,20 @@ def unaligned(x: NDArray[np.float64]) -> NDArray[np.float64]:
     return view
 
 
+def backwards(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """`x` read backwards from a reversed copy: the same values, at a stride of -8 bytes."""
+    return x[::-1].copy()[::-1]
+
+
+def strided(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """`x` as every other element of a longer array: the same values, at a stride of 16 bytes."""
+    return np.repeat(x, 2)[::2]
+
+
+# Layouts that hold the same values as their argument, each read by its own path: numpy's copy first, or a strided read.
+LAYOUTS = (packed, unaligned, backwards, strided)
+
+
 def arrays(out: Any) -> list[Any]:  # noqa: ANN401
     """A call's outputs in crate order: a several-output function returns a NamedTuple."""
     return list(out) if isinstance(out, tuple) else [out]

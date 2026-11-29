@@ -12,6 +12,7 @@ import fnquant as fq
 import numpy as np
 import pytest
 from cases import (
+    LAYOUTS,
     WALK,
     changed,
     columns,
@@ -21,9 +22,7 @@ from cases import (
     lookback,
     moving_case,
     oracle_lookback,
-    packed,
     param_cases,
-    unaligned,
 )
 from fnquant._inputs import candle_tuple
 from support import FUNCS, SPEC, expected, replayed, result_name
@@ -389,11 +388,11 @@ def test_matches_batch(stream: ModuleType, fn: dict[str, Any]) -> None:
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_unaligned_history(stream: ModuleType, fn: dict[str, Any]) -> None:
-    """A stream opened on arrays numpy does not flag as aligned is the stream opened on their copies."""
+    """A stream opened on arrays numpy does not flag as aligned, or strided ones, is the stream opened on copies."""
     history = inputs_for(fn, WALK)
     want = open_stream(stream, fn, history, defaults(fn))
-    for view in (packed, unaligned):
-        got = open_stream(stream, fn, [view(x) for x in history], defaults(fn))
+    for layout in LAYOUTS:
+        got = open_stream(stream, fn, [layout(x) for x in history], defaults(fn))
         assert bits((raw(fn, got.value), tuple(got.out_range))) == bits((raw(fn, want.value), tuple(want.out_range)))
 
 

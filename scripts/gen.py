@@ -236,13 +236,28 @@ def camel(fn: Spec) -> str:
 # GIL build, with the GIL released on every call, four threads ran SMA and KAMA at about one thread's speed at 4 to 5 µs
 # of computation, and slower on less; HT_PHASOR, MAMA and PERCENTRANK, at 50 to 200 µs, ran almost four times as fast.
 DETACH_NS = 5_000
-# Each function's nanoseconds of computation per bar, at its defaults: `scripts/costs.py` measures them.
+# Each function's nanoseconds of computation per bar, at its defaults: `scripts/costs.py` measures them. One it has not
+# measured yet, such as a function a crate upgrade adds, counts `DEFAULT_COST` until it has.
 COSTS = json.loads((ROOT / "scripts" / "costs.json").read_text())
+DEFAULT_COST = 1.0
+
+
+# A call copies each input, and makes each output, with the GIL held: about 0.13 ns a bar apiece. A function whose
+# computation takes less than twice as long gains nothing from releasing the GIL short of a long series: four threads
+# ran ADD and AVGPRICE up to 28% slower than one just past their `DETACH_NS` lengths.
+HELD_NS = 0.13
+DETACH_MAX = 100_000
 
 
 def detach_from(fn: Spec) -> str:
-    """The bars from which `fn`'s calls release the GIL, as a Rust literal: `DETACH_NS` of its work, 32 to 100,000."""
-    return f"{min(max(math.ceil(DETACH_NS / COSTS[fn['name']]), 32), 100_000):_}"
+    """The bars from which `fn`'s calls release the GIL, as a Rust literal: `DETACH_NS` of its work, 32 to 100,000.
+
+    A function whose work is under twice its copying releases it from 100,000 bars only.
+    """
+    cost = COSTS.get(fn["name"], DEFAULT_COST)
+    if cost < 2 * HELD_NS * (len(series(fn)) + len(fn["outputs"])):
+        return f"{DETACH_MAX:_}"
+    return f"{min(max(math.ceil(DETACH_NS / cost), 32), DETACH_MAX):_}"
 
 
 def stream_type(fn: Spec) -> str:

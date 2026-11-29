@@ -104,7 +104,7 @@ fn ac(
         let [o0] = call::run(
             py,
             "AC",
-            2_273,
+            2_500,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -165,7 +165,7 @@ fn accbands(
         let [o0, o1, o2] = call::run(
             py,
             "ACCBANDS",
-            1_389,
+            1_563,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -212,7 +212,7 @@ fn acos(
         let [o0] = call::run(
             py,
             "ACOS",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -242,7 +242,7 @@ fn ad(
         let [o0] = call::run(
             py,
             "AD",
-            5_000,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -278,7 +278,7 @@ fn add(
         let [o0] = call::run(
             py,
             "ADD",
-            18_519,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -310,7 +310,7 @@ fn adosc(
         let [o0] = call::run(
             py,
             "ADOSC",
-            3_334,
+            3_847,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -364,7 +364,7 @@ fn adr(
         let [o0] = call::run(
             py,
             "ADR",
-            2_632,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -400,7 +400,7 @@ fn adx(
         let [o0] = call::run(
             py,
             "ADX",
-            1_471,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -444,7 +444,7 @@ fn adxr(
         let [o0] = call::run(
             py,
             "ADXR",
-            1_316,
+            1_389,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -488,7 +488,7 @@ fn alma(
         let [o0] = call::run(
             py,
             "ALMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -548,7 +548,7 @@ fn ao(
         let [o0] = call::run(
             py,
             "AO",
-            2_500,
+            2_632,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -601,7 +601,7 @@ fn apo(
         let [o0] = call::run(
             py,
             "APO",
-            3_572,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -666,7 +666,7 @@ fn aroon(
         let [o0, o1] = call::run(
             py,
             "AROON",
-            1_042,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -709,7 +709,7 @@ fn aroonosc(
         let [o0] = call::run(
             py,
             "AROONOSC",
-            926,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -746,7 +746,7 @@ fn asi(
         let [o0] = call::run(
             py,
             "ASI",
-            1_924,
+            2_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -788,7 +788,7 @@ fn asin(
         let [o0] = call::run(
             py,
             "ASIN",
-            2_000,
+            2_084,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -815,7 +815,7 @@ fn atan(
         let [o0] = call::run(
             py,
             "ATAN",
-            1_516,
+            1_613,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -845,7 +845,7 @@ fn atr(
         let [o0] = call::run(
             py,
             "ATR",
-            3_847,
+            4_167,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -923,7 +923,7 @@ fn avgprice(
         let [o0] = call::run(
             py,
             "AVGPRICE",
-            9_260,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -962,7 +962,7 @@ fn bbands(
         let [o0, o1, o2] = call::run(
             py,
             "BBANDS",
-            1_613,
+            1_725,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -1044,7 +1044,7 @@ fn bbw(
         let [o0] = call::run(
             py,
             "BBW",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -1118,7 +1118,7 @@ fn beta(
         let [o0] = call::run(
             py,
             "BETA",
-            1_000,
+            1_021,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -1154,7 +1154,7 @@ fn bop(
         let [o0] = call::run(
             py,
             "BOP",
-            6_250,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1236,7 +1236,7 @@ fn cdl2crows(
         let [o0] = call::run(
             py,
             "CDL2CROWS",
-            1_563,
+            736,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1296,7 +1296,7 @@ fn cdl3inside(
         let [o0] = call::run(
             py,
             "CDL3INSIDE",
-            820,
+            685,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1326,7 +1326,7 @@ fn cdl3linestrike(
         let [o0] = call::run(
             py,
             "CDL3LINESTRIKE",
-            1_064,
+            848,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1356,7 +1356,7 @@ fn cdl3outside(
         let [o0] = call::run(
             py,
             "CDL3OUTSIDE",
-            2_942,
+            1_725,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1386,7 +1386,7 @@ fn cdl3starsinsouth(
         let [o0] = call::run(
             py,
             "CDL3STARSINSOUTH",
-            1_042,
+            1_021,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1447,7 +1447,7 @@ fn cdlabandonedbaby(
         let [o0] = call::run(
             py,
             "CDLABANDONEDBABY",
-            685,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -1492,7 +1492,7 @@ fn cdladvanceblock(
         let [o0] = call::run(
             py,
             "CDLADVANCEBLOCK",
-            417,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1522,7 +1522,7 @@ fn cdlbelthold(
         let [o0] = call::run(
             py,
             "CDLBELTHOLD",
-            676,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1552,7 +1552,7 @@ fn cdlbreakaway(
         let [o0] = call::run(
             py,
             "CDLBREAKAWAY",
-            1_316,
+            1_021,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1582,7 +1582,7 @@ fn cdlclosingmarubozu(
         let [o0] = call::run(
             py,
             "CDLCLOSINGMARUBOZU",
-            676,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1658,7 +1658,7 @@ fn cdlcounterattack(
         let [o0] = call::run(
             py,
             "CDLCOUNTERATTACK",
-            893,
+            747,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1689,7 +1689,7 @@ fn cdldarkcloudcover(
         let [o0] = call::run(
             py,
             "CDLDARKCLOUDCOVER",
-            1_613,
+            725,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -1734,7 +1734,7 @@ fn cdldoji(
         let [o0] = call::run(
             py,
             "CDLDOJI",
-            4_167,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1764,7 +1764,7 @@ fn cdldojistar(
         let [o0] = call::run(
             py,
             "CDLDOJISTAR",
-            747,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1794,7 +1794,7 @@ fn cdldragonflydoji(
         let [o0] = call::run(
             py,
             "CDLDRAGONFLYDOJI",
-            736,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1824,7 +1824,7 @@ fn cdlengulfing(
         let [o0] = call::run(
             py,
             "CDLENGULFING",
-            3_334,
+            1_613,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1855,7 +1855,7 @@ fn cdleveningdojistar(
         let [o0] = call::run(
             py,
             "CDLEVENINGDOJISTAR",
-            1_389,
+            1_191,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -1901,7 +1901,7 @@ fn cdleveningstar(
         let [o0] = call::run(
             py,
             "CDLEVENINGSTAR",
-            1_429,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -1946,7 +1946,7 @@ fn cdlgapsidesidewhite(
         let [o0] = call::run(
             py,
             "CDLGAPSIDESIDEWHITE",
-            834,
+            417,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -1984,7 +1984,7 @@ fn cdlgravestonedoji(
         let [o0] = call::run(
             py,
             "CDLGRAVESTONEDOJI",
-            715,
+            521,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2014,7 +2014,7 @@ fn cdlhammer(
         let [o0] = call::run(
             py,
             "CDLHAMMER",
-            516,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2074,7 +2074,7 @@ fn cdlharami(
         let [o0] = call::run(
             py,
             "CDLHARAMI",
-            758,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2104,7 +2104,7 @@ fn cdlharamicross(
         let [o0] = call::run(
             py,
             "CDLHARAMICROSS",
-            625,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2134,7 +2134,7 @@ fn cdlhighwave(
         let [o0] = call::run(
             py,
             "CDLHIGHWAVE",
-            834,
+            527,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2164,7 +2164,7 @@ fn cdlhikkake(
         let [o0] = call::run(
             py,
             "CDLHIKKAKE",
-            1_852,
+            1_163,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2224,7 +2224,7 @@ fn cdlhomingpigeon(
         let [o0] = call::run(
             py,
             "CDLHOMINGPIGEON",
-            1_471,
+            1_352,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2292,7 +2292,7 @@ fn cdlinneck(
         let [o0] = call::run(
             py,
             "CDLINNECK",
-            2_273,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2322,7 +2322,7 @@ fn cdlinvertedhammer(
         let [o0] = call::run(
             py,
             "CDLINVERTEDHAMMER",
-            1_000,
+            747,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2352,7 +2352,7 @@ fn cdlkicking(
         let [o0] = call::run(
             py,
             "CDLKICKING",
-            863,
+            834,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2382,7 +2382,7 @@ fn cdlkickingbylength(
         let [o0] = call::run(
             py,
             "CDLKICKINGBYLENGTH",
-            848,
+            820,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2420,7 +2420,7 @@ fn cdlladderbottom(
         let [o0] = call::run(
             py,
             "CDLLADDERBOTTOM",
-            1_563,
+            1_516,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2450,7 +2450,7 @@ fn cdllongleggeddoji(
         let [o0] = call::run(
             py,
             "CDLLONGLEGGEDDOJI",
-            807,
+            521,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2480,7 +2480,7 @@ fn cdllongline(
         let [o0] = call::run(
             py,
             "CDLLONGLINE",
-            532,
+            358,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2510,7 +2510,7 @@ fn cdlmarubozu(
         let [o0] = call::run(
             py,
             "CDLMARUBOZU",
-            747,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2540,7 +2540,7 @@ fn cdlmatchinglow(
         let [o0] = call::run(
             py,
             "CDLMATCHINGLOW",
-            1_389,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2571,7 +2571,7 @@ fn cdlmathold(
         let [o0] = call::run(
             py,
             "CDLMATHOLD",
-            1_064,
+            981,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -2617,7 +2617,7 @@ fn cdlmorningdojistar(
         let [o0] = call::run(
             py,
             "CDLMORNINGDOJISTAR",
-            1_429,
+            1_191,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -2663,7 +2663,7 @@ fn cdlmorningstar(
         let [o0] = call::run(
             py,
             "CDLMORNINGSTAR",
-            1_563,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -2708,7 +2708,7 @@ fn cdlonneck(
         let [o0] = call::run(
             py,
             "CDLONNECK",
-            2_174,
+            1_220,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2738,7 +2738,7 @@ fn cdlpiercing(
         let [o0] = call::run(
             py,
             "CDLPIERCING",
-            1_563,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2768,7 +2768,7 @@ fn cdlrickshawman(
         let [o0] = call::run(
             py,
             "CDLRICKSHAWMAN",
-            538,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2798,7 +2798,7 @@ fn cdlrisefall3methods(
         let [o0] = call::run(
             py,
             "CDLRISEFALL3METHODS",
-            834,
+            794,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2836,7 +2836,7 @@ fn cdlseparatinglines(
         let [o0] = call::run(
             py,
             "CDLSEPARATINGLINES",
-            944,
+            893,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2874,7 +2874,7 @@ fn cdlshootingstar(
         let [o0] = call::run(
             py,
             "CDLSHOOTINGSTAR",
-            1_087,
+            758,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2904,7 +2904,7 @@ fn cdlshortline(
         let [o0] = call::run(
             py,
             "CDLSHORTLINE",
-            633,
+            385,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2934,7 +2934,7 @@ fn cdlspinningtop(
         let [o0] = call::run(
             py,
             "CDLSPINNINGTOP",
-            3_334,
+            944,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2964,7 +2964,7 @@ fn cdlstalledpattern(
         let [o0] = call::run(
             py,
             "CDLSTALLEDPATTERN",
-            658,
+            667,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -2994,7 +2994,7 @@ fn cdlsticksandwich(
         let [o0] = call::run(
             py,
             "CDLSTICKSANDWICH",
-            1_516,
+            1_471,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3024,7 +3024,7 @@ fn cdltakuri(
         let [o0] = call::run(
             py,
             "CDLTAKURI",
-            807,
+            511,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3054,7 +3054,7 @@ fn cdltasukigap(
         let [o0] = call::run(
             py,
             "CDLTASUKIGAP",
-            1_000,
+            1_042,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3084,7 +3084,7 @@ fn cdlthrusting(
         let [o0] = call::run(
             py,
             "CDLTHRUSTING",
-            2_000,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3114,7 +3114,7 @@ fn cdltristar(
         let [o0] = call::run(
             py,
             "CDLTRISTAR",
-            1_283,
+            575,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3144,7 +3144,7 @@ fn cdlunique3river(
         let [o0] = call::run(
             py,
             "CDLUNIQUE3RIVER",
-            1_283,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3174,7 +3174,7 @@ fn cdlupsidegap2crows(
         let [o0] = call::run(
             py,
             "CDLUPSIDEGAP2CROWS",
-            794,
+            650,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3212,7 +3212,7 @@ fn cdlxsidegap3methods(
         let [o0] = call::run(
             py,
             "CDLXSIDEGAP3METHODS",
-            1_250,
+            1_064,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3247,7 +3247,7 @@ fn ceil(
         let [o0] = call::run(
             py,
             "CEIL",
-            22_728,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3275,7 +3275,7 @@ fn cg(
         let [o0] = call::run(
             py,
             "CG",
-            1_613,
+            1_667,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -3355,7 +3355,7 @@ fn choptr(
         let [o0] = call::run(
             py,
             "CHOPTR",
-            209,
+            218,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -3401,7 +3401,7 @@ fn cksp(
         let [o0, o1] = call::run(
             py,
             "CKSP",
-            820,
+            863,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -3465,7 +3465,7 @@ fn cmf(
         let [o0] = call::run(
             py,
             "CMF",
-            2_500,
+            2_632,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -3542,7 +3542,7 @@ fn cmou(
         let [o0] = call::run(
             py,
             "CMOU",
-            2_273,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -3637,7 +3637,7 @@ fn correl(
         let [o0] = call::run(
             py,
             "CORREL",
-            1_021,
+            1_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -3670,7 +3670,7 @@ fn cos(
         let [o0] = call::run(
             py,
             "COS",
-            1_021,
+            705,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3697,7 +3697,7 @@ fn cosh(
         let [o0] = call::run(
             py,
             "COSH",
-            2_084,
+            2_174,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3818,7 +3818,7 @@ fn cumsum(
         let [o0] = call::run(
             py,
             "CUMSUM",
-            5_000,
+            5_103,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3848,7 +3848,7 @@ fn cvi(
         let [o0] = call::run(
             py,
             "CVI",
-            3_334,
+            3_125,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -3933,7 +3933,7 @@ fn div(
         let [o0] = call::run(
             py,
             "DIV",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -3962,7 +3962,7 @@ fn donchian(
         let [o0, o1, o2] = call::run(
             py,
             "DONCHIAN",
-            807,
+            725,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -4012,7 +4012,7 @@ fn dosc(
         let [o0] = call::run(
             py,
             "DOSC",
-            1_389,
+            1_352,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -4235,7 +4235,7 @@ fn emv(
         let [o0] = call::run(
             py,
             "EMV",
-            2_381,
+            2_500,
             vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -4323,7 +4323,7 @@ fn eri(
         let [o0, o1] = call::run(
             py,
             "ERI",
-            2_942,
+            3_572,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -4365,7 +4365,7 @@ fn exp(
         let [o0] = call::run(
             py,
             "EXP",
-            2_174,
+            2_273,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -4394,7 +4394,7 @@ fn fisher(
         let [o0, o1] = call::run(
             py,
             "FISHER",
-            500,
+            455,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -4435,7 +4435,7 @@ fn floor(
         let [o0] = call::run(
             py,
             "FLOOR",
-            23_810,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -4499,7 +4499,7 @@ fn fractal(
         let [o0, o1] = call::run(
             py,
             "FRACTAL",
-            944,
+            962,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -4588,7 +4588,7 @@ fn ha(
         let [o0, o1, o2, o3] = call::run(
             py,
             "HA",
-            1_786,
+            2_174,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -4632,7 +4632,7 @@ fn hma(
         let [o0] = call::run(
             py,
             "HMA",
-            1_786,
+            1_924,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -4773,7 +4773,7 @@ fn ht_trendline(
         let [o0] = call::run(
             py,
             "HT_TRENDLINE",
-            67,
+            69,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -4829,7 +4829,7 @@ fn ibs(
         let [o0] = call::run(
             py,
             "IBS",
-            11_364,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -4860,7 +4860,7 @@ fn ichimoku(
         let [o0, o1, o2, o3] = call::run(
             py,
             "ICHIMOKU",
-            725,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -4930,7 +4930,7 @@ fn imi(
         let [o0] = call::run(
             py,
             "IMI",
-            685,
+            705,
             vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5002,7 +5002,7 @@ fn kc(
         let [o0, o1, o2] = call::run(
             py,
             "KC",
-            1_191,
+            1_352,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5074,7 +5074,7 @@ fn kdj(
         let [o0, o1, o2] = call::run(
             py,
             "KDJ",
-            633,
+            544,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5172,7 +5172,7 @@ fn kst(
         let [o0, o1] = call::run(
             py,
             "KST",
-            1_137,
+            1_163,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5438,7 +5438,7 @@ fn kurtosis(
         let [o0] = call::run(
             py,
             "KURTOSIS",
-            1_064,
+            1_112,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5477,7 +5477,7 @@ fn kvo(
         let [o0, o1] = call::run(
             py,
             "KVO",
-            1_667,
+            1_852,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5539,7 +5539,7 @@ fn linearreg(
         let [o0] = call::run(
             py,
             "LINEARREG",
-            2_273,
+            2_174,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5573,7 +5573,7 @@ fn linearreg_angle(
         let [o0] = call::run(
             py,
             "LINEARREG_ANGLE",
-            1_000,
+            676,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5641,7 +5641,7 @@ fn linearreg_slope(
         let [o0] = call::run(
             py,
             "LINEARREG_SLOPE",
-            2_381,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5674,7 +5674,7 @@ fn ln(
         let [o0] = call::run(
             py,
             "LN",
-            1_852,
+            1_924,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -5701,7 +5701,7 @@ fn log10(
         let [o0] = call::run(
             py,
             "LOG10",
-            1_667,
+            1_786,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -5730,7 +5730,7 @@ fn ma(
         let [o0] = call::run(
             py,
             "MA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5782,7 +5782,7 @@ fn macd(
         let [o0, o1, o2] = call::run(
             py,
             "MACD",
-            2_000,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5851,7 +5851,7 @@ fn macdext(
         let [o0, o1, o2] = call::run(
             py,
             "MACDEXT",
-            736,
+            820,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -5948,7 +5948,7 @@ fn macdfix(
         let [o0, o1, o2] = call::run(
             py,
             "MACDFIX",
-            2_000,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -5995,7 +5995,7 @@ fn mama(
         let [o0, o1] = call::run(
             py,
             "MAMA",
-            99,
+            91,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -6047,7 +6047,7 @@ fn marketfi(
         let [o0] = call::run(
             py,
             "MARKETFI",
-            6_667,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -6077,7 +6077,7 @@ fn massi(
         let [o0] = call::run(
             py,
             "MASSI",
-            2_500,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -6196,7 +6196,7 @@ fn max(
         let [o0] = call::run(
             py,
             "MAX",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6230,7 +6230,7 @@ fn maxindex(
         let [o0] = call::run(
             py,
             "MAXINDEX",
-            1_191,
+            1_137,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6298,7 +6298,7 @@ fn median(
         let [o0] = call::run(
             py,
             "MEDIAN",
-            173,
+            167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6332,7 +6332,7 @@ fn medprice(
         let [o0] = call::run(
             py,
             "MEDPRICE",
-            18_519,
+            100_000,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -6363,7 +6363,7 @@ fn mfi(
         let [o0] = call::run(
             py,
             "MFI",
-            1_191,
+            1_250,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6406,7 +6406,7 @@ fn midpoint(
         let [o0] = call::run(
             py,
             "MIDPOINT",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6441,7 +6441,7 @@ fn midprice(
         let [o0] = call::run(
             py,
             "MIDPRICE",
-            2_632,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6475,7 +6475,7 @@ fn min(
         let [o0] = call::run(
             py,
             "MIN",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6509,7 +6509,7 @@ fn minindex(
         let [o0] = call::run(
             py,
             "MININDEX",
-            962,
+            1_042,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6543,7 +6543,7 @@ fn minmax(
         let [o0, o1] = call::run(
             py,
             "MINMAX",
-            2_381,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6577,7 +6577,7 @@ fn minmaxindex(
         let [o0, o1] = call::run(
             py,
             "MINMAXINDEX",
-            642,
+            633,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6613,7 +6613,7 @@ fn minus_di(
         let [o0] = call::run(
             py,
             "MINUS_DI",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6656,7 +6656,7 @@ fn minus_dm(
         let [o0] = call::run(
             py,
             "MINUS_DM",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6690,7 +6690,7 @@ fn mom(
         let [o0] = call::run(
             py,
             "MOM",
-            20_834,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6724,7 +6724,7 @@ fn mult(
         let [o0] = call::run(
             py,
             "MULT",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -6754,7 +6754,7 @@ fn natr(
         let [o0] = call::run(
             py,
             "NATR",
-            3_125,
+            3_572,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -6796,7 +6796,7 @@ fn nvi(
         let [o0] = call::run(
             py,
             "NVI",
-            2_632,
+            1_516,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -6824,7 +6824,7 @@ fn obv(
         let [o0] = call::run(
             py,
             "OBV",
-            3_125,
+            1_613,
             vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -6855,7 +6855,7 @@ fn percentb(
         let [o0] = call::run(
             py,
             "PERCENTB",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -6929,7 +6929,7 @@ fn percentile(
         let [o0] = call::run(
             py,
             "PERCENTILE",
-            186,
+            179,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7008,7 +7008,7 @@ fn plus_di(
         let [o0] = call::run(
             py,
             "PLUS_DI",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7051,7 +7051,7 @@ fn plus_dm(
         let [o0] = call::run(
             py,
             "PLUS_DM",
-            1_163,
+            1_220,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7087,7 +7087,7 @@ fn ppo(
         let [o0] = call::run(
             py,
             "PPO",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7154,7 +7154,7 @@ fn pso(
         let [o0] = call::run(
             py,
             "PSO",
-            618,
+            625,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7206,7 +7206,7 @@ fn pvi(
         let [o0] = call::run(
             py,
             "PVI",
-            3_847,
+            1_563,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -7236,7 +7236,7 @@ fn pvo(
         let [o0] = call::run(
             py,
             "PVO",
-            3_334,
+            3_572,
             vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7300,7 +7300,7 @@ fn pvt(
         let [o0] = call::run(
             py,
             "PVT",
-            4_546,
+            5_377,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -7329,7 +7329,7 @@ fn qstick(
         let [o0] = call::run(
             py,
             "QSTICK",
-            2_500,
+            2_778,
             vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7363,7 +7363,7 @@ fn rma(
         let [o0] = call::run(
             py,
             "RMA",
-            3_847,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7397,7 +7397,7 @@ fn roc(
         let [o0] = call::run(
             py,
             "ROC",
-            6_411,
+            7_353,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7431,7 +7431,7 @@ fn rocp(
         let [o0] = call::run(
             py,
             "ROCP",
-            6_850,
+            7_813,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7465,7 +7465,7 @@ fn rocr(
         let [o0] = call::run(
             py,
             "ROCR",
-            6_850,
+            7_693,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7499,7 +7499,7 @@ fn rocr100(
         let [o0] = call::run(
             py,
             "ROCR100",
-            6_945,
+            7_813,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7590,7 +7590,7 @@ fn rsi(
         let [o0] = call::run(
             py,
             "RSI",
-            1_471,
+            1_516,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7625,7 +7625,7 @@ fn rvi(
         let [o0] = call::run(
             py,
             "RVI",
-            1_725,
+            1_786,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7677,7 +7677,7 @@ fn rvir(
         let [o0] = call::run(
             py,
             "RVIR",
-            807,
+            848,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7728,7 +7728,7 @@ fn rvol(
         let [o0] = call::run(
             py,
             "RVOL",
-            2_632,
+            2_778,
             vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7764,7 +7764,7 @@ fn sar(
         let [o0] = call::run(
             py,
             "SAR",
-            1_924,
+            1_389,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7823,7 +7823,7 @@ fn sarext(
         let [o0] = call::run(
             py,
             "SAREXT",
-            1_852,
+            1_191,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -7936,7 +7936,7 @@ fn si(
         let [o0] = call::run(
             py,
             "SI",
-            3_334,
+            3_572,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -7978,7 +7978,7 @@ fn sin(
         let [o0] = call::run(
             py,
             "SIN",
-            1_064,
+            747,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -8033,7 +8033,7 @@ fn sma(
         let [o0] = call::run(
             py,
             "SMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8072,7 +8072,7 @@ fn smi(
         let [o0, o1] = call::run(
             py,
             "SMI",
-            1_021,
+            794,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8147,7 +8147,7 @@ fn sqrt(
         let [o0] = call::run(
             py,
             "SQRT",
-            10_870,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -8278,7 +8278,7 @@ fn stc(
         let [o0] = call::run(
             py,
             "STC",
-            658,
+            676,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8337,7 +8337,7 @@ fn stddev(
         let [o0] = call::run(
             py,
             "STDDEV",
-            1_924,
+            2_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8386,7 +8386,7 @@ fn stoch(
         let [o0, o1] = call::run(
             py,
             "STOCH",
-            550,
+            527,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8475,7 +8475,7 @@ fn stochf(
         let [o0, o1] = call::run(
             py,
             "STOCHF",
-            807,
+            642,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8545,7 +8545,7 @@ fn stochrsi(
         let [o0, o1] = call::run(
             py,
             "STOCHRSI",
-            569,
+            455,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8619,7 +8619,7 @@ fn sub(
         let [o0] = call::run(
             py,
             "SUB",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -8647,7 +8647,7 @@ fn sum(
         let [o0] = call::run(
             py,
             "SUM",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8684,7 +8684,7 @@ fn supertrend(
         let [o0, o1] = call::run(
             py,
             "SUPERTREND",
-            1_563,
+            1_725,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8737,7 +8737,7 @@ fn swak_2php(
         let [o0] = call::run(
             py,
             "SWAK_2PHP",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8772,7 +8772,7 @@ fn swak_bp(
         let [o0] = call::run(
             py,
             "SWAK_BP",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8815,7 +8815,7 @@ fn swak_butter(
         let [o0] = call::run(
             py,
             "SWAK_BUTTER",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8849,7 +8849,7 @@ fn swak_gauss(
         let [o0] = call::run(
             py,
             "SWAK_GAUSS",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8883,7 +8883,7 @@ fn swak_hp(
         let [o0] = call::run(
             py,
             "SWAK_HP",
-            3_572,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -8918,7 +8918,7 @@ fn t3(
         let [o0] = call::run(
             py,
             "T3",
-            2_778,
+            3_125,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -8960,7 +8960,7 @@ fn tan(
         let [o0] = call::run(
             py,
             "TAN",
-            1_191,
+            1_220,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -8987,7 +8987,7 @@ fn tanh(
         let [o0] = call::run(
             py,
             "TANH",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9015,7 +9015,7 @@ fn tema(
         let [o0] = call::run(
             py,
             "TEMA",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9050,7 +9050,7 @@ fn trange(
         let [o0] = call::run(
             py,
             "TRANGE",
-            10_000,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9078,7 +9078,7 @@ fn trima(
         let [o0] = call::run(
             py,
             "TRIMA",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9112,7 +9112,7 @@ fn trix(
         let [o0] = call::run(
             py,
             "TRIX",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9146,7 +9146,7 @@ fn tsf(
         let [o0] = call::run(
             py,
             "TSF",
-            2_174,
+            2_381,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9181,7 +9181,7 @@ fn tsi(
         let [o0] = call::run(
             py,
             "TSI",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9232,7 +9232,7 @@ fn typprice(
         let [o0] = call::run(
             py,
             "TYPPRICE",
-            12_500,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9264,7 +9264,7 @@ fn ultosc(
         let [o0] = call::run(
             py,
             "ULTOSC",
-            1_137,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9325,7 +9325,7 @@ fn var(
         let [o0] = call::run(
             py,
             "VAR",
-            2_174,
+            2_381,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9403,7 +9403,7 @@ fn vidya(
         let [o0] = call::run(
             py,
             "VIDYA",
-            2_084,
+            2_273,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9455,7 +9455,7 @@ fn vortex(
         let [o0, o1] = call::run(
             py,
             "VORTEX",
-            1_352,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9500,7 +9500,7 @@ fn vwap(
         let [o0] = call::run(
             py,
             "VWAP",
-            2_942,
+            3_334,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9537,7 +9537,7 @@ fn vwma(
         let [o0] = call::run(
             py,
             "VWMA",
-            2_632,
+            2_778,
             vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9572,7 +9572,7 @@ fn wad(
         let [o0] = call::run(
             py,
             "WAD",
-            5_000,
+            1_725,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9604,7 +9604,7 @@ fn wavetrend(
         let [o0, o1] = call::run(
             py,
             "WAVETREND",
-            1_667,
+            1_852,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9672,7 +9672,7 @@ fn wclprice(
         let [o0] = call::run(
             py,
             "WCLPRICE",
-            13_158,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -9702,7 +9702,7 @@ fn willr(
         let [o0] = call::run(
             py,
             "WILLR",
-            1_471,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9744,7 +9744,7 @@ fn wma(
         let [o0] = call::run(
             py,
             "WMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9780,7 +9780,7 @@ fn zigzag(
         let [o0, o1, o2] = call::run(
             py,
             "ZIGZAG",
-            2_084,
+            2_174,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -9837,7 +9837,7 @@ fn zlema(
         let [o0] = call::run(
             py,
             "ZLEMA",
-            3_847,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -9943,7 +9943,7 @@ fn ac_stream(
         let (inner, begin) = stream::open(
             py,
             "AC",
-            2_273,
+            2_500,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -10089,7 +10089,7 @@ fn accbands_stream(
         let (inner, begin) = stream::open(
             py,
             "ACCBANDS",
-            1_389,
+            1_563,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -10190,7 +10190,7 @@ fn acos_stream(
         let (inner, begin) = stream::open(
             py,
             "ACOS",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -10309,7 +10309,7 @@ fn ad_stream(
         let (inner, begin) = stream::open(
             py,
             "AD",
-            5_000,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -10410,7 +10410,7 @@ fn add_stream(
         let (inner, begin) = stream::open(
             py,
             "ADD",
-            18_519,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -10538,7 +10538,7 @@ fn adosc_stream(
         let (inner, begin) = stream::open(
             py,
             "ADOSC",
-            3_334,
+            3_847,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -10657,7 +10657,7 @@ fn adr_stream(
         let (inner, begin) = stream::open(
             py,
             "ADR",
-            2_632,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -10773,7 +10773,7 @@ fn adx_stream(
         let (inner, begin) = stream::open(
             py,
             "ADX",
-            1_471,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -10889,7 +10889,7 @@ fn adxr_stream(
         let (inner, begin) = stream::open(
             py,
             "ADXR",
-            1_316,
+            1_389,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -10993,7 +10993,7 @@ fn alma_stream(
         let (inner, begin) = stream::open(
             py,
             "ALMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -11113,7 +11113,7 @@ fn ao_stream(
         let (inner, begin) = stream::open(
             py,
             "AO",
-            2_500,
+            2_632,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -11226,7 +11226,7 @@ fn apo_stream(
         let (inner, begin) = stream::open(
             py,
             "APO",
-            3_572,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -11360,7 +11360,7 @@ fn aroon_stream(
         let (inner, begin) = stream::open(
             py,
             "AROON",
-            1_042,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -11467,7 +11467,7 @@ fn aroonosc_stream(
         let (inner, begin) = stream::open(
             py,
             "AROONOSC",
-            926,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -11596,7 +11596,7 @@ fn asi_stream(
         let (inner, begin) = stream::open(
             py,
             "ASI",
-            1_924,
+            2_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -11697,7 +11697,7 @@ fn asin_stream(
         let (inner, begin) = stream::open(
             py,
             "ASIN",
-            2_000,
+            2_084,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -11789,7 +11789,7 @@ fn atan_stream(
         let (inner, begin) = stream::open(
             py,
             "ATAN",
-            1_516,
+            1_613,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -11896,7 +11896,7 @@ fn atr_stream(
         let (inner, begin) = stream::open(
             py,
             "ATR",
-            3_847,
+            4_167,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -12134,7 +12134,7 @@ fn avgprice_stream(
         let (inner, begin) = stream::open(
             py,
             "AVGPRICE",
-            9_260,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -12241,7 +12241,7 @@ fn bbands_stream(
         let (inner, begin) = stream::open(
             py,
             "BBANDS",
-            1_613,
+            1_725,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -12382,7 +12382,7 @@ fn bbw_stream(
         let (inner, begin) = stream::open(
             py,
             "BBW",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -12526,7 +12526,7 @@ fn beta_stream(
         let (inner, begin) = stream::open(
             py,
             "BETA",
-            1_000,
+            1_021,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -12654,7 +12654,7 @@ fn bop_stream(
         let (inner, begin) = stream::open(
             py,
             "BOP",
-            6_250,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -12896,7 +12896,7 @@ fn cdl2crows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL2CROWS",
-            1_563,
+            736,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -13150,7 +13150,7 @@ fn cdl3inside_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3INSIDE",
-            820,
+            685,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -13278,7 +13278,7 @@ fn cdl3linestrike_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3LINESTRIKE",
-            1_064,
+            848,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -13404,7 +13404,7 @@ fn cdl3outside_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3OUTSIDE",
-            2_942,
+            1_725,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -13532,7 +13532,7 @@ fn cdl3starsinsouth_stream(
         let (inner, begin) = stream::open(
             py,
             "CDL3STARSINSOUTH",
-            1_042,
+            1_021,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -13789,7 +13789,7 @@ fn cdlabandonedbaby_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLABANDONEDBABY",
-            685,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -13929,7 +13929,7 @@ fn cdladvanceblock_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLADVANCEBLOCK",
-            417,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14055,7 +14055,7 @@ fn cdlbelthold_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLBELTHOLD",
-            676,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14183,7 +14183,7 @@ fn cdlbreakaway_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLBREAKAWAY",
-            1_316,
+            1_021,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14311,7 +14311,7 @@ fn cdlclosingmarubozu_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLCLOSINGMARUBOZU",
-            676,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14567,7 +14567,7 @@ fn cdlcounterattack_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLCOUNTERATTACK",
-            893,
+            747,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14696,7 +14696,7 @@ fn cdldarkcloudcover_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDARKCLOUDCOVER",
-            1_613,
+            725,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -14834,7 +14834,7 @@ fn cdldoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDOJI",
-            4_167,
+            100_000,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -14960,7 +14960,7 @@ fn cdldojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDOJISTAR",
-            747,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -15088,7 +15088,7 @@ fn cdldragonflydoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLDRAGONFLYDOJI",
-            736,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -15216,7 +15216,7 @@ fn cdlengulfing_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLENGULFING",
-            3_334,
+            1_613,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -15345,7 +15345,7 @@ fn cdleveningdojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLEVENINGDOJISTAR",
-            1_389,
+            1_191,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -15486,7 +15486,7 @@ fn cdleveningstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLEVENINGSTAR",
-            1_429,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -15620,7 +15620,7 @@ fn cdlgapsidesidewhite_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLGAPSIDESIDEWHITE",
-            834,
+            417,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -15748,7 +15748,7 @@ fn cdlgravestonedoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLGRAVESTONEDOJI",
-            715,
+            521,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -15874,7 +15874,7 @@ fn cdlhammer_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHAMMER",
-            516,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -16128,7 +16128,7 @@ fn cdlharami_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHARAMI",
-            758,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -16256,7 +16256,7 @@ fn cdlharamicross_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHARAMICROSS",
-            625,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -16382,7 +16382,7 @@ fn cdlhighwave_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHIGHWAVE",
-            834,
+            527,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -16508,7 +16508,7 @@ fn cdlhikkake_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHIKKAKE",
-            1_852,
+            1_163,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -16764,7 +16764,7 @@ fn cdlhomingpigeon_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLHOMINGPIGEON",
-            1_471,
+            1_352,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17018,7 +17018,7 @@ fn cdlinneck_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLINNECK",
-            2_273,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17146,7 +17146,7 @@ fn cdlinvertedhammer_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLINVERTEDHAMMER",
-            1_000,
+            747,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17272,7 +17272,7 @@ fn cdlkicking_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLKICKING",
-            863,
+            834,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17400,7 +17400,7 @@ fn cdlkickingbylength_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLKICKINGBYLENGTH",
-            848,
+            820,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17528,7 +17528,7 @@ fn cdlladderbottom_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLADDERBOTTOM",
-            1_563,
+            1_516,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17656,7 +17656,7 @@ fn cdllongleggeddoji_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLONGLEGGEDDOJI",
-            807,
+            521,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17782,7 +17782,7 @@ fn cdllongline_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLLONGLINE",
-            532,
+            358,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -17908,7 +17908,7 @@ fn cdlmarubozu_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMARUBOZU",
-            747,
+            500,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -18036,7 +18036,7 @@ fn cdlmatchinglow_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMATCHINGLOW",
-            1_389,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -18163,7 +18163,7 @@ fn cdlmathold_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMATHOLD",
-            1_064,
+            981,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -18298,7 +18298,7 @@ fn cdlmorningdojistar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMORNINGDOJISTAR",
-            1_429,
+            1_191,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -18439,7 +18439,7 @@ fn cdlmorningstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLMORNINGSTAR",
-            1_563,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -18571,7 +18571,7 @@ fn cdlonneck_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLONNECK",
-            2_174,
+            1_220,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -18697,7 +18697,7 @@ fn cdlpiercing_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLPIERCING",
-            1_563,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -18825,7 +18825,7 @@ fn cdlrickshawman_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLRICKSHAWMAN",
-            538,
+            455,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -18953,7 +18953,7 @@ fn cdlrisefall3methods_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLRISEFALL3METHODS",
-            834,
+            794,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19081,7 +19081,7 @@ fn cdlseparatinglines_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSEPARATINGLINES",
-            944,
+            893,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19209,7 +19209,7 @@ fn cdlshootingstar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSHOOTINGSTAR",
-            1_087,
+            758,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19337,7 +19337,7 @@ fn cdlshortline_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSHORTLINE",
-            633,
+            385,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19465,7 +19465,7 @@ fn cdlspinningtop_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSPINNINGTOP",
-            3_334,
+            944,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19593,7 +19593,7 @@ fn cdlstalledpattern_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSTALLEDPATTERN",
-            658,
+            667,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19721,7 +19721,7 @@ fn cdlsticksandwich_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLSTICKSANDWICH",
-            1_516,
+            1_471,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19847,7 +19847,7 @@ fn cdltakuri_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTAKURI",
-            807,
+            511,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -19975,7 +19975,7 @@ fn cdltasukigap_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTASUKIGAP",
-            1_000,
+            1_042,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20103,7 +20103,7 @@ fn cdlthrusting_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTHRUSTING",
-            2_000,
+            1_316,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20229,7 +20229,7 @@ fn cdltristar_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLTRISTAR",
-            1_283,
+            575,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20357,7 +20357,7 @@ fn cdlunique3river_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLUNIQUE3RIVER",
-            1_283,
+            1_250,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20485,7 +20485,7 @@ fn cdlupsidegap2crows_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLUPSIDEGAP2CROWS",
-            794,
+            650,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20613,7 +20613,7 @@ fn cdlxsidegap3methods_stream(
         let (inner, begin) = stream::open(
             py,
             "CDLXSIDEGAP3METHODS",
-            1_250,
+            1_064,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20708,7 +20708,7 @@ fn ceil_stream(
         let (inner, begin) = stream::open(
             py,
             "CEIL",
-            22_728,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -20801,7 +20801,7 @@ fn cg_stream(
         let (inner, begin) = stream::open(
             py,
             "CG",
-            1_613,
+            1_667,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -21037,7 +21037,7 @@ fn choptr_stream(
         let (inner, begin) = stream::open(
             py,
             "CHOPTR",
-            209,
+            218,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -21159,7 +21159,7 @@ fn cksp_stream(
         let (inner, begin) = stream::open(
             py,
             "CKSP",
-            820,
+            863,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -21311,7 +21311,7 @@ fn cmf_stream(
         let (inner, begin) = stream::open(
             py,
             "CMF",
-            2_500,
+            2_632,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -21515,7 +21515,7 @@ fn cmou_stream(
         let (inner, begin) = stream::open(
             py,
             "CMOU",
-            2_273,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -21756,7 +21756,7 @@ fn correl_stream(
         let (inner, begin) = stream::open(
             py,
             "CORREL",
-            1_021,
+            1_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -21857,7 +21857,7 @@ fn cos_stream(
         let (inner, begin) = stream::open(
             py,
             "COS",
-            1_021,
+            705,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -21949,7 +21949,7 @@ fn cosh_stream(
         let (inner, begin) = stream::open(
             py,
             "COSH",
-            2_084,
+            2_174,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -22272,7 +22272,7 @@ fn cumsum_stream(
         let (inner, begin) = stream::open(
             py,
             "CUMSUM",
-            5_000,
+            5_103,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -22367,7 +22367,7 @@ fn cvi_stream(
         let (inner, begin) = stream::open(
             py,
             "CVI",
-            3_334,
+            3_125,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -22585,7 +22585,7 @@ fn div_stream(
         let (inner, begin) = stream::open(
             py,
             "DIV",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -22690,7 +22690,7 @@ fn donchian_stream(
         let (inner, begin) = stream::open(
             py,
             "DONCHIAN",
-            807,
+            725,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -22795,7 +22795,7 @@ fn dosc_stream(
         let (inner, begin) = stream::open(
             py,
             "DOSC",
-            1_389,
+            1_352,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -23376,7 +23376,7 @@ fn emv_stream(
         let (inner, begin) = stream::open(
             py,
             "EMV",
-            2_381,
+            2_500,
             vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -23613,7 +23613,7 @@ fn eri_stream(
         let (inner, begin) = stream::open(
             py,
             "ERI",
-            2_942,
+            3_572,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -23714,7 +23714,7 @@ fn exp_stream(
         let (inner, begin) = stream::open(
             py,
             "EXP",
-            2_174,
+            2_273,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -23812,7 +23812,7 @@ fn fisher_stream(
         let (inner, begin) = stream::open(
             py,
             "FISHER",
-            500,
+            455,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -23917,7 +23917,7 @@ fn floor_stream(
         let (inner, begin) = stream::open(
             py,
             "FLOOR",
-            23_810,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -24118,7 +24118,7 @@ fn fractal_stream(
         let (inner, begin) = stream::open(
             py,
             "FRACTAL",
-            944,
+            962,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -24371,7 +24371,7 @@ fn ha_stream(
         let (inner, begin) = stream::open(
             py,
             "HA",
-            1_786,
+            2_174,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -24467,7 +24467,7 @@ fn hma_stream(
         let (inner, begin) = stream::open(
             py,
             "HMA",
-            1_786,
+            1_924,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -24958,7 +24958,7 @@ fn ht_trendline_stream(
         let (inner, begin) = stream::open(
             py,
             "HT_TRENDLINE",
-            67,
+            69,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -25162,7 +25162,7 @@ fn ibs_stream(
         let (inner, begin) = stream::open(
             py,
             "IBS",
-            11_364,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -25270,7 +25270,7 @@ fn ichimoku_stream(
         let (inner, begin) = stream::open(
             py,
             "ICHIMOKU",
-            725,
+            782,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -25402,7 +25402,7 @@ fn imi_stream(
         let (inner, begin) = stream::open(
             py,
             "IMI",
-            685,
+            705,
             vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -25630,7 +25630,7 @@ fn kc_stream(
         let (inner, begin) = stream::open(
             py,
             "KC",
-            1_191,
+            1_352,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -25781,7 +25781,7 @@ fn kdj_stream(
         let (inner, begin) = stream::open(
             py,
             "KDJ",
-            633,
+            544,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -25942,7 +25942,7 @@ fn kst_stream(
         let (inner, begin) = stream::open(
             py,
             "KST",
-            1_137,
+            1_163,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -26344,7 +26344,7 @@ fn kurtosis_stream(
         let (inner, begin) = stream::open(
             py,
             "KURTOSIS",
-            1_064,
+            1_112,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -26479,7 +26479,7 @@ fn kvo_stream(
         let (inner, begin) = stream::open(
             py,
             "KVO",
-            1_667,
+            1_852,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -26609,7 +26609,7 @@ fn linearreg_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG",
-            2_273,
+            2_174,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -26717,7 +26717,7 @@ fn linearreg_angle_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG_ANGLE",
-            1_000,
+            676,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -26933,7 +26933,7 @@ fn linearreg_slope_stream(
         let (inner, begin) = stream::open(
             py,
             "LINEARREG_SLOPE",
-            2_381,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -27034,7 +27034,7 @@ fn ln_stream(
         let (inner, begin) = stream::open(
             py,
             "LN",
-            1_852,
+            1_924,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -27130,7 +27130,7 @@ fn log10_stream(
         let (inner, begin) = stream::open(
             py,
             "LOG10",
-            1_667,
+            1_786,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -27224,7 +27224,7 @@ fn ma_stream(
         let (inner, begin) = stream::open(
             py,
             "MA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -27345,7 +27345,7 @@ fn macd_stream(
         let (inner, begin) = stream::open(
             py,
             "MACD",
-            2_000,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -27481,7 +27481,7 @@ fn macdext_stream(
         let (inner, begin) = stream::open(
             py,
             "MACDEXT",
-            736,
+            820,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -27645,7 +27645,7 @@ fn macdfix_stream(
         let (inner, begin) = stream::open(
             py,
             "MACDFIX",
-            2_000,
+            2_500,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -27752,7 +27752,7 @@ fn mama_stream(
         let (inner, begin) = stream::open(
             py,
             "MAMA",
-            99,
+            91,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -27880,7 +27880,7 @@ fn marketfi_stream(
         let (inner, begin) = stream::open(
             py,
             "MARKETFI",
-            6_667,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -27982,7 +27982,7 @@ fn massi_stream(
         let (inner, begin) = stream::open(
             py,
             "MASSI",
-            2_500,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -28231,7 +28231,7 @@ fn max_stream(
         let (inner, begin) = stream::open(
             py,
             "MAX",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -28337,7 +28337,7 @@ fn maxindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MAXINDEX",
-            1_191,
+            1_137,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -28545,7 +28545,7 @@ fn median_stream(
         let (inner, begin) = stream::open(
             py,
             "MEDIAN",
-            173,
+            167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -28651,7 +28651,7 @@ fn medprice_stream(
         let (inner, begin) = stream::open(
             py,
             "MEDPRICE",
-            18_519,
+            100_000,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -28774,7 +28774,7 @@ fn mfi_stream(
         let (inner, begin) = stream::open(
             py,
             "MFI",
-            1_191,
+            1_250,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -28880,7 +28880,7 @@ fn midpoint_stream(
         let (inner, begin) = stream::open(
             py,
             "MIDPOINT",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -28987,7 +28987,7 @@ fn midprice_stream(
         let (inner, begin) = stream::open(
             py,
             "MIDPRICE",
-            2_632,
+            2_778,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29089,7 +29089,7 @@ fn min_stream(
         let (inner, begin) = stream::open(
             py,
             "MIN",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29195,7 +29195,7 @@ fn minindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MININDEX",
-            962,
+            1_042,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29301,7 +29301,7 @@ fn minmax_stream(
         let (inner, begin) = stream::open(
             py,
             "MINMAX",
-            2_381,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29407,7 +29407,7 @@ fn minmaxindex_stream(
         let (inner, begin) = stream::open(
             py,
             "MINMAXINDEX",
-            642,
+            633,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29527,7 +29527,7 @@ fn minus_di_stream(
         let (inner, begin) = stream::open(
             py,
             "MINUS_DI",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29634,7 +29634,7 @@ fn minus_dm_stream(
         let (inner, begin) = stream::open(
             py,
             "MINUS_DM",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29736,7 +29736,7 @@ fn mom_stream(
         let (inner, begin) = stream::open(
             py,
             "MOM",
-            20_834,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -29843,7 +29843,7 @@ fn mult_stream(
         let (inner, begin) = stream::open(
             py,
             "MULT",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -29953,7 +29953,7 @@ fn natr_stream(
         let (inner, begin) = stream::open(
             py,
             "NATR",
-            3_125,
+            3_572,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -30060,7 +30060,7 @@ fn nvi_stream(
         let (inner, begin) = stream::open(
             py,
             "NVI",
-            2_632,
+            1_516,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -30161,7 +30161,7 @@ fn obv_stream(
         let (inner, begin) = stream::open(
             py,
             "OBV",
-            3_125,
+            1_613,
             vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -30264,7 +30264,7 @@ fn percentb_stream(
         let (inner, begin) = stream::open(
             py,
             "PERCENTB",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -30407,7 +30407,7 @@ fn percentile_stream(
         let (inner, begin) = stream::open(
             py,
             "PERCENTILE",
-            186,
+            179,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -30642,7 +30642,7 @@ fn plus_di_stream(
         let (inner, begin) = stream::open(
             py,
             "PLUS_DI",
-            1_191,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -30749,7 +30749,7 @@ fn plus_dm_stream(
         let (inner, begin) = stream::open(
             py,
             "PLUS_DM",
-            1_163,
+            1_220,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -30853,7 +30853,7 @@ fn ppo_stream(
         let (inner, begin) = stream::open(
             py,
             "PPO",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -30997,7 +30997,7 @@ fn pso_stream(
         let (inner, begin) = stream::open(
             py,
             "PSO",
-            618,
+            625,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -31119,7 +31119,7 @@ fn pvi_stream(
         let (inner, begin) = stream::open(
             py,
             "PVI",
-            3_847,
+            1_563,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -31217,7 +31217,7 @@ fn pvo_stream(
         let (inner, begin) = stream::open(
             py,
             "PVO",
-            3_334,
+            3_572,
             vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[
@@ -31351,7 +31351,7 @@ fn pvt_stream(
         let (inner, begin) = stream::open(
             py,
             "PVT",
-            4_546,
+            5_377,
             vec![owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -31457,7 +31457,7 @@ fn qstick_stream(
         let (inner, begin) = stream::open(
             py,
             "QSTICK",
-            2_500,
+            2_778,
             vec![owned(&open)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -31559,7 +31559,7 @@ fn rma_stream(
         let (inner, begin) = stream::open(
             py,
             "RMA",
-            3_847,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -31661,7 +31661,7 @@ fn roc_stream(
         let (inner, begin) = stream::open(
             py,
             "ROC",
-            6_411,
+            7_353,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -31763,7 +31763,7 @@ fn rocp_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCP",
-            6_850,
+            7_813,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -31865,7 +31865,7 @@ fn rocr_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCR",
-            6_850,
+            7_693,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -31971,7 +31971,7 @@ fn rocr100_stream(
         let (inner, begin) = stream::open(
             py,
             "ROCR100",
-            6_945,
+            7_813,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -32225,7 +32225,7 @@ fn rsi_stream(
         let (inner, begin) = stream::open(
             py,
             "RSI",
-            1_471,
+            1_516,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -32328,7 +32328,7 @@ fn rvi_stream(
         let (inner, begin) = stream::open(
             py,
             "RVI",
-            1_725,
+            1_786,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -32441,7 +32441,7 @@ fn rvir_stream(
         let (inner, begin) = stream::open(
             py,
             "RVIR",
-            807,
+            848,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -32552,7 +32552,7 @@ fn rvol_stream(
         let (inner, begin) = stream::open(
             py,
             "RVOL",
-            2_632,
+            2_778,
             vec![owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -32656,7 +32656,7 @@ fn sar_stream(
         let (inner, begin) = stream::open(
             py,
             "SAR",
-            1_924,
+            1_389,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -32779,7 +32779,7 @@ fn sarext_stream(
         let (inner, begin) = stream::open(
             py,
             "SAREXT",
-            1_852,
+            1_191,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -32981,7 +32981,7 @@ fn si_stream(
         let (inner, begin) = stream::open(
             py,
             "SI",
-            3_334,
+            3_572,
             vec![owned(&open)?, owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -33082,7 +33082,7 @@ fn sin_stream(
         let (inner, begin) = stream::open(
             py,
             "SIN",
-            1_064,
+            747,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -33267,7 +33267,7 @@ fn sma_stream(
         let (inner, begin) = stream::open(
             py,
             "SMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -33390,7 +33390,7 @@ fn smi_stream(
         let (inner, begin) = stream::open(
             py,
             "SMI",
-            1_021,
+            794,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -33529,7 +33529,7 @@ fn sqrt_stream(
         let (inner, begin) = stream::open(
             py,
             "SQRT",
-            10_870,
+            100_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -33805,7 +33805,7 @@ fn stc_stream(
         let (inner, begin) = stream::open(
             py,
             "STC",
-            658,
+            676,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -33933,7 +33933,7 @@ fn stddev_stream(
         let (inner, begin) = stream::open(
             py,
             "STDDEV",
-            1_924,
+            2_000,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -34066,7 +34066,7 @@ fn stoch_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCH",
-            550,
+            527,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -34235,7 +34235,7 @@ fn stochf_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCHF",
-            807,
+            642,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -34373,7 +34373,7 @@ fn stochrsi_stream(
         let (inner, begin) = stream::open(
             py,
             "STOCHRSI",
-            569,
+            455,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -34516,7 +34516,7 @@ fn sub_stream(
         let (inner, begin) = stream::open(
             py,
             "SUB",
-            16_667,
+            100_000,
             vec![owned(&real0)?, owned(&real1)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -34612,7 +34612,7 @@ fn sum_stream(
         let (inner, begin) = stream::open(
             py,
             "SUM",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -34733,7 +34733,7 @@ fn supertrend_stream(
         let (inner, begin) = stream::open(
             py,
             "SUPERTREND",
-            1_563,
+            1_725,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -34854,7 +34854,7 @@ fn swak_2php_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_2PHP",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -34961,7 +34961,7 @@ fn swak_bp_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_BP",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -35076,7 +35076,7 @@ fn swak_butter_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_BUTTER",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -35182,7 +35182,7 @@ fn swak_gauss_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_GAUSS",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -35288,7 +35288,7 @@ fn swak_hp_stream(
         let (inner, begin) = stream::open(
             py,
             "SWAK_HP",
-            3_572,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -35391,7 +35391,7 @@ fn t3_stream(
         let (inner, begin) = stream::open(
             py,
             "T3",
-            2_778,
+            3_125,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -35501,7 +35501,7 @@ fn tan_stream(
         let (inner, begin) = stream::open(
             py,
             "TAN",
-            1_191,
+            1_220,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -35593,7 +35593,7 @@ fn tanh_stream(
         let (inner, begin) = stream::open(
             py,
             "TANH",
-            3_572,
+            3_847,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -35686,7 +35686,7 @@ fn tema_stream(
         let (inner, begin) = stream::open(
             py,
             "TEMA",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -35805,7 +35805,7 @@ fn trange_stream(
         let (inner, begin) = stream::open(
             py,
             "TRANGE",
-            10_000,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -35905,7 +35905,7 @@ fn trima_stream(
         let (inner, begin) = stream::open(
             py,
             "TRIMA",
-            1_786,
+            1_852,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -36007,7 +36007,7 @@ fn trix_stream(
         let (inner, begin) = stream::open(
             py,
             "TRIX",
-            3_334,
+            3_572,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -36109,7 +36109,7 @@ fn tsf_stream(
         let (inner, begin) = stream::open(
             py,
             "TSF",
-            2_174,
+            2_381,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -36212,7 +36212,7 @@ fn tsi_stream(
         let (inner, begin) = stream::open(
             py,
             "TSI",
-            3_125,
+            3_334,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -36340,7 +36340,7 @@ fn typprice_stream(
         let (inner, begin) = stream::open(
             py,
             "TYPPRICE",
-            12_500,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -36456,7 +36456,7 @@ fn ultosc_stream(
         let (inner, begin) = stream::open(
             py,
             "ULTOSC",
-            1_137,
+            1_220,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -36582,7 +36582,7 @@ fn var_stream(
         let (inner, begin) = stream::open(
             py,
             "VAR",
-            2_174,
+            2_381,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -36800,7 +36800,7 @@ fn vidya_stream(
         let (inner, begin) = stream::open(
             py,
             "VIDYA",
-            2_084,
+            2_273,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[
@@ -36929,7 +36929,7 @@ fn vortex_stream(
         let (inner, begin) = stream::open(
             py,
             "VORTEX",
-            1_352,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -37057,7 +37057,7 @@ fn vwap_stream(
         let (inner, begin) = stream::open(
             py,
             "VWAP",
-            2_942,
+            3_334,
             vec![owned(&high)?, owned(&low)?, owned(&close)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -37159,7 +37159,7 @@ fn vwma_stream(
         let (inner, begin) = stream::open(
             py,
             "VWMA",
-            2_632,
+            2_778,
             vec![owned(&real)?, owned(&volume)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -37274,7 +37274,7 @@ fn wad_stream(
         let (inner, begin) = stream::open(
             py,
             "WAD",
-            5_000,
+            1_725,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -37390,7 +37390,7 @@ fn wavetrend_stream(
         let (inner, begin) = stream::open(
             py,
             "WAVETREND",
-            1_667,
+            1_852,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[
@@ -37538,7 +37538,7 @@ fn wclprice_stream(
         let (inner, begin) = stream::open(
             py,
             "WCLPRICE",
-            13_158,
+            100_000,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[],
@@ -37652,7 +37652,7 @@ fn willr_stream(
         let (inner, begin) = stream::open(
             py,
             "WILLR",
-            1_471,
+            1_516,
             vec![owned(&high)?, owned(&low)?, owned(&close)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -37754,7 +37754,7 @@ fn wma_stream(
         let (inner, begin) = stream::open(
             py,
             "WMA",
-            2_632,
+            2_778,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {
@@ -37866,7 +37866,7 @@ fn zigzag_stream(
         let (inner, begin) = stream::open(
             py,
             "ZIGZAG",
-            2_084,
+            2_174,
             vec![owned(&high)?, owned(&low)?],
             Settings::new(unstable, candles)?,
             &[
@@ -37981,7 +37981,7 @@ fn zlema_stream(
         let (inner, begin) = stream::open(
             py,
             "ZLEMA",
-            3_847,
+            4_167,
             vec![owned(&real)?],
             Settings::new(unstable, candles)?,
             &[call::ParamDesc {

@@ -8,7 +8,21 @@ import fnquant as fq
 import numpy as np
 import pandas as pd
 import pytest
-from cases import WALK, arrays, changed, datasets, inputs_for, moving_case, ohlc, packed, param_cases, unaligned
+from cases import (
+    LAYOUTS,
+    WALK,
+    arrays,
+    backwards,
+    changed,
+    datasets,
+    inputs_for,
+    moving_case,
+    ohlc,
+    packed,
+    param_cases,
+    strided,
+    unaligned,
+)
 from fnquant._inputs import candle_tuple
 from fnquant._settings import INDEX_MAX
 from support import FUNCS, SPEC, assert_same_bits, expected
@@ -171,19 +185,26 @@ def test_shorter_than_lookback() -> None:
     assert fq.ema([]).shape == (0,)
 
 
+def test_layouts() -> None:
+    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided."""
+    assert (packed(WALK).strides, packed(WALK).flags.aligned) == ((12,), False)
+    assert (unaligned(WALK).flags.c_contiguous, unaligned(WALK).flags.aligned) == (True, False)
+    assert (backwards(WALK).strides, strided(WALK).strides) == ((-8,), (16,))
+    for layout in LAYOUTS:
+        assert (layout(WALK) == WALK).all()
+
+
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_unaligned_inputs(fn: dict[str, Any]) -> None:
-    """An array numpy does not flag as aligned computes as its copy does.
+    """An array numpy does not flag as aligned, or a strided one, computes as its copy does.
 
-    Such as a field of a packed record, which `DataFrame.to_records()` gives with a bool column, and an array that
-    starts off an aligned address.
+    Such as a field of a packed record, which `DataFrame.to_records()` gives with a bool column, an array that starts
+    off an aligned address, a reversed one and a column of a 2-D array.
     """
     xs = inputs_for(fn, WALK)
     want = arrays(call(fn, xs, []))
-    for view in (packed, unaligned):
-        views = [view(x) for x in xs]
-        assert not any(v.flags.aligned for v in views)
-        for got, wanted in zip(arrays(call(fn, views, [])), want, strict=True):
+    for layout in LAYOUTS:
+        for got, wanted in zip(arrays(call(fn, [layout(x) for x in xs], [])), want, strict=True):
             assert_same_bits(got, wanted)
 
 
