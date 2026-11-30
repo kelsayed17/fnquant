@@ -16,6 +16,7 @@ from cases import (
     WALK,
     arrays,
     backwards,
+    backwards_column,
     changed,
     datasets,
     defaults,
@@ -193,10 +194,13 @@ def test_shorter_than_lookback() -> None:
 
 
 def test_layouts() -> None:
-    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided."""
+    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided.
+
+    A backwards column is reversed and strided at once, which a reversed contiguous view is not.
+    """
     assert (packed(WALK).strides, packed(WALK).flags.aligned) == ((12,), False)
     assert (unaligned(WALK).flags.c_contiguous, unaligned(WALK).flags.aligned) == (True, False)
-    assert (backwards(WALK).strides, strided(WALK).strides) == ((-8,), (16,))
+    assert (backwards(WALK).strides, strided(WALK).strides, backwards_column(WALK).strides) == ((-8,), (16,), (-24,))
     for layout in LAYOUTS:
         assert (layout(WALK) == WALK).all()
 

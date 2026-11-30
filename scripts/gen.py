@@ -50,7 +50,11 @@ AUTO_PREC_8 = {spec["auto_prec"]["AUTO_PREC_8"]}
 
 
 class MAType(IntEnum):
-    """A moving-average type, as the `matype` parameters take it."""
+    """A moving-average type, as the `matype` parameters take it.
+
+    Two members are no averages: DISABLED passes the input through unchanged, and DEFAULT selects the documented
+    default of the parameter it is given to.
+    """
 
 {ma}
 

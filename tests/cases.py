@@ -394,8 +394,15 @@ def strided(x: NDArray[np.float64]) -> NDArray[np.float64]:
     return np.repeat(x, 2)[::2]
 
 
+def backwards_column(x: NDArray[np.float64]) -> NDArray[np.float64]:
+    """`x` as the column of a newest-first table read backwards: the same values, at a stride of -24 bytes."""
+    table = np.zeros((len(x), 3))
+    table[::-1, 1] = x
+    return table[::-1, 1]
+
+
 # Layouts that hold the same values as their argument, each read by its own path: numpy's copy first, or a strided read.
-LAYOUTS = (packed, unaligned, backwards, strided)
+LAYOUTS = (packed, unaligned, backwards, strided, backwards_column)
 
 
 def arrays(out: Any) -> list[Any]:  # noqa: ANN401

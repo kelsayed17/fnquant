@@ -202,14 +202,12 @@ series with a NaN inside it (not only leading). fnquant gives the crate's answer
   do.
 - On the GIL build, threads run the calls that release it in parallel: with four threads, each on its own series,
   HT_PHASOR and MAMA run about 3.3 times as fast as with one at 200 bars, and SMA, RSI and KAMA about 3.5 times at
-  10,000 bars. Just past its threshold a call is near the break-even: with a new series on every call, a sixth of the
-  functions run slower on four threads than on one at their thresholds, and at a fifth past them most run 1.2 to 1.6
-  times as fast. On a series repeated call after call, as in a benchmark, a function whose branches follow the prices
-  (the candle patterns, OBV, WAD, SAR, SIN) computes in a third to a half of the time its cost says, and on four
-  threads runs at a half to three quarters of one thread's speed just past its threshold. Threads take turns at the
-  calls that keep the GIL. Each call copies its inputs and makes its outputs with the GIL held, so the 14 cheapest
-  gain little from threads at any length: from 100,000 bars, four threads ran them at 0.7 to 1.7 times one thread's
-  speed.
+  10,000 bars. Just past its threshold a call is near the break-even: four threads can run it slower than one, and they
+  gain more the longer the series. On a series repeated call after call, as in a benchmark, a function whose branches
+  follow the prices (the candle patterns, OBV, WAD, SAR, SIN) computes faster than its cost says, so its threshold comes
+  early there. Threads take turns at the calls that keep the GIL. Each call copies its inputs and makes its outputs with
+  the GIL held, so the 14 cheapest gain little from threads at any length: from 100,000 bars, four threads ran them at
+  0.7 to 1.7 times one thread's speed.
 - The threshold is an estimate, at the defaults and on typical prices. Parameters that move a call's cost move the
   length at which releasing pays, and the threshold does not follow them: MAMA as an MA type makes a call 7 to 76
   times dearer, and so do long periods of PERCENTRANK, MEDIAN, PERCENTILE, ALMA, AVGDEV, AROON and CRSI's rank period,
