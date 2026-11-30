@@ -245,6 +245,8 @@ with Python 3.14:
 
 - In an editable install, or any copy outside a `site-packages` or `dist-packages` directory, fnloom walks fnquant as
   your code and runs every graph node uncached. Installed wheels cache normally.
+- A call that cannot get the memory for its inputs' copy or its outputs ends the process, as Rust does on a failed
+  allocation, where numpy raises `MemoryError`. The crate's own buffers are allocated the same way.
 
 ## Stability
 
