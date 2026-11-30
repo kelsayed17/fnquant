@@ -196,13 +196,18 @@ def test_shorter_than_lookback() -> None:
 def test_layouts() -> None:
     """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided.
 
-    A backwards column is reversed and strided at once, which a reversed contiguous view is not.
+    A backwards column is reversed and strided at once, which a reversed contiguous view is not. The unaligned ones
+    reach the crate through numpy's copy, which an unaligned pointer would otherwise read; the others are read in place.
     """
     assert (packed(WALK).strides, packed(WALK).flags.aligned) == ((12,), False)
     assert (unaligned(WALK).flags.c_contiguous, unaligned(WALK).flags.aligned) == (True, False)
     assert (backwards(WALK).strides, strided(WALK).strides, backwards_column(WALK).strides) == ((-8,), (16,), (-24,))
     for layout in LAYOUTS:
         assert (layout(WALK) == WALK).all()
+        before = fq._native._testkit.copies()
+        fq.sma(layout(WALK))
+        copied = fq._native._testkit.copies() - before
+        assert copied == (1 if layout in {packed, unaligned} else 0), (layout.__name__, copied)
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
