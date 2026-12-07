@@ -13,7 +13,7 @@ jobs:
   nightly:
     name: Nightly (${{ matrix.os }}, Python ${{ matrix.python }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 120
+    timeout-minutes: 180 # macos-15-intel's fuzz on 3.15t has taken 113 minutes
     strategy:
       fail-fast: false
       matrix:
