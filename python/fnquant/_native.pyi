@@ -42,6 +42,8 @@ from fnquant.stream import (
     ZigzagResult,
 )
 
+__version__: str
+
 def _panic() -> None: ...
 def _bad_param() -> None: ...
 def ac(
@@ -9914,5 +9916,7 @@ class _Testkit:
         candles: tuple[float, ...] | None,
         bars: list[tuple[float, ...]],
     ) -> list[tuple[object, object, object, tuple[int, int]]]: ...
+    def releases(self) -> int: ...
+    def copies(self) -> int: ...
 
 _testkit: _Testkit  # only in builds with the testkit feature

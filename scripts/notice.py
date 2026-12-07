@@ -39,6 +39,15 @@ def licence_file(name: str, licence: str, folder: Path) -> Path:
     return files[0]
 
 
+# Not a crate: maturin's repair copies GCC's runtime, which the extension links on musl, into those wheels.
+LIBGCC = """== libgcc_s.so.1, in the musllinux wheels only (GPL-3.0-or-later WITH GCC-exception-3.1) ==
+
+The musllinux wheels carry GCC's runtime library, libgcc_s.so.1, which the extension links. It is free software
+under the GNU General Public License, version 3 or later, with the GCC Runtime Library Exception, version 3.1:
+https://www.gnu.org/licenses/gpl-3.0.html and https://www.gnu.org/licenses/gcc-exception-3.1.html
+"""
+
+
 def notice() -> str:
     """NOTICE's text."""
     linked = {tuple(line.split()[:2]) for line in cargo(*TREE).splitlines() if line.strip()}
@@ -50,6 +59,7 @@ def notice() -> str:
         text = licence_file(p["name"], p["license"], Path(p["manifest_path"]).parent).read_text()
         body = "\n".join(line.rstrip() for line in text.strip().splitlines())
         sections.append(f"== {p['name']} ({p['license']}) ==\n\n{body}\n")
+    sections.append(LIBGCC)
     return "\n".join(sections)
 
 

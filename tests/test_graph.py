@@ -110,6 +110,25 @@ def test_forwarding(fn: dict[str, Any], with_settings: bool) -> None:  # noqa: F
         assert_same_bits(run[name], w)
 
 
+ONE_OF_SEVERAL = [(fn, u) for fn in ALL if len(fn["reads"]["unstable"]) > 1 for u in fn["reads"]["unstable"]]
+
+
+@pytest.mark.parametrize(
+    ("fn", "unstable"), ONE_OF_SEVERAL, ids=lambda case: case["name"] if isinstance(case, dict) else case
+)
+def test_one_unstable_period_of_several(fn: dict[str, Any], unstable: str) -> None:
+    """One unstable period of those a node reads, set alone (the others at 0), reaches the plain call as given."""
+    plain_settings = changed(fn, unstable)
+    case = moving_case(fn, plain_settings)
+    assert case is not None, "the period moves nothing, so a node that dropped it would go unseen"
+    params, xs = case
+    want = plain_arrays(getattr(fq, fn["py"])(*xs, *params, **plain_settings))
+    node_params = {f"{fn['py']}_{p['name']}": v for p, v in zip(fn["params"], params, strict=True)}
+    got = getattr(ta, fn["py"])(*xs, **node_params, **{f"ta_unstable_{unstable.lower()}": 20})
+    for g, w in zip(plain_arrays(got), want, strict=True):
+        assert_same_bits(g, w)
+
+
 def test_ema_unstable_forwarded() -> None:
     assert_same_bits(ta.ema(WALK, ta_unstable_ema=20), fq.ema(WALK, unstable={"EMA": 20}))
 

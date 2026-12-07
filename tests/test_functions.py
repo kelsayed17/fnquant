@@ -1,7 +1,10 @@
 """The plain functions against the oracle, bit for bit, plus the wrapper's own edges."""
 
+import importlib
 import inspect
+import sys
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import fnquant as fq
@@ -13,9 +16,12 @@ from cases import (
     WALK,
     arrays,
     backwards,
+    backwards_column,
     changed,
     datasets,
+    defaults,
     inputs_for,
+    lookback,
     moving_case,
     ohlc,
     packed,
@@ -35,6 +41,8 @@ if TYPE_CHECKING:
 
 # Every function in the spec: the tests derive from it, not from what fnquant exports.
 ALL = list(FUNCS.values())
+sys.path.insert(0, str(Path(__file__).parent.parent / "scripts"))
+gen: Any = importlib.import_module("gen")  # where the bindings' thresholds come from
 UNSTABLE = [f for f in ALL if f["reads"]["unstable"]]
 CANDLE = [f for f in ALL if f["reads"]["candles"]]
 WITH_MATYPE = [f for f in ALL if any(p["kind"] == "int_list" for p in f["params"])]
@@ -186,12 +194,20 @@ def test_shorter_than_lookback() -> None:
 
 
 def test_layouts() -> None:
-    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided."""
+    """The layouts the tests read: a packed record's field and an offset start are unaligned, the others strided.
+
+    A backwards column is reversed and strided at once, which a reversed contiguous view is not. The unaligned ones
+    reach the crate through numpy's copy, which an unaligned pointer would otherwise read; the others are read in place.
+    """
     assert (packed(WALK).strides, packed(WALK).flags.aligned) == ((12,), False)
     assert (unaligned(WALK).flags.c_contiguous, unaligned(WALK).flags.aligned) == (True, False)
-    assert (backwards(WALK).strides, strided(WALK).strides) == ((-8,), (16,))
+    assert (backwards(WALK).strides, strided(WALK).strides, backwards_column(WALK).strides) == ((-8,), (16,), (-24,))
     for layout in LAYOUTS:
         assert (layout(WALK) == WALK).all()
+        before = fq._native._testkit.copies()
+        fq.sma(layout(WALK))
+        copied = fq._native._testkit.copies() - before
+        assert copied == (1 if layout in {packed, unaligned} else 0), (layout.__name__, copied)
 
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
@@ -452,3 +468,24 @@ def test_the_other_kinds_sentinel_is_out_of_range(call: Callable[[], object], sa
 def test_series_too_big_for_a_float() -> None:
     with pytest.raises(ValueError, match="SMA: real must be a 1-D array of numbers: int too large to convert to float"):
         fq.sma([1.0, 10**400])
+
+
+@pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
+def test_releases_the_gil_from_its_threshold(fn: dict[str, Any]) -> None:
+    """A computation releases the GIL from the bars `gen.py` sets for its function, plain and opening a stream."""
+    threshold = int(gen.detach_from(fn).replace("_", ""))
+    rng = np.random.default_rng(threshold)
+    plain, opener = getattr(fq, fn["py"]), getattr(fq.stream, fn["py"])
+
+    def released(form: Callable[..., object], n: int) -> int:
+        xs = inputs_for(fn, 100 * np.exp(np.cumsum(0.001 * rng.standard_normal(n))))
+        before = fq._native._testkit.releases()
+        form(*xs, *defaults(fn))
+        return fq._native._testkit.releases() - before
+
+    below, at = threshold - 1, max(threshold, lookback(fn) + 1)
+    assert released(plain, below) == 0
+    assert released(plain, at) == 1
+    if below > lookback(fn):  # a history no longer than the lookback does not open
+        assert released(opener, below) == 0
+    assert released(opener, at) == 1
