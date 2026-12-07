@@ -50,7 +50,11 @@ AUTO_PREC_8 = {spec["auto_prec"]["AUTO_PREC_8"]}
 
 
 class MAType(IntEnum):
-    """A moving-average type, as the `matype` parameters take it."""
+    """A moving-average type, as the `matype` parameters take it.
+
+    Two members are no averages: DISABLED passes the input through unchanged, and DEFAULT selects the documented
+    default of the parameter it is given to.
+    """
 
 {ma}
 
@@ -532,12 +536,22 @@ RULES = {
     "SQZMOM": "factorwide >= factornormal >= factornarrow",
 }
 
+# The outputs that describe another bar than the one they are written at, as the crate's `<function>_display_shift`
+# says and `spec.json` flags (`display_shift`); `main` refuses a spec whose flags name other functions.
+SHIFTS = {
+    "DPO": "real at a bar belongs to the bar timeperiod // 2 + 1 back, whose price it detrends",
+    "FRACTAL": "swinghigh and swinglow at a bar flag the bar rightbars back, the pivot",
+    "ICHIMOKU": "senkouspana and senkouspanb at a bar are drawn kijunperiod bars ahead, as the cloud for that bar",
+}
+
 
 def docstring_py(fn: Spec, returns: str) -> str:
     """Hint, group, any rule the parameters keep together, each argument's range and default, and what it returns."""
     lines = [f"{fn['hint'].rstrip('.')}.", "", f"Group: {fn['group']}.", ""]
     if fn["name"] in RULES:
         lines += [f"Beyond each range: {RULES[fn['name']]}.", ""]
+    if fn["name"] in SHIFTS:
+        lines += [f"Shifted: {SHIFTS[fn['name']]}.", ""]
     lines.append("Args:")
     lines += [f"    {s}: input series." for s in series(fn)]
     # The settings types are named `fnquant.X`: the stream module, which lacks them, has these docstrings too.
@@ -771,8 +785,6 @@ def init_py(spec: Spec) -> str:
 `max`, `min` and `sum` are here too, outside `__all__`, so `from fnquant import *` leaves the builtins alone.
 \"\"\"
 
-from importlib.metadata import version as _version
-
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
@@ -780,7 +792,7 @@ from fnquant._errors import missing_name as _missing_name
 from fnquant._functions import {imports}
 {builtin_imports}from fnquant._settings import {", ".join(sorted(SETTINGS_TYPES, key=export_key))}
 
-__version__ = _version("fnquant")
+__version__ = _native.__version__  # not the package metadata, which a vendored or frozen copy may lack
 TA_LIB_VERSION = "{spec["ta_lib"]}"
 
 __all__ = [
@@ -942,6 +954,8 @@ from numpy.typing import NDArray
 
 from fnquant.stream import {", ".join(sorted([*dicts, "OutRange"], key=import_key))}
 
+__version__: str
+
 def _panic() -> None: ...
 def _bad_param() -> None: ...
 {stubs}
@@ -971,6 +985,8 @@ class _Testkit:
         candles: tuple[float, ...] | None,
         bars: list[tuple[float, ...]],
     ) -> list[tuple[object, object, object, tuple[int, int]]]: ...
+    def releases(self) -> int: ...
+    def copies(self) -> int: ...
 
 _testkit: _Testkit  # only in builds with the testkit feature
 """
@@ -1011,6 +1027,9 @@ FILES: list[tuple[str, Callable[[Spec], str], Callable[[str, str], str]]] = [
 def main() -> None:
     """Write or check every generated file."""
     spec = json.loads((ROOT / "scripts" / "spec.json").read_text())
+    shifted = {fn["name"] for fn in spec["functions"] if any("display_shift" in o["flags"] for o in fn["outputs"])}
+    if shifted != set(SHIFTS):
+        sys.exit(f"SHIFTS must name the functions whose outputs spec.json flags display_shift: {sorted(shifted)}")
     stale = []
     for path, render, fmt in FILES:
         text = fmt(path, render(spec))

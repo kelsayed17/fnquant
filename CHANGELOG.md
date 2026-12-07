@@ -14,8 +14,8 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
 
 ### Changed
 
-- A function with several outputs returns a NamedTuple named `MacdResult` (for `macd`), not `MACD`, in `fnquant` and
-  in `fnquant.stream`; the graph's output TypedDicts are `MacdFields`, not `MACDFields`. The old names were ta-lib's
+- A function with several outputs returns a NamedTuple named `MacdResult` (for `macd`), not `MACD`, and so does its
+  stream; the graph's output TypedDicts are `MacdFields`, not `MACDFields`. The old names were ta-lib's
   function names, so ta-lib's own call, `fq.ACCBANDS(high, low, close)`, built a tuple of its inputs without an error.
   Each of ta-lib's names now raises an `AttributeError` that names fnquant's function: `fq.SMA` names `fnquant.sma`
   (`from fnquant import SMA` raises Python's own `ImportError`).
@@ -27,6 +27,10 @@ Notable changes to fnquant, newest first. Before 1.0 a minor release may change 
   one; they now run them two to three times as fast.
 - A graph node at its default settings no longer checks them on every call: at 100 bars `ta.cdldoji` takes 0.9 µs,
   as `fq.cdldoji` does, and `ta.ema` 0.8 µs.
+- `fnquant.__version__` comes from the extension module, not the package metadata, so a vendored or frozen copy
+  that lacks the metadata imports.
+- A series past the crate's limit of 100,000,001 bars after the leading NaN is refused with a message that names the
+  limit, where it gave only "end index out of range". A stream past the limit says to open a new one.
 
 ### Fixed
 

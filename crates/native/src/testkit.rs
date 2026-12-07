@@ -283,11 +283,27 @@ fn replay_hook<'py>(
     })
 }
 
+/// How many computations so far have released the GIL (`call::detached`).
+#[pyfunction]
+#[pyo3(name = "releases")]
+fn releases_hook() -> usize {
+    crate::call::RELEASES.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+/// How many inputs so far numpy has copied first (`convert::owned`).
+#[pyfunction]
+#[pyo3(name = "copies")]
+fn copies_hook() -> usize {
+    crate::convert::COPIES.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 /// Registers `_testkit` on the native module.
 pub fn register(parent: &Bound<'_, PyModule>) -> PyResult<()> {
     let module = PyModule::new(parent.py(), "_testkit")?;
     module.add_function(wrap_pyfunction!(call_hook, &module)?)?;
     module.add_function(wrap_pyfunction!(lookback_hook, &module)?)?;
     module.add_function(wrap_pyfunction!(replay_hook, &module)?)?;
+    module.add_function(wrap_pyfunction!(releases_hook, &module)?)?;
+    module.add_function(wrap_pyfunction!(copies_hook, &module)?)?;
     parent.add_submodule(&module)
 }

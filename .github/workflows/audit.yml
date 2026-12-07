@@ -47,5 +47,6 @@ jobs:
       - uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
         with:
           version: "1.31.1"
-          # Findings fail this check; SARIF mode would exit 0 and leave them to code scanning, which is not set up.
+          # Findings fail this check; SARIF mode would exit 0 and leave them to code scanning, where only CodeQL's
+          # alerts gate a merge.
           advanced-security: false

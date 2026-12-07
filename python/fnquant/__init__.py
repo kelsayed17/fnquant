@@ -7,8 +7,6 @@
 `max`, `min` and `sum` are here too, outside `__all__`, so `from fnquant import *` leaves the builtins alone.
 """
 
-from importlib.metadata import version as _version
-
 from fnquant import _native as _native  # public as `fnquant._native`, but not in `__all__`
 from fnquant import stream
 from fnquant._errors import KernelPanic, TALibError
@@ -286,7 +284,7 @@ from fnquant._functions import min as min
 from fnquant._functions import sum as sum
 from fnquant._settings import AUTO_PREC_4, AUTO_PREC_8, CandleSetting, CandleSettings, MAType, RangeType, UnstableId
 
-__version__ = _version("fnquant")
+__version__ = _native.__version__  # not the package metadata, which a vendored or frozen copy may lack
 TA_LIB_VERSION = "0.8.3"
 
 __all__ = [

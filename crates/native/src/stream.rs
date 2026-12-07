@@ -68,7 +68,7 @@ pub struct Outputs {
 /// A `BadParam` on a bar whose every input is finite: the crate refused a value computed inside the stream.
 const INSIDE: &str = concat!(
     "; every input is finite, but a value inside the stream is not",
-    " (a NaN in its history, or an overflow)"
+    " (a NaN or an infinity in its history, or an overflow)"
 );
 
 impl Outputs {
@@ -115,6 +115,13 @@ impl Outputs {
             for (name, x) in bar.iter().filter(|(_, x)| !x.is_finite()) {
                 let _ = write!(text, "; refused {name}={x}, not finite");
             }
+        }
+        if code == RetCode::OutOfRangeEndIndex {
+            let most = Core::INDEX_MAX + 1;
+            let _ = write!(
+                text,
+                "; a stream counts at most {most} bars, its history included: open a new one"
+            );
         }
         talib_error(py, self.function, code, text)
     }

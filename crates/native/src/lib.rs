@@ -88,6 +88,7 @@ fn bad_param_hook(py: Python<'_>) -> PyResult<()> {
 fn native(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(panic_hook, m)?)?;
     m.add_function(wrap_pyfunction!(bad_param_hook, m)?)?;
+    m.add("__version__", env!("CARGO_PKG_VERSION"))?; // the wheel's version: maturin takes it from Cargo.toml
     generated::register(m)?;
     #[cfg(feature = "testkit")]
     testkit::register(m)?;

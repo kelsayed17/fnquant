@@ -92,6 +92,16 @@ def test_talib_names_under_lazy_imports() -> None:
     ], run.stderr
 
 
+def test_graph_module_before_its_import() -> None:
+    """`fnquant.ta`, not yet imported, says how to import it, where a traceback would suggest `ha`."""
+    code = "import fnquant\nfnquant.ta"
+    run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)  # noqa: S603
+    assert run.stderr.splitlines()[-1] == (
+        "AttributeError: module 'fnquant' has no attribute 'ta'; import it with `from fnquant import ta` (it needs"
+        " fnloom)"
+    ), run.stderr
+
+
 def test_other_missing_names_keep_pythons_error() -> None:
     """A misspelt name is Python's own AttributeError, which tracebacks complete with a suggestion."""
     with pytest.raises(AttributeError) as caught:
