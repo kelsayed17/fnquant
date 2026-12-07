@@ -18,6 +18,8 @@ pub fn owned(array: &Bound<'_, PyArray1<f64>>) -> PyResult<Vec<f64>> {
     let array = if array.is_aligned() && array.strides().iter().all(|stride| stride % 8 == 0) {
         array
     } else {
+        #[cfg(feature = "testkit")]
+        COPIES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         copy = array.call_method0("copy")?.cast_into::<PyArray1<f64>>()?;
         &copy
     };
@@ -33,3 +35,7 @@ pub fn owned(array: &Bound<'_, PyArray1<f64>>) -> PyResult<Vec<f64>> {
     }
     Ok(values)
 }
+
+/// How many inputs numpy has copied first, for the tests to check which layouts take the copy.
+#[cfg(feature = "testkit")]
+pub static COPIES: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);

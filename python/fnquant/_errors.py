@@ -47,6 +47,9 @@ def missing_name(module: str, names: Mapping[str, object]) -> Callable[[str], No
             hint = f"its functions are lower case: {module}.{name.lower()}"
             msg = f"module {module!r} has no attribute {name!r}; {hint}"
             raise AttributeError(msg)
+        if (module, name) == ("fnquant", "ta"):  # a module of its own, which a traceback would answer with `ha`
+            msg = "module 'fnquant' has no attribute 'ta'; import it with `from fnquant import ta` (it needs fnloom)"
+            raise AttributeError(msg, name=None)  # a name set, though None, keeps Python from suggesting one
         msg = f"module {module!r} has no attribute {name!r}"
         raise AttributeError(msg)  # Python sets its `name` and `obj`, from which a traceback suggests a name
 

@@ -22,5 +22,6 @@ fnquant is a native extension that reads the arrays and numbers its caller passe
 - an input (a length, a parameter, a setting) that makes fnquant read or write outside the arrays it was given or
   allocated.
 
+The process ending when memory runs out is not in scope: a failed allocation aborts, as the README's Known limits say.
 An output that differs from TA-Lib's Rust crate is a bug, not a vulnerability: please open an issue. A difference from
 Python ta-lib alone is expected in some functions (see the README's Correctness section).

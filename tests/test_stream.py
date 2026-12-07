@@ -193,8 +193,12 @@ def test_history_boundary(stream: ModuleType, fn: dict[str, Any]) -> None:
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_refusal_names_the_input(stream: ModuleType, fn: dict[str, Any]) -> None:
-    """A non-finite bar is refused by `update` and `peek` as `BadParam`, the message naming each such input."""
-    s = open_stream(stream, fn, inputs_for(fn, WALK[:300]), defaults(fn))
+    """A non-finite bar is refused by `update` and `peek` as `BadParam`, the message naming each such input.
+
+    A refused bar changes nothing: afterwards the stream takes the next bars as an untouched twin does.
+    """
+    history = inputs_for(fn, WALK[:300])
+    s, twin = (open_stream(stream, fn, history, defaults(fn)) for _ in range(2))
     bar = bars_for(fn)[0]
     for i, name in enumerate(columns(fn)):
         for x in (np.nan, np.inf, -np.inf):
@@ -205,6 +209,8 @@ def test_refusal_names_the_input(stream: ModuleType, fn: dict[str, Any]) -> None
                 assert (caught.value.function, caught.value.code) == (fn["name"], "BadParam")
                 assert str(caught.value).startswith(f"{type(s).__name__}.{method}: ")
                 assert str(caught.value).endswith(f"; refused {name}={RUST_FLOAT[repr(x)]}, not finite")
+    finite = bars_for(fn)[1:10]  # bars_for puts its first non-finite number at bar 10
+    assert bits(drive(s, fn, finite)) == bits(drive(twin, fn, finite))
 
 
 @pytest.mark.parametrize("name", ["STOCH", "MACDEXT"])  # the README names them
@@ -224,7 +230,7 @@ def test_gap_in_the_history(stream: ModuleType, name: str) -> None:
             assert caught.value.code == "BadParam"
             assert str(caught.value) == (
                 f"{type(s).__name__}.{method}: bad parameter; every input is finite, but a value inside the stream is"
-                " not (a NaN in its history, or an overflow)"
+                " not (a NaN or an infinity in its history, or an overflow)"
             )
 
 
@@ -252,14 +258,26 @@ def test_copy_forks(stream: ModuleType, fn: dict[str, Any]) -> None:
 
 @pytest.mark.parametrize("fn", ALL, ids=lambda f: f["name"])
 def test_out_range_counts_leading_nan(stream: ModuleType, fn: dict[str, Any]) -> None:
-    xs = inputs_for(fn, np.concatenate([np.full(5, np.nan), WALK[:300]]))
+    """A stream opens at the first bar where no input is NaN, and counts its outputs from the history's start.
+
+    Each later input starts later still, so the last one, not the first, decides where the stream opens.
+    """
+    xs = [x.copy() for x in inputs_for(fn, np.concatenate([np.full(5, np.nan), WALK[:300]]))]
+    for k, x in enumerate(xs[1:], start=1):
+        x[: 5 + 4 * k] = np.nan
+    begin = 5 + 4 * (len(xs) - 1)
     bars = bars_for(fn)
     s = open_stream(stream, fn, xs, defaults(fn))
     assert isinstance(s.out_range, stream.OutRange)
-    want = replayed(fn["name"], [x[5:] for x in xs], defaults(fn), bars)
+    want = replayed(fn["name"], [x[begin:] for x in xs], defaults(fn), bars)
     got = drive(s, fn, bars)
     for g, (updated, peeked, value, (begidx, nbelement)) in zip(got, want, strict=True):
-        moved = (shifted(fn, updated, 5), shifted(fn, peeked, 5), shifted(fn, value, 5), (begidx + 5, nbelement))
+        moved = (
+            shifted(fn, updated, begin),
+            shifted(fn, peeked, begin),
+            shifted(fn, value, begin),
+            (begidx + begin, nbelement),
+        )
         assert bits(g) == bits(moved)
 
 

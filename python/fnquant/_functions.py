@@ -3113,6 +3113,8 @@ def dpo(real: ArrayLike, timeperiod: int | np.integer = 20) -> NDArray[np.float6
 
     Group: Momentum Indicators.
 
+    Shifted: real at a bar belongs to the bar timeperiod // 2 + 1 back, whose price it detrends.
+
     Args:
         real: input series.
         timeperiod: Time Period, 2..=100000, default 20.
@@ -3383,6 +3385,8 @@ def fractal(
     """Williams Fractal.
 
     Group: Momentum Indicators.
+
+    Shifted: swinghigh and swinglow at a bar flag the bar rightbars back, the pivot.
 
     Args:
         high: input series.
@@ -3656,6 +3660,8 @@ def ichimoku(
     """Ichimoku Kinko Hyo.
 
     Group: Overlap Studies.
+
+    Shifted: senkouspana and senkouspanb at a bar are drawn kijunperiod bars ahead, as the cloud for that bar.
 
     Args:
         high: input series.
